@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+       xmlns:config="http://www.csc.com/schema/config"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd 
+http://www.csc.com/schema/config http://www.csc.com/schema/config/config.xsd">
+<!-- 
+	This document contains all configuration application specific properties
+	1. Environments
+	2. Application Specific Options
+-->
+	<bean id="AppConfigContext"
+		class="com.csc.fsg.life.pplus.context.PPlusApplicationConfigBean">
+		<property name="cdLink">
+      		<value>${pplus.cdLink}</value>
+    	</property>
+    	<property name="boInfoViewLink">
+      		<value>${pplus.boInfoViewLink}</value>
+    	</property>
+		<property name="environments">
+			<map>
+				<entry key="PPLDEVA" value-ref="PPLDEVA" />
+			</map>
+		</property>
+	</bean>
+
+ 	<config:environment id="PPLDEVA" displayName="PPLDEVA" dataSchema="PPSPP01" rulesSchema="PPSPP01"
+	 dataFile="A" rulesFile="A" converter="cicsConverter">
+	    <config:datasource ref="db2g"/>
+		<config:connection systemId="PP" 
+						   transactionId="VIXT"
+						   ipAddress="mfwebt.conseco.com" 
+						   port="51006" 
+						   timeout="600000"
+						   deleteRecords="false"/>
+	</config:environment>
+ 
+	<bean id="AVMConfigBean"
+		class="com.csc.fsg.life.avm.environments.AVMConfigBean">
+		<property name="applicationId">	<value>PPLUS</value> </property>
+		<property name="environmentId">	<value>CNO</value> </property>
+		<property name="status"> <value>ON</value> </property>
+		<property name="delay"> <value>30000</value> </property>
+		<property name="period"> <value>30000</value> </property>
+		<property name="avmServerlink">
+			<value>http://ut-pplus.cnoinc.com/avm/login.jsf</value>
+		</property>
+		<property name="dataSource"> <ref bean="avm" /> </property>
+		<property name="accessCacheStatus"> <value>OFF</value></property>
+		<property name="schema"> <value>AVM</value> </property>
+	</bean>
+
+  <bean id="asciiConverter" class="com.csc.fsg.life.convert.ASCIIConverter">
+    <property name="upperCase">
+      <value type="boolean">true</value>
+    </property>
+  </bean>
+
+  <bean id="cicsConverter" class="com.csc.fsg.life.convert.CICSConverter">
+    <property name="upperCase">
+      <value type="boolean">true</value>
+    </property>
+  </bean>
+   <bean id="CyberLifeConfig"
+		class="com.csc.fsg.life.webapp.pplus.webservice.CyberLifeConfigBean">
+		<property name="WSEnabled">
+			<value type="boolean">false</value>
+		</property>
+		<property name="endpoint">
+			<value>http://ut-pplus.cnoinc.com/axis/services/TxLifeService</value>
+		</property>
+		<property name="inputXML">
+			<value>com\\csc\\fsg\\life\\webapp\\pplus\\webservice\\TX203Request.xml</value>
+		</property>
+		<property name="compCodes">
+			<map>
+				<entry key="GNW" value="20"></entry>
+				<entry key="CSC" value="55"></entry>
+				<entry key="GBB" value="20"></entry>				
+			</map>
+		</property>
+	</bean>
+</beans>

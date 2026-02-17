@@ -1,0 +1,579 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/OfficeAdd.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/organization/OfficeAdd_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.organization.OfficeAdd" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{OfficeAddBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="OfficeAddBackingBean" value="#{OfficeAddBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{OfficeAddBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{OfficeAddBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAgencyNumberLabel" forceId="true" value="#{msg.agencyCBAgencyNumber}"/><t:htmlTag id="agencyCBAgencyNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agencyCBAgencyNumber" forceId="true" value="#{OfficeAddBackingBean.agencyCB.agencyNumber}" styleClass="text"/>
+
+					<t:message for="agencyCBAgencyNumber" id="agencyCBAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agencyCBEffectiveDateLabel" forceId="true" value="#{msg.agencyCBEffectiveDate}"/><t:htmlTag id="agencyCBEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agencyCBEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{OfficeAddBackingBean.agencyCB.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agencyCBEffectiveDate" id="agencyCBEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAgencyNameLabel" forceId="true" value="#{msg.agencyCBAgencyName}"/><t:htmlTag id="agencyCBAgencyNameReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBAgencyName" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.agencyName}" required="true" maxlength="35" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBAgencyName" id="agencyCBAgencyNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agencyCBTerminationDateLabel" forceId="true" value="#{msg.agencyCBTerminationDate}"/><t:htmlTag id="agencyCBTerminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agencyCBTerminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{OfficeAddBackingBean.agencyCB.terminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agencyCBTerminationDate" id="agencyCBTerminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agencyCBAgencyTypeLabel" forceId="true" value="#{msg.agencyCBAgencyType}"/><t:htmlTag id="agencyCBAgencyTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agencyCBAgencyType" forceId="true" styleClass="textInput"   value="#{OfficeAddBackingBean.agencyCB.agencyType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agencyCBAgencyTypeSelectItems" value="#{OfficeAddBackingBean.agencyCBAgencyTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agencyCBAgencyType" id="agencyCBAgencyTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agencyCBDartEffectiveDateLabel" forceId="true" value="#{msg.agencyCBDartEffectiveDate}"/><t:htmlTag id="agencyCBDartEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agencyCBDartEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{OfficeAddBackingBean.agencyCB.dartEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agencyCBDartEffectiveDate" id="agencyCBDartEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAprCounterLabel" forceId="true" value="#{msg.agencyCBAprCounter}"/><t:htmlTag id="agencyCBAprCounterReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agencyCBAprCounter" value="#{OfficeAddBackingBean.agencyCB.aprCounter}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="agencyCBAprCounter" id="agencyCBAprCounterMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agencyCBDartTerminDateLabel" forceId="true" value="#{msg.agencyCBDartTerminDate}"/><t:htmlTag id="agencyCBDartTerminDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agencyCBDartTerminDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{OfficeAddBackingBean.agencyCB.dartTerminDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agencyCBDartTerminDate" id="agencyCBDartTerminDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBDartTranslateLabel" forceId="true" value="#{msg.agencyCBDartTranslate}"/><t:htmlTag id="agencyCBDartTranslateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBDartTranslate" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.dartTranslate}" required="false" maxlength="5" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBDartTranslate" id="agencyCBDartTranslateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="officeIdChange" forceId="true" styleClass="button"  value="#{msg.officeIdChange}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.managerInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBManagementAgentLabel" forceId="true" value="#{msg.agencyCBManagementAgent}"/><t:htmlTag id="agencyCBManagementAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBManagementAgent" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.managementAgent}" required="false" maxlength="10" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBManagementAgent" id="agencyCBManagementAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="managerNameLabel" forceId="true" value="#{msg.managerName}"/><t:htmlTag id="managerNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="managerName" forceId="true" value="#{OfficeAddBackingBean.managerName}" styleClass="text"/>
+
+					<t:message for="managerName" id="managerNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="verifyManager" forceId="true" styleClass="button"  action="#{OfficeAddBackingBean.verifyMgr}" value="#{msg.verifyManager}" immediate="false"  onclick="return onVerify()"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.addressInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAddressLine1Label" forceId="true" value="#{msg.agencyCBAddressLine1}"/><t:htmlTag id="agencyCBAddressLine1Req" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBAddressLine1" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.addressLine1}" required="true" maxlength="35" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBAddressLine1" id="agencyCBAddressLine1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAddressLine2Label" forceId="true" value="#{msg.agencyCBAddressLine2}"/><t:htmlTag id="agencyCBAddressLine2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBAddressLine2" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.addressLine2}" required="false" maxlength="35" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBAddressLine2" id="agencyCBAddressLine2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAddressLine3Label" forceId="true" value="#{msg.agencyCBAddressLine3}"/><t:htmlTag id="agencyCBAddressLine3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBAddressLine3" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.addressLine3}" required="false" maxlength="35" size="19"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="agencyCBAddressLine3" id="agencyCBAddressLine3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBAddressLine4Label" forceId="true" value="#{msg.agencyCBAddressLine4}"/><t:htmlTag id="agencyCBAddressLine4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBAddressLine4" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.addressLine4}" required="false" maxlength="35" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBAddressLine4" id="agencyCBAddressLine4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBCityCodeLabel" forceId="true" value="#{msg.agencyCBCityCode}"/><t:htmlTag id="agencyCBCityCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBCityCode" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.cityCode}" required="true" maxlength="30" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBCityCode" id="agencyCBCityCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agencyCBStateCodeLabel" forceId="true" value="#{msg.agencyCBStateCode}"/><t:htmlTag id="agencyCBStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agencyCBStateCode" forceId="true" styleClass="textInput"   value="#{OfficeAddBackingBean.agencyCB.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agencyCBStateCodeSelectItems" value="#{OfficeAddBackingBean.agencyCBStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agencyCBStateCode" id="agencyCBStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agencyCBCountryCodeLabel" forceId="true" value="#{msg.agencyCBCountryCode}"/><t:htmlTag id="agencyCBCountryCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agencyCBCountryCode" forceId="true" styleClass="textInput"   value="#{OfficeAddBackingBean.agencyCB.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agencyCBCountryCodeSelectItems" value="#{OfficeAddBackingBean.agencyCBCountryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agencyCBCountryCode" id="agencyCBCountryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="6" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="zipCodegroup"/>
+		<table  id="zipCodegroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBZipPrefixLabel" forceId="true" value="#{msg.agencyCBZipPrefix}"/><t:htmlTag id="agencyCBZipPrefixReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBZipPrefix" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.zipPrefix}" required="true" maxlength="5" size="7"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBZipPrefix" id="agencyCBZipPrefixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="agencyCBZipSuffix" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.zipSuffix}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBZipSuffix" id="agencyCBZipSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="agencyCBZipSuffixLabel" forceId="true" value="#{msg.agencyCBZipSuffix}"/><t:htmlTag id="agencyCBZipSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.defaultInterestRatesGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agencyCBAdvanceInterestRateCodeLabel" forceId="true" value="#{msg.agencyCBAdvanceInterestRateCode}"/><t:htmlTag id="agencyCBAdvanceInterestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agencyCBAdvanceInterestRateCode" forceId="true" styleClass="textInput"   value="#{OfficeAddBackingBean.agencyCB.advanceInterestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agencyCBAdvanceInterestRateCodeSelectItems" value="#{OfficeAddBackingBean.agencyCBAdvanceInterestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agencyCBAdvanceInterestRateCode" id="agencyCBAdvanceInterestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agencyCBSecondaryInterestRateCodeLabel" forceId="true" value="#{msg.agencyCBSecondaryInterestRateCode}"/><t:htmlTag id="agencyCBSecondaryInterestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agencyCBSecondaryInterestRateCode" forceId="true" styleClass="textInput"   value="#{OfficeAddBackingBean.agencyCB.secondaryInterestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agencyCBSecondaryInterestRateCodeSelectItems" value="#{OfficeAddBackingBean.agencyCBSecondaryInterestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agencyCBSecondaryInterestRateCode" id="agencyCBSecondaryInterestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.commentsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBUserArea1Label" forceId="true" value="#{msg.agencyCBUserArea1}"/><t:htmlTag id="agencyCBUserArea1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agencyCBUserArea1" forceId="true" styleClass="textInput"  value="#{OfficeAddBackingBean.agencyCB.userArea1}" required="false" maxlength="60" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agencyCBUserArea1" id="agencyCBUserArea1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agencyCBLastChangeOperatorLabel" forceId="true" value="#{msg.agencyCBLastChangeOperator}"/><t:htmlTag id="agencyCBLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agencyCBLastChangeOperator" forceId="true" value="#{OfficeAddBackingBean.agencyCB.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="agencyCBLastChangeOperator" id="agencyCBLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agencyCBLastChangeDateLabel" forceId="true" value="#{msg.agencyCBLastChangeDate}"/><t:htmlTag id="agencyCBLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agencyCBLastChangeDate" value="#{OfficeAddBackingBean.agencyCB.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agencyCBLastChangeDate" id="agencyCBLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{OfficeAddBackingBean.processSubmit}" 
+           rendered="#{OfficeAddBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{OfficeAddBackingBean.processCancel}" 
+           rendered="#{OfficeAddBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{OfficeAddBackingBean.processCancel}" 
+           rendered="#{OfficeAddBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

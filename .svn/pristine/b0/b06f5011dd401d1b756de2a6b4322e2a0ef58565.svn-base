@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationEnvironmentPageMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("PageFields");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/applicationenvironment/ApplicationEnvironmentPageFieldIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.applicationenvironment.ApplicationEnvironmentPageFieldIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentPageMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentPageMaintenanceBackingBean" value="#{ApplicationEnvironmentPageMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentPageMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageFieldIndexSelectedCriteria"/>
+		<table  id="pageFieldIndexSelectedCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPageIndexModelPageIdLabel" forceId="true" value="#{msg.applicationEnvironmentPageIndexModelPageId}"/><t:htmlTag id="applicationEnvironmentPageIndexModelPageIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentPageIndexModelPageId" forceId="true" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.applicationEnvironmentPageIndexModel.pageId}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentPageIndexModelPageId" id="applicationEnvironmentPageIndexModelPageIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PageFieldsDiv">
+		<a name="PageFieldIndexTable"/>
+        <t:inputHidden forceId="true" id="PageFields_SelectedRows" 
+                       value="#{ApplicationEnvironmentPageMaintenanceBackingBean.pageFieldsSelectedRows}" />
+        <t:dataTable id="PageFields" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentPageMaintenanceBackingBean.pageFieldsTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'PageFields', false, event);"
+		   sortColumn="#{ApplicationEnvironmentPageMaintenanceBackingBean.pageFieldsSorter.sort}"
+		   sortAscending="#{ApplicationEnvironmentPageMaintenanceBackingBean.pageFieldsSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.attachedFieldsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageFieldsFieldNameHeader" onclick="clearSelection('PageFields');" columnName="fieldName" arrow="true" immediate="false">
+					       <h:outputText id="pageFieldsFieldNameHeaderText" value="#{msg.pageFieldsFieldName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageFieldsFieldName" forceId="true" forceIdIndex="true" value="#{row.fieldName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageFieldsFieldDescHeader" onclick="clearSelection('PageFields');" columnName="fieldDesc" arrow="true" immediate="false">
+					       <h:outputText id="pageFieldsFieldDescHeaderText" value="#{msg.pageFieldsFieldDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageFieldsFieldDesc" forceId="true" forceIdIndex="true" value="#{row.fieldDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageFieldsEnvrnmntIdHeader" onclick="clearSelection('PageFields');" columnName="envrnmntId" arrow="true" immediate="false">
+					       <h:outputText id="pageFieldsEnvrnmntIdHeaderText" value="#{msg.pageFieldsEnvrnmntId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageFieldsEnvrnmntId" forceId="true" forceIdIndex="true" value="#{row.envrnmntId}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.addField}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.maintainField}" value="#{msg.maintain}" immediate="false"  onclick="return maintainFieldValidation()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="pageFieldIndexBack" forceId="true" styleClass="button"  action="BACK" value="#{msg.pageFieldIndexBack}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="deletefield" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.deleteField}" value="#{msg.deletefield}" immediate="false"  onclick="return deleteFieldValidation()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentPageMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

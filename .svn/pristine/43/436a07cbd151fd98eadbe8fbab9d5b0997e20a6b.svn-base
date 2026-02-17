@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd" >
+<!-- SHK -->
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Finra" name="Finra" trx="N/A" 
+	functional.area="producer" business.function="maintenance" business.event="Authorization">
+<!-- SHK -->
+	<revision.history>
+		<mod.comment reference="ENH905B" author="dbehki" type="add" source="BASE.ENHANCEMENT" change.date="4/24/2009" comment="Enhanced License and Appointment Online Process"/>
+	</revision.history>
+	<dev.details.uc addeventtype="Y" axPackage="producer" deleteeventtype="N" generateBO="Y" id="ProducerAuthorizationFinra"
+		inquiryeventtype="Y" updateeventtype="N" custom.init.code="init()" >
+		<custom.include name="ProducerAuthorizationFinra.js" type="javascript" />
+		<business.object name="ProducerFinra" package="np"/>
+		<business.object name="ProducerFinraLicenseSegment" package="producer" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation></navigation>
+			<pending.events applicable="Y" />
+			<error.events applicable="Y" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hideGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="10" properties="conditional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="tableGroup" occurrence="99">
+			<field controltype="text" readonly="yes" label="State" name="ProducerFinra.state" properties="optional" datatype="text"
+				picsize="3">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="FINRAStateCode" />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Series" name="ProducerFinra.series" properties="optional" datatype="text"
+				picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Effective Date" name="ProducerFinra.effDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Term Date" name="ProducerFinra.termDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		<group name="caseGroup">
+			<field controltype="dropdown" readonly="no" label="State" name="ProducerFinraLicenseSegment.stateCode" properties="required" datatype="text" picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="FINRAStateCode" />
+					<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+					</conditions>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Series" name="ProducerFinraLicenseSegment.finraSeriesCode" properties="required" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="FINRASeriesCode" />
+				<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			
+			<field controltype="date" readonly="no" label="Effective Date" name="ProducerFinraLicenseSegment.finraEffDate" properties="required" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="License Number" name="ProducerFinraLicenseSegment.licenseNumber" properties="required" datatype="text" picsize="20">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="date" readonly="no" label="Term Date" name="ProducerFinraLicenseSegment.finraTermDate" properties="optional" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Term Reason" name="ProducerFinraLicenseSegment.finraTermReasonCode" properties="optional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="TerminationReason" />
+				<conditions>
+						<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="lastChange">
+			<field controltype="text" readonly="yes" label="Lic Last Changed By" name="ProducerFinraLicenseSegment.lastChangeOperator" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Lic Last Changed Date" name="ProducerFinraLicenseSegment.lastChangeDate" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" reset="Y" submit="Y" title="Producer Authorizations - FINRA" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" />
+					<cancel action="processCancel()" />
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup name="hideGroup" layout="1col">
+					<pfield name="operation" hide="Y"></pfield>
+					<pfield name="confirm" hide="Y"></pfield>
+				</pgroup>
+				<pgroup  name="tableGroup" label="" align="center" layout="table" border="N" width="75%" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup use.selection.event="Y" selection="single" postSelectionCallback="loadComponents"/>
+				</pgroup>
+				<pgroup  name="caseGroup" label="" align="center" layout="2col">
+						<pfield name="ProducerFinraLicenseSegment.stateCode"  row.col="1.1"/>
+						<pfield name="ProducerFinraLicenseSegment.finraSeriesCode" row.col="1.2" />
+						<pfield name="ProducerFinraLicenseSegment.finraEffDate" row.col="2.1" />
+						<pfield name="ProducerFinraLicenseSegment.licenseNumber" row.col="2.2" />
+						<pfield name="ProducerFinraLicenseSegment.finraTermDate" row.col="3.1" />
+						<pfield name="ProducerFinraLicenseSegment.finraTermReasonCode"  row.col="3.2"  />
+				</pgroup>
+				<pgroup name="lastChange" layout="1col" align="center" >
+				</pgroup>
+				<pgroup layout="1col">
+				 	<button name="add" type="other" label="Add FINRA Record" action="processAdd()" onclick="onAdd()">
+						 	<description/>
+					</button>	
+				 </pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

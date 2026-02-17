@@ -1,0 +1,1034 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerEarnings.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          earningPeriod_Changed(this);
+          businessCodeInd_Changed(this);
+          earningsIndexEarningPeriod_Changed();
+          earningsIndexBusinessCodeInd_Changed(this);
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerEarnings_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerEarnings" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerEarningsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerEarningsBackingBean" value="#{ProducerEarningsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerEarningsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerEarningsBackingBean.scrollOffset}" />
+		<t:inputHidden id="selectedPanel" forceId="true" value="#{ProducerEarningsBackingBean.selectedPanel}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerEarningsBackingBean.operation}" />
+		<t:inputHidden id="agentId" forceId="true" value="#{ProducerEarningsBackingBean.agentId}" />
+		<t:inputHidden id="companyCode" forceId="true" value="#{ProducerEarningsBackingBean.companyCode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		<tr>
+			<td>
+			<rich:panelBar  width="100%" selectedPanel="#{ProducerEarningsBackingBean.selectedPanel}"  height="100%" >
+		    <rich:panelBarItem label=" #{msg.miscellaneousEarningsGroup} " id="miscellaneousEarnings"  >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="segmentIdLabel" forceId="true" value="#{msg.segmentId}"/><t:htmlTag id="segmentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="segmentId" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.segmentId}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="segmentIdSelectItems" value="#{ProducerEarningsBackingBean.segmentIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="segmentId" id="segmentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="miscellaneousPriorYearEndDateLabel" forceId="true" value="#{msg.miscellaneousPriorYearEndDate}"/><t:htmlTag id="miscellaneousPriorYearEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="miscellaneousPriorYearEndDate" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.miscellaneousPriorYearEndDate}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="miscellaneousPriorYearEndDateSelectItems" value="#{ProducerEarningsBackingBean.miscellaneousPriorYearEndDateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="miscellaneousPriorYearEndDate" id="miscellaneousPriorYearEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="showEarning" forceId="true" styleClass="button"  action="#{ProducerEarningsBackingBean.showEarning}" value="#{msg.showEarning}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="miscellaneousEarningsAccumEarnOccPeriodEndDateLabel" forceId="true" value="#{msg.miscellaneousEarningsAccumEarnOccPeriodEndDate}"/><t:htmlTag id="miscellaneousEarningsAccumEarnOccPeriodEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="miscellaneousEarningsAccumEarnOccPeriodEndDate" value="#{ProducerEarningsBackingBean.miscellaneousEarningsAccumEarnOcc.periodEndDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="miscellaneousEarningsAccumEarnOccPeriodEndDate" id="miscellaneousEarningsAccumEarnOccPeriodEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.earningsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="nonCommissionEarningsLabel" forceId="true" value="#{msg.nonCommissionEarnings}"/><t:htmlTag id="nonCommissionEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="nonCommissionEarnings" forceId="true" value="#{ProducerEarningsBackingBean.nonCommissionEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="nonCommissionEarnings" id="nonCommissionEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="salaryEarningsLabel" forceId="true" value="#{msg.salaryEarnings}"/><t:htmlTag id="salaryEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="salaryEarnings" forceId="true" value="#{ProducerEarningsBackingBean.salaryEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="salaryEarnings" id="salaryEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="expenseReimbursementsLabel" forceId="true" value="#{msg.expenseReimbursements}"/><t:htmlTag id="expenseReimbursementsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="expenseReimbursements" forceId="true" value="#{ProducerEarningsBackingBean.expenseReimbursements}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="expenseReimbursements" id="expenseReimbursementsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="advanceInterestChargesLabel" forceId="true" value="#{msg.advanceInterestCharges}"/><t:htmlTag id="advanceInterestChargesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="advanceInterestCharges" forceId="true" value="#{ProducerEarningsBackingBean.advanceInterestCharges}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="advanceInterestCharges" id="advanceInterestChargesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="secondary1InterestChargesLabel" forceId="true" value="#{msg.secondary1InterestCharges}"/><t:htmlTag id="secondary1InterestChargesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="secondary1InterestCharges" forceId="true" value="#{ProducerEarningsBackingBean.secondary1InterestCharges}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="secondary1InterestCharges" id="secondary1InterestChargesMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="secondary2InterestChargesLabel" forceId="true" value="#{msg.secondary2InterestCharges}"/><t:htmlTag id="secondary2InterestChargesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="secondary2InterestCharges" forceId="true" value="#{ProducerEarningsBackingBean.secondary2InterestCharges}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="secondary2InterestCharges" id="secondary2InterestChargesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="interestEarningsLabel" forceId="true" value="#{msg.interestEarnings}"/><t:htmlTag id="interestEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="interestEarnings" forceId="true" value="#{ProducerEarningsBackingBean.interestEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="interestEarnings" id="interestEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="unrecognizedInterestLabel" forceId="true" value="#{msg.unrecognizedInterest}"/><t:htmlTag id="unrecognizedInterestReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="unrecognizedInterest" forceId="true" value="#{ProducerEarningsBackingBean.unrecognizedInterest}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="unrecognizedInterest" id="unrecognizedInterestMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="miscNonTaxableEarningsLabel" forceId="true" value="#{msg.miscNonTaxableEarnings}"/><t:htmlTag id="miscNonTaxableEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="miscNonTaxableEarnings" forceId="true" value="#{ProducerEarningsBackingBean.miscNonTaxableEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="miscNonTaxableEarnings" id="miscNonTaxableEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="taxablePayeePaidEarningsLabel" forceId="true" value="#{msg.taxablePayeePaidEarnings}"/><t:htmlTag id="taxablePayeePaidEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="taxablePayeePaidEarnings" forceId="true" value="#{ProducerEarningsBackingBean.taxablePayeePaidEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="taxablePayeePaidEarnings" id="taxablePayeePaidEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="nontaxablePayeePaidEarningsLabel" forceId="true" value="#{msg.nontaxablePayeePaidEarnings}"/><t:htmlTag id="nontaxablePayeePaidEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="nontaxablePayeePaidEarnings" forceId="true" value="#{ProducerEarningsBackingBean.nontaxablePayeePaidEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="nontaxablePayeePaidEarnings" id="nontaxablePayeePaidEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalMiscDeductionsLabel" forceId="true" value="#{msg.totalMiscDeductions}"/><t:htmlTag id="totalMiscDeductionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="totalMiscDeductions" forceId="true" value="#{ProducerEarningsBackingBean.totalMiscDeductions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalMiscDeductions" id="totalMiscDeductionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.producerEarningsGroup} " id="producerEarnings"  >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EarningPeriodSelectionCriteria"/>
+		<table  id="earningPeriodSelectionCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="earningPeriodLabel" forceId="true" value="#{msg.earningPeriod}"/><t:htmlTag id="earningPeriodReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="earningPeriod" forceId="true" styleClass="textInput"   immediate="true" valueChangeListener="#{ProducerEarningsBackingBean.earningPeriodChanged}"  value="#{ProducerEarningsBackingBean.earningPeriod}" 
+ onchange="setFieldChange(true);;earningPeriod_Changed(this);this.form.onsubmit();this.form.submit();">
+						<f:selectItems id="earningPeriodSelectItems" value="#{ProducerEarningsBackingBean.earningPeriodOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="earningPeriod" id="earningPeriodMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="priorYearEndDateLabel" forceId="true" value="#{msg.priorYearEndDate}"/><t:htmlTag id="priorYearEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="priorYearEndDate" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.priorYearEndDate}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="priorYearEndDateSelectItems" value="#{ProducerEarningsBackingBean.priorYearEndDateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="priorYearEndDate" id="priorYearEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.periodEnd}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PeriodEndDates"/>
+		<table  id="periodEndDates"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="earningsEndDateLabel" forceId="true" value="#{msg.earningsEndDate}"/><t:htmlTag id="earningsEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="earningsEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerEarningsBackingBean.earningsEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="earningsEndDate" id="earningsEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="BusinessCodeSelectionCriteria"/>
+		<table  id="businessCodeSelectionCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="businessCodeIndLabel" forceId="true" value="#{msg.businessCodeInd}"/><t:htmlTag id="businessCodeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="businessCodeInd" forceId="true" value="#{ProducerEarningsBackingBean.businessCodeInd}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); businessCodeInd_Changed(this); "
+						>
+						<f:selectItems value="#{ProducerEarningsBackingBean.businessCodeIndOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="businessCodeInd" id="businessCodeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="businessCodeLabel" forceId="true" value="#{msg.businessCode}"/><t:htmlTag id="businessCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="businessCode" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.businessCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="businessCodeSelectItems" value="#{ProducerEarningsBackingBean.businessCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="businessCode" id="businessCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="showEarnings" forceId="true" styleClass="button"  action="#{ProducerEarningsBackingBean.showEarnings}" value="#{msg.showEarnings}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="taxableIncomeLabel" forceId="true" value="#{msg.taxableIncome}"/><t:htmlTag id="taxableIncomeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="taxableIncome" forceId="true" value="#{ProducerEarningsBackingBean.taxableIncome}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="taxableIncome" id="taxableIncomeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="EarningsDiv" width="75%">
+		<a name="EarningsIndex"/>
+        <t:dataTable id="Earnings" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerEarningsBackingBean.earningsTableModel}"
+		   var="row"
+		   rows="12"
+		   binding="#{ProducerEarningsBackingBean.earningsData}"
+		   sortColumn="#{ProducerEarningsBackingBean.earningsSorter.sort}"
+		   sortAscending="#{ProducerEarningsBackingBean.earningsSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsEarningCatHeader" columnName="earningCat" arrow="true" immediate="true">
+					       <h:outputText id="earningsEarningCatHeaderText" value="#{msg.earningsEarningCat}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="earningsEarningCat" forceId="true" forceIdIndex="true" value="#{row.earningCat}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsWritingHeader" columnName="writing" arrow="true" immediate="false">
+					       <h:outputText id="earningsWritingHeaderText" value="#{msg.earningsWriting}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsWriting" value="#{row.writing}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsOverWritingHeader" columnName="overWriting" arrow="true" immediate="false">
+					       <h:outputText id="earningsOverWritingHeaderText" value="#{msg.earningsOverWriting}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsOverWriting" value="#{row.overWriting}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="EarningsScroll"
+							for="Earnings"
+							binding="#{ProducerEarningsBackingBean.earningsDataScroller}"
+							fastStep="12"
+							pageCountVar="EarningsPageCount"
+							pageIndexVar="EarningsPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="EarningsScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="EarningsScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="EarningsScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="EarningsScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="EarningsScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="EarningsScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.producerEarningsIndexGroup} " id="producerEarningsIndex"  >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EarningIndexPeriodSelectionCriteria"/>
+		<table  id="earningIndexPeriodSelectionCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="earningIndexPeriodIndLabel" forceId="true" value="#{msg.earningIndexPeriodInd}"/><t:htmlTag id="earningIndexPeriodIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="earningIndexPeriodInd" forceId="true" styleClass="textInput"   immediate="true" valueChangeListener="#{ProducerEarningsBackingBean.earningsIndexEarningPeriodChanged}"  value="#{ProducerEarningsBackingBean.earningIndexPeriodInd}" 
+ onchange="setFieldChange(true);;earningsIndexEarningPeriod_Changed();this.form.onsubmit();this.form.submit();">
+						<f:selectItems id="earningIndexPeriodIndSelectItems" value="#{ProducerEarningsBackingBean.earningIndexPeriodIndOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="earningIndexPeriodInd" id="earningIndexPeriodIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="earningIndexPriorYearEndDateLabel" forceId="true" value="#{msg.earningIndexPriorYearEndDate}"/><t:htmlTag id="earningIndexPriorYearEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="earningIndexPriorYearEndDate" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.earningIndexPriorYearEndDate}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="earningIndexPriorYearEndDateSelectItems" value="#{ProducerEarningsBackingBean.earningIndexPriorYearEndDateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="earningIndexPriorYearEndDate" id="earningIndexPriorYearEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.periodEnd}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EarningsIndexPeriodEndDates"/>
+		<table  id="earningsIndexPeriodEndDates"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="earningsIndexEndDateLabel" forceId="true" value="#{msg.earningsIndexEndDate}"/><t:htmlTag id="earningsIndexEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="earningsIndexEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerEarningsBackingBean.earningsIndexEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="earningsIndexEndDate" id="earningsIndexEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EarningIndexBusinessCodeSelectionCriteria"/>
+		<table  id="earningIndexBusinessCodeSelectionCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="earningIndexBusinessCodeIndLabel" forceId="true" value="#{msg.earningIndexBusinessCodeInd}"/><t:htmlTag id="earningIndexBusinessCodeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="earningIndexBusinessCodeInd" forceId="true" value="#{ProducerEarningsBackingBean.earningIndexBusinessCodeInd}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); earningsIndexBusinessCodeInd_Changed(this); "
+						>
+						<f:selectItems value="#{ProducerEarningsBackingBean.earningIndexBusinessCodeIndOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="earningIndexBusinessCodeInd" id="earningIndexBusinessCodeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="earningIndexBusinessCodeLabel" forceId="true" value="#{msg.earningIndexBusinessCode}"/><t:htmlTag id="earningIndexBusinessCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="earningIndexBusinessCode" forceId="true" styleClass="textInput"   value="#{ProducerEarningsBackingBean.earningIndexBusinessCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="earningIndexBusinessCodeSelectItems" value="#{ProducerEarningsBackingBean.earningIndexBusinessCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="earningIndexBusinessCode" id="earningIndexBusinessCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="showEarningsIndex" forceId="true" styleClass="button"  action="#{ProducerEarningsBackingBean.showEarningsIndexEarns}" value="#{msg.showEarningsIndex}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="EarningsIndexEarnsDiv" width="75%">
+		<a name="EarningsIndexEarnsTable"/>
+        <t:dataTable id="EarningsIndexEarns" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerEarningsBackingBean.earningsIndexEarnsTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerEarningsBackingBean.earningsIndexEarnsData}"
+		   sortColumn="#{ProducerEarningsBackingBean.earningsIndexEarnsSorter.sort}"
+		   sortAscending="#{ProducerEarningsBackingBean.earningsIndexEarnsSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsCompanyCodeHeader" columnName="companyCode" arrow="true" immediate="true">
+					       <h:outputText id="earningsIndexEarnsCompanyCodeHeaderText" value="#{msg.earningsIndexEarnsCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="earningsIndexEarnsCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsAgentIdHeader" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="earningsIndexEarnsAgentIdHeaderText" value="#{msg.earningsIndexEarnsAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="earningsIndexEarnsAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsBusinessCodeDescHeader" columnName="businessCodeDesc" arrow="true" immediate="true">
+					       <h:outputText id="earningsIndexEarnsBusinessCodeDescHeaderText" value="#{msg.earningsIndexEarnsBusinessCodeDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="earningsIndexEarnsBusinessCodeDesc" forceId="true" forceIdIndex="true" value="#{row.businessCodeDesc}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsLevel1FirstYearHeader" columnName="level1FirstYear" arrow="true" immediate="false">
+					       <h:outputText id="earningsIndexEarnsLevel1FirstYearHeaderText" value="#{msg.earningsIndexEarnsLevel1FirstYear}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsIndexEarnsLevel1FirstYear" value="#{row.level1FirstYear}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsLevel1RenewalsHeader" columnName="level1Renewals" arrow="true" immediate="false">
+					       <h:outputText id="earningsIndexEarnsLevel1RenewalsHeaderText" value="#{msg.earningsIndexEarnsLevel1Renewals}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsIndexEarnsLevel1Renewals" value="#{row.level1Renewals}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsOverwriteFirstYearHeader" columnName="overwriteFirstYear" arrow="true" immediate="false">
+					       <h:outputText id="earningsIndexEarnsOverwriteFirstYearHeaderText" value="#{msg.earningsIndexEarnsOverwriteFirstYear}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsIndexEarnsOverwriteFirstYear" value="#{row.overwriteFirstYear}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="earningsIndexEarnsOverwriteRenewalsHeader" columnName="overwriteRenewals" arrow="true" immediate="false">
+					       <h:outputText id="earningsIndexEarnsOverwriteRenewalsHeaderText" value="#{msg.earningsIndexEarnsOverwriteRenewals}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="earningsIndexEarnsOverwriteRenewals" value="#{row.overwriteRenewals}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="EarningsIndexEarnsScroll"
+							for="EarningsIndexEarns"
+							binding="#{ProducerEarningsBackingBean.earningsIndexEarnsDataScroller}"
+							fastStep="10"
+							pageCountVar="EarningsIndexEarnsPageCount"
+							pageIndexVar="EarningsIndexEarnsPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="EarningsIndexEarnsScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="EarningsIndexEarnsScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="EarningsIndexEarnsScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="EarningsIndexEarnsScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="EarningsIndexEarnsScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="EarningsIndexEarnsScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EarningsTotalGroup"/>
+		<table  id="earningsTotalGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.tOTAL}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="writingFirstYearTotalLabel" forceId="true" value="#{msg.writingFirstYearTotal}"/><t:htmlTag id="writingFirstYearTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="writingFirstYearTotal" forceId="true" value="#{ProducerEarningsBackingBean.writingFirstYearTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="writingFirstYearTotal" id="writingFirstYearTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="writingRenewalsTotalLabel" forceId="true" value="#{msg.writingRenewalsTotal}"/><t:htmlTag id="writingRenewalsTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="writingRenewalsTotal" forceId="true" value="#{ProducerEarningsBackingBean.writingRenewalsTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="writingRenewalsTotal" id="writingRenewalsTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="overWritingFirstYearTotalLabel" forceId="true" value="#{msg.overWritingFirstYearTotal}"/><t:htmlTag id="overWritingFirstYearTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="overWritingFirstYearTotal" forceId="true" value="#{ProducerEarningsBackingBean.overWritingFirstYearTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="overWritingFirstYearTotal" id="overWritingFirstYearTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="overWritingRenewalsTotalLabel" forceId="true" value="#{msg.overWritingRenewalsTotal}"/><t:htmlTag id="overWritingRenewalsTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="overWritingRenewalsTotal" forceId="true" value="#{ProducerEarningsBackingBean.overWritingRenewalsTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="overWritingRenewalsTotal" id="overWritingRenewalsTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.tOTALEARNINGS}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalEarningsLabel" forceId="true" value="#{msg.totalEarnings}"/><t:htmlTag id="totalEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="totalEarnings" forceId="true" value="#{ProducerEarningsBackingBean.totalEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalEarnings" id="totalEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="4">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+			</rich:panelBar>
+			</td>
+		</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerEarningsBackingBean.submit}" 
+           rendered="#{ProducerEarningsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerEarningsBackingBean.processCancel}" 
+           rendered="#{ProducerEarningsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerEarningsBackingBean.delete}" 
+           rendered="#{ProducerEarningsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

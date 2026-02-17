@@ -1,0 +1,1361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyCoverage.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          zeroAdd();
+          zeroAdd();
+	  if(document.getElementById("PolicyCoverageInqCoverageIoArea_SelectedRows")!=null)	
+          onLoadSelect("PolicyCoverageInqCoverageIoArea");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyCoverage_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyCoverage" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyCoverageBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyCoverageBackingBean" value="#{PolicyCoverageBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyCoverageBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyCoverageBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="savingCompanyCodeForCoverageScreen" forceId="true" value="#{PolicyCoverageBackingBean.savingCompanyCodeForCoverageScreen}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.coverageIndexGroup} </td>
+		  </tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PolicyCoverageInqCoverageIoAreaDiv" width="75%">
+		<a name="coverageIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolicyCoverageInqCoverageIoArea_SelectedRows" 
+                        value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolicyCoverageInqCoverageIoArea" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaData}"
+		   rowOnClick="selectRow(this, 'PolicyCoverageInqCoverageIoArea', false, event);"
+		   sortColumn="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaSorter.sort}"
+		   sortAscending="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoveragePhaseHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="coveragePhase" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoveragePhaseHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaCoveragePhase}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoveragePhase" forceId="true" forceIdIndex="true" value="#{row.coveragePhase}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoverageTypeHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="coverageType" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoverageTypeHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaCoverageType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaCoverageType" forceId="true" forceIdIndex="true" value="#{row.coverageType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaEffectiveDateHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="effectiveDate" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaEffectiveDateHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaEffectiveDate" forceId="true" forceIdIndex="true" value="#{row.effectiveDate}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaSigningAgentHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="signingAgent" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaSigningAgentHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaSigningAgent}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaSigningAgent" forceId="true" forceIdIndex="true" value="#{row.signingAgent}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaPlanCodeHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="planCode" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaPlanCodeHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaPlanCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaPlanCode" forceId="true" forceIdIndex="true" value="#{row.planCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyCoverageInqPolicyCoverageInqCoverageIoAreaProducerGroupCodeHeader" onclick="clearSelection('PolicyCoverageInqCoverageIoArea');" columnName="producerGroupCode" arrow="true" immediate="true">
+					       <h:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaProducerGroupCodeHeaderText" value="#{msg.policyCoverageInqPolicyCoverageInqCoverageIoAreaProducerGroupCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyCoverageInqPolicyCoverageInqCoverageIoAreaProducerGroupCode" forceId="true" forceIdIndex="true" value="#{row.producerGroupCode}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolicyCoverageInqCoverageIoAreaScroll"
+							for="PolicyCoverageInqCoverageIoArea"
+							binding="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaDataScroller}"
+							fastStep="10"
+							pageCountVar="PolicyCoverageInqCoverageIoAreaPageCount"
+							pageIndexVar="PolicyCoverageInqCoverageIoAreaPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolicyCoverageInqCoverageIoAreaScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolicyCoverageInqCoverageIoAreaScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolicyCoverageInqCoverageIoAreaScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolicyCoverageInqCoverageIoAreaScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolicyCoverageInqCoverageIoAreaScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolicyCoverageInqCoverageIoAreaScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#coverageIndex" onclick="scrollContent('coverageIndex'); return false;">
+	  					<f:verbatim>Coverage Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#general" onclick="scrollContent('general'); return false;">
+	  					<f:verbatim>Coverage Details</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#depositAllocation" onclick="scrollContent('depositAllocation'); return false;">
+	  					<f:verbatim>Deposit Allocation</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#nsdcCodes" onclick="scrollContent('nsdcCodes'); return false;">
+	  					<f:verbatim>Non-Std Prem Codes</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="general"/>
+		<table  id="general"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.coverageDetailGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="viewProducerInformation" forceId="true" styleClass="button"  action="#{PolicyCoverageBackingBean.processProducerInfo}" value="#{msg.viewProducerInformation}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="viewAdvanceInformation" forceId="true" styleClass="button"  action="#{PolicyCoverageBackingBean.processAdvanceInfo}" value="#{msg.viewAdvanceInformation}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.generalGroup} </td>
+		  </tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaCoveragePhaseLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCoveragePhase}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCoveragePhaseReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaCoveragePhase" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.coveragePhase}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCoveragePhase" id="policyCoverageInqCoverageIoAreaCoveragePhaseMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaEffectiveDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaEffectiveDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaEffectiveDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.effectiveDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaEffectiveDate" id="policyCoverageInqCoverageIoAreaEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCoverageTypeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCoverageType}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCoverageTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCoverageInqCoverageIoAreaCoverageType" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.coverageType}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCoverageType" id="policyCoverageInqCoverageIoAreaCoverageTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaIssueDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaIssueDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaIssueDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaIssueDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.issueDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaIssueDate" id="policyCoverageInqCoverageIoAreaIssueDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaPlanCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaPlanCode}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaPlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaPlanCode" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.planCode}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaPlanCode" id="policyCoverageInqCoverageIoAreaPlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaApplicationSignedDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaApplicationSignedDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaApplicationSignedDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaApplicationSignedDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.applicationSignedDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaApplicationSignedDate" id="policyCoverageInqCoverageIoAreaApplicationSignedDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="planNameLabel" forceId="true" value="#{msg.planName}"/><t:htmlTag id="planNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="planName" forceId="true" value="#{PolicyCoverageBackingBean.planName}" styleClass="text"/>
+
+					<t:message for="planName" id="planNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaCovHoRecvdDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovHoRecvdDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovHoRecvdDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaCovHoRecvdDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covHoRecvdDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovHoRecvdDate" id="policyCoverageInqCoverageIoAreaCovHoRecvdDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="statusCodeLabel" forceId="true" value="#{msg.statusCode}"/><t:htmlTag id="statusCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="statusCode" forceId="true" value="#{PolicyCoverageBackingBean.statusCode}" styleClass="text"/>
+
+					<t:message for="statusCode" id="statusCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaStatusDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaStatusDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaStatusDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaStatusDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.statusDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaStatusDate" id="policyCoverageInqCoverageIoAreaStatusDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="durationLabel" forceId="true" value="#{msg.duration}"/><t:htmlTag id="durationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="duration" forceId="true" value="#{PolicyCoverageBackingBean.duration}" styleClass="text"/>
+
+					<t:message for="duration" id="durationMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFaceAmountLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFaceAmount}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFaceAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaFaceAmount" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.faceAmount}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFaceAmount" id="policyCoverageInqCoverageIoAreaFaceAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaProducerGroupCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaProducerGroupCode}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaProducerGroupCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaProducerGroupCode" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.producerGroupCode}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaProducerGroupCode" id="policyCoverageInqCoverageIoAreaProducerGroupCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaModalPremiumLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaModalPremium}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaModalPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaModalPremium" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.modalPremium}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaModalPremium" id="policyCoverageInqCoverageIoAreaModalPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaIssueAgeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaIssueAge}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaIssueAgeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaIssueAge" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.issueAge}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaIssueAge" id="policyCoverageInqCoverageIoAreaIssueAgeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaNonStandardPremiumLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaNonStandardPremium}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaNonStandardPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaNonStandardPremium" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.nonStandardPremium}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaNonStandardPremium" id="policyCoverageInqCoverageIoAreaNonStandardPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaLastChangeDateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaLastChangeDate}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaLastChangeDate" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.lastChangeDate}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaLastChangeDate" id="policyCoverageInqCoverageIoAreaLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="targetPremiumLabel" forceId="true" value="#{msg.targetPremium}"/><t:htmlTag id="targetPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="targetPremium" forceId="true" value="#{PolicyCoverageBackingBean.targetPremium}" styleClass="text"/>
+
+					<t:message for="targetPremium" id="targetPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCovIssueStateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovIssueState}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovIssueStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCoverageInqCoverageIoAreaCovIssueState" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covIssueState}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovIssueState" id="policyCoverageInqCoverageIoAreaCovIssueStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCovResidentStateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovResidentState}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovResidentStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCoverageInqCoverageIoAreaCovResidentState" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covResidentState}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovResidentState" id="policyCoverageInqCoverageIoAreaCovResidentStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCovDeliveryStateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovDeliveryState}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovDeliveryStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCoverageInqCoverageIoAreaCovDeliveryState" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covDeliveryState}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovDeliveryState" id="policyCoverageInqCoverageIoAreaCovDeliveryStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaCovIssueCountyLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovIssueCounty}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovIssueCountyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaCovIssueCounty" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covIssueCounty}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovIssueCounty" id="policyCoverageInqCoverageIoAreaCovIssueCountyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCovApplnStateLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCovApplnState}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCovApplnStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCoverageInqCoverageIoAreaCovApplnState" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.covApplnState}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCovApplnState" id="policyCoverageInqCoverageIoAreaCovApplnStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaSpecialClassCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaSpecialClassCode}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaSpecialClassCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaSpecialClassCode" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.specialClassCode}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaSpecialClassCode" id="policyCoverageInqCoverageIoAreaSpecialClassCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaUnderwritingStatusCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaUnderwritingStatusCode}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaUnderwritingStatusCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaUnderwritingStatusCode" forceId="true" styleClass="textInput"  value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.underwritingStatusCode}" required="false" maxlength="2" size="3"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaUnderwritingStatusCode" id="policyCoverageInqCoverageIoAreaUnderwritingStatusCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaLastChangeOperatorLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaLastChangeOperator}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaLastChangeOperator" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaLastChangeOperator" id="policyCoverageInqCoverageIoAreaLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+					<t:outputText id="policyCoverageInqCoverageIoAreaPremiumClassCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaPremiumClassCode}" rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}" /><t:htmlTag id="policyCoverageInqCoverageIoAreaPremiumClassCodeReq" value="span" styleClass="textLabelRequired" rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}" > </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaPremiumClassCode" forceId="true" styleClass="textInput"  value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.premiumClassCode}" required="false" maxlength="8" size="10"  rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}"
+ onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaPremiumClassCode" id="policyCoverageInqCoverageIoAreaPremiumClassCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="annualPremiumLabel" forceId="true" value="#{msg.annualPremium}"/><t:htmlTag id="annualPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="annualPremium" forceId="true" value="#{PolicyCoverageBackingBean.annualPremium}" styleClass="text"/>
+
+					<t:message for="annualPremium" id="annualPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="coverageQualiferLabel" forceId="true" value="#{msg.coverageQualifer}"/><t:htmlTag id="coverageQualiferReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="coverageQualifer" forceId="true" value="#{PolicyCoverageBackingBean.coverageQualifer}" styleClass="text"/>
+
+					<t:message for="coverageQualifer" id="coverageQualiferMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyCoverageInqCoverageIoAreaCommissionOptionCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCommissionOptionCode}" rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}" /><t:htmlTag id="policyCoverageInqCoverageIoAreaCommissionOptionCodeReq" value="span" styleClass="textLabelRequired" rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}" > </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="policyCoverageInqCoverageIoAreaCommissionOptionCode" forceId="true" styleClass="textInput"   value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.commissionOptionCode}" 
+ onchange="setFieldChange(true);;enableButton();" rendered="#{PolicyCoverageBackingBean.generalEditFieldsVisible}">
+						<f:selectItems id="policyCoverageInqCoverageIoAreaCommissionOptionCodeSelectItems" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoAreaCommissionOptionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCommissionOptionCode" id="policyCoverageInqCoverageIoAreaCommissionOptionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFyCommFactorLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFyCommFactor}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFyCommFactorReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaFyCommFactor" forceId="true" styleClass="textInput numberText" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fyCommFactor}" required="true" maxlength="7"								 onblur="blurUnitControl(this,1,4);"
+						         onchange="setFieldChange(true);;zeroAdd();">
+						<a:unitConverter scale="4"/>
+					</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFyCommFactor" id="policyCoverageInqCoverageIoAreaFyCommFactorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRnCommFactorLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRnCommFactor}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRnCommFactorReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaRnCommFactor" forceId="true" styleClass="textInput numberText" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rnCommFactor}" required="true" maxlength="7"								 onblur="blurUnitControl(this,1,4);"
+						         onchange="setFieldChange(true);;zeroAdd();">
+						<a:unitConverter scale="4"/>
+					</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRnCommFactor" id="policyCoverageInqCoverageIoAreaRnCommFactorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#coverageIndex" onclick="scrollContent('coverageIndex'); return false;">
+	  					<f:verbatim>Coverage Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#general" onclick="scrollContent('general'); return false;">
+	  					<f:verbatim>Coverage Details</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#depositAllocation" onclick="scrollContent('depositAllocation'); return false;">
+	  					<f:verbatim>Deposit Allocation</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#nsdcCodes" onclick="scrollContent('nsdcCodes'); return false;">
+	  					<f:verbatim>Non-Std Prem Codes</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="depositAllocation"/>
+		<table  id="depositAllocation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.depositAllocationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<h:outputText value="#{msg.totalFirstYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<h:outputText value="#{msg.totalRenewal}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<h:outputText value="#{msg.deposit}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<h:outputText value="#{msg.deposit}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFregularPremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFregularPremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFregularPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFregularPremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fregularPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFregularPremiums" id="policyCoverageInqCoverageIoAreaFregularPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRregularPremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRregularPremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRregularPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRregularPremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rregularPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRregularPremiums" id="policyCoverageInqCoverageIoAreaRregularPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFdumpInPremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFdumpInPremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFdumpInPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFdumpInPremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fdumpInPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFdumpInPremiums" id="policyCoverageInqCoverageIoAreaFdumpInPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRdumpInPremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRdumpInPremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRdumpInPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRdumpInPremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rdumpInPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRdumpInPremiums" id="policyCoverageInqCoverageIoAreaRdumpInPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="firstYrDepositTotalDepositLabel" forceId="true" value="#{msg.firstYrDepositTotalDeposit}"/><t:htmlTag id="firstYrDepositTotalDepositReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="firstYrDepositTotalDeposit" forceId="true" value="#{PolicyCoverageBackingBean.firstYrDepositTotalDeposit}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="firstYrDepositTotalDeposit" id="firstYrDepositTotalDepositMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewalDepositTotalDepositLabel" forceId="true" value="#{msg.renewalDepositTotalDeposit}"/><t:htmlTag id="renewalDepositTotalDepositReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewalDepositTotalDeposit" forceId="true" value="#{PolicyCoverageBackingBean.renewalDepositTotalDeposit}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="renewalDepositTotalDeposit" id="renewalDepositTotalDepositMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFcategory1PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFcategory1Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFcategory1PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFcategory1Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fcategory1Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFcategory1Premiums" id="policyCoverageInqCoverageIoAreaFcategory1PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRcategory1PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRcategory1Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRcategory1PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRcategory1Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rcategory1Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRcategory1Premiums" id="policyCoverageInqCoverageIoAreaRcategory1PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFcategory2PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFcategory2Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFcategory2PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFcategory2Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fcategory2Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFcategory2Premiums" id="policyCoverageInqCoverageIoAreaFcategory2PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRcategory2PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRcategory2Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRcategory2PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRcategory2Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rcategory2Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRcategory2Premiums" id="policyCoverageInqCoverageIoAreaRcategory2PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFcategory3PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFcategory3Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFcategory3PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFcategory3Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fcategory3Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFcategory3Premiums" id="policyCoverageInqCoverageIoAreaFcategory3PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRcategory3PremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRcategory3Premiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRcategory3PremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRcategory3Premiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rcategory3Premiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRcategory3Premiums" id="policyCoverageInqCoverageIoAreaRcategory3PremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="firstYrDepositTotalCategoryDepLabel" forceId="true" value="#{msg.firstYrDepositTotalCategoryDep}"/><t:htmlTag id="firstYrDepositTotalCategoryDepReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="firstYrDepositTotalCategoryDep" forceId="true" value="#{PolicyCoverageBackingBean.firstYrDepositTotalCategoryDep}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="firstYrDepositTotalCategoryDep" id="firstYrDepositTotalCategoryDepMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewalDepositTotalCategoryDepLabel" forceId="true" value="#{msg.renewalDepositTotalCategoryDep}"/><t:htmlTag id="renewalDepositTotalCategoryDepReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewalDepositTotalCategoryDep" forceId="true" value="#{PolicyCoverageBackingBean.renewalDepositTotalCategoryDep}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="renewalDepositTotalCategoryDep" id="renewalDepositTotalCategoryDepMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFnonCommissionablePremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFnonCommissionablePremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFnonCommissionablePremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaFnonCommissionablePremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.fnonCommissionablePremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFnonCommissionablePremiums" id="policyCoverageInqCoverageIoAreaFnonCommissionablePremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRnonCommissionablePremiumsLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRnonCommissionablePremiums}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRnonCommissionablePremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaRnonCommissionablePremiums" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.rnonCommissionablePremiums}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRnonCommissionablePremiums" id="policyCoverageInqCoverageIoAreaRnonCommissionablePremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaCoiBasisLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaCoiBasis}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaCoiBasisReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCoverageInqCoverageIoAreaCoiBasis" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.coiBasis}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaCoiBasis" id="policyCoverageInqCoverageIoAreaCoiBasisMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#coverageIndex" onclick="scrollContent('coverageIndex'); return false;">
+	  					<f:verbatim>Coverage Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#general" onclick="scrollContent('general'); return false;">
+	  					<f:verbatim>Coverage Details</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#depositAllocation" onclick="scrollContent('depositAllocation'); return false;">
+	  					<f:verbatim>Deposit Allocation</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#nsdcCodes" onclick="scrollContent('nsdcCodes'); return false;">
+	  					<f:verbatim>Non-Std Prem Codes</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="nsdcCodes"/>
+		<table  id="nsdcCodes"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.nonStandardDepositAndCommissionCodesGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="standardDepositLabel" forceId="true" value="#{msg.standardDeposit}"/><t:htmlTag id="standardDepositReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="standardDeposit" forceId="true" value="#{PolicyCoverageBackingBean.standardDeposit}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="standardDeposit" id="standardDepositMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaSpecialClassPremiumLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaSpecialClassPremium}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaSpecialClassPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaSpecialClassPremium" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.specialClassPremium}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaSpecialClassPremium" id="policyCoverageInqCoverageIoAreaSpecialClassPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="specialClassCodeLabel" forceId="true" value="#{msg.specialClassCode}"/><t:htmlTag id="specialClassCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="specialClassCode" forceId="true" value="#{PolicyCoverageBackingBean.specialClassCode}" styleClass="text"/>
+
+					<t:message for="specialClassCode" id="specialClassCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaFlatExtraPremiumLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaFlatExtraPremium}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaFlatExtraPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCoverageInqCoverageIoAreaFlatExtraPremium" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.flatExtraPremium}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCoverageInqCoverageIoAreaFlatExtraPremium" id="policyCoverageInqCoverageIoAreaFlatExtraPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="flatExtraCommissionCodeLabel" forceId="true" value="#{msg.flatExtraCommissionCode}"/><t:htmlTag id="flatExtraCommissionCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="flatExtraCommissionCode" forceId="true" value="#{PolicyCoverageBackingBean.flatExtraCommissionCode}" styleClass="text"/>
+
+					<t:message for="flatExtraCommissionCode" id="flatExtraCommissionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRatingFactorPremiumLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRatingFactorPremium}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRatingFactorPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaRatingFactorPremium" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.ratingFactorPremium}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRatingFactorPremium" id="policyCoverageInqCoverageIoAreaRatingFactorPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCoverageInqCoverageIoAreaRatingFactorCommissionCodeLabel" forceId="true" value="#{msg.policyCoverageInqCoverageIoAreaRatingFactorCommissionCode}"/><t:htmlTag id="policyCoverageInqCoverageIoAreaRatingFactorCommissionCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCoverageInqCoverageIoAreaRatingFactorCommissionCode" forceId="true" value="#{PolicyCoverageBackingBean.policyCoverageInqCoverageIoArea.ratingFactorCommissionCode}" styleClass="text"/>
+
+					<t:message for="policyCoverageInqCoverageIoAreaRatingFactorCommissionCode" id="policyCoverageInqCoverageIoAreaRatingFactorCommissionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#coverageIndex" onclick="scrollContent('coverageIndex'); return false;">
+	  					<f:verbatim>Coverage Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#general" onclick="scrollContent('general'); return false;">
+	  					<f:verbatim>Coverage Details</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#depositAllocation" onclick="scrollContent('depositAllocation'); return false;">
+	  					<f:verbatim>Deposit Allocation</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#nsdcCodes" onclick="scrollContent('nsdcCodes'); return false;">
+	  					<f:verbatim>Non-Std Prem Codes</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyCoverageBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyCoverageBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyCoverageBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyCoverageBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

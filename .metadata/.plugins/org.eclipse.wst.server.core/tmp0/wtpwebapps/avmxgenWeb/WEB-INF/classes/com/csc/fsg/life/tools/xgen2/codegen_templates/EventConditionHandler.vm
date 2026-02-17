@@ -1,0 +1,94 @@
+package $useCaseSpec.PtPackage;
+
+import com.csc.fsg.life.context.UserContext;
+import com.csc.fsg.life.webapp.common.BaseSessionData;
+import com.csc.fsg.life.webapp.event.EventConditionHandler;
+import com.csc.fsg.life.webapp.event.EventConditionResult;
+
+/**
+ *	Event condition handler for $useCaseSpec.id
+ */
+public class $generator.EventConditionHandlerName implements EventConditionHandler
+{
+
+	/**
+     * Method used when rendering navigation items.  If
+     * EventConditionResult.enabled = false, then the item will be 
+     * disabled.  If disabled, EventConditionHandler.message will
+     * be used to display a message to the user indicating why it
+     * is disabled.
+     * 
+     * @param userContext   User context
+     * @param sessionData   Session data
+     * @see EventConditionResult
+     * @return  result that is used to determine if the navigation
+     *          item should be enabled.
+     */
+    public EventConditionResult isEventEnabled(UserContext context, BaseSessionData sessionData)
+    {
+        EventConditionResult result = new EventConditionResult();
+        
+#foreach ($condition in $conditions)
+#if($condition.objectCondition)
+#set($objectName = $generator.lowerCaseFirstChar(${condition.ObjectFieldRef.ObjectFieldClass}))
+#if ($generator.hasObjectBeenUsed($objectName) == false)
+		$condition.ObjectFieldRef.ObjectFieldClass $objectName = context.get${condition.ObjectFieldRef.ObjectFieldClass}();
+		if ($objectName != null) {
+			
+#end
+#if($condition.value.any)
+			if ($objectName.${condition.ObjectFieldRef.ObjectFieldGetter}() != null
+					&& $objectName.${condition.ObjectFieldRef.ObjectFieldGetter}().trim().length() > 0) {
+				result.setMessage("$condition.message");
+#if($condition.fatal)
+				result.setEnabled(false);
+				return result;
+#end
+			}
+		
+#elseif($condition.value.none)
+			if ($objectName.${condition.ObjectFieldRef.ObjectFieldGetter}() == null
+					|| $objectName.${condition.ObjectFieldRef.ObjectFieldGetter}().trim().length() == 0) {
+				result.setMessage("$condition.message");
+#if($condition.fatal)
+				result.setEnabled(false);
+				return result;
+#end
+			}
+				
+#elseif($condition.value.not)
+#foreach($value in $condition.value.values)
+#set ($numValues = $condition.value.values.size())
+#if($velocityCount == 1)
+			if (!$objectName.${condition.ObjectFieldRef.ObjectFieldGetter}().equalsIgnoreCase("$value")#if ($numValues == 1)) {#end
+#else
+
+					&& !$objectName.${condition.ObjectFieldRef.ObjectFieldGetter}().equalsIgnoreCase("$value")#if ($numValues == $velocityCount)) {#end
+#end
+#end
+
+				result.setMessage("$condition.message");
+#if($condition.fatal)
+				result.setEnabled(false);
+				return result;
+#end
+			}
+		
+#else			
+#foreach($value in $condition.value.values)
+			if ($objectName.${condition.ObjectFieldRef.ObjectFieldGetter}().equalsIgnoreCase("$value")) {
+				result.setMessage("$condition.message");
+#if($condition.fatal)
+				result.setEnabled(false);
+				return result;
+#end
+			}
+		}
+		
+#end
+#end
+#end
+#end
+        return result;
+    }
+}

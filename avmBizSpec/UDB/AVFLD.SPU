@@ -1,0 +1,21 @@
+   CREATE TABLESPACE TAVFLD
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVFLD')
+  ;
+   CREATE TABLE AVM.AVFLD
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_NAME               CHAR(80)  NOT NULL WITH DEFAULT,
+         FIELD_DESC               CHAR(60)  NOT NULL WITH DEFAULT,
+         FIELD_TYPE               CHAR(01)  NOT NULL WITH DEFAULT,
+         LIST_DEFAULT             CHAR(15)  ,
+         RANGE_DEFAULT            DEC(25,11) ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (FIELD_KEY)
+       )
+       IN TAVFLD
+  ;
+   COMMIT
+  ;

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="xgCommon.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="xgCommon.root" file="${ant.file.xgCommon.path}" />
+
+	<!-- Java build path related -->
+	<path id="xgCommon.src">
+		<dirset dir="${xgCommon.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="xgCommon.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="xgCommon.res">
+		<fileset dir="${xgCommon.root}/src">
+			<patternset refid="xgCommon.res.excludes" />
+		</fileset>
+	</path>
+	<property name="xgCommon.output.dir" value="bin" />
+	<property name="xgCommon.output" location="${xgCommon.root}/${xgCommon.output.dir}" />
+</project>

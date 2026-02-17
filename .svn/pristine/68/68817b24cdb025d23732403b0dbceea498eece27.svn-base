@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd" >
+<pplususecase menu="producer" menuitem="" name="Case Add" trx="N/A">
+	<revision.history />
+	<dev.details.uc custom.init.code="initCustom()" addeventtype="Y" axPackage="policy" deleteeventtype="N" generateBO="N" id="CaseAdd"
+		inquiryeventtype="N" updateeventtype="N">
+		<custom.include name="CaseAdd.js" type="javascript" />
+		<business.object name="PlanInfo" package="policy" />
+
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation></navigation>
+			<pending.events applicable="Y" />
+			<error.events applicable="Y" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="caseGroup">
+			<field controltype="date" readonly="no" label="Effective Date" name="PlanInfo.planEffDte" properties="required" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" label="Case Identifier" name="PlanInfo.planId" properties="required" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Commission Option" name="PlanInfo.commissionOptionCode" properties="required"
+				datatype="text" picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="CommOptionCode" /><!--This needs to be given a valid AVM reference  -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="radio" readonly="no" label="Processing Level" name="PlanInfo.groupParticipantInd" properties="optional"
+				datatype="text" picsize="2">
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="GroupParticipant" /><!--This needs to be given a valid AVM reference  -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="radio" readonly="no" label="1st Duration Definition" name="PlanInfo.planDurDef" properties="optional" datatype="text"
+				picsize="2">
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="DurationDefinition" /><!--This needs to be given a valid AVM reference  -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+
+			<field controltype="checkbox" readonly="no" label="Advance Commissions" name="advanceIndicator" properties="optional" datatype="boolean"
+				picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="checkbox" readonly="no" label="Compensation Cost Billed" name="billingIndicator" properties="optional"
+				datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="checkbox" readonly="no" label="Restrict processing" name="specialCaseIndicator" properties="optional"
+				datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field controltype="checkbox" readonly="no" label="Preferred Producer Associated" name="preferredProducer" properties="optional"
+				datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" reset="Y" submit="Y" title="Case Add" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()" />
+					<cancel action="processCancel()" onclick="onCancel()"/>
+				</standard.buttons>
+				<pgroup layout="composite.group">
+					<pgroup name="caseGroup" label="Case Add Information" align="center" layout="2col" border="Y" heading="Y" width="75%">
+						<blank />
+						<blank />
+						<pfield name="PlanInfo.planEffDte" colspan="2" />
+						<pfield name="PlanInfo.groupParticipantInd" vertical="Y" />
+						<pfield name="PlanInfo.planDurDef" vertical="Y" />
+						<pfield name="advanceIndicator" flip="Y" />
+						<pfield name="billingIndicator" flip="Y" />
+						<pfield name="specialCaseIndicator" flip="Y" />
+						<pfield name="preferredProducer" flip="Y" />
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

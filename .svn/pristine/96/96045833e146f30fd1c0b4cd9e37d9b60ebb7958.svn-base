@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<!-- This document contains all environment configurations for xmlg.-->
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- Master bean containing a map of all environments. -->
+	<bean id="AppConfigContext" class="com.csc.fsg.life.common.config.CommonApplicationConfigBean">
+		<property name="environments">
+			<map>
+				<entry key="PPLUS" value-ref="PPLUS" />
+			</map>
+		</property>
+	</bean>
+
+	<!-- Converters used to convert data to/from host system -->
+	<bean id="cicsConverter" class="com.csc.fsg.life.convert.CICSConverter">
+		<property name="upperCase">
+			<value type="boolean">true</value>
+		</property>
+	</bean>
+
+	<bean id="asciiConverter" class="com.csc.fsg.life.convert.ASCIIConverter">
+		<property name="upperCase">
+			<value type="boolean">true</value>
+		</property>
+	</bean>
+</beans>

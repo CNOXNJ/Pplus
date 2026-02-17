@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition template="/popup.xhtml"  
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:t="http://myfaces.apache.org/tomahawk"
+                xmlns:a4j="http://richfaces.org/a4j"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://www.csc-fsg.com/accelerator">
+
+  <ui:define name="includes">
+    <script type="text/javascript">
+    <!--
+        /**
+         *  This function is called automatically after the page body
+         *  has completed loading.
+         */
+         function onLoadMain()
+         {
+             window.attachEvent("onbeforeprint", hideNonPrintableControls);
+             window.attachEvent("onafterprint", showNonPrintableControls);
+             getById("cmdPrint").focus();
+         }
+  
+         /**
+          * Hide parts of the page, which are not to show in printed output.
+          */
+         function hideNonPrintableControls()
+         {
+             getById("controlstd").style.visibility = "hidden";
+         }
+         
+         /**
+          * Restore visibility of thos parts of the page, which were
+          * hidden prior to printing.
+          */
+         function showNonPrintableControls()
+         {
+             getById("controlstd").style.visibility = "visible";
+         }
+  
+         /**
+          * Print contents of the window, in which this page is rendered.
+          */
+         function printContents()
+         {
+             window.print();
+         }
+  
+      -->
+      </script>
+    </ui:define>
+    
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.hierarchy.HierarchyPrintPreview" var="msg" />
+  </ui:define>
+
+  <ui:define name="buttonbar">
+    <tr>
+      <td id="controlstd" width="100%" align="center">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" height="100%">
+          <tr>
+            <td align="center" style="padding-top:8px; padding-bottom:8px">
+              <t:commandButton id="cmdPrint" forceId="true" styleClass="button" value="#{msg.print}" onclick="printContents(); return false" />
+              <rich:spacer width="15" />
+              <t:commandButton id="cmdCancel" forceId="true" styleClass="button" value="#{msg.cancel}" onclick="window.close(); return false" />
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </ui:define>
+
+  <ui:define name="init">
+    <a:InitBean bean="#{HierarchyPrintPreviewBackingBean}" />
+  </ui:define>
+    
+  <ui:define name="body">
+    <t:saveState id="HierarchyPrintPreviewBackingBean" value="#{HierarchyPrintPreviewBackingBean}" />
+    <p>
+      <t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError" />
+    </p>
+    
+    <rich:tree switchType="client"
+               adviseNodeOpened="#{HierarchyPrintPreviewBackingBean.adviseNodeOpened}"
+               value="#{HierarchyPrintPreviewBackingBean.treeModel}" var="nodeData">
+             
+      <rich:treeNode icon="/images/hierarchy/#{nodeData.movedOrDescendantOfMoved ? 'dropped.gif' : 'producer.gif'}" 
+                     iconLeaf="/images/hierarchy/#{nodeData.movedOrDescendantOfMoved ? 'dropped.gif' : 'producer.gif'}" 
+                     nodeClass="textTreeClickableNodeContent" selectedClass="richSelectedHighlight" oncontextmenu="return false">
+
+        <table cellspacing="0" cellpadding="0">
+          <tr valign="middle">
+            <td><h:graphicImage value="/images/hierarchy/uparrow.gif" rendered="#{nodeData.moved}" /></td>
+            <td><h:outputText value="#{nodeData.nodeLabel}" styleClass="textTreeClickableNodeContent" /></td>
+          </tr>
+        </table>
+      </rich:treeNode>
+    </rich:tree>
+  </ui:define>
+ 
+</ui:composition>

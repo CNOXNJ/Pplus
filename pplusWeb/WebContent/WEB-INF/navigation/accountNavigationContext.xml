@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<!-- Navigation hierarchy for producer context -->
+	<bean id="accountNavigationHierarchy" class="com.csc.fsg.life.webapp.navigation.NavigationHierarchy">
+		<property name="navigationItems">
+			<list>
+				<ref bean="accountTab" />
+			</list>
+		</property>
+	</bean>
+	<!-- Account Tab -->
+	<bean id="accountTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem">
+		<property name="id" value="case_tab" />
+		<property name="label" value="Accounts" />
+		<property name="children">
+			<list>
+				<ref bean="navCaseInfo" />
+				<ref bean="navSigningAgents" />
+			</list>
+		</property>
+	</bean>
+</beans>

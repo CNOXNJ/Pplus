@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Company Pay Rules" menuitem="Pay Rules"
+	menu="rules" functional.area="rules" business.function="company" business.event="companypayrules">
+	<revision.history />
+	<dev.details.uc id="CompanyPayRule" axPackage="rules" generateBO="N" event.condition.handler="CompanyPayRuleEventConditionHandler">
+	<custom.include name="CompanyPayRule.js" type="javascript"/>
+		<business.object name="PayFrequencies" package="producer"/>
+		<business.object name="PayFrequenciesMpayfreqInqReturnRec" package="producer"/>
+		<business.object name="PayFrequency" package="producer"/>
+		<business.object name="PayFrequencyTrx" package="producer"/>
+		<business.object name="PayFrequencyTrxCalendarAppointedArea" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" updateable="N" />
+			<error.events applicable="N" updateable="N" />
+			<history type="None" reversable="N" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+	<group name="hiddenGroup">
+		<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+		</field>
+	</group>
+		 <group name="payRuleTable" occurrence="99">
+			<field name="PayFrequencies.PayFrequenciesMpayfreqInqReturnRec.frequencyCode" picsize="2" readonly="yes" label="Pay Frequency Schedule" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values ref="FrequencyCode"/>
+			</field>
+			<field name="PayFrequencies.PayFrequenciesMpayfreqInqReturnRec.nextPayDate" picsize="8" readonly="yes" label="Initial Pay Date" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values/>
+			</field>
+			<field name="PayFrequencies.PayFrequenciesMpayfreqInqReturnRec.frequencyValue" picsize="2" readonly="yes" label="Frequency" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values ref="FrequencyValue"/>
+			</field>
+			
+			<!--  <field name="PayFrequencies.PayFrequenciesMpayfreqInqReturnRec.calenderAppointedDateR" picsize="8" readonly="yes" label="Frequency" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values/>
+			</field>
+			-->
+		</group> 
+		<group name="payRuleAddGroup">
+			<field name="PayFrequencyTrx.frequencyCode" picsize="2" readonly="no" label="Pay Frequency Schedule" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values ref="FrequencyCode"/>
+				<conditions>
+					<custom.cond function="onFrequencyValueChange" type="java" action="onchange"></custom.cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PayFrequencyTrx.nextPayDate" picsize="8" readonly="no" label="Initial Pay Date" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PayFrequencyTrx.frequencyValue" picsize="2" readonly="no" label="Frequency" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values ref="FrequencyValue"/>
+				<conditions>
+					<custom.cond function="onFrequencyValueChange" type="java" action="onchange"></custom.cond>
+					<custom.cond function="onFrequencyValueChange();enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="payRuleRange">
+			<field name="frequencyDayRange" picsize="2" readonly="yes" label="Pay Frequency Schedule for" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<allowable.values ref="FrequencyCode"/>
+			</field>
+		</group>
+		<group name="calendarAppointedDateList" occurrence="99">
+			<field name="PayFrequencyTrx.PayFrequencyTrxCalendarAppointedArea.calendarAppointedDate" picsize="8" readonly="yes" label="" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="setPayDate">
+			<field name="calenderDateDisplayMode" picsize="1" datatype="text" readonly="no" properties="conditional" controltype="text">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="calendarAppointedDate" picsize="8" readonly="no" label="Pay Date" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+		<page id="CompanyPayRule" title="Company Pay Rules" topOfPage="Y" width="50%">
+			<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+				</pgroup>
+				<pgroup name="payRuleTable" width="75%" border="N" heading="Y" label="Pay Rules Index" layout="table">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="2col" width="65%">
+						<button label="Add Pay Rule" name="addPayRule" row.col="1.1" type="other" action="processAdd()">
+							<description/>
+						</button>
+						<blank row.col="1.2"/>
+					</pgroup>
+					<pgroup layout="2col" name="payRuleAddGroup"  width="80%" >
+					</pgroup>
+					<pgroup layout="3col" name="payRuleRange" width="90%" >
+					</pgroup>
+				</pgroup>
+				<pgroup border="N" heading="N" label="Scheduled Pay Dates Information" layout="1col" width="75%" >
+					<pgroup border="N" heading="Y" label="Scheduled Pay Dates for Calender Year" layout="table" name="calendarAppointedDateList" width="75%">
+						<dev.details.pgroup selection="single" use.selection.event="N" />
+					</pgroup>
+					<pgroup layout="4col" width="75%">
+							<button type="other" name="cmdDateAdd" label="Add" action="addDate()">
+								<description/>
+							</button>
+							 <button type="other" name="cmdDateUpdate" label="Update" action="updateDate()">
+								<description/>
+							</button>
+							 <button type="other" name="cmdDateDelete" label="Delete" action="deleteDate()">
+								<description/>
+							</button>	
+							<button type="other" name="cmdDateClear" label="Clear List" action="clearDate()">
+								<description/>
+							</button>			
+					</pgroup>
+				</pgroup>
+				<pgroup layout="1col" label="Schedule Pay Date" modal.dialog="Y" width="350">
+					<pgroup layout="1col" label=""/>
+    				<pgroup layout="1col" label=""/>
+    				<pgroup layout="1col" label=""/>
+    				<pgroup layout="1col" label=""/>
+   	    			<pgroup layout="1col" label=""/>
+    	    				<pgroup layout="1col" name="setPayDate" vspace.before="1" border="N" heading="N" width="100%">
+						       <pfield name="calenderDateDisplayMode" hide="Y"/>					
+			    		    </pgroup>
+			    	<pgroup layout="1col" label=""/>
+			    	<pgroup layout="1col" label=""/>
+			    	<pgroup layout="1col" label=""/>
+			    	<pgroup layout="1col" label=""/>		   		    
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

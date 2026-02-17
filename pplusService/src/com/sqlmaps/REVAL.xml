@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="REVAL">
+	
+	<typeAlias alias="REVAL" type="com.csc.fsg.life.pplus.arch.bo.RevalModelImpl" />
+	
+	<resultMap id="REVALResult" class="REVAL">
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromREVAL" resultMap="REVALResult" parameterClass="REVAL">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE	
+		FROM ${schema}.REVAL WHERE 
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode#
+	</select>
+	
+	<select id="selectListFromREVAL" resultMap="REVALResult" parameterClass="REVAL">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE	
+		FROM ${schema}.REVAL
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+	<insert id="insertREVAL" parameterClass="REVAL">
+		INSERT into ${schema}.REVAL(
+		MSTR_AGENT_ID,
+		STATE_CODE
+		)VALUES (
+			#mstrAgentId#,
+			#stateCode#
+		)
+	</insert>
+</sqlMap>

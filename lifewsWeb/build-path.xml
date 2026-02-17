@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="lifewsWeb.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<dirname property="lifewsWeb.root" file="${ant.file.lifewsWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="lifewsWeb.linked.res" location="${lifewsWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="lifewsWeb.src">
+		<dirset dir="${lifewsWeb.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="lifewsWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="lifewsWeb.res">
+		<fileset dir="${lifewsWeb.root}/src">
+			<patternset refid="lifewsWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="lifewsWeb.output.dir" value="build/classes" />
+	<property name="lifewsWeb.output" location="${lifewsWeb.root}/${lifewsWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="lifewsWeb.web.context.root" value="lifews" />
+	<property name="lifewsWeb.web.content.dir" value="WebContent" />
+	<property name="lifewsWeb.web.content" location="${lifewsWeb.root}/${lifewsWeb.web.content.dir}" />
+	<property name="lifewsWeb.war" value="${lifewsWeb.root}/build/lifewsWeb.war" />
+
+	<!-- Web App libraries related -->
+	<path id="lifewsWeb.web.app.libraries">
+		<path refid="Axis 1.4" />
+		<path refid="Sun XACML 1.2" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="Xerces-J XML APIs 2.9.1" />
+	</path>
+	<property name="lifewsWeb.web.app.library.dir" value="${lifewsWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="lifewsWeb.web.app.library" location="${lifewsWeb.root}/build/lib" />
+</project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="xmlgConfig" class="com.csc.fsg.life.xg.db.ApplicationConfig" scope="singleton">
+
+		<property name="copybookOccursLimit" value="4" />
+		<property name="externalTranslationAdapters">
+			<props>
+				<!-- prop key="jets">com.csc.fsg.life.xg.translation.DummyTranslationSystem1</prop-->
+			</props>
+		</property>
+		<property name="dataSources">
+			<map>
+				<entry key="PPLUS" value-ref="PPLUS" />
+			</map>
+		</property>
+	</bean>
+	<bean id="PPLUS" class="com.csc.fsg.life.xg.db.EnvironmentBean">
+		<property name="userContext" ref="userContext" />
+		<property name="xmlgWorkDir" value="C:\dev\XMLG\PPlus" />
+		<!-- change to this before deployment
+		<property name="xmlgWorkDir" value="/tomcatconfigs/pplusfiles/XMLG/PPLUS" />
+		 -->
+		<property name="description" value="PPlusBase" />
+	</bean>
+
+	<bean id="userContext" class="com.csc.fsg.life.xg.context.XgUserContext"  scope="prototype">
+		<constructor-arg ref="securityManager" />
+	</bean>
+
+	<bean id="securityManager" class="com.csc.fsg.life.xg.security.XgSecurityManager">
+		<!-- LDAP security Application name from the JAAS configuration -->
+		<constructor-arg value="XG" />		
+		<property name="basePDPConfiguration" ref="pdpConfiguration" />
+	</bean>
+</beans>

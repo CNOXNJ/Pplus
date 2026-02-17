@@ -1,0 +1,41 @@
+## Modifications: ENH907
+##
+					<rich:fileUpload id="$id"
+									 required="${field.required}"
+									 uploadData="#{${backingBean}.${value}}"
+#if(${field.customOnfileuploadCondition})
+									 fileUploadListener="#{${backingBean}.${field.customOnfileuploadCondition.function}}"
+#end
+									 onadd="setFieldChange(true)"
+#if(${field.customOnuploadcompleteCondition})
+									 onuploadcomplete="${field.customOnuploadcompleteCondition.function}"
+#end
+									 onerror="alert('Error has occurred during upload of file ' + event.memo.entry.fileName)"
+									 onsizerejected="alert('Unable to upload file ' + event.memo.entry.fileName + ';\nFile size exceeds the supported maximum.')"
+#if(${field.hasUploadFileTypes()})
+									 acceptedTypes="${field.uploadFileTypes}"
+#end
+#if(${field.customDisableJavaCondition})
+									 disabled="#{${backingBean}.${field.customDisableJavaCondition.function}}"
+#end
+									 listHeight="300"
+									 listWidth="475"
+									 noDuplicate="true"
+									 maxFilesQuantity="99"
+									 immediateUpload="false"
+									 autoClear="false"
+									 allowFlash="auto"
+									 addControlLabel="Add File..."
+									 uploadControlLabel="Upload Files"
+									 clearControlLabel="Clear"
+									 clearAllControlLabel="Clear All"
+									 stopControlLabel="Abort Upload"
+									 cancelEntryControlLabel="Cancel"
+									 stopEntryControlLabel="Stop Upload"
+									 sizeErrorLabel="File size exceeds the allowed maximum."
+									 doneLabel="File has been uploaded, and is ready to be submitted for processing."
+									 transferErrorLabel="Unable to Upload the selected File.">
+						<f:facet name="label">
+							<h:outputText value="{_KB}kB from {KB}kB uploaded --- {mm}:{ss}" />
+						</f:facet>
+					</rich:fileUpload>

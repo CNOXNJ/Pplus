@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="ppfaAdapterConfig" class="com.csc.fsg.life.xg.translation.ppfa.PPFAAdapterConfig" scope="singleton" lazy-init="true">
+		<property name="systemName" value="PPfA"/>
+		<property name="dbSource" ref="PPFAEnvironment"/>
+	</bean>
+	<bean id="PPFAEnvironment" class="com.csc.fsg.life.xg.db.EnvironmentBean" lazy-init="true">
+		<property name="dbSchema" value="VCSTST41"/>
+		<property name="jndiDataSource" ref="PPFADataSource"/>
+	</bean>
+</beans>

@@ -1,0 +1,979 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APR">
+	
+	<typeAlias alias="APR" type="com.csc.fsg.life.pplus.arch.bo.AprModelImpl" />
+	
+	<resultMap id="APRResult" class="APR">
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="prsnlCompanyCode" column="PRSNL_COMPANY_CODE" />
+		<result property="prsnlAgentId" column="PRSNL_AGENT_ID" />
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="lastStatChgDte" column="LAST_STAT_CHG_DTE" />
+		<result property="inactiveBeginDte" column="INACTIVE_BEGIN_DTE" />
+		<result property="inactiveEndDte" column="INACTIVE_END_DTE" />
+		<result property="agentStatus" column="AGENT_STATUS" />
+		<result property="taxNumber" column="TAX_NUMBER" />
+		<result property="taxSuffix" column="TAX_SUFFIX" />
+		<result property="payeeInd" column="PAYEE_IND" />
+		<result property="inactReasonCode" column="INACT_REASON_CODE" />
+		<result property="termReasonCode" column="TERM_REASON_CODE" />
+		<result property="holdCode" column="HOLD_CODE" />
+		<result property="holdEffectiveDte" column="HOLD_EFFECTIVE_DTE" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="namePrefix" column="NAME_PREFIX" />
+		<result property="nameSuffix" column="NAME_SUFFIX" />
+		<result property="sexCode" column="SEX_CODE" />
+		<result property="birthDte" column="BIRTH_DTE" />
+		<result property="corporateName" column="CORPORATE_NAME" />
+		<result property="employeeInd" column="EMPLOYEE_IND" />
+		<result property="agencyNumber" column="AGENCY_NUMBER" />
+		<result property="prDbBalEffDte" column="PR_DB_BAL_EFF_DTE" />
+		<result property="advanceBalance" column="ADVANCE_BALANCE" />
+		<result property="advIntRateCode" column="ADV_INT_RATE_CODE" />
+		<result property="advIntCalcDte" column="ADV_INT_CALC_DTE" />
+		<result property="pendingAdvBal" column="PENDING_ADV_BAL" />
+		<result property="pendingAdvCr" column="PENDING_ADV_CR" />
+		<result property="maxAdvBal" column="MAX_ADV_BAL" />
+		<result property="protectCommLim" column="PROTECT_COMM_LIM" />
+		<result property="accountBalance" column="ACCOUNT_BALANCE" />
+		<result property="deferralType" column="DEFERRAL_TYPE" />
+		<result property="deferalDef" column="DEFERAL_DEF" />
+		<result property="deferralAmtPct" column="DEFERRAL_AMT_PCT" />
+		<result property="frequencyCode" column="FREQUENCY_CODE" />
+		<result property="lastIntCalcDte" column="LAST_INT_CALC_DTE" />
+		<result property="interestRateCode" column="INTEREST_RATE_CODE" />
+		<result property="nextDeferralDte" column="NEXT_DEFERRAL_DTE" />
+		<result property="adminCode" column="ADMIN_CODE" />
+		<result property="salAllowFrCode" column="SAL_ALLOW_FR_CODE" />
+		<result property="beginDte" column="BEGIN_DTE" />
+		<result property="endDte" column="END_DTE" />
+		<result property="salartAllowAmt" column="SALART_ALLOW_AMT" />
+		<result property="nextSalaryDte" column="NEXT_SALARY_DTE" />
+		<result property="lastActivityDte" column="LAST_ACTIVITY_DTE" />
+		<result property="payNameCode" column="PAY_NAME_CODE" />
+		<result property="payAddrCode" column="PAY_ADDR_CODE" />
+		<result property="transRouteNum" column="TRANS_ROUTE_NUM" />
+		<result property="accountNumber" column="ACCOUNT_NUMBER" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="corpTaxNumber" column="CORP_TAX_NUMBER" />
+		<result property="corpTaxSuffix" column="CORP_TAX_SUFFIX" />
+		<result property="pendPrAcctAdj" column="PEND_PR_ACCT_ADJ" />
+		<result property="netCommissionInd" column="NET_COMMISSION_IND" />
+		<result property="netCommEligDte" column="NET_COMM_ELIG_DTE" />
+		<result property="retainCommBal" column="RETAIN_COMM_BAL" />
+		<result property="minCheckOverride" column="MIN_CHECK_OVERRIDE" />
+		<result property="minChkOrideInd" column="MIN_CHK_ORIDE_IND" />
+		<result property="nextFileCode" column="NEXT_FILE_CODE" />
+		<result property="regionCode" column="REGION_CODE" />
+		<result property="ssnVerifyInd" column="SSN_VERIFY_IND" />
+		<result property="termAlert" column="TERM_ALERT" />
+		<result property="agentType" column="AGENT_TYPE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+		<result property="templateId" column="TEMPLATE_ID" />
+		<result property="middleName" column="MIDDLE_NAME" />
+		<result property="crdNumber" column="CRD_NUMBER" />
+		<result property="nasdLastVerDate" column="NASD_LAST_VER_DATE" />
+		<result property="fieldLocation" column="FIELD_LOCATION" />
+		<result property="distTblTermInd" column="DIST_TBL_TERM_IND" />
+		<result property="serviceDate" column="SERVICE_DATE" />
+		<result property="eoPolicyNumber" column="EO_POLICY_NUMBER" />
+		<result property="eoEffectiveDate" column="EO_EFFECTIVE_DATE" />
+		<result property="eoEndDate" column="EO_END_DATE" />
+		<!-- SHK -->
+		<result property="revertBalanceTo" column="REVERT_BALANCE_TO" />
+		<result property="salesForceId" column="SALES_FORCE_ID" />
+		<!-- SHK -->
+	</resultMap>          
+     <resultMap id="APRResult1" class="APR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+	</resultMap>
+	 <resultMap id="APRResult2" class="APR">
+		<result property="agentId" column="AGENT_ID" />
+		<result property="corporateName" column="CORPORATE_NAME" />
+	 </resultMap>
+	<resultMap id="APRResult3" class="APR">
+		<result property="agentId" column="AGENT_ID" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="sexCode" column="SEX_CODE" />
+		<result property="corporateName" column="CORPORATE_NAME" />
+	</resultMap>
+	<insert id="insertAPR" parameterClass="APR">
+		INSERT into ${schema}.APR(
+					MSTR_AGENT_ID,	
+					MSTR_COMPANY_CODE,	
+					PRSNL_COMPANY_CODE,	
+					PRSNL_AGENT_ID,	
+					COMPANY_CODE,	
+					AGENT_ID,	
+					EFFECTIVE_DTE,	
+					TERMINATION_DTE,	
+					LAST_CHG_OPERATOR,	
+					LAST_CHANGE_DTE,	
+					LAST_STAT_CHG_DTE,	
+					INACTIVE_BEGIN_DTE,	
+					INACTIVE_END_DTE,	
+					AGENT_STATUS,	
+					TAX_NUMBER,	
+					TAX_SUFFIX,	
+					PAYEE_IND,	
+					INACT_REASON_CODE,	
+					TERM_REASON_CODE,	
+					HOLD_CODE,	
+					HOLD_EFFECTIVE_DTE,	
+					LAST_NAME,	
+					FIRST_NAME,	
+					NAME_PREFIX,	
+					NAME_SUFFIX,	
+					SEX_CODE,	
+					BIRTH_DTE,	
+					CORPORATE_NAME,	
+					EMPLOYEE_IND,	
+					AGENCY_NUMBER,	
+					PR_DB_BAL_EFF_DTE,	
+					ADVANCE_BALANCE,	
+					ADV_INT_RATE_CODE,	
+					ADV_INT_CALC_DTE,	
+					PENDING_ADV_BAL,	
+					PENDING_ADV_CR,	
+					MAX_ADV_BAL,	
+					PROTECT_COMM_LIM,						
+					ACCOUNT_BALANCE,	
+					DEFERRAL_TYPE,	
+					DEFERAL_DEF,	
+					DEFERRAL_AMT_PCT,	
+					FREQUENCY_CODE,	
+					LAST_INT_CALC_DTE,	
+					INTEREST_RATE_CODE,	
+					NEXT_DEFERRAL_DTE,	
+					ADMIN_CODE,	
+					SAL_ALLOW_FR_CODE,	
+					BEGIN_DTE,	
+					END_DTE,	
+					SALART_ALLOW_AMT,	
+					NEXT_SALARY_DTE,	
+					LAST_ACTIVITY_DTE,	
+					PAY_NAME_CODE,	
+					PAY_ADDR_CODE,	
+					TRANS_ROUTE_NUM,	
+					ACCOUNT_NUMBER,	
+					USER_AREA_1,	
+					USER_AREA_2,	
+					CORP_TAX_NUMBER,	
+					CORP_TAX_SUFFIX,	
+					PEND_PR_ACCT_ADJ,	
+					NET_COMMISSION_IND,	
+					NET_COMM_ELIG_DTE,	
+					RETAIN_COMM_BAL,	
+					MIN_CHECK_OVERRIDE,	
+					MIN_CHK_ORIDE_IND,	
+					NEXT_FILE_CODE,	
+					REGION_CODE,	
+					SSN_VERIFY_IND,	
+					TERM_ALERT,	
+					AGENT_TYPE,	
+					TIME_STAMP,	
+					TEMPLATE_IND,	
+					TEMPLATE_ID,	
+					MIDDLE_NAME,	
+					CRD_NUMBER,	
+					NASD_LAST_VER_DATE,	
+					FIELD_LOCATION,	
+					DIST_TBL_TERM_IND,	
+					SERVICE_DATE,	
+					EO_POLICY_NUMBER,	
+					EO_EFFECTIVE_DATE,	
+					EO_END_DATE
+					,REVERT_BALANCE_TO
+					,SALES_FORCE_ID
+			) VALUES (
+				#mstrAgentId#,	
+				#mstrCompanyCode#,	
+				#prsnlCompanyCode#,	
+				#prsnlAgentId#,	
+				#companyCode#,	
+				#agentId#,	
+				#effectiveDte#,	
+				#terminationDte#,	
+				#lastChgOperator#,	
+				#lastChangeDte#,	
+				#lastStatChgDte#,	
+				#inactiveBeginDte#,	
+				#inactiveEndDte#,	
+				#agentStatus#,	
+				#taxNumber#,	
+				#taxSuffix#,	
+				#payeeInd#,	
+				#inactReasonCode#,	
+				#termReasonCode#,	
+				#holdCode#,	
+				#holdEffectiveDte#,	
+				#lastName#,	
+				#firstName#,	
+				#namePrefix#,	
+				#nameSuffix#,	
+				#sexCode#,	
+				#birthDte#,	
+				#corporateName#,	
+				#employeeInd#,	
+				#agencyNumber#,	
+				#prDbBalEffDte#,	
+				#advanceBalance#,	
+				#advIntRateCode#,	
+				#advIntCalcDte#,	
+				#pendingAdvBal#,	
+				#pendingAdvCr#,	
+				#maxAdvBal#,	
+				#protectCommLim#,					
+				#accountBalance#,	
+				#deferralType#,	
+				#deferalDef#,	
+				#deferralAmtPct#,	
+				#frequencyCode#,	
+				#lastIntCalcDte#,	
+				#interestRateCode#,	
+				#nextDeferralDte#,	
+				#adminCode#,	
+				#salAllowFrCode#,	
+				#beginDte#,	
+				#endDte#,	
+				#salartAllowAmt#,	
+				#nextSalaryDte#,	
+				#lastActivityDte#,	
+				#payNameCode#,	
+				#payAddrCode#,	
+				#transRouteNum#,	
+				#accountNumber#,	
+				#userArea1#,	
+				#userArea2#,	
+				#corpTaxNumber#,	
+				#corpTaxSuffix#,	
+				#pendPrAcctAdj#,	
+				#netCommissionInd#,	
+				#netCommEligDte#,	
+				#retainCommBal#,	
+				#minCheckOverride#,	
+				#minChkOrideInd#,	
+				#nextFileCode#,	
+				#regionCode#,	
+				#ssnVerifyInd#,	
+				#termAlert#,	
+				#agentType#,	
+				#timeStamp#,	
+				#templateInd#,	
+				#templateId#,	
+				#middleName#,	
+				#crdNumber#,	
+				#nasdLastVerDate#,	
+				#fieldLocation#,	
+				#distTblTermInd#,	
+				#serviceDate#,	
+				#eoPolicyNumber#,	
+				#eoEffectiveDate#,	
+				#eoEndDate#
+				#revertBalanceTo#
+				#salesForceId#
+			)
+	</insert>
+	<update id="updateAPR" parameterClass="APR">
+		UPDATE ${schema}.APR SET (
+			MSTR_AGENT_ID = #mstrAgentId#,			
+			MSTR_COMPANY_CODE = #mstrCompanyCode#,			
+			PRSNL_COMPANY_CODE = #prsnlCompanyCode#,			
+			PRSNL_AGENT_ID = #prsnlAgentId#,			
+			COMPANY_CODE = #companyCode#,			
+			AGENT_ID = #agentId#,			
+			EFFECTIVE_DTE = #effectiveDte#,			
+			TERMINATION_DTE = #terminationDte#,			
+			LAST_CHG_OPERATOR = #lastChgOperator#,			
+			LAST_CHANGE_DTE = #lastChangeDte#,			
+			LAST_STAT_CHG_DTE = #lastStatChgDte#,			
+			INACTIVE_BEGIN_DTE = #inactiveBeginDte#,			
+			INACTIVE_END_DTE = #inactiveEndDte#,			
+			AGENT_STATUS = #agentStatus#,			
+			TAX_NUMBER = #taxNumber#,			
+			TAX_SUFFIX = #taxSuffix#,			
+			PAYEE_IND = #payeeInd#,			
+			INACT_REASON_CODE = #inactReasonCode#,			
+			TERM_REASON_CODE = #termReasonCode#,			
+			HOLD_CODE = #holdCode#,			
+			HOLD_EFFECTIVE_DTE = #holdEffectiveDte#,			
+			LAST_NAME = #lastName#,			
+			FIRST_NAME = #firstName#,			
+			NAME_PREFIX = #namePrefix#,			
+			NAME_SUFFIX = #nameSuffix#,			
+			SEX_CODE = #sexCode#,			
+			BIRTH_DTE = #birthDte#,			
+			CORPORATE_NAME = #corporateName#,			
+			EMPLOYEE_IND = #employeeInd#,			
+			AGENCY_NUMBER = #agencyNumber#,			
+			PR_DB_BAL_EFF_DTE = #prDbBalEffDte#,			
+			ADVANCE_BALANCE = #advanceBalance#,			
+			ADV_INT_RATE_CODE = #advIntRateCode#,			
+			ADV_INT_CALC_DTE = #advIntCalcDte#,			
+			PENDING_ADV_BAL = #pendingAdvBal#,			
+			PENDING_ADV_CR = #pendingAdvCr#,			
+			MAX_ADV_BAL = #maxAdvBal#,			
+			PROTECT_COMM_LIM = #protectCommLim#,						
+			ACCOUNT_BALANCE = #accountBalance#,			
+			DEFERRAL_TYPE = #deferralType#,			
+			DEFERAL_DEF = #deferalDef#,			
+			DEFERRAL_AMT_PCT = #deferralAmtPct#,			
+			FREQUENCY_CODE = #frequencyCode#,			
+			LAST_INT_CALC_DTE = #lastIntCalcDte#,			
+			INTEREST_RATE_CODE = #interestRateCode#,			
+			NEXT_DEFERRAL_DTE = #nextDeferralDte#,			
+			ADMIN_CODE = #adminCode#,			
+			SAL_ALLOW_FR_CODE = #salAllowFrCode#,			
+			BEGIN_DTE = #beginDte#,			
+			END_DTE = #endDte#,			
+			SALART_ALLOW_AMT = #salartAllowAmt#,			
+			NEXT_SALARY_DTE = #nextSalaryDte#,			
+			LAST_ACTIVITY_DTE = #lastActivityDte#,			
+			PAY_NAME_CODE = #payNameCode#,			
+			PAY_ADDR_CODE = #payAddrCode#,			
+			TRANS_ROUTE_NUM = #transRouteNum#,			
+			ACCOUNT_NUMBER = #accountNumber#,			
+			USER_AREA_1 = #userArea1#,			
+			USER_AREA_2 = #userArea2#,			
+			CORP_TAX_NUMBER = #corpTaxNumber#,			
+			CORP_TAX_SUFFIX = #corpTaxSuffix#,			
+			PEND_PR_ACCT_ADJ = #pendPrAcctAdj#,			
+			NET_COMMISSION_IND = #netCommissionInd#,			
+			NET_COMM_ELIG_DTE = #netCommEligDte#,			
+			RETAIN_COMM_BAL = #retainCommBal#,			
+			MIN_CHECK_OVERRIDE = #minCheckOverride#,			
+			MIN_CHK_ORIDE_IND = #minChkOrideInd#,			
+			NEXT_FILE_CODE = #nextFileCode#,			
+			REGION_CODE = #regionCode#,			
+			SSN_VERIFY_IND = #ssnVerifyInd#,			
+			TERM_ALERT = #termAlert#,			
+			AGENT_TYPE = #agentType#,			
+			TIME_STAMP = #timeStamp#,			
+			TEMPLATE_IND = #templateInd#,			
+			TEMPLATE_ID = #templateId#,			
+			MIDDLE_NAME = #middleName#,			
+			CRD_NUMBER = #crdNumber#,			
+			NASD_LAST_VER_DATE = #nasdLastVerDate#,			
+			FIELD_LOCATION = #fieldLocation#,			
+			DIST_TBL_TERM_IND = #distTblTermInd#,			
+			SERVICE_DATE = #serviceDate#,			
+			EO_POLICY_NUMBER = #eoPolicyNumber#,			
+			EO_EFFECTIVE_DATE = #eoEffectiveDate#,			
+			EO_END_DATE = #eoEndDate#
+			,REVERT_BALANCE_TO = #revertBalanceTo#
+			,SALES_FORCE_ID = #salesForceId#
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId#
+	</update>	      
+	<delete id="deleteAPR" parameterClass="APR">
+		DELETE FROM ${schema}.APR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId#
+	</delete> 
+
+	<select id="selectByCompanyCodeAgentId" resultMap="APRResult" parameterClass="APR">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(PRSNL_COMPANY_CODE) as PRSNL_COMPANY_CODE,	
+			RTRIM(PRSNL_AGENT_ID) as PRSNL_AGENT_ID,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			EFFECTIVE_DTE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			LAST_STAT_CHG_DTE,	
+			INACTIVE_BEGIN_DTE,	
+			INACTIVE_END_DTE,	
+			AGENT_STATUS,	
+			RTRIM(TAX_NUMBER) as TAX_NUMBER,	
+			TAX_SUFFIX,	
+			PAYEE_IND,	
+			RTRIM(INACT_REASON_CODE) as INACT_REASON_CODE,	
+			RTRIM(TERM_REASON_CODE) as TERM_REASON_CODE,	
+			HOLD_CODE,	
+			HOLD_EFFECTIVE_DTE,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			SEX_CODE,	
+			BIRTH_DTE,	
+			RTRIM(CORPORATE_NAME) as CORPORATE_NAME,	
+			EMPLOYEE_IND,	
+			RTRIM(AGENCY_NUMBER) as AGENCY_NUMBER,	
+			PR_DB_BAL_EFF_DTE,	
+			ADVANCE_BALANCE,	
+			RTRIM(ADV_INT_RATE_CODE) as ADV_INT_RATE_CODE,	
+			ADV_INT_CALC_DTE,	
+			PENDING_ADV_BAL,	
+			PENDING_ADV_CR,	
+			MAX_ADV_BAL,	
+			PROTECT_COMM_LIM,			
+			ACCOUNT_BALANCE,	
+			DEFERRAL_TYPE,	
+			DEFERAL_DEF,	
+			DEFERRAL_AMT_PCT,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			LAST_INT_CALC_DTE,	
+			RTRIM(INTEREST_RATE_CODE) as INTEREST_RATE_CODE,	
+			NEXT_DEFERRAL_DTE,	
+			RTRIM(ADMIN_CODE) as ADMIN_CODE,	
+			RTRIM(SAL_ALLOW_FR_CODE) as SAL_ALLOW_FR_CODE,	
+			BEGIN_DTE,	
+			END_DTE,	
+			SALART_ALLOW_AMT,	
+			NEXT_SALARY_DTE,	
+			LAST_ACTIVITY_DTE,	
+			PAY_NAME_CODE,	
+			PAY_ADDR_CODE,	
+			TRANS_ROUTE_NUM,	
+			RTRIM(ACCOUNT_NUMBER) as ACCOUNT_NUMBER,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			RTRIM(CORP_TAX_NUMBER) as CORP_TAX_NUMBER,	
+			CORP_TAX_SUFFIX,	
+			PEND_PR_ACCT_ADJ,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RETAIN_COMM_BAL,	
+			MIN_CHECK_OVERRIDE,	
+			MIN_CHK_ORIDE_IND,	
+			NEXT_FILE_CODE,	
+			RTRIM(REGION_CODE) as REGION_CODE,	
+			SSN_VERIFY_IND,	
+			TERM_ALERT,	
+			AGENT_TYPE,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(MIDDLE_NAME) as MIDDLE_NAME,	
+			RTRIM(CRD_NUMBER) as CRD_NUMBER,	
+			NASD_LAST_VER_DATE,	
+			RTRIM(FIELD_LOCATION) as FIELD_LOCATION,	
+			DIST_TBL_TERM_IND,	
+			SERVICE_DATE,	
+			RTRIM(EO_POLICY_NUMBER) as EO_POLICY_NUMBER,	
+			EO_EFFECTIVE_DATE,	
+			EO_END_DATE
+			,REVERT_BALANCE_TO
+			,SALES_FORCE_ID
+		FROM ${schema}.APR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId#
+	</select>
+	
+	<!-- SHK 09/13/2011 122540 -->
+   <select id="selectByMstrAgtIdFromAPR" resultMap="APRResult1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID, 
+			MSTR_AGENT_ID	
+		FROM ${schema}.APR WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND
+			MSTR_AGENT_ID = #mstrAgentId#		
+	</select>
+
+	<select id="selectByTaxIdFromAPR" resultMap="APRResult1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID, 
+			MSTR_AGENT_ID	
+		FROM ${schema}.APR WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND
+			(TAX_NUMBER = #taxNumber#
+			OR CORP_TAX_NUMBER = #taxNumber#)
+	</select>
+	<!-- SHK 09/13/2011 122540 -->
+
+	<select id="selectByPrimaryKeyFromAPR" resultMap="APRResult" parameterClass="APR">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(PRSNL_COMPANY_CODE) as PRSNL_COMPANY_CODE,	
+			RTRIM(PRSNL_AGENT_ID) as PRSNL_AGENT_ID,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			EFFECTIVE_DTE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			LAST_STAT_CHG_DTE,	
+			INACTIVE_BEGIN_DTE,	
+			INACTIVE_END_DTE,	
+			AGENT_STATUS,	
+			RTRIM(TAX_NUMBER) as TAX_NUMBER,	
+			TAX_SUFFIX,	
+			PAYEE_IND,	
+			RTRIM(INACT_REASON_CODE) as INACT_REASON_CODE,	
+			RTRIM(TERM_REASON_CODE) as TERM_REASON_CODE,	
+			HOLD_CODE,	
+			HOLD_EFFECTIVE_DTE,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			SEX_CODE,	
+			BIRTH_DTE,	
+			RTRIM(CORPORATE_NAME) as CORPORATE_NAME,	
+			EMPLOYEE_IND,	
+			RTRIM(AGENCY_NUMBER) as AGENCY_NUMBER,	
+			PR_DB_BAL_EFF_DTE,	
+			ADVANCE_BALANCE,	
+			RTRIM(ADV_INT_RATE_CODE) as ADV_INT_RATE_CODE,	
+			ADV_INT_CALC_DTE,	
+			PENDING_ADV_BAL,	
+			PENDING_ADV_CR,	
+			MAX_ADV_BAL,	
+			PROTECT_COMM_LIM,	
+			ACCOUNT_BALANCE,	
+			DEFERRAL_TYPE,	
+			DEFERAL_DEF,	
+			DEFERRAL_AMT_PCT,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			LAST_INT_CALC_DTE,	
+			RTRIM(INTEREST_RATE_CODE) as INTEREST_RATE_CODE,	
+			NEXT_DEFERRAL_DTE,	
+			RTRIM(ADMIN_CODE) as ADMIN_CODE,	
+			RTRIM(SAL_ALLOW_FR_CODE) as SAL_ALLOW_FR_CODE,	
+			BEGIN_DTE,	
+			END_DTE,	
+			SALART_ALLOW_AMT,	
+			NEXT_SALARY_DTE,	
+			LAST_ACTIVITY_DTE,	
+			PAY_NAME_CODE,	
+			PAY_ADDR_CODE,	
+			TRANS_ROUTE_NUM,	
+			RTRIM(ACCOUNT_NUMBER) as ACCOUNT_NUMBER,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			RTRIM(CORP_TAX_NUMBER) as CORP_TAX_NUMBER,	
+			CORP_TAX_SUFFIX,	
+			PEND_PR_ACCT_ADJ,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RETAIN_COMM_BAL,	
+			MIN_CHECK_OVERRIDE,	
+			MIN_CHK_ORIDE_IND,	
+			NEXT_FILE_CODE,	
+			RTRIM(REGION_CODE) as REGION_CODE,	
+			SSN_VERIFY_IND,	
+			TERM_ALERT,	
+			AGENT_TYPE,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(MIDDLE_NAME) as MIDDLE_NAME,	
+			RTRIM(CRD_NUMBER) as CRD_NUMBER,	
+			NASD_LAST_VER_DATE,	
+			RTRIM(FIELD_LOCATION) as FIELD_LOCATION,	
+			DIST_TBL_TERM_IND,	
+			SERVICE_DATE,	
+			RTRIM(EO_POLICY_NUMBER) as EO_POLICY_NUMBER,	
+			EO_EFFECTIVE_DATE,	
+			EO_END_DATE	
+			,REVERT_BALANCE_TO
+			,SALES_FORCE_ID
+		FROM ${schema}.APR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId#
+	</select>
+	
+	<select id="selectListFromAPR" resultMap="APRResult" parameterClass="APR">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(PRSNL_COMPANY_CODE) as PRSNL_COMPANY_CODE,	
+			RTRIM(PRSNL_AGENT_ID) as PRSNL_AGENT_ID,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			EFFECTIVE_DTE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			LAST_STAT_CHG_DTE,	
+			INACTIVE_BEGIN_DTE,	
+			INACTIVE_END_DTE,	
+			AGENT_STATUS,	
+			RTRIM(TAX_NUMBER) as TAX_NUMBER,	
+			TAX_SUFFIX,	
+			PAYEE_IND,	
+			RTRIM(INACT_REASON_CODE) as INACT_REASON_CODE,	
+			RTRIM(TERM_REASON_CODE) as TERM_REASON_CODE,	
+			HOLD_CODE,	
+			HOLD_EFFECTIVE_DTE,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			SEX_CODE,	
+			BIRTH_DTE,	
+			RTRIM(CORPORATE_NAME) as CORPORATE_NAME,	
+			EMPLOYEE_IND,	
+			RTRIM(AGENCY_NUMBER) as AGENCY_NUMBER,	
+			PR_DB_BAL_EFF_DTE,	
+			ADVANCE_BALANCE,	
+			RTRIM(ADV_INT_RATE_CODE) as ADV_INT_RATE_CODE,	
+			ADV_INT_CALC_DTE,	
+			PENDING_ADV_BAL,	
+			PENDING_ADV_CR,	
+			MAX_ADV_BAL,	
+			PROTECT_COMM_LIM,	
+			ACCOUNT_BALANCE,	
+			DEFERRAL_TYPE,	
+			DEFERAL_DEF,	
+			DEFERRAL_AMT_PCT,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			LAST_INT_CALC_DTE,	
+			RTRIM(INTEREST_RATE_CODE) as INTEREST_RATE_CODE,	
+			NEXT_DEFERRAL_DTE,	
+			RTRIM(ADMIN_CODE) as ADMIN_CODE,	
+			RTRIM(SAL_ALLOW_FR_CODE) as SAL_ALLOW_FR_CODE,	
+			BEGIN_DTE,	
+			END_DTE,	
+			SALART_ALLOW_AMT,	
+			NEXT_SALARY_DTE,	
+			LAST_ACTIVITY_DTE,	
+			PAY_NAME_CODE,	
+			PAY_ADDR_CODE,	
+			TRANS_ROUTE_NUM,	
+			RTRIM(ACCOUNT_NUMBER) as ACCOUNT_NUMBER,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			RTRIM(CORP_TAX_NUMBER) as CORP_TAX_NUMBER,	
+			CORP_TAX_SUFFIX,	
+			PEND_PR_ACCT_ADJ,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RETAIN_COMM_BAL,	
+			MIN_CHECK_OVERRIDE,	
+			MIN_CHK_ORIDE_IND,	
+			NEXT_FILE_CODE,	
+			RTRIM(REGION_CODE) as REGION_CODE,	
+			SSN_VERIFY_IND,	
+			TERM_ALERT,	
+			AGENT_TYPE,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(MIDDLE_NAME) as MIDDLE_NAME,	
+			RTRIM(CRD_NUMBER) as CRD_NUMBER,	
+			NASD_LAST_VER_DATE,	
+			RTRIM(FIELD_LOCATION) as FIELD_LOCATION,	
+			DIST_TBL_TERM_IND,	
+			SERVICE_DATE,	
+			RTRIM(EO_POLICY_NUMBER) as EO_POLICY_NUMBER,	
+			EO_EFFECTIVE_DATE,	
+			EO_END_DATE	
+			,REVERT_BALANCE_TO
+			,SALES_FORCE_ID
+		FROM ${schema}.APR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prsnlCompanyCode">
+				PRSNL_COMPANY_CODE = #prsnlCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prsnlAgentId">
+				PRSNL_AGENT_ID = #prsnlAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastStatChgDte">
+				LAST_STAT_CHG_DTE = #lastStatChgDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="inactiveBeginDte">
+				INACTIVE_BEGIN_DTE = #inactiveBeginDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="inactiveEndDte">
+				INACTIVE_END_DTE = #inactiveEndDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentStatus">
+				AGENT_STATUS = #agentStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxNumber">
+				TAX_NUMBER = #taxNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxSuffix">
+				TAX_SUFFIX = #taxSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeInd">
+				PAYEE_IND = #payeeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="inactReasonCode">
+				INACT_REASON_CODE = #inactReasonCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termReasonCode">
+				TERM_REASON_CODE = #termReasonCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="holdCode">
+				HOLD_CODE = #holdCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="holdEffectiveDte">
+				HOLD_EFFECTIVE_DTE = #holdEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastName">
+				LAST_NAME = #lastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="firstName">
+				FIRST_NAME = #firstName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="namePrefix">
+				NAME_PREFIX = #namePrefix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nameSuffix">
+				NAME_SUFFIX = #nameSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sexCode">
+				SEX_CODE = #sexCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="birthDte">
+				BIRTH_DTE = #birthDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corporateName">
+				CORPORATE_NAME = #corporateName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="employeeInd">
+				EMPLOYEE_IND = #employeeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyNumber">
+				AGENCY_NUMBER = #agencyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prDbBalEffDte">
+				PR_DB_BAL_EFF_DTE = #prDbBalEffDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceBalance">
+				ADVANCE_BALANCE = #advanceBalance#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advIntRateCode">
+				ADV_INT_RATE_CODE = #advIntRateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advIntCalcDte">
+				ADV_INT_CALC_DTE = #advIntCalcDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pendingAdvBal">
+				PENDING_ADV_BAL = #pendingAdvBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pendingAdvCr">
+				PENDING_ADV_CR = #pendingAdvCr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxAdvBal">
+				MAX_ADV_BAL = #maxAdvBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="protectCommLim">
+				PROTECT_COMM_LIM = #protectCommLim#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="accountBalance">
+				ACCOUNT_BALANCE = #accountBalance#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deferralType">
+				DEFERRAL_TYPE = #deferralType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deferalDef">
+				DEFERAL_DEF = #deferalDef#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deferralAmtPct">
+				DEFERRAL_AMT_PCT = #deferralAmtPct#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="frequencyCode">
+				FREQUENCY_CODE = #frequencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastIntCalcDte">
+				LAST_INT_CALC_DTE = #lastIntCalcDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="interestRateCode">
+				INTEREST_RATE_CODE = #interestRateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextDeferralDte">
+				NEXT_DEFERRAL_DTE = #nextDeferralDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="adminCode">
+				ADMIN_CODE = #adminCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="salAllowFrCode">
+				SAL_ALLOW_FR_CODE = #salAllowFrCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="beginDte">
+				BEGIN_DTE = #beginDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="endDte">
+				END_DTE = #endDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="salartAllowAmt">
+				SALART_ALLOW_AMT = #salartAllowAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextSalaryDte">
+				NEXT_SALARY_DTE = #nextSalaryDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastActivityDte">
+				LAST_ACTIVITY_DTE = #lastActivityDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payNameCode">
+				PAY_NAME_CODE = #payNameCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payAddrCode">
+				PAY_ADDR_CODE = #payAddrCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="transRouteNum">
+				TRANS_ROUTE_NUM = #transRouteNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="accountNumber">
+				ACCOUNT_NUMBER = #accountNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corpTaxNumber">
+				CORP_TAX_NUMBER = #corpTaxNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corpTaxSuffix">
+				CORP_TAX_SUFFIX = #corpTaxSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pendPrAcctAdj">
+				PEND_PR_ACCT_ADJ = #pendPrAcctAdj#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommissionInd">
+				NET_COMMISSION_IND = #netCommissionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommEligDte">
+				NET_COMM_ELIG_DTE = #netCommEligDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="retainCommBal">
+				RETAIN_COMM_BAL = #retainCommBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="minCheckOverride">
+				MIN_CHECK_OVERRIDE = #minCheckOverride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="minChkOrideInd">
+				MIN_CHK_ORIDE_IND = #minChkOrideInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextFileCode">
+				NEXT_FILE_CODE = #nextFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="regionCode">
+				REGION_CODE = #regionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ssnVerifyInd">
+				SSN_VERIFY_IND = #ssnVerifyInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termAlert">
+				TERM_ALERT = #termAlert#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentType">
+				AGENT_TYPE = #agentType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateId">
+				TEMPLATE_ID = #templateId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="middleName">
+				MIDDLE_NAME = #middleName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="crdNumber">
+				CRD_NUMBER = #crdNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nasdLastVerDate">
+				NASD_LAST_VER_DATE = #nasdLastVerDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fieldLocation">
+				FIELD_LOCATION = #fieldLocation#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distTblTermInd">
+				DIST_TBL_TERM_IND = #distTblTermInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serviceDate">
+				SERVICE_DATE = #serviceDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="eoPolicyNumber">
+				EO_POLICY_NUMBER = #eoPolicyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="eoEffectiveDate">
+				EO_EFFECTIVE_DATE = #eoEffectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="eoEndDate">
+				EO_END_DATE = #eoEndDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revertBalanceTo">
+				REVERT_BALANCE_TO = #revertBalanceTo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="salesForceId">
+				SALES_FORCE_ID = #salesForceId#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+	<select id="selectAgentFromAPR" resultMap="APRResult" parameterClass="APR">
+		SELECT DISTINCT 
+			AGENT_ID, 
+       		CORPORATE_NAME 
+		FROM ${schema}.APR
+		WHERE 
+			COMPANY_CODE= #companyCode#
+   		AND TEMPLATE_IND= 'Y'
+	</select>
+	<select id="selectTemplateNameFromAPR" resultMap="APRResult2" parameterClass="APR">
+		SELECT DISTINCT 
+			AGENT_ID, 
+       		CORPORATE_NAME 
+		FROM ${schema}.APR
+		WHERE 
+			COMPANY_CODE = #companyCode#
+		AND AGENT_ID = #agentId#
+   		AND TEMPLATE_IND= 'Y'
+	</select>
+	<select id="selectAgentNameFromAPR" resultMap="APRResult3" parameterClass="APR">
+		SELECT DISTINCT 
+			AGENT_ID, 
+			SEX_CODE, 
+			FIRST_NAME, 
+			LAST_NAME, 
+			CORPORATE_NAME
+		FROM ${schema}.APR
+		WHERE 
+			COMPANY_CODE= #companyCode#
+			AND AGENT_ID = #agentId#
+	</select>	
+</sqlMap>

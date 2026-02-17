@@ -1,0 +1,252 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/QuickTab.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+          onPolicyHistoryShowReversalsChange();
+	  if(document.getElementById("PolHistPremiumModel_SelectedRows")!=null)	
+          onLoadSelect("PolHistPremiumModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyHistoryQT_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyHistoryQT" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyHistoryQTBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyHistoryQTBackingBean" value="#{PolicyHistoryQTBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyHistoryQTBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyHistoryQTBackingBean.scrollOffset}" />
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="showReversals" forceId="true" value="#{PolicyHistoryQTBackingBean.showReversals}"  immediate="true" valueChangeListener="#{PolicyHistoryQTBackingBean.onShowReversalsChange}"  onclick="setFieldChange(true);;onPolicyHistoryShowReversalsChange();this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="showReversals" id="showReversalsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="showReversalsLabel" forceId="true" value="#{msg.showReversals}"/><t:htmlTag id="showReversalsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PolHistPremiumModelDiv" width="100%">
+		<a name="PolHistGrp"/>
+        <t:inputHidden forceId="true" id="PolHistPremiumModel_SelectedRows" 
+                       value="#{PolicyHistoryQTBackingBean.polHistPremiumModelSelectedRows}" />
+        <t:dataTable id="PolHistPremiumModel" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyHistoryQTBackingBean.polHistPremiumModelTableModel}"
+		   var="row"
+		   rows="5"
+		   binding="#{PolicyHistoryQTBackingBean.polHistPremiumModelData}"
+		   rowOnClick="selectRow(this, 'PolHistPremiumModel', false, event);"
+		   sortColumn="#{PolicyHistoryQTBackingBean.polHistPremiumModelSorter.sort}"
+		   sortAscending="#{PolicyHistoryQTBackingBean.polHistPremiumModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.policyHistoryGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelProcessDateHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="processDate" arrow="true" immediate="false">
+					       <h:outputText id="polHistPremiumModelProcessDateHeaderText" value="#{msg.polHistPremiumModelProcessDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.processDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelEffectiveDateHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="effectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="polHistPremiumModelEffectiveDateHeaderText" value="#{msg.polHistPremiumModelEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelTrxCodeHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="trxCode" arrow="true" immediate="true">
+					       <h:outputText id="polHistPremiumModelTrxCodeHeaderText" value="#{msg.polHistPremiumModelTrxCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polHistPremiumModelTrxCode" forceId="true" forceIdIndex="true" value="#{row.trxCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelReversalCodeHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="reversalCode" arrow="true" immediate="true">
+					       <h:outputText id="polHistPremiumModelReversalCodeHeaderText" value="#{msg.polHistPremiumModelReversalCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polHistPremiumModelReversalCode" forceId="true" forceIdIndex="true" value="#{row.reversalCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelCoverageSequenceNoHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="coverageSequenceNo" arrow="true" immediate="true">
+					       <h:outputText id="polHistPremiumModelCoverageSequenceNoHeaderText" value="#{msg.polHistPremiumModelCoverageSequenceNo}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polHistPremiumModelCoverageSequenceNo" forceId="true" forceIdIndex="true" value="#{row.coverageSequenceNo}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelContraPremiumIndHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="contraPremiumInd" arrow="true" immediate="true">
+					       <h:outputText id="polHistPremiumModelContraPremiumIndHeaderText" value="#{msg.polHistPremiumModelContraPremiumInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polHistPremiumModelContraPremiumInd" forceId="true" forceIdIndex="true" value="#{row.contraPremiumInd}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polHistPremiumModelTrxAmountHeader" onclick="clearSelection('PolHistPremiumModel');" columnName="trxAmount" arrow="true" immediate="false">
+					       <h:outputText id="polHistPremiumModelTrxAmountHeaderText" value="#{msg.polHistPremiumModelTrxAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="polHistPremiumModelTrxAmount" value="#{row.trxAmount}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolHistPremiumModelScroll"
+							for="PolHistPremiumModel"
+							binding="#{PolicyHistoryQTBackingBean.polHistPremiumModelDataScroller}"
+							fastStep="5"
+							pageCountVar="PolHistPremiumModelPageCount"
+							pageIndexVar="PolHistPremiumModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyHistoryQTBackingBean.polHistPremiumModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolHistPremiumModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolHistPremiumModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolHistPremiumModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolHistPremiumModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolHistPremiumModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolHistPremiumModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyHistoryQTBackingBean.submit}" 
+           rendered="#{PolicyHistoryQTBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PolicyHistoryQTBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyHistoryQTBackingBean.delete}" 
+           rendered="#{PolicyHistoryQTBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

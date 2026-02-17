@@ -1,0 +1,616 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<!-- SHK -->
+<pplususecase trx="N/A" name="Producer Maintenance - Appointments" menu="producer" menuitem="Appointments"
+	business.event.type="INQUIRY"
+	functional.area="producer" business.function="maintenance" business.event="appointments">
+<!-- SHK -->
+	<revision.history>
+		<mod.comment reference="ENH905B" author="dbehki" type="add" source="BASE.ENHANCEMENT" change.date="4/24/2009" comment="Enhanced License and Appointment Online Process"/>
+	</revision.history>
+	<!-- SHK -->
+	<dev.details.uc  custom.init.code="initCustom()" generateBO="N" inquiryeventtype="Y" id="AuthorizationAppointment"  axPackage="producer">
+	<!-- SHK -->
+		<custom.include name="AuthorizationAppointment.js" type="javascript"/>
+		<business.object name="AppointmentRecord" package="producer"/>
+		<business.object name="AppointmentAuthorization" package="np"/>
+		<business.object name="ProducerAppointmentLoaSegment" package="producer"/>
+		<business.object name="AppointmentRecord" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation>Add</navigation>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history type="Maintenance" reversable="N"/>
+			<page.errors>
+				<error.codes/>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field name="AppointmentRecord.statutoryCompanyCode" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="StatCompanyCode"/>
+			</field>
+		</group>
+		<group name="Support_Group">
+			<field name="operation" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="ans" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="loaStatus" readonly="no" properties="optional" picsize="10" datatype="boolean" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="caFcStatus" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="terminatedCaFc" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="submitStatus" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="updateCaFc" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="validateStatus" readonly="no" properties="optional" picsize="10" datatype="boolean" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			
+		</group>
+		<group name="Active">
+			<field name="checkActive" label="Display Active Records Only" readonly="no" properties="optional" picsize="1" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="onCheckActiveChange" type="java" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="appointmentIndex" occurrence="99">
+			<field name="AppointmentAuthorization.stateCode" label="State" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="LicenseStateCode"/>
+			</field>
+			<field name="AppointmentAuthorization.statutoryCompanyCode" label="Statutory Company" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="StatCompanyCode"/>
+			</field>
+			<field name="AppointmentAuthorization.appointmentType" label="Appointment Type" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="LicenseType"/>
+			</field>
+			<field name="AppointmentAuthorization.LOA" label="LOA" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+			</field>
+			<field name="AppointmentAuthorization.apptStatus" label="Status" readonly="yes" properties="optional" picsize="2" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="LicenseStatus"/>
+			</field>
+			<field name="AppointmentAuthorization.apptEffectiveDate" label="Effective Date" readonly="yes" properties="optional" picsize="2" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="AppointmentAuthorization.apptTermDate" label="Term Date" readonly="yes" properties="optional" picsize="2" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="AppointmentAuthorization.CorporateAgentId" label="" controltype="text" datatype="text" picsize="10" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.apptLastChgOper" label="" controltype="text" datatype="text" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.apptLastChgDate" label="" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.apptUserArea" label="" controltype="text" datatype="text" picsize="60" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.loaTermReason" label="" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.loaLastChgOper" label="" controltype="text" datatype="text" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.loaLastChgDate" label="" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.loaUserArea" label="" controltype="text" datatype="text" picsize="60" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.apptTimestamp" label="" controltype="text" datatype="timestamp" picsize="26" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AppointmentAuthorization.loaTimestamp" label="" controltype="text" datatype="timestamp" picsize="26" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="actionGroup">
+			<field name="action" picsize="2" label="Action" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ActionFieldAppointment"/>
+				<conditions>
+				<custom.cond function="enableActionfields()" type="javascript" action="onchange"></custom.cond>
+				<custom.cond function="onActionChange" type="java" action="onchange"></custom.cond>
+				</conditions>
+				
+			</field>
+		</group>
+		
+		<group name="Appointment_Group">
+			<dev.details.g/>
+			<field name="ProducerAppointmentLoaSegment.stateCode" label="State" readonly="no" properties="required" picsize="3" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.statutoryCompanyCode" label="Statutory Company" readonly="no" properties="optional" picsize="3" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StatCompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.appointmentType" label="Appointment Type" readonly="no" properties="required" picsize="1" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseType" />
+				<conditions>
+					<cond action="enable" value="S" field="AppointmentRecord.corporateAgentId"></cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.aloaCode" label="Appt LOA" readonly="no" properties="optional" picsize="3" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.aloaEffectiveDate" label="Effective Date" readonly="no" properties="optional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.aloaApptStatus" label="Status" readonly="no" properties="optional" picsize="1" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<cond action="disable" value="A" field="ProducerAppointmentLoaSegment.aloaTerminationDate"></cond>
+					<cond action="disable" value="A" field="ProducerAppointmentLoaSegment.aloaTerminationReason"></cond>
+					<cond action="enable" value="T" field="ProducerAppointmentLoaSegment.aloaTerminationDate"></cond>
+					<cond action="enable" value="T" field="ProducerAppointmentLoaSegment.aloaTerminationReason"></cond>
+					
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field name="ProducerAppointmentLoaSegment.loaRenewalDt" label="Renewal Date" readonly="no" properties="conditional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field name="AppointmentRecord.corporateAgentId" label="Corporate Producer ID" readonly="no" properties="conditional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.aloaTerminationDate" label="Termination Date" readonly="no" properties="conditional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.aloaTerminationReason" label="Termination Reason" readonly="no" properties="conditional" picsize="2" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes>
+					<code id="C755" type="IE">Termination Reason is required if the Status is Terminated.</code>
+				</error.codes>
+				<allowable.values ref="TerminationReason"  />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions> 
+			</field>
+			<field name="AppointmentRecord.corporateAgentLicenseNo" label="License Number" readonly="yes" properties="conditional" picsize="20" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="resident" label="Resident ?" readonly="yes" properties="optional" picsize="15" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="AppointmentRecord.userArea" label="Appointment Comments" readonly="no" properties="conditional" picsize="60" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.userArea" label="LOA Comments" readonly="no" properties="conditional" picsize="60" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="AppointmentRecord.lastChangeOperator" label="Appt Last Changed by" readonly="yes" properties="optional" picsize="8" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.lastChangeOperator" label="LOA Last Changed by" readonly="yes" properties="optional" picsize="8" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="AppointmentRecord.lastChangeDate" label="Appt Last Change Date" readonly="yes" properties="optional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ProducerAppointmentLoaSegment.lastChangeDate" label=" LOA Last Change Date" readonly="yes" properties="optional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="AppointmentLOBDetail">
+			<field name="loaCode" label="Appt Line Of Authority" readonly="no" properties="optional" picsize="15" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+				<conditions/>
+			</field>
+			<field name="effectiveDate" label="Effective Date" readonly="no" properties="optional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions></conditions>
+			</field>
+			<field name="status" label="Status" readonly="no" properties="optional" picsize="1" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<custom.cond function="disableModalFields()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK 8/23/2011 -->
+			<field name="renewalDate" label="Renewal Date" readonly="no" properties="optional" picsize="10" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK 8/23/2011 -->
+			<field name="terminationDate" label="Termination Date" readonly="no" properties="optional" picsize="8" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="terminationReason" label="Termination Reason" readonly="no" properties="conditional" picsize="2" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+			</group>
+			<group name="loaComments">
+			<field name="comments" label="Comments" readonly="no" properties="conditional" picsize="60" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer Authorizations - Appointments" >
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()" />
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup name="Support_Group" layout="1col">
+					<pfield name="operation" hide="Y"/>
+					<pfield name="confirm" hide="Y" />
+					<pfield name="loaStatus" hide="Y" />
+					<pfield name="caFcStatus" hide="Y" />
+					<pfield name="ans" hide="Y" />
+					<pfield name="terminatedCaFc" hide="Y" /> 
+					<pfield name="submitStatus" hide="Y" />
+					<pfield name="updateCaFc" hide="Y" />
+					<pfield name="validateStatus" hide="Y" />
+				</pgroup>
+				<pgroup layout="1col" name="Active" align="center">
+				</pgroup>
+				<pgroup layout="table" name="appointmentIndex" width="75%" label="Appointment Index" heading="Y" table.pageable="Y" table.rows="10" align="center">
+					<dev.details.pgroup use.selection.event="Y" selection="single" postSelectionCallback="loadComponents"/>
+					<pfield	name="AppointmentAuthorization.CorporateAgentId" hide="Y" />
+					<pfield	name="AppointmentAuthorization.apptLastChgOper" hide="Y" />
+					<pfield	name="AppointmentAuthorization.apptLastChgDate" hide="Y" />
+					<pfield	name="AppointmentAuthorization.apptUserArea" hide="Y" />
+					<pfield	name="AppointmentAuthorization.loaTermReason" hide="Y" />
+					<pfield	name="AppointmentAuthorization.loaLastChgOper" hide="Y" />
+					<pfield	name="AppointmentAuthorization.loaLastChgDate" hide="Y" />
+					<pfield	name="AppointmentAuthorization.loaUserArea" hide="Y" />
+					<pfield	name="AppointmentAuthorization.apptTimestamp" hide="Y" />
+					<pfield	name="AppointmentAuthorization.loaTimestamp" hide="Y" />
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="3col" width="75%" name="actionGroup" align="center"/>
+				</pgroup>	
+				<pgroup layout="1col" label="Key Information"  heading="Y" height="100%">
+						<pgroup name="Appointment_Group" layout="2col" width="75%">
+							<!-- SHK -->
+							<!-- blank row.col="4.2" / -->
+							<!-- SHK -->
+							<pfield name="AppointmentRecord.userArea" visible.picsize="60" colspan="5"/>
+							<pfield name="ProducerAppointmentLoaSegment.userArea" visible.picsize="60" colspan="5"/>
+						</pgroup>
+				</pgroup>
+					
+				<pgroup layout="2col" width="70%" vspace.after="1">
+					<button name="add" label="Add LOA" align="center" type="other"  action="processAdd()">
+						<description></description>
+					</button>
+				</pgroup>
+				<pgroup heading="Y" label="Appointment Detail"  layout="1col"  modal.dialog="Y">
+					<pgroup name="AppointmentLOBDetail" heading="N" layout="2col" >
+						<!-- SHK 8/23/2011 -->
+						<!--  blank row.col="2.2"/ -->
+						<!-- SHK 8/23/2011 -->
+					</pgroup>
+					<pgroup name="loaComments" layout="1col" >
+						<pfield name="comments" visible.picsize="20" colspan="2"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

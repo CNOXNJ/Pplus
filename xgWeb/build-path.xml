@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="xgWeb.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<dirname property="xgWeb.root" file="${ant.file.xgWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="xgWeb.linked.res" location="${xgWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="xgWeb.src">
+		<dirset dir="${xgWeb.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="xgWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="xgWeb.res">
+		<fileset dir="${xgWeb.root}/src">
+			<patternset refid="xgWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="xgWeb.output.dir" value="build/classes" />
+	<property name="xgWeb.output" location="${xgWeb.root}/${xgWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="xgWeb.web.context.root" value="xg" />
+	<property name="xgWeb.web.content.dir" value="WebContent" />
+	<property name="xgWeb.web.content" location="${xgWeb.root}/${xgWeb.web.content.dir}" />
+	<property name="xgWeb.war" value="${xgWeb.root}/build/xgWeb.war" />
+
+	<!-- Applet libraries related -->
+	<patternset id="xgWeb.applet.library.files">
+		<patternset>
+			<include name="lifeCommon.jar" />
+			<include name="xgCommon.jar" />
+			<include name="xgClient.jar" />
+		</patternset>
+		<patternset refid="Commons Logging 1.1.1 Files" />
+	</patternset>
+	<path id="xgWeb.applet.libraries">
+		<path refid="Commons Logging 1.1.1" />
+	</path>
+	<property name="xgWeb.applet.library.dir" value="${xgWeb.web.content.dir}/jsp" />
+	<property name="xgWeb.applet.library" location="${xgWeb.root}/${xgWeb.applet.library.dir}" />
+
+	<!-- Web App libraries related -->
+	<path id="xgWeb.web.app.libraries">
+		<path refid="Spring 2.5.6" />
+		<path refid="Sun XACML 1.2" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Commons FileUpload 1.2.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Xerces-J XML APIs 2.9.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="Velocity 1.6.1" />
+	</path>
+	<property name="xgWeb.web.app.library.dir" value="${xgWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="xgWeb.web.app.library" location="${xgWeb.root}/build/lib" />
+</project>

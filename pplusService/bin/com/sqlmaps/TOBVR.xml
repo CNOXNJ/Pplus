@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOBVR">
+    <typeAlias alias="TOBVR" type="com.csc.fsg.life.pplus.arch.bo.TobvrModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOBVRResult" class="TOBVR">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="statutoryCompany" column="STATUTORY_COMPANY" typeHandler="HighValueStringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="lob" column="LOB" typeHandler="HighValueStringHandler" />
+        <result property="planCode" column="PLAN_CODE" typeHandler="HighValueStringHandler" />
+        <result property="contractType" column="CONTRACT_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="level" column="LEVEL" />
+        <result property="role" column="ROLE" typeHandler="HighValueStringHandler" />
+        <result property="payType" column="PAY_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="termReason" column="TERM_REASON" typeHandler="HighValueStringHandler" />
+        <result property="durOfService" column="DUR_OF_SERVICE" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="vestDurType" column="VEST_DUR_TYPE" typeHandler="StringHandler" />
+        <result property="vestDur" column="VEST_DUR" />
+        <result property="vestPct" column="VEST_PCT" />
+        <result property="reverDateRule" column="REVER_DATE_RULE" typeHandler="StringHandler" />
+    </resultMap>
+
+    <select id="selectWildcardListFromTOBVR" parameterClass="TOBVR" resultMap="TOBVRResult">
+        SELECT TOBVR.COMPANY_CODE,
+               TOBVR.STATUTORY_COMPANY,
+               TOBVR.VARIATION_CODE_1,
+               TOBVR.VARIATION_CODE_2,
+               TOBVR.LOB,
+               TOBVR.PLAN_CODE,
+               TOBVR.CONTRACT_TYPE,
+               TOBVR.LEVEL,
+               TOBVR.ROLE,
+               TOBVR.PAY_TYPE,
+               TOBVR.TERM_REASON,
+               TOBVR.DUR_OF_SERVICE,
+               TOBVR.EFFECTIVE_DATE,
+               TOBVR.USER_AREA,
+               TOBVR.VEST_DUR_TYPE,
+               TOBVR.VEST_DUR,
+               TOBVR.VEST_PCT,
+               TOBVR.REVER_DATE_RULE
+               
+         FROM ${schema}.TOBVR TOBVR
+          
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOBVR.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="statutoryCompany">
+                (TOBVR.STATUTORY_COMPANY = #statutoryCompany,handler=HighValueStringHandler#
+              OR TOBVR.STATUTORY_COMPANY = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOBVR.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBVR.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOBVR.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBVR.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOBVR.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOBVR.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="lob">
+                (TOBVR.LOB = #lob,handler=HighValueStringHandler#
+              OR TOBVR.LOB = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="planCode">
+                (TOBVR.PLAN_CODE = #planCode,handler=HighValueStringHandler#
+              OR TOBVR.PLAN_CODE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="contractType">
+                (TOBVR.CONTRACT_TYPE = #contractType,handler=HighValueStringHandler#
+              OR TOBVR.CONTRACT_TYPE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="level">
+                (TOBVR.LEVEL = #level#
+              OR TOBVR.LEVEL = '99')
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="role">
+                (TOBVR.ROLE = #role,handler=HighValueStringHandler#
+              OR TOBVR.ROLE = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="payType">
+                (TOBVR.PAY_TYPE = #payType,handler=HighValueStringHandler#
+              OR TOBVR.PAY_TYPE = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="termReason">
+                (TOBVR.TERM_REASON = #termReason,handler=HighValueStringHandler#
+              OR TOBVR.TERM_REASON = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="durOfService">
+                <![CDATA[
+                    TOBVR.DUR_OF_SERVICE >= #durOfService#
+                ]]>
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOBVR.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+            
+            <isNotNull prepend="AND" property="userArea">
+                TOBVR.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOBVR.STATUTORY_COMPANY ASC,
+                  TOBVR.VARIATION_CODE_1  ASC,
+                  TOBVR.VARIATION_CODE_2  ASC,
+                  TOBVR.LOB               ASC,
+                  TOBVR.PLAN_CODE         ASC,
+                  TOBVR.CONTRACT_TYPE     ASC,
+                  TOBVR.LEVEL             ASC,
+                  TOBVR.ROLE              ASC,
+                  TOBVR.PAY_TYPE          ASC,
+                  TOBVR.TERM_REASON       ASC,
+                  TOBVR.DUR_OF_SERVICE    ASC,
+                  TOBVR.EFFECTIVE_DATE    DESC,
+                  TOBVR.USER_AREA         ASC
+    </select>
+</sqlMap>

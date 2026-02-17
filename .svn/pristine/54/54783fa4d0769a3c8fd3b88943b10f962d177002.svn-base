@@ -1,0 +1,45 @@
+  CREATE TABLESPACE TAVAPEN
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVAPEN')
+  ;
+   CREATE TABLE AVM.AVAPEN
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         DESCRIPTION              CHAR(60)  NOT NULL WITH DEFAULT,
+         SUBSYSTEM                CHAR(10)  ,
+         SCHEMA                   CHAR(10)  ,
+         FROM_PRMT_ENVRM          CHAR(33)  ,
+         FROM_PRMT_DATE           DATE      ,
+         FROM_PRMT_TIMESTAMP      TIMESTAMP ,
+         FROM_PRMT_BY             CHAR(10)  ,
+         FROM_PRMT_OPTION         CHAR(01)  ,
+         FROM_PRMT_CHG_DATE       DATE      ,
+         FROM_PRMT_CHG_PROJ       CHAR(15)  ,
+         FROM_EXPORT_FILE         CHAR(35)  ,
+         TO_PRMT_ENVRM            CHAR(33)  ,
+         TO_PRMT_DATE             DATE      ,
+         TO_PRMT_TIMESTAMP        TIMESTAMP ,
+         TO_PRMT_BY               CHAR(10)  ,
+         TO_PRMT_OPTION           CHAR(01)  ,
+         TO_PRMT_CHG_DATE         DATE      ,
+         TO_PRMT_CHG_PROJ         CHAR(15)  ,
+         TO_EXPORT_FILE           CHAR(35)  ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY,
+     		          ENVRNMNT_KEY),
+         FOREIGN KEY RCAVAPN1
+                     (APPL_KEY
+                     ) REFERENCES AVM.AVAPPL
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCAVAPN2
+                     (ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVENV
+                     ON DELETE RESTRICT
+       ) 
+       IN TAVAPEN
+  ;
+   COMMIT
+  ;

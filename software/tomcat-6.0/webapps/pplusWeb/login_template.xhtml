@@ -1,0 +1,45 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+<head>
+  <title>Performance Plus</title>
+
+  <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css"/>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/quick_tabs.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/jsframe.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common.js"> </script>
+  
+  <!-- Common scripts -->
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_date.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jstotal.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_num.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/NumberFormat101.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jscurrency.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jspercent.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsunit.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsf_table.js"> </script>
+  
+  <ui:insert name="includes"> </ui:insert>
+  
+  <script language="javascript">
+    // allow access to context in javascript
+    var context = "#{facesContext.externalContext.requestContextPath}";
+    
+    function onBodyLoad() {
+      onLoadMain();
+    }    
+  </script>
+</head>
+
+<body style="margin: 0; padding: 0" class="loginbody">
+  <span id="title" style="display:none; visibility: hidden;"><ui:insert name="title"></ui:insert></span>
+  <f:view>
+  	<ui:insert name="bundle"></ui:insert>
+	  
+	<ui:insert name="init"></ui:insert>
+	  	  
+	<ui:insert name="body">Default Body</ui:insert>
+  </f:view>
+</body>
+</html>

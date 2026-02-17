@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+			
+	<bean id="pwAppl-ds" class="org.springframework.jndi.JndiObjectFactoryBean"	p:jndiName = "java:comp/env/jdbc/cdApplDataSource" />
+	<bean id="avm"       class="org.springframework.jndi.JndiObjectFactoryBean" p:jndiName = "java:comp/env/jdbc/avmDataSource" />
+			
+	<bean id="envProps" class="com.csc.fsg.life.pw.web.environment.EnvProperties"
+		p:initUnlockWIPRows = "false" 	
+		p:initReload = "false" 
+		p:pagingSize = "100"           
+		p:packetSize = "20000" 
+		p:applDatasource-ref = "pwAppl-ds" 
+		p:applSchema = "PPSPP01" 
+		p:avmEnvironment = "CNO" 
+	/>
+	
+	<bean id="wmaInstallConfig" class="com.csc.fsg.life.pw.common.util.InstallConfigBean"
+		p:ul = "true" 
+		p:annuity = "true" 
+		p:trad = "true" 
+		p:nbu = "true" 
+		p:hcc = "true"	
+		p:twentyfourXseven = "true" 
+		p:v1mode = "false" 
+	/>
+
+	<bean id="groupToRolesManager"	class="com.csc.fsg.life.security.authentication.GroupToRoleManager">
+		<description>Authorization-Roles Setup</description>
+		<constructor-arg>
+			<map>
+				<entry key="PW">
+					<props>
+						<prop key="superGroup">pwsuper</prop>
+						<prop key="inquirygroup">pwinquiry</prop>
+						<prop key="updategroup">pwupdate</prop>
+						<prop key="accountinggroup">pwtest</prop>
+					</props>
+				</entry>
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<description>AVM and Authorization files parameters</description>
+		<property name="properties">
+      		<value>
+        		avmConfigBean.applicationId=PPLUS 
+        		avmConfigBean.environmentId=CNO
+        		avmConfigBean.avmServerlink=http://sit-pplus.cnoinc.com/avm/login.jsf
+        		authorization.rolePolicySets=off
+        		authorization.permissionPolicySets=off
+           	</value>
+    	</property>
+	</bean>
+
+	<bean id="copyObjectMap" class="com.csc.fsg.life.biz.copyobject.CopyObjectMap">
+		<description>Copy Objects configuration-No Changes required</description>
+		<property name="copyObjectMap">
+			<map><entry key="CVVSXRCM" value="com.csc.fsg.life.pw.web.actions.rcm.service.PWEventCopyObject" /></map>
+		</property>
+	</bean>
+
+	<bean id="cicsConverter" class="com.csc.fsg.life.convert.CICSConverter" p:upperCase = "true"/>
+	<bean id="asciiConverter" class="com.csc.fsg.life.convert.ASCIIConverter" p:upperCase = "true"/>
+
+	<bean class="com.csc.fsg.life.pw.web.environment.EnvironmentManager">
+	<description>Environment Manager Load- No Changes required</description>
+		<property name="securityManager">
+			<bean class="com.csc.fsg.life.pw.web.security.PWSecurityManager">
+				<constructor-arg><value>PW</value></constructor-arg>
+				<property name="basePDPConfiguration" ref="pdpConfiguration" />
+			</bean>
+		</property>
+		<property name="defaultPep">
+		<bean class="com.csc.fsg.life.pw.common.DefaultPep">
+				<constructor-arg><value>${authorization.permissionPolicySets}</value></constructor-arg>
+			</bean>
+		</property>
+	</bean>
+	
+	<!--  
+	<bean id="extAuditBean"	class="com.csc.fsg.life.pw.web.actions.rcm.beans.ExternalAuditBean">
+		<property name="envPrefix" value="External-Audit" />
+		<property name="schema" value="APPL" />
+		<property name="dataSource">
+			<bean class="org.springframework.jndi.JndiObjectFactoryBean">
+				<property name="jndiName" value="java:comp/env/jdbc/pwExtAuditDataSource" />
+			</bean>
+		</property>
+	</bean>
+	-->
+
+</beans>
+

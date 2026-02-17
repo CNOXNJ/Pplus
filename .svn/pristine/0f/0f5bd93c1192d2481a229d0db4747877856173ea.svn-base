@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="pplusTools.path">
+	<property environment="env" />
+	<property name="sofware.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${sofware.home}/antLibraries.xml" />
+
+	<dirname property="pplusTools.root" file="${ant.file.pplusTools.path}" />
+	<property name="workspace.root.dir" location="${pplusTools.root}/.." />
+
+	<condition property="pplusService.pplusWeb.present">
+		<and>
+			<available file="${workspace.root.dir}/pplusService/build.xml" />
+			<available file="${workspace.root.dir}/pplusWeb/build.xml" />
+		</and>
+	</condition>
+
+	<!-- Java build path related -->
+	<path id="pplusTools.src">
+		<dirset dir="${pplusTools.root}">
+			<include name="src" />
+			<include name="src-gen-bizspec-dtd" />
+			<include name="src-gen-config" />
+		</dirset>
+	</path>
+	<patternset id="pplusTools.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="pplusTools.res">
+		<fileset dir="${pplusTools.root}/src">
+			<patternset refid="pplusTools.res.excludes" />
+		</fileset>
+		<fileset dir="${pplusTools.root}/src-gen-bizspec-dtd">
+			<patternset refid="pplusTools.res.excludes" />
+		</fileset>
+		<fileset dir="${pplusTools.root}/src-gen-config">
+			<patternset refid="pplusTools.res.excludes" />
+		</fileset>
+	</path>
+	<property name="pplusTools.output.dir" value="bin" />
+	<property name="pplusTools.output" location="${pplusTools.root}/${pplusTools.output.dir}" />
+</project>

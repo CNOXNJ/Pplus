@@ -1,0 +1,322 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerFinancialDeduction.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AgentPersonalMiscellaneousDeductions_SelectedRows")!=null)	
+          onLoadSelect("AgentPersonalMiscellaneousDeductions");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/ProducerFinancialDeduction_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.ProducerFinancialDeduction" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerFinancialDeductionBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerFinancialDeductionBackingBean" value="#{ProducerFinancialDeductionBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerFinancialDeductionBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerFinancialDeductionBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerFinancialDeductionBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="mainGroup"/>
+		<table  id="mainGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgentPersonalMiscellaneousDeductionsDiv" width="75%">
+		<a name="AgentMiscDeductions"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgentPersonalMiscellaneousDeductions_SelectedRows" 
+                        value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductionsSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductionsSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgentPersonalMiscellaneousDeductions" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductionsTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'AgentPersonalMiscellaneousDeductions', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.deductionIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsDeductionTypeHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsDeductionType}" />
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsDeductionType" forceId="true" forceIdIndex="true" value="#{row.deductionType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsFrequencyCodeHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsFrequencyCode}" />
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsFrequencyCode" forceId="true" forceIdIndex="true" value="#{row.frequencyCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsBeginDeductionDateHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsBeginDeductionDate}" />
+					</f:facet>
+					<h:outputText value="#{row.beginDeductionDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsEndDeductionDateHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsEndDeductionDate}" />
+					</f:facet>
+					<h:outputText value="#{row.endDeductionDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsNextDeductionDateHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsNextDeductionDate}" />
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsNextDeductionDate" forceId="true" forceIdIndex="true" value="#{row.nextDeductionDate}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalMiscellaneousDeductionsDeductionAmountHeaderText" value="#{msg.agentPersonalAgentPersonalMiscellaneousDeductionsDeductionAmount}" />
+					</f:facet>
+					<t:inputText forceId="true" id="agentPersonalAgentPersonalMiscellaneousDeductionsDeductionAmount" value="#{row.deductionAmount}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerFinancialDeductionBackingBean.processAdd}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.deductionInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalMiscellaneousDeductionsDeductionTypeLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsDeductionType}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsDeductionTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalMiscellaneousDeductionsDeductionType" forceId="true" styleClass="textInput"   value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.deductionType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalMiscellaneousDeductionsDeductionTypeSelectItems" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductionsDeductionTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsDeductionType" id="agentPersonalMiscellaneousDeductionsDeductionTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalMiscellaneousDeductionsFrequencyCodeLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsFrequencyCode}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsFrequencyCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalMiscellaneousDeductionsFrequencyCode" forceId="true" styleClass="textInput"   value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.frequencyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalMiscellaneousDeductionsFrequencyCodeSelectItems" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductionsFrequencyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsFrequencyCode" id="agentPersonalMiscellaneousDeductionsFrequencyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiscellaneousDeductionsDeductionAmountLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsDeductionAmount}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsDeductionAmountReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMiscellaneousDeductionsDeductionAmount" forceId="true" styleClass="textInput numberText" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.deductionAmount}" maxlength="15" size="16" required="true"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsDeductionAmount" id="agentPersonalMiscellaneousDeductionsDeductionAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiscellaneousDeductionsBeginDeductionDateLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsBeginDeductionDate}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsBeginDeductionDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalMiscellaneousDeductionsBeginDeductionDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.beginDeductionDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsBeginDeductionDate" id="agentPersonalMiscellaneousDeductionsBeginDeductionDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiscellaneousDeductionsEndDeductionDateLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsEndDeductionDate}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsEndDeductionDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalMiscellaneousDeductionsEndDeductionDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.endDeductionDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsEndDeductionDate" id="agentPersonalMiscellaneousDeductionsEndDeductionDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiscellaneousDeductionsNextDeductionDateLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsNextDeductionDate}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsNextDeductionDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalMiscellaneousDeductionsNextDeductionDate" value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.nextDeductionDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsNextDeductionDate" id="agentPersonalMiscellaneousDeductionsNextDeductionDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiscellaneousDeductionsDeductionDescriptionLabel" forceId="true" value="#{msg.agentPersonalMiscellaneousDeductionsDeductionDescription}"/><t:htmlTag id="agentPersonalMiscellaneousDeductionsDeductionDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMiscellaneousDeductionsDeductionDescription" forceId="true" styleClass="textInput"  value="#{ProducerFinancialDeductionBackingBean.agentPersonalMiscellaneousDeductions.deductionDescription}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalMiscellaneousDeductionsDeductionDescription" id="agentPersonalMiscellaneousDeductionsDeductionDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerFinancialDeductionBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerFinancialDeductionBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerFinancialDeductionBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerFinancialDeductionBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerFinancialDeductionBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProducerFinancialDeductionBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

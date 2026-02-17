@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="TOBFO">
+	
+	<typeAlias alias="TOBFO" type="com.csc.fsg.life.pplus.arch.bo.TobfoModelImpl" />
+	
+	<resultMap id="TOBFOResult" class="TOBFO">
+		<result property="companyCode" column="COMPANY_CODE"/>
+		<result property="stateCode" column="STATE_CODE"  typeHandler="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+		<result property="tableSubset" column="TABLE_SUBSET" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="licenseLoa" column="LICENSE_LOA" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromTOBFO" resultMap="TOBFOResult" parameterClass="TOBFO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(TABLE_SUBSET) as TABLE_SUBSET,	
+			EFFECTIVE_DATE,	
+			RTRIM(LICENSE_LOA) as LICENSE_LOA	
+		FROM ${schema}.TOBFO WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			STATE_CODE = #stateCode# AND			
+			TABLE_SUBSET = #tableSubset# AND			
+			EFFECTIVE_DATE = #effectiveDate# AND			
+			LICENSE_LOA = #licenseLoa#
+	</select>
+	
+	<select id="selectListFromTOBFO" resultMap="TOBFOResult" parameterClass="TOBFO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(TABLE_SUBSET) as TABLE_SUBSET,	
+			EFFECTIVE_DATE,	
+			RTRIM(LICENSE_LOA) as LICENSE_LOA	
+		FROM ${schema}.TOBFO
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tableSubset">
+				TABLE_SUBSET = #tableSubset#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLoa">
+				LICENSE_LOA = #licenseLoa#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<select id="selectDefaultLicLoaValueFromTOBFO" resultMap="TOBFOResult" parameterClass="TOBFO">
+		SELECT 
+			DISTINCT RTRIM(LICENSE_LOA) as LICENSE_LOA	
+		FROM ${schema}.TOBFO
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tableSubset">
+				TABLE_SUBSET = #tableSubset#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLoa">
+				LICENSE_LOA = #licenseLoa#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+</sqlMap>

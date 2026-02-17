@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ENTITY % avmcommon SYSTEM "avmcommon.dtd">
+%avmcommon;
+<!ENTITY % common SYSTEM "common.dtd">
+%common;
+
+
+<!ELEMENT avmusecase (revision.history,
+                   docdescription?,
+                   dev.details.uc,
+                   specification,
+                   data?, 
+                   conv.errors?,
+                   presentation?)>
+<!ATTLIST avmusecase
+	name        CDATA #REQUIRED
+	top.level.menu.item %top.level.menu.item; #IMPLIED
+    menuitem    CDATA #REQUIRED
+>
+
+
+<!-- Developer details for the whole use case -->
+<!ELEMENT dev.details.uc (custom.include*, custom.import*, business.object*)>
+<!ATTLIST dev.details.uc
+	eventid               	CDATA             #IMPLIED
+	id                    	CDATA             #IMPLIED
+	inquiryeventtype        (Y|N)             #IMPLIED
+	updateeventtype         (Y|N)             #IMPLIED
+	addeventtype            (Y|N)             #IMPLIED
+	deleteeventtype         (Y|N)             #IMPLIED
+	quickView				(Y|N)			  #IMPLIED
+	generateBO				(Y|N)			  #IMPLIED
+	generateService			(Y|N)			  #IMPLIED
+	saveState				(Y|N)			  #IMPLIED
+	jboEditClass          	CDATA             #IMPLIED
+	jboSuperClass         	CDATA             #IMPLIED
+	existingJbo         	CDATA             #IMPLIED
+	jboType                 (JBO|DB2BO)       #IMPLIED
+	jboInterface         	CDATA             #IMPLIED
+	axPackage             	CDATA             #IMPLIED
+	dcrcReturnClass       	CDATA             #IMPLIED
+	dcrcReturnClassPackage	CDATA	          #IMPLIED
+	custom.init.code        CDATA             #IMPLIED
+	custom.dc               (Y|N)             #IMPLIED
+>
+
+<!ELEMENT business.object EMPTY>
+<!ATTLIST business.object 
+	name            CDATA            			 #REQUIRED
+	alias			CDATA		  	 			 #IMPLIED
+	package 		(annuity|traditional|ul|np)  #IMPLIED
+	type 			(fsconnect|new)  			 #IMPLIED
+>
+<!ELEMENT custom.include EMPTY>
+<!ATTLIST custom.include
+	name CDATA             #REQUIRED
+	type (jsp|javascript) #REQUIRED
+>
+<!ELEMENT custom.import EMPTY>
+<!ATTLIST custom.import
+	name CDATA #REQUIRED
+>
+
+<!-- Specification -->
+<!ELEMENT specification (business.overview?,
+						 ota.specific.processing?, 
+			 			 related.documents, 
+			 			 special.considerations)>
+
+<!ELEMENT ota.specific.processing (navigation?, 
+				   table.lookup.fields?, 
+				   back.date.reason.processing?,
+				   disqualifying.event.processing, 
+				   data.collect, 
+				   revolving.error, 
+				   trx.history, 
+				   reversals?, 
+				   page.errors) >
+<!ELEMENT navigation      %description.element; >
+<!ELEMENT disqualifying.event.processing %description.element; >
+<!ATTLIST disqualifying.event.processing
+      applicable          (Y|N) #IMPLIED
+>
+<!ELEMENT back.date.reason.processing %description.element; >
+<!ATTLIST back.date.reason.processing
+      applicable          (Y|N) #IMPLIED
+>
+<!ELEMENT data.collect    %description.element; >
+<!ATTLIST data.collect
+      applicable          (Y|N) #IMPLIED
+      updateable          (Y|N) #IMPLIED
+      reversal.updateable (Y|N) #IMPLIED
+>
+<!ELEMENT revolving.error %description.element; >
+<!ATTLIST revolving.error
+      applicable          (Y|N) #IMPLIED
+      updateable          (Y|N) #IMPLIED
+      reversal.updateable (Y|N) #IMPLIED
+>
+<!ELEMENT trx.history     %description.element; >
+<!ATTLIST trx.history
+      applicable           (Y|N) #IMPLIED
+      reversable           (Y|N) #IMPLIED
+>
+<!ELEMENT reversals       %description.element; >
+
+<!-- Description from vantage doc. -->
+
+<!ELEMENT docdescription %description.element; >
+
+
+
+<!-- conversion errors or warnings -->
+
+<!ELEMENT conv.errors (P*)>
+
+<!-- Presentation section -->
+
+<!ELEMENT presentation (pages)>
+
+<!ELEMENT pages (page+)>
+<!ATTLIST pages
+	style (default|wizard1|popup) #IMPLIED
+	wizard.template     CDATA #IMPLIED
+>
+
+<!ELEMENT page (standard.buttons?, dev.details.page?,(pgroup|pcomponent)+)>
+<!ATTLIST page
+	title           CDATA  #REQUIRED
+	display			(Y|N|conditional)	#IMPLIED
+	display.trigger IDREF  #IMPLIED
+	dynamic.title   (Y|N)  "N"
+	submit          (Y|N)  "Y"
+	reset           (Y|N)  "Y"
+	repeat          (Y|N)  "Y"
+	realtime        (Y|N)  "Y"
+	override        (Y|N)  "Y"
+	pend	        (Y|N)  "N"
+	remove.restrict (Y|N)  #IMPLIED
+	remove.suspend  (Y|N|Y-if-A|Y-if-B|Y-if-C|Y-if-D|Y-if-I|Y-if-L|Y-if-N|Y-if-O|Y-if-LD)  #IMPLIED
+	inhibit.confirm (Y|N)  #IMPLIED
+	width   		CDATA  #IMPLIED
+	id 				ID 	   #IMPLIED
+	wizard.level    (0|1|2|3|4|summary) #IMPLIED
+	mnemonic 		 CDATA #IMPLIED
+	custom.init.code CDATA #IMPLIED
+>
+<!ELEMENT standard.buttons (submit?, cancel?, next?, previous?, finish?)>
+<!ELEMENT submit EMPTY>
+<!ATTLIST submit
+	available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT cancel EMPTY>
+<!ATTLIST cancel
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT next EMPTY>
+<!ATTLIST next
+	available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT previous EMPTY>
+<!ATTLIST previous
+	available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT finish EMPTY>
+<!ATTLIST finish
+	available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+
+<!ELEMENT dev.details.page (iframes*)>
+<!ELEMENT iframes EMPTY>
+<!ATTLIST iframes
+	name               	ID             #REQUIRED	
+>

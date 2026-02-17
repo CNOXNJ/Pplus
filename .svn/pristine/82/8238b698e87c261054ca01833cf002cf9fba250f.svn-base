@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ADDR">
+	
+	<typeAlias alias="ADDR" type="com.csc.fsg.life.pplus.arch.bo.AddrModelImpl" />
+	
+	<resultMap id="ADDRResult" class="ADDR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="addressId" column="ADDRESS_ID" />
+		<result property="recordType" column="RECORD_TYPE" />
+		<result property="addressType" column="ADDRESS_TYPE" />
+		<result property="physicalRefer" column="PHYSICAL_REFER" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChgDate" column="LAST_CHG_DATE" />
+		<result property="addressLine1" column="ADDRESS_LINE_1" />
+		<result property="addressLine2" column="ADDRESS_LINE_2" />
+		<result property="addressLine3" column="ADDRESS_LINE_3" />
+		<result property="addressLine4" column="ADDRESS_LINE_4" />
+		<result property="cityCode" column="CITY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="zipPostalCode" column="ZIP_POSTAL_CODE" />
+		<result property="countryCode" column="COUNTRY_CODE" />
+		<result property="referCompCode" column="REFER_COMP_CODE" />
+		<result property="referAddressId" column="REFER_ADDRESS_ID" />
+		<result property="referRecordType" column="REFER_RECORD_TYPE" />
+		<result property="referAddressType" column="REFER_ADDRESS_TYPE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromADDR" resultMap="ADDRResult" parameterClass="ADDR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(ADDRESS_ID) as ADDRESS_ID,	
+			RECORD_TYPE,	
+			ADDRESS_TYPE,	
+			PHYSICAL_REFER,	
+			EFFECTIVE_DATE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHG_DATE,	
+			RTRIM(ADDRESS_LINE_1) as ADDRESS_LINE_1,	
+			RTRIM(ADDRESS_LINE_2) as ADDRESS_LINE_2,	
+			RTRIM(ADDRESS_LINE_3) as ADDRESS_LINE_3,	
+			RTRIM(ADDRESS_LINE_4) as ADDRESS_LINE_4,	
+			RTRIM(CITY_CODE) as CITY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(ZIP_POSTAL_CODE) as ZIP_POSTAL_CODE,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			RTRIM(REFER_COMP_CODE) as REFER_COMP_CODE,	
+			RTRIM(REFER_ADDRESS_ID) as REFER_ADDRESS_ID,	
+			REFER_RECORD_TYPE,	
+			REFER_ADDRESS_TYPE,	
+			TIME_STAMP	
+		FROM ${schema}.ADDR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			ADDRESS_ID = #addressId# AND			
+			RECORD_TYPE = #recordType# AND			
+			ADDRESS_TYPE = #addressType#
+	</select>
+	
+	<select id="selectListFromADDR" resultMap="ADDRResult" parameterClass="ADDR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(ADDRESS_ID) as ADDRESS_ID,	
+			RECORD_TYPE,	
+			ADDRESS_TYPE,	
+			PHYSICAL_REFER,	
+			EFFECTIVE_DATE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHG_DATE,	
+			RTRIM(ADDRESS_LINE_1) as ADDRESS_LINE_1,	
+			RTRIM(ADDRESS_LINE_2) as ADDRESS_LINE_2,	
+			RTRIM(ADDRESS_LINE_3) as ADDRESS_LINE_3,	
+			RTRIM(ADDRESS_LINE_4) as ADDRESS_LINE_4,	
+			RTRIM(CITY_CODE) as CITY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(ZIP_POSTAL_CODE) as ZIP_POSTAL_CODE,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			RTRIM(REFER_COMP_CODE) as REFER_COMP_CODE,	
+			RTRIM(REFER_ADDRESS_ID) as REFER_ADDRESS_ID,	
+			REFER_RECORD_TYPE,	
+			REFER_ADDRESS_TYPE,	
+			TIME_STAMP	
+		FROM ${schema}.ADDR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressId">
+				ADDRESS_ID = #addressId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="recordType">
+				RECORD_TYPE = #recordType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressType">
+				ADDRESS_TYPE = #addressType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="physicalRefer">
+				PHYSICAL_REFER = #physicalRefer#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgDate">
+				LAST_CHG_DATE = #lastChgDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine1">
+				ADDRESS_LINE_1 = #addressLine1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine2">
+				ADDRESS_LINE_2 = #addressLine2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine3">
+				ADDRESS_LINE_3 = #addressLine3#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine4">
+				ADDRESS_LINE_4 = #addressLine4#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cityCode">
+				CITY_CODE = #cityCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="zipPostalCode">
+				ZIP_POSTAL_CODE = #zipPostalCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="countryCode">
+				COUNTRY_CODE = #countryCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="referCompCode">
+				REFER_COMP_CODE = #referCompCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="referAddressId">
+				REFER_ADDRESS_ID = #referAddressId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="referRecordType">
+				REFER_RECORD_TYPE = #referRecordType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="referAddressType">
+				REFER_ADDRESS_TYPE = #referAddressType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

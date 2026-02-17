@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="avmxgenWeb.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="avmxgenWeb.root" file="${ant.file.avmxgenWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="avmxgenWeb.linked.res" location="${avmxgenWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="avmxgenWeb.src">
+		<dirset dir="${avmxgenWeb.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="avmxgenWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="avmxgenWeb.res">
+		<fileset dir="${avmxgenWeb.root}/src">
+			<patternset refid="avmxgenWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="avmxgenWeb.output.dir" value="build/classes" />
+	<property name="avmxgenWeb.output" location="${avmxgenWeb.root}/${avmxgenWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="avmxgenWeb.web.context.root" value="avmxgen" />
+	<property name="avmxgenWeb.web.content.dir" value="WebContent" />
+	<property name="avmxgenWeb.web.content" location="${avmxgenWeb.root}/${avmxgenWeb.web.content.dir}" />
+	<property name="avmxgenWeb.war" value="${avmxgenWeb.root}/build/avmxgenWeb.war" />
+
+	<!-- Web App libraries related -->
+	<path id="avmxgenWeb.web.app.libraries">
+		<path refid="Spring 2.5.6" />
+		<path refid="Velocity 1.6.1" />
+	</path>
+	<property name="avmxgenWeb.web.app.library.dir" value="${avmxgenWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="avmxgenWeb.web.app.library" location="${avmxgenWeb.root}/build/lib" />
+</project>

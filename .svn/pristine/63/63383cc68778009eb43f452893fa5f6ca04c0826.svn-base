@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="lifeCommon Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="lifeCommon.library.filename" value="${library.dir}/lifeCommon.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${lifeCommon.output}"/>
+		<uptodate property="lifeCommon.library.uptodate" targetfile="${lifeCommon.library.filename}">
+			<srcfiles dir="${lifeCommon.output}" />
+		</uptodate>
+		<antcall target="build.lifeCommon.library" />
+	</target>
+
+	<target name="build.lifeCommon.library" unless="lifeCommon.library.uptodate" depends="uptodateMessage">
+		<echo message="${lifeCommon Library Builder.indent}Building lifeCommon library..." />
+		<mkdir dir="${lifeCommon.output}" />
+		<jar jarfile="${lifeCommon.library.filename}">
+			<fileset dir="${lifeCommon.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="lifeCommon.library.uptodate">
+		<echo message="${lifeCommon Library Builder.indent}lifeCommon library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[lifeCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="lifeCommon Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="account" menuitem="Adjustment" name="Policy Adjustments" trx=" "
+	functional.area="policy" business.function="maintenance" business.event="policyadjustment">
+	<revision.history>
+		<mod.comment author="PZ" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events." reference="PPLUSBASE-7547" source="SPR" type="add"/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="PolicyAdjustments" inquiryeventtype="N" updateeventtype="N" event.condition.handler="PolicyAdjustmentsEventConditionHandler">
+		<custom.include name="PolicyAdjustments.js" type="javascript"/>
+		<business.object name="AgentPolicyCommissionAdjustment" package="policy"/>
+		<business.object name="PolicyHierarchyRecord" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="3" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" datatype="text" label="" name="requestedFromHistory" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="producerCommissionAdjustment">
+			<field controltype="date" datatype="effective.date" label="Adjustment Effective Date" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.effectiveDate" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Producer Group" name="producerGroup" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="processGroupChange" type="java"/>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Role" name="writingAgentRoleCode" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Reverse This Event" name="reversalCode" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Writing Producer/Profile" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.writingAgentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.writingAgentProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Name" name="agentName" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Adjusted Producer/Profile" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.agentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.agentProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Name" name="adjustedProducerName" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="earnedCommissions">
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category1Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category2Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category3Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.dumpInCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category1Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category2Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category3Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.dumpInCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category1Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category2Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category3Commissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.dumpInCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.CoiCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.assetBasedCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.expenseAllowances" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.surrenderedCommissions" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyHierarchyRecord.surrenderedExpAllowances" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="adjustmentSettings">
+			<field controltype="text" datatype="text" label="Fund Number" name="AgentPolicyCommissionAdjustment.fundNumber" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Category" name="commCategoryInd" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CommissionCategoryOptionCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="real.number" label="Amount" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.commAdjAmt" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.dbCrInd" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="C"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CreditDebitInd"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Reason" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.reasonCodeInd" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ReasonCodeInd"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Duration" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.durationInd" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Create Accounting Detail" name="journalizationInd" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<cond action="disable" field="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.sourceCodeInd" value="N"/>
+					<cond action="disable" field="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.memoCodeInd" value="N"/>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Source Code" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.sourceCodeInd" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="SourceCodeInd"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Memo Code" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.memoCodeInd" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="MemoCodeInd"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Report to Statement" name="reportToStatementInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Adjust Producer Earnings" name="adjEarningsInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.adjDescription" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Policy Details - Adjustments" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>				
+					<delete action="processDelete()" available="Y" onclick="onDelete()"/>					
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield hide="Y" name="operation"/>
+					<pfield hide="Y" name="requestedFromHistory"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup heading="Y" label="Producer Commission Adjustment" layout="3col" name="producerCommissionAdjustment" width="75%">
+						<pfield name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.effectiveDate" row.col="1.1"/>
+						<blank row.col="1.2"/>
+						<blank row.col="1.3"/>
+						<pfield name="producerGroup" row.col="2.1"/>
+						<pfield flip="Y" name="reversalCode" row.col="2.2"/>
+						<blank row.col="2.3"/>
+						<pfield name="writingAgentRoleCode" row.col="3.1"/>
+						<blank row.col="3.2"/>
+						<blank row.col="3.3"/>
+						<pfield name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.writingAgentId" row.col="4.1"/>
+						<pfield flip="Y" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.writingAgentProfile" row.col="4.2"/>
+						<blank row.col="4.3"/>
+						<pfield name="agentName" row.col="5.1"/>
+						<blank row.col="5.2"/>
+						<blank row.col="5.3"/>
+						<pfield name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.agentId" row.col="6.1"/>
+						<pfield flip="Y" name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTrxCommonAreaKey.agentProfile" row.col="6.2"/>
+						<button action="getEarnedCommissions()" label="Get Earned Commissions" name="EarnedCommissionBtn" row.col="6.3" type="other">
+							<description/>
+						</button>
+						<pfield name="adjustedProducerName" row.col="7.1"/>
+						<blank row.col="7.2"/>
+						<blank row.col="7.3"/>
+					</pgroup>
+					<pgroup heading="Y" label="Earned Commissions" layout="4col" name="earnedCommissions" width="50%">
+						<blank row.col="1.1"/>
+						<label row.col="1.2" >First Year</label>
+						<label row.col="1.3" >Renewals</label>
+						<label row.col="1.4" >Service Fees</label>
+						<label row.col="2.1">Category 1 :</label>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category1Commissions" row.col="2.2"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category1Commissions" row.col="2.3"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category1Commissions" row.col="2.4"/>
+						<label row.col="3.1">Category 2 :</label>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category2Commissions" row.col="3.2"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category2Commissions" row.col="3.3"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category2Commissions" row.col="3.4"/>
+						<label row.col="4.1">Category 3 :</label>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category3Commissions" row.col="4.2"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category3Commissions" row.col="4.3"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category3Commissions" row.col="4.4"/>
+						<label row.col="5.1">Dump In :</label>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.dumpInCommissions" row.col="5.2"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.dumpInCommissions" row.col="5.3"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.dumpInCommissions" row.col="5.4"/>
+						<label row.col="6.1">Cost Of Insurance :</label>
+						<pfield name="PolicyHierarchyRecord.CoiCommissions" row.col="6.2"/>
+						<blank row.col="6.3"/>
+						<blank row.col="6.4"/>
+						<label row.col="7.1">Asset Based :</label>
+						<pfield name="PolicyHierarchyRecord.assetBasedCommissions" row.col="7.2"/>
+						<blank row.col="7.3"/>
+						<blank row.col="7.4"/>
+						<label row.col="8.1">Expense Allowance :</label>
+						<pfield name="PolicyHierarchyRecord.expenseAllowances" row.col="8.2"/>
+						<blank row.col="8.3"/>
+						<blank row.col="8.4"/>
+						<label row.col="9.1">Surrendered Expense :</label>
+						<pfield name="PolicyHierarchyRecord.surrenderedCommissions" row.col="9.2"/>
+						<blank row.col="9.3"/>
+						<blank row.col="9.4"/>
+						<label row.col="10.1">Surrendered Expense Allowance :</label>
+						<pfield name="PolicyHierarchyRecord.surrenderedExpAllowances" row.col="10.2"/>
+						<blank row.col="10.3"/>
+						<blank row.col="10.4"/>
+					</pgroup>
+					<pgroup layout="2col" name="adjustmentSettings" width="75%">
+						<blank row.col="1.2"/>
+						<blank row.col="2.2"/>
+						<pfield name="AgentPolicyCommissionAdjustment.AgentPolicyCommissionAdjustmentTransactionData.dbCrInd" row.col="3.2" vertical="Y"/>
+						<blank row.col="4.2"/>
+						<blank row.col="5.2"/>
+						<blank row.col="6.2"/>
+						<blank row.col="7.2"/>
+						<blank row.col="8.2"/>
+						<blank row.col="9.2"/>
+						<blank row.col="10.2"/>
+						<blank row.col="11.2"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

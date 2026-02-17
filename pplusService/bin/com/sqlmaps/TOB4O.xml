@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOB4O">
+    <typeAlias alias="TOB4O" type="com.csc.fsg.life.pplus.arch.bo.Tob4oModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOB4OResult" class="TOB4O">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="advPlanCode" column="ADV_PLAN_CODE" typeHandler="HighValueStringHandler" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="covPlanCode" column="COV_PLAN_CODE" typeHandler="HighValueStringHandler" />
+        <result property="trxType" column="TRX_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="duration" column="DURATION" />
+        <result property="levelCode" column="LEVEL_CODE" />
+        <result property="agentRoleCode" column="AGENT_ROLE_CODE" typeHandler="HighValueStringHandler" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="advanceBasis" column="ADVANCE_BASIS" typeHandler="StringHandler" />
+        <result property="billOptCd1" column="BILL_OPT_CD_1" typeHandler="StringHandler" />
+        <result property="billOptCd2" column="BILL_OPT_CD_2" typeHandler="StringHandler" />
+        <result property="billOptCd3" column="BILL_OPT_CD_3" typeHandler="StringHandler" />
+        <result property="billOptCd4" column="BILL_OPT_CD_4" typeHandler="StringHandler" />
+        <result property="billOptCd5" column="BILL_OPT_CD_5" typeHandler="StringHandler" />
+        <result property="billOptCd6" column="BILL_OPT_CD_6" typeHandler="StringHandler" />
+        <result property="pctMonUseCode" column="PCT_MON_USE_CODE" typeHandler="StringHandler" />
+        <result property="advancePct" column="ADVANCE_PCT" />
+        <result property="advanceMon" column="ADVANCE_MON" />
+    </resultMap>
+
+    <select id="selectWildcardListFromTOB4O" parameterClass="TOB4O" resultMap="TOB4OResult">
+        SELECT TOB4O.COMPANY_CODE,
+               TOB4O.VARIATION_CODE_1,
+               TOB4O.VARIATION_CODE_2,
+               TOB4O.ADV_PLAN_CODE,
+               TOB4O.EFFECTIVE_DATE,
+               TOB4O.COV_PLAN_CODE,
+               TOB4O.TRX_TYPE,
+               TOB4O.DURATION,
+               TOB4O.LEVEL_CODE,
+               TOB4O.AGENT_ROLE_CODE,
+               TOB4O.USER_AREA,
+               TOB4O.ADVANCE_BASIS,
+               TOB4O.BILL_OPT_CD_1,
+               TOB4O.BILL_OPT_CD_2,
+               TOB4O.BILL_OPT_CD_3,
+               TOB4O.BILL_OPT_CD_4,
+               TOB4O.BILL_OPT_CD_5,
+               TOB4O.BILL_OPT_CD_6,
+               TOB4O.PCT_MON_USE_CODE,
+               TOB4O.ADVANCE_PCT,
+               TOB4O.ADVANCE_MON
+
+         FROM ${schema}.TOB4O TOB4O
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOB4O.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOB4O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB4O.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOB4O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB4O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOB4O.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOB4O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="advPlanCode">
+                (TOB4O.ADV_PLAN_CODE = #advPlanCode,handler=HighValueStringHandler#
+              OR TOB4O.ADV_PLAN_CODE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOB4O.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="covPlanCode">
+                (TOB4O.COV_PLAN_CODE = #covPlanCode,handler=HighValueStringHandler#
+              OR TOB4O.COV_PLAN_CODE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="trxType">
+                (TOB4O.TRX_TYPE = #trxType,handler=HighValueStringHandler#
+              OR TOB4O.TRX_TYPE = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="duration">
+                <![CDATA[
+                    TOB4O.DURATION >= #duration#
+                ]]>
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="levelCode">
+                (TOB4O.LEVEL_CODE = #levelCode#
+              OR TOB4O.LEVEL_CODE = 99)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="agentRoleCode">
+                (TOB4O.AGENT_ROLE_CODE = #agentRoleCode,handler=HighValueStringHandler#
+              OR TOB4O.AGENT_ROLE_CODE = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOB4O.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOB4O.VARIATION_CODE_1 ASC,
+                  TOB4O.VARIATION_CODE_2 ASC,
+                  TOB4O.ADV_PLAN_CODE    ASC,
+                  TOB4O.EFFECTIVE_DATE   DESC,
+                  TOB4O.COV_PLAN_CODE    ASC,
+                  TOB4O.TRX_TYPE         ASC,
+                  TOB4O.DURATION         ASC,
+                  TOB4O.LEVEL_CODE       ASC,
+                  TOB4O.AGENT_ROLE_CODE  ASC,
+                  TOB4O.USER_AREA        ASC
+    </select>
+</sqlMap>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APPT_APPTLOA_JOIN">
+	
+	<typeAlias alias="APPOINTMENTLOA" type="com.csc.fsg.life.pplus.arch.bo.AppointmentLoaModelImpl" />
+	
+	<resultMap id="APPOINTMENTLOAResult" class="APPOINTMENTLOA">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="statCompanyCode" column="STAT_COMPANY_CODE"/>
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="apptType" column="APPT_TYPE" />
+		<result property="corporateAgentId" column="CORPORATE_AGENT_ID" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		
+		<result property="loaCode" column="LOA_CODE" />
+		<result property="apptLoaTermDate" column="APPT_LOA_TERM_DT" />
+		<result property="apptLoaEffDate" column="APPT_LOA_EFF_DT" />
+		<result property="apptLoaStatus" column="APPT_LOA_STATUS" />
+		<result property="loaTermReason" column="LOA_TERM_REASON" />
+		<result property="lastChangeOper" column="LAST_CHANGE_OPER" />
+		<result property="loaLastChangeDte" column="LAST_CHANGE_DTE_1" />
+		<result property="loaUserArea" column="USER_AREA_1" />
+		<result property="loaTimeStamp" column="TIME_STAMP_1" />
+		<!-- SHK -->
+		<result property="loaRenewalDt" column="LOA_RENEWAL_DT" />
+		<!-- SHK -->
+	</resultMap>
+
+	<!-- SHK -->
+	<select id="selectListFromAppointmentLoa" resultMap="APPOINTMENTLOAResult" parameterClass="APPOINTMENTLOA">
+		Select 
+			A.MSTR_COMPANY_CODE as MSTR_COMPANY_CODE,	
+			A.MSTR_AGENT_ID as MSTR_AGENT_ID,	
+			A.STATE_CODE as STATE_CODE,
+			A.STAT_COMPANY_CODE as STAT_COMPANY_CODE,	
+			A.APPT_TYPE,	
+			A.CORPORATE_AGENT_ID as CORPORATE_AGENT_ID,	
+			A.LAST_CHG_OPERATOR as LAST_CHG_OPERATOR,	
+			A.LAST_CHANGE_DTE,	
+			A.USER_AREA as USER_AREA,	
+			A.TIME_STAMP,			
+
+			B.LOA_CODE as LOA_CODE,	
+			B.APPT_LOA_TERM_DT,
+			B.APPT_LOA_EFF_DT,
+			B.APPT_LOA_STATUS,
+			B.LOA_TERM_REASON,
+			B.LAST_CHANGE_OPER as LAST_CHANGE_OPER,	
+			B.LAST_CHANGE_DTE as LAST_CHANGE_DTE_1,	
+			B.USER_AREA as USER_AREA_1,	
+			B.TIME_STAMP as TIME_STAMP_1  
+			,B.LOA_RENEWAL_DT
+		from ${schema}.APPT A, ${schema}.APPTLOA B 
+		WHERE A.MSTR_COMPANY_CODE = B.MSTR_COMPANY_CODE 
+			  AND 
+			  A.MSTR_AGENT_ID = B.MSTR_AGENT_ID 
+			  AND 
+			  A.STATE_CODE = B.STATE_CODE 
+			  AND 
+			  A.APPT_TYPE = B.APPT_TYPE 
+			  AND 
+			  A.STAT_COMPANY_CODE=B.STAT_COMPANY_CODE
+			  AND
+			  A.MSTR_AGENT_Id  = #mstrAgentId#
+
+		UNION
+
+		Select  
+			A.MSTR_COMPANY_CODE as MSTR_COMPANY_CODE,	
+			A.MSTR_AGENT_ID as MSTR_AGENT_ID,	
+			A.STATE_CODE as STATE_CODE,
+			A.STAT_COMPANY_CODE as STAT_COMPANY_CODE,	
+			A.APPT_TYPE,	
+			A.CORPORATE_AGENT_ID as CORPORATE_AGENT_ID,	
+			A.LAST_CHG_OPERATOR as LAST_CHG_OPERATOR,	
+			A.LAST_CHANGE_DTE,	
+			A.USER_AREA as USER_AREA,	
+			A.TIME_STAMP,			
+
+			B.LOA_CODE as LOA_CODE,	
+			B.APPT_LOA_TERM_DT,
+			B.APPT_LOA_EFF_DT,
+			B.APPT_LOA_STATUS,
+			B.LOA_TERM_REASON,
+			B.LAST_CHANGE_OPER as LAST_CHANGE_OPER,	
+			B.LAST_CHANGE_DTE as LAST_CHANGE_DTE_1,	
+			B.USER_AREA as USER_AREA_1,	
+			B.TIME_STAMP as TIME_STAMP_1  
+			,B.LOA_RENEWAL_DT
+		from ${schema}.APPT A, ${schema}.APPTLOA B 
+		WHERE A.MSTR_COMPANY_CODE = B.MSTR_COMPANY_CODE 
+		      AND 
+		      A.STATE_CODE = B.STATE_CODE 
+		      AND 
+		      A.STAT_COMPANY_CODE=B.STAT_COMPANY_CODE
+		      AND
+		      A.APPT_TYPE = 'S' 
+		      AND 
+		      B.APPT_TYPE = 'F' 
+		      AND 
+		      A.CORPORATE_AGENT_ID = B.MSTR_AGENT_ID 
+		      AND 
+		      A.MSTR_AGENT_Id  = #mstrAgentId#
+		ORDER BY 3,4,5,11
+	</select>
+	<!-- SHK -->
+</sqlMap>

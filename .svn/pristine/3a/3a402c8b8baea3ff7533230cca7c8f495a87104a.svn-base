@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="xgDb" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../xgCommon/build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="xgDb.classpath">
+		<pathelement location="${xgDb.output}" />
+		<pathelement location="${xgCommon.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${xgDb.indent}Building ${ant.project.name}..." />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${xgDb.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${xgDb.indent}  Cleaning compiler output..." />
+		<delete dir="${xgDb.output}" />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${xgDb.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${xgDb.indent}  Refreshing compiler output..." />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${xgDb.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/xgDb" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${xgDb.root}">
+				<patternset>
+					<exclude name="${xgDb.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${xgDb.indent}  Compiling..." />
+		<mkdir dir="${xgDb.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${xgDb.output}">
+			<path refid="xgDb.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${xgDb.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn" />
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="xgDb.src" />
+			<classpath refid="xgDb.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${xgDb.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgDb.indent" value="${parent.indent}  " />
+	</target>
+</project>

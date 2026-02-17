@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APPT">
+	
+	<typeAlias alias="APPT" type="com.csc.fsg.life.pplus.arch.bo.ApptModelImpl" />
+	
+	<resultMap id="APPTResult" class="APPT">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="statCompanyCode" column="STAT_COMPANY_CODE" />
+		<result property="apptType" column="APPT_TYPE" />
+		<result property="corporateAgentId" column="CORPORATE_AGENT_ID" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAPPT" resultMap="APPTResult" parameterClass="APPT">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			RTRIM(CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.APPT WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND			
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode# AND			
+			STAT_COMPANY_CODE = #statCompanyCode# AND			
+			APPT_TYPE = #apptType#
+	</select>
+	
+	<select id="selectListFromAPPT" resultMap="APPTResult" parameterClass="APPT">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			RTRIM(CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.APPT
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statCompanyCode">
+				STAT_COMPANY_CODE = #statCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptType">
+				APPT_TYPE = #apptType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corporateAgentId">
+				CORPORATE_AGENT_ID = #corporateAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

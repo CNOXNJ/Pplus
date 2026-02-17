@@ -1,0 +1,243 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Reports - Pending Events" menuitem="Pending Events" menu="producer"
+	functional.area="reports" business.function="pending" business.event="pendingevents">
+	<revision.history />
+	<dev.details.uc addeventtype="N" axPackage="producer" deleteeventtype="N" generateBO="N" id="PendingEvents" event.condition.handler="PendingEventsEventConditionHandler">
+		<business.object package="np" name="PendingEventsInq" />
+		<business.object name="PendingEventsInqDcIndexLine" package="np" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SearchType">
+			<field name="searchType" label="" picsize="8" readonly="no" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="PendingEventsSearchOption" />
+				<conditions>
+					<cond action="enable" value="B" field="masterId"></cond>
+					<cond action="enable" value="B" field="agentId"></cond>
+					<cond action="enable" value="B" field="dcTrx"></cond>
+					<cond action="enable" value="B" field="agentProfile"></cond>
+					<cond action="enable" value="B" field="originatorCode"></cond>
+					<cond action="enable" value="B" field="effectiveDate"></cond>
+					<cond action="enable" value="B" field="searchBtn"></cond>
+					<custom.cond function="PendingEventsSearchOptionChanged" type="java" action="onclick"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="SearchCriteria">
+			<field name="masterId" label="Policy" picsize="15" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+			<field name="agentId" label="Producer" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+			<field name="dcTrx" label="Event" picsize="4" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="PendingEventCode" />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+			<field name="agentProfile" label="Profile" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+			<field name="originatorCode" label="Originator" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+			<field name="effectiveDate" label="Effective Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onclick" />
+				</conditions>
+			</field>
+		</group>
+		<group name="IndexGroup" occurrence="99">
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.deletedRevisedInd" label="R/D" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.policyNumber" label="Policy" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK 09/26/2011 121786 -->
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.coverageSequenceNo" label="Coverage Number" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK 09/26/2011 121786 -->
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.agentId" label="Producer" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.agentProfile" label="Profile" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.effectiveDate" label="Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.trxCode" label="Event" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK 09/26/2011 121786 -->
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.trxAmount" label="Transaction Amount" picsize="11.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK 09/26/2011 121786 -->
+			<field name="PendingEventsInq.PendingEventsInqDcIndexLine.originatorCode" label="Originator" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Pending Events">
+				<pgroup layout="1col" name="SearchType" width="75%">
+					<pfield name="searchType" vertical="Y" align="left" />
+				</pgroup>
+				<pgroup layout="2col" name="SearchCriteria" width="75%"></pgroup>
+				<pgroup layout="4col" width="75%">
+					<pgroup layout="1col" width="100%">
+						<button type="other" name="searchBtn" label="Search" action="processSearch()">
+							<description>Used for performing search</description>
+						</button>
+					</pgroup>
+					<pgroup layout="1col"></pgroup>
+					<pgroup layout="1col"></pgroup>
+				</pgroup>
+				<pgroup layout="table" name="IndexGroup" heading="N" label="" width="75%" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup use.selection.event="Y" selection="single" />
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

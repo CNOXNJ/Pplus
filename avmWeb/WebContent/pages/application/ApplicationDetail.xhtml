@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/application/ApplicationDetail_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.application.ApplicationDetail" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationMaintenanceBackingBean" value="#{ApplicationMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ApplicationMaintenanceDetail"/>
+		<table  id="applicationMaintenanceDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.applicationInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapplModelApplIdLabel" forceId="true" value="#{msg.avapplModelApplId}"/><t:htmlTag id="avapplModelApplIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avapplModelApplId" forceId="true" styleClass="textInput"  value="#{ApplicationMaintenanceBackingBean.avapplModel.applId}" required="true" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avapplModelApplId" id="avapplModelApplIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapplModelApplDescLabel" forceId="true" value="#{msg.avapplModelApplDesc}"/><t:htmlTag id="avapplModelApplDescReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avapplModelApplDesc" forceId="true" styleClass="textInput"  value="#{ApplicationMaintenanceBackingBean.avapplModel.applDesc}" required="true" maxlength="60" size="71"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avapplModelApplDesc" id="avapplModelApplDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapplModelLstChangedByLabel" forceId="true" value="#{msg.avapplModelLstChangedBy}"/><t:htmlTag id="avapplModelLstChangedByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapplModelLstChangedBy" forceId="true" value="#{ApplicationMaintenanceBackingBean.avapplModel.lstChangedBy}" styleClass="text"/>
+
+					<t:message for="avapplModelLstChangedBy" id="avapplModelLstChangedByMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapplModelLstChangeDateLabel" forceId="true" value="#{msg.avapplModelLstChangeDate}"/><t:htmlTag id="avapplModelLstChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapplModelLstChangeDate" value="#{ApplicationMaintenanceBackingBean.avapplModel.lstChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapplModelLstChangeDate" id="avapplModelLstChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdProcess" forceId="true" styleClass="button"  action="#{ApplicationMaintenanceBackingBean.submit}" value="#{msg.cmdProcess}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{ApplicationMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

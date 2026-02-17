@@ -1,0 +1,23 @@
+## Modifications: ENH855
+##
+## Build the condition used to trigger the rendered attribute.
+##
+#set($renderConditions=[])
+#if($field.hasFunctionalIdentifier() || $field.hasProductCode())
+$renderConditions.add(0,"${backingBean}.${id}Allowed")
+#end
+#set($customHideCond=$field.CustomHideJavaCondition)
+#if($customHideCond)
+$renderConditions.add(0,"${backingBean}.${customHideCond.function}")
+#end
+#if($renderConditions.size() > 0)
+#set($logicalAndOperator="")
+#set($renderExpression="#{")
+#foreach($renderCondition in $renderConditions)
+#set($renderExpression="$renderExpression$logicalAndOperator$renderCondition")
+#set($logicalAndOperator=" and ")
+#end
+#set($renderExpression="${renderExpression}}")
+#end
+## End of code used to build the condition for the rendered attribute.
+					<t:outputText#if(${field.hasDescription()} || ${field.hasAllowableValues()}) onclick="showHelp(this.id)" styleClass="textLabelHelp"#end id="${id}Label" forceId="true"#if($field.DynamicLabel) value="#{${generator.BackingBeanName}.${id}Label}"#else value="#{msg.$id}"#end#if($renderExpression) rendered="$renderExpression" #end/><t:htmlTag id="${id}Req" value="span" styleClass="textLabelRequired"#if($renderExpression) rendered="$renderExpression" #end>#if($field.required)*#else #end</t:htmlTag>

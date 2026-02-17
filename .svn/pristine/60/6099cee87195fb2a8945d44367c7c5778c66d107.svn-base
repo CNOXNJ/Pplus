@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<project name="Generator" default="gen" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<!-- genui related -->
+	<property name="genui.completed.file" location="${avmTools.root}/build/genuiCompleted.txt" />
+
+	<target name="gen" description="Manual run - all">
+		<delete failonerror="false">
+			<fileset file="${genui.completed.file}" />
+		</delete>
+		<Generator.externalToolBuilder file="Generator.xml" target="eclipse.refresh" />
+		<antcall target="gen.run" />
+	</target>
+	<target name="gen.run" description="generate - no autobuild" unless="eclipse.isAutoBuilding">
+		<Generator.externalToolBuilder file="Generator.xml" target="build" />
+	</target>
+
+	<target name="genui" description="Manual run - genui" unless="genui.usecase">
+		<delete file="${genui.completed.file}" failonerror="false" />
+		<antcall target="eclipse.refresh.local" />
+		<antcall target="genui.run" />
+	</target>
+	<target name="genui.run" description="genui - no autobuild" unless="eclipse.isAutoBuilding">
+		<Generator.externalToolBuilder file="Generator.xml" target="genui" />
+		<Generator.externalToolBuilder file="Generator.xml" target="eclipse.refresh" />
+	</target>
+	<target name="genuifromusecase" description="Manual run - genuifromusecase" if="genui.usecase">
+		<Generator.externalToolBuilder file="Generator.xml" target="genuifromusecase" />
+		<Generator.externalToolBuilder file="Generator.xml" target="eclipse.refresh.run" />
+	</target>
+
+	<target name="eclipse.refresh.local" if="eclipse.running">
+		<eclipse.refreshLocal resource="avmTools/build" depth="infinite" />
+	</target>
+
+	<macrodef name="Generator.externalToolBuilder">
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="${avmTools.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="do.eclipse.refresh" value="true" />
+			</ant>
+		</sequential>
+	</macrodef>
+</project>

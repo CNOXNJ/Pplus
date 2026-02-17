@@ -1,0 +1,756 @@
+<?xml version="1.0"?>
+<!DOCTYPE copybookinfo SYSTEM "copybooklist.dtd">
+
+<copybookinfo>
+
+  <sourcepath>
+      <!-- Override with local folder first -->
+      <dir name="."/>
+
+	  <!-- Development directories -->
+      <dir name="\\EHFSNT01\DEVELOPMENT\PPL-07-10\PPL\COPY"/>
+
+	  <!-- Production directories -->
+      <dir name="\\EHFSNT01\PRODUCTION\PPL-07-10\PPL\COPY"/>
+
+  </sourcepath>
+
+  <!--
+  	   Exclusion lists represent a collection of fields that are to
+  	   be excluded from the generated business objects
+  <exclusion name="TrxCommon">
+      <field name="rdwLength"/>
+      <field name="companyCode"/>
+      <field name="sortCtlInd"/>
+      <field name="masterId"/>
+      <field name="effectiveDate"/>
+  </exclusion>
+
+   -->
+
+	<!-- Global metadata -->
+    <global>
+      <field.geninfo>
+	      <field name="AGENT-ID" justification="right"/>
+	      <field name="PRODUCER-ID" justification="right"/>
+	      <field name="WS-AGENT-ID" justification="right"/>
+	      <field name="LEVEL1-AGENT-ID" justification="right"/>
+	      <field name="NEW-AGENT-ID" justification="right"/>
+	      <field name="OLD-AGENT-ID" justification="right"/>
+	      <field name="REVERT-AGENT-ID" justification="right"/> 
+	      <field name="HISTORY-AGENT-ID" justification="right"/>
+	      <field name="NEW-SERVICING-AGENT-ID" justification="right"/>
+	      <field name="OLD-SERVICING-AGENT-ID" justification="right"/>
+	      <field name="NEW-SERVICING-AGENCY" justification="right"/>
+	      <field name="OLD-SERVICING-AGENCY" justification="right"/>
+	      <field name="AGENCY-NUMBER" justification="right"/>
+	      <field name="WS-AGENCY-NUMBER" justification="right"/>
+	      <field name="POLICY-NUMBER" justification="right"/>
+	      <field name="HISTORY-POLICY-NUMBER" justification="right"/>
+	      <field name="CLIENT-ID-NUMBER" justification="right"/>
+      	  <field name="PLAN-TERM-DTE" default="99999999"/>
+	      <field name="ROLE-TERM-DTE" default="99999999"/>
+	      <field name="TERMINATION-DATE" default="99999999"/>
+	      <field name="ADDRESS-ID" justification="right"/>
+	      <field name="OFFICE" justification="right"/>
+	      <field name="MSTR-AGENT-ID" justification="right"/>
+	      <field name="CORPORATE-AGENT-ID" justification="right"/>
+	      <field name="RETAINED-AGENT-ID" justification="right"/>
+	      <field name="ADMIN-POLICY-NUMBER" justification="right"/>
+	      <field name="BILLING-CLIENT-NUMBER" justification="right"/>
+	      <field name="LEVEL1-AGENT-ID" justification="right"/>
+	      <field name="SERVICING-AGENT" justification="right"/>
+	      <field name="SIGNING-AGENT" justification="right"/>
+	      <field name="ORIG-LEVEL1-ID" justification="right"/>
+	      <field name="SERVICING-AGENCY-CODE" justification="right"/>
+	      <field name="AGENCY-ID" justification="right"/>
+	      <field name="SUPERIOR-AGENT-ID" justification="right"/>
+	  </field.geninfo>
+    </global>
+
+    <!--  Checked into lifeCommon, uncomment to generate and merge when 
+          updates are needed
+  
+     <event name="XgCommArea">
+       <copybook name="CXGCOMM1.CPY" package="arch" >
+          <field.geninfo>
+          </field.geninfo>
+       </copybook>
+    </event>
+
+     <event name="XgErrorArea">
+       <copybook name="CXGERREC.CPY" package="arch" >
+          <field.geninfo>
+          </field.geninfo>
+       </copybook>
+    </event>
+    -->
+
+	<!-- Event specific metadata -->
+	<event name="AgentPersonal" interfaces="PPlusTransaction">
+		<copybook name="CXGUOAP1.CPY" package="producer">
+			<field.geninfo>
+			<field fullqualname="AGENT-PERSONAL-RECORD.SECONDARY-ACCOUNT-AREA" flatten="true"/>
+			<field fullqualname="AGENT-PERSONAL-RECORD.DEFERRED-COMMISSION-AREA" externalGroup="true"/>
+			<field fullqualname="AGENT-PERSONAL-RECORD.SALARY-ALLOWANCE-AREA" externalGroup="true"/>
+			<field fullqualname="AGENT-PERSONAL-RECORD.MISCELLANEOUS-DEDUCTIONS" externalGroup="true"/>
+			<field fullqualname="AGENT-PERSONAL-RECORD.PAY-INFORMATION" externalGroup="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AgentPersonalAdd">
+		<copybook name="CXGUOAP2.CPY" package="producer">
+			<field.geninfo/>
+		</copybook>
+	</event>
+	
+	
+	<event name="AddressMain">
+		<copybook name="CXGDOADM.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="InquiryRequest">
+		<copybook name="CXGMOKEY.CPY" package="arch">
+			<field.geninfo>
+				<field fullqualname="PPLUS-KEY-FIELD-AREA.NEXT-INQUIRY-RETRIEVAL-KEY" treatAsBinary="true" />
+			</field.geninfo>
+		</copybook>
+	</event>	
+  
+	<event name="AgencyCB">
+	  <copybook name="CIUAOAM1.CPY" package="office">
+          <field.geninfo>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+
+	<event name="AgentCommissionTemplates">
+		<copybook name="CXGDOTL1.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AgreementMain">
+		<copybook name="CIUAOAC1.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="License">
+		<copybook name="CXGDOLI1.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+
+	<event name="LicenseNum">
+		<copybook name="CXGDOLN1.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="LicenseMain">
+		<copybook name="CXGDOLX1.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AgentCommissionTemplate">
+		<copybook name="CXGDOACX.CPY" package="producer">
+			<field.geninfo>
+				<field fullqualname="ACR-TEMPLATE.AGENT-COMMISSION-DATA" externalGroup="true"/>
+			</field.geninfo>		
+		</copybook>
+	</event>
+	
+	<event name="AgentCommission">
+		<copybook name="CXGDOCA1.CPY" package="policy">
+			<field.geninfo>
+				<field fullqualname="AGENT-COMMISSION.AGENT-COMMISSION-DATA" externalGroup="true"/>
+			</field.geninfo>		
+		</copybook>
+	</event>
+
+	<event name="PendingEventsInq">
+		 <copybook name="CXGDODA1.CPY" package="arch">
+		 	<field.geninfo></field.geninfo>
+		 </copybook>
+	</event>
+
+	<event name="IdChange">
+		<copybook name="CIUAOKC1.CPY" package="arch">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+
+	<event name="AddressDetail">
+		<copybook name="CMUAONA1.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AgentTemplates">
+		<copybook name="CXGDOTL2.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+
+	<event name="AgentTemplate">
+		<copybook name="CIUAOAP1.CPY" package="producer">
+			<field.geninfo>
+				<field fullqualname="SECONDARY-ACCOUNT-AREA" flatten="true"/>
+				<field fullqualname="DEFERRED-COMMISSION-AREA" externalGroup="true"/>
+				<field fullqualname="SALARY-ALLOWANCE-AREA" externalGroup="true"/>
+				<field fullqualname="MISCELLANEOUS-DEDUCTIONS" externalGroup="true"/>
+				<field fullqualname="PAY-INFORMATION" externalGroup="true"/>
+				<field fullqualname="AGENT-E-COMMERCE-DATA" externalGroup="true"/>				
+			</field.geninfo>
+		</copybook>
+	</event>
+
+	<event name="Payee">
+		<copybook name="CIUAOPA1.CPY" package="arch">
+			<field.geninfo>
+				<field fullqualname="EARNINGS-AREA" flatten="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PayeeMain">
+		<copybook name="CXGDOPA1.CPY" package="producer">
+			<field.geninfo>
+				<field fullqualname="PAYEE-AREA.RET-AGT-PAYEE.EARNINGS-AREA" flatten="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="Contracts">
+		<copybook name="CXGDOAD1.CPY" package="arch">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="ContractInq">
+		<copybook name="CXGDOCTR.CPY" package="producer">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="ContractsTemplate">
+		<copybook name="CXGDOTL3.CPY" package="template">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="ContractTemplate">
+		<copybook name="CIUAOCO1.CPY" package="template">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="NotepadMain">
+		<copybook name="CXGDONPI.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="Notepad">
+		<copybook name="CIUAONP1.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PlanInfo">
+		<copybook name="CXGDOPIX.CPY" package="policy">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PlanInfoIndex">
+		<copybook name="PLANTEST.CPY" package="policy">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="RoleInfo">
+		<copybook name="CXGDORIF.CPY" package="policy">
+			<field.geninfo>
+				<field fullqualname="ROLE-INFORMATION.REST-OF-ROLE-INFO.AGENT-INFO" flatten="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="RoleTest">
+		<copybook package="policy" name="ROLETEST.CPY">
+			<field.geninfo>
+				<field fullqualname="ROLE-INFO.REST-OF-ROLE-INFO.AGENT-INFO" flatten="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+
+	<event name="MassSupProdChange">
+		<copybook name="CIUAOSME.CPY" package="office">
+			<field.geninfo>
+				<field fullqualname="COMMON-DATA-AREA.HEADER-INFO" externalGroup="true"/>
+				<field fullqualname="TRANSACTION-INFORMATION" externalGroup="true"/>
+			</field.geninfo>
+		</copybook>
+	</event>
+		
+  	<event name="AgentMassChange">
+	  <copybook name="CIUAOCM1.CPY" package="producer">
+          <field.geninfo>
+          		<field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true"></field>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="AdvanceBalanceAdjustmentTrx">
+	  <copybook name="CIUAOAB1.CPY" package="policy">
+          <field.geninfo>
+          		<field fullqualname="TRANSACTION-INFORMATION" externalGroup="true"/>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="AgentName">
+	  <copybook name="CXGDONF1.CPY" package="producer">
+          <field.geninfo>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PaymentTransaction" interfaces="RealTimeFinancialTransaction">
+	  <copybook name="CIUAOXP1.CPY" package="policy">
+          <field.geninfo>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="MailingLabelRequestAdd">
+	  <copybook name="CIUAOML1.CPY" package="producer">
+          <field.geninfo>
+          		<field fullqualname="TRANSACTION-INFORMATION.SELECT-AGENT-AGENCY-DATA" flatten="true"></field> 
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PayFrequencies">
+	  <copybook name="CXGDOPFI.CPY" package="producer">
+          <field.geninfo>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PayFrequencyTrx">
+	  <copybook name="CXGDOPFX.CPY" package="producer">
+          <field.geninfo>
+          		
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PayFrequency">
+	  <copybook name="CXGDOIPF.CPY" package="producer">
+          <field.geninfo>
+          		
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="RepositionTrx">
+		<copybook name="CIUAORT1.CPY" package="policy">
+			<field.geninfo>
+			<field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+			<field  fullqualname="BROKER-DEALER-INFO" externalGroup="true" ></field>
+			</field.geninfo>
+		</copybook>
+	</event>
+  	
+ 	<event name="PolicyCoverageInq">
+	  <copybook name="CXGDOCC1.CPY" package="policy">
+          <field.geninfo/>
+	  </copybook>
+  	</event> 
+  	
+  	<event name="PolicyAdvancesInq">
+	  <copybook name="CXGDOAF1.CPY" package="policy">
+          <field.geninfo/>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PolicyHistory">
+	  <copybook name="CXGDOAH1.CPY" package="policy">
+          <field.geninfo>
+              <field fullqualname="POLHIST-HEADER.MORE-OCCURS-INDICATOR" treatAsBoolean="true" />
+              <field fullqualname="POLHIST-HEADER.NEXT-KEY" treatAsBinary="true" />
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="PolicyHistoryProducerInq">
+	  <copybook name="CXGDOPHI.CPY" package="policy">
+          <field.geninfo/>
+	  </copybook>
+  	</event>
+  		
+  	<event name="MasterRecordChange">
+	  <copybook name="CXGDOAP1.CPY" package="producer">
+          <field.geninfo/> 
+	  </copybook>
+    </event>
+   
+    <event name="MiscellaneousEarnings">
+	  <copybook name="CXGDOAEX.CPY" package="producer">
+          <field.geninfo/>
+	  </copybook>
+    </event>
+   
+    <event name="CompanyRules">
+	  <copybook name="CIUAOCR1.CPY" package="office">
+          <field.geninfo/>
+	  </copybook>
+    </event>
+    
+    <event name="PolicyCommission">
+	  <copybook name="CXGDOPCI.CPY" package="policy">
+          <field.geninfo>
+          	<field fullqualname="POLICY-COMMISSION-RECORD.FIRST-YEAR-PREMIUMS" externalGroup="true"></field>
+          	<field fullqualname="POLICY-COMMISSION-RECORD.RENEWAL-PREMIUMS" externalGroup="true"></field>
+          	<field fullqualname="POLICY-COMMISSION-RECORD.SEQUENCE-CAP-LIMITS.SEQUENCE-CAP-LIMITS-INFO-AREA.CURRENT-YEAR-PREMIUMS" externalGroup="true"></field>
+          	<field fullqualname="POLICY-COMMISSION-RECORD.SEQUENCE-CAP-LIMITS.SEQUENCE-CAP-LIMITS-INFO-AREA.PREVIOUS-YEAR-PREMIUMS" externalGroup="true"></field>
+          </field.geninfo>
+	  </copybook>
+  	</event>
+  	
+  	<event name="ProducerList">
+	  <copybook name="CXGDOLST.CPY" package="producer">
+	  		<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	  	<event name="ProducerHistoryCB">
+	  <copybook name="CXGDOHA1.CPY" package="producer">
+	  		<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="PreCalculatedAdjustment">
+	  <copybook name="CIUAOCJG.CPY" package="producer">
+	  	<field.geninfo>
+	  		<field fullqualname="TRX-COMMON-AREA-KEY" externalGroup="true"></field>
+	  		<field fullqualname="HEADER-INFO" externalGroup="true"></field>
+	  		<field fullqualname="BROKER-DEALER-INFO" externalGroup="true"></field>
+	  		<field fullqualname="TRANSACTION-DATA" externalGroup="true"></field>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="AgentPolicyCommissionAdjustment">
+	  <copybook name="CIUAOPK1.CPY" package="policy">
+	  	<field.geninfo>
+	  		<field fullqualname="TRX-COMMON-AREA-KEY" externalGroup="true"></field>
+	  		<field fullqualname="TRANSACTION-DATA" externalGroup="true"></field>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="PolicyHierarchyRecord">
+	  <copybook name="CIUAOPH1.CPY" package="policy">
+	  	<field.geninfo>
+	  		<field fullqualname="ALTERNATE-PHR-KEY" externalGroup="true"/>
+	  		<field fullqualname="PAY-AGENT-HIERARCHY.FIRST-YEAR-COMMISSIONS" externalGroup="true"/>
+	  		<field fullqualname="PAY-AGENT-HIERARCHY.RENEWAL-COMMISSIONS" externalGroup="true"/>
+	  		<field fullqualname="PAY-AGENT-HIERARCHY.SERVICE-FEES" externalGroup="true"/>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	
+  	<event name="AgentCommissions">
+	  <copybook name="CXGDOACR.CPY" package="policy">
+	  	<field.geninfo>
+	  	<!-- <field fullqualname="ACR-AREA.HIERARCHY-INDEX-DATA.COMM-HIER-DATA" externalGroup="true"></field>  -->
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="AgentChangeTransaction">
+	  <copybook name="CIUAOAD1.CPY" package="policy">
+	  	<field.geninfo>
+	  		<field fullqualname="TRANSACTION-INFORMATION" externalGroup="true"></field>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="ProducerGroupRecords">
+	  <copybook name="CXGDOPG1.CPY" package="policy">
+	  	<field.geninfo>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	
+  	<event name="PolicyHierarchyRecords">
+	  <copybook name="CXGDOPHX.CPY" package="policy">
+	  	<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="WritingAgentChangeTransaction">
+	  <copybook name="CIUAOPW1.CPY" package="policy">
+	  	<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="ErrorEvent">
+	  <copybook name="CXGDOIRE.CPY" package="arch">
+	  	<field.geninfo>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="AppointmentRecords">
+	  <copybook name="CXGDOAT1.CPY" package="producer">
+	  	<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="AppointmentRecord">
+	  <copybook name="CIUAOLAF.CPY" package="producer">
+	  	<field.geninfo/>
+      </copybook>
+  	</event> 
+  	
+  	<event name="ProducerPaymentRecords">
+	  <copybook name="CXGDOPY1.CPY" package="producer">
+	  		<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="EarningsIndex">
+	  <copybook name="CXGDOAEI.CPY" package="producer">
+	  	<field.geninfo>
+	  	</field.geninfo>
+      </copybook>
+  	</event>
+  	
+  	<event name="BalanceAdjustment" interfaces="PPlusTransaction">
+		<copybook name="CIUAOAJ1.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="FinancialMaintenance" interfaces="PPlusTransaction">
+		<copybook name="CIUAOAK1.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AgentHierarchyChangeTrx">
+		<copybook name="CIUAOAGE.CPY" package="producer">
+			<field.geninfo>
+				 <field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+				 <field  fullqualname="BROKER-DEALER-INFO" externalGroup="true" ></field>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="CngTrnAgentOccurrence">
+		<copybook name="CXGDOCH1.CPY" package="producer">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="AlphaSearch">
+		<copybook name="CXGDOALF.CPY" package="arch">
+			<field.geninfo>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PolicyHistoryRecord" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAODC1.CPY">
+			<field.geninfo>
+				<field fullqualname="HEADER-INFO.PRODUCT-CODE" generateGroupLevel="true" />
+				<field fullqualname="HEADER-INFO.SORT-CLASS-CODE" bypassField="true" /> 
+				<field fullqualname="HEADER-INFO.SORT-CLASS-CODE-R" aliasname="SortClassCode" /> 
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PolicyAdvanceCommissionTransaction" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAOAA1.CPY">
+			<field.geninfo>
+				<field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PolicyAddTrx" interfaces="RealTimeFinancialTransaction">
+		<copybook package="producer" name="CIUAOEA1.CPY">
+			<field.geninfo>
+				 <field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+				 <field  fullqualname="BROKER-DEALER-INFO" externalGroup="true" ></field>
+				 <field  fullqualname="TRANSACTION-INFORMATION.INSURED-DOB" treatAsDate="true" />
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="CoverageAddTrx" interfaces="RealTimeFinancialTransaction">
+		<copybook package="producer" name="CIUAOGS1.CPY">
+			<field.geninfo>
+				 <field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+				 <field  fullqualname="BROKER-DEALER-INFO" externalGroup="true" ></field>
+				 <field  fullqualname="TRANSACTION-INFORMATION.INSURED-DOB" treatAsDate="true" />
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="PolicyContractChangeTransaction">
+		<copybook package="policy" name="CIULOLC1.CPY">
+			<field.geninfo>
+				<field  fullqualname="TRANSACTION-INFORMATION" externalGroup="true" ></field>
+			</field.geninfo>
+		</copybook>
+	</event>
+	
+	<event name="Vvsova1">
+		<copybook package="arch" name="CXGDOVA1.CPY">
+			<field.geninfo></field.geninfo>
+		</copybook>
+	</event>	
+	
+	<event name="HierarchyManagementAction">
+      <copybook name="CXGDOHM1.CPY" package="arch">
+        <field.geninfo></field.geninfo>
+      </copybook>
+    </event>
+    
+	<!-- This copybook is used by a service accessed by XML Gateway -->
+	<event name="AgentDemographics">
+		<copybook package="producer" name="CAGTDEMO.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+    
+	<!-- This copybook is used by a service accessed by XML Gateway -->
+	<event name="AgentValidation">
+		<copybook package="producer" name="CIUAXHBB.CPY">
+			<field.geninfo>
+				<field fullqualname="LINK-INPUT-AREA" externalGroup="true" />
+				<field fullqualname="LINK-OUTPUT-AREA" externalGroup="true" />
+			</field.geninfo>
+		</copybook>
+	</event>
+    
+	<!-- This copybook is used by a service accessed by XML Gateway -->
+	<event name="AgentProfileKey">
+		<copybook package="producer" name="CXGMOPRI.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+    
+	<!-- This copybook is used by a service accessed by XML Gateway -->
+	<event name="AgentProfile">
+		<copybook package="producer" name="CXGMOPRR.CPY">
+			<field.geninfo>
+				<field fullqualname="PRODUCER-PROFILES" bypassField="true" />
+			</field.geninfo>
+		</copybook>
+	</event>
+  
+	<!-- This copybook is used by a service accessed by XML Gateway -->
+	<event name="AgentAdvancesCancel" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAOXT1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	<event name="ProducerGoalRecord">
+		<copybook package="producer" name="CIUAOGOL.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+		
+	<event name="ProducerGoalIndex">
+		<copybook package="producer" name="CXGDOGOX.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+	
+
+	<event name="ProducerLicenseSegment">
+		<copybook package="producer" name="CIUAOLI1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	  <event name="ProducerLicenseLoaSegment">
+		<copybook package="producer" name="CXGUOLOA.CPY">
+			<field.geninfo />
+		</copybook>
+	</event> 
+
+	<event name="ProducerCountyAppointmentSegment">
+		<copybook package="producer" name="CXGUOCA1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	<event name="ProducerAppointmentLoaSegment">
+		<copybook package="producer" name="CXGUOAOA.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	<event name="ProducerContEducationSegment">
+		<copybook package="producer" name="CXGUOCEU.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+  
+	<event name="ProducerFinraLicenseSegment">
+		<copybook package="producer" name="CXGUOFIN.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+  	
+  	<event name="HierValidation">
+	  <copybook name="CXGDOHVX.CPY" package="producer">
+	  	<field.geninfo/>
+      </copybook>
+  	</event>
+  	
+  	<event name="AbcTrx" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAXAB1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	<event name="CostOfInsuranceTrx" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAOXA1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+
+	<event name="RetainedCommissionTrx" interfaces="RealTimeFinancialTransaction">
+		<copybook package="policy" name="CIUAONC1.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+	
+	<event name="ProducerSummaryRecord">
+		<copybook package="producer" name="CXGDOSUM.CPY">
+			<field.geninfo />
+		</copybook>
+	</event>
+</copybookinfo>

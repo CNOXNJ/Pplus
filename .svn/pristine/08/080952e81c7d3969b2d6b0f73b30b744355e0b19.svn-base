@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC Financial Services Group (CSC Financial Services Group) -->
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Selection Application Environment" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="SelectionApplicationEnvironment" axPackage="field" inquiryeventtype="N" addeventtype="N" deleteeventtype="N" updateeventtype="N" generateBO="N">
+		<custom.include name="SelectionApplicationEnvironmentIndex_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SelectionCriteria">
+			<field controltype="dropdown" datatype="text" label="Application" name="applicationKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="applicationOnChange" type="java" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Environment" name="environmentKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="environmentOnChange" type="java" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Company" name="companyKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Selection">
+				<pgroup border="N" heading="N" label="Selection Criteria" layout="1col" name="SelectionCriteria"/>
+				<pgroup layout="1col">
+					<button label="Maintain Fields" name="maintainfields" type="other" action="maintainFields()">
+						<description>Continue to Allowable Values Maintenance IndexPage</description>
+						<custom.cond function="applicationKeySelected" type="java" action="disable"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

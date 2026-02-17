@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+           
+  <!-- Business Service Definitions -->
+
+  <!-- Scan the classpath for available services -->
+  <context:component-scan base-package="com.csc.fsg.life.pplus"/>
+
+  <!--
+    Intercept all service method calls to verify that the user has the appropriate permissions 
+    before executing.
+  -->
+  <bean name="proxyCreator" class="org.springframework.aop.framework.autoproxy.BeanNameAutoProxyCreator">
+    <property name="beanNames" value="*Service" />
+    <property name="interceptorNames">
+      <list>
+        <value>timerInterceptor</value>
+        <value>serviceInterceptor</value>
+      </list>
+    </property>
+  </bean>
+  <bean name="serviceInterceptor" class="com.csc.fsg.life.biz.service.ServiceInterceptor" />
+  <bean name="timerInterceptor" class="com.csc.fsg.life.common.util.TimerManagerInterceptor" />
+  
+  <bean name="hierarchyManagementService" class="com.csc.fsg.life.pplus.arch.service.HierarchyManagementServiceImpl">
+      <property name="eventId" value="E0501" />
+      <property name="uiDebugMode" ><value>${hierarchyManagement.ui.debugMode}</value></property>
+      <property name="smDebugMode"><value>${hierarchyManagement.sm.debugMode}</value></property>
+  </bean>
+  
+  <bean name="batchEventsIndexService" class="com.csc.fsg.life.pplus.arch.service.BatchEventsIndexServiceImpl">
+      <property name="debugMode"><value>${batchEventsIndex.debugMode}</value></property>
+  </bean>
+
+  <!--  This service is accessed by XML Gateway -->
+  <bean id="agentDemographicsService" class="com.csc.fsg.life.pplus.arch.service.AgentDemographicsServiceImpl">
+      <property name="eventId" value="22800" />
+  </bean>
+
+  <!--  This service is accessed by XML Gateway -->
+  <bean id="agentValidationService" class="com.csc.fsg.life.pplus.arch.service.AgentValidationServiceImpl">
+      <property name="eventId" value="22812" />
+  </bean>
+
+  <!--  This service is accessed by XML Gateway -->
+  <bean id="agentProfileService" class="com.csc.fsg.life.pplus.arch.service.AgentProfileServiceImpl">
+      <property name="eventId" value="228" />
+  </bean>
+
+  <!--  This service is accessed by XML Gateway -->
+  <bean id="agentAdvancesService" class="com.csc.fsg.life.pplus.arch.service.AgentAdvancesServiceImpl">
+      <property name="eventId" value="103" />
+  </bean>
+
+  <!--  This service is accessed by XML Gateway -->
+  <bean id="agentAdvancesCancelService" class="com.csc.fsg.life.pplus.arch.service.AgentAdvancesCancelServiceImpl">
+      <property name="eventId" value="505" />
+  </bean>
+  
+</beans>

@@ -1,0 +1,15 @@
+#if($field.InTable)
+						<td class="list-column-left">
+#if($field.ReadOnly)
+							
+#else
+							<textarea id="$id" rows="$rows" cols="$cols">Sample text</textarea>
+#end
+						</td>
+#else
+#if($field.ReadOnly)
+					<span class="text">Read Only</span>
+#else
+					<textarea id="$id" rows="$rows" cols="$cols" onchange="$generator.renderAbstractFieldConditionCall($field)">Sample text</textarea>
+#end
+#end

@@ -1,0 +1,48 @@
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <!-- Include common button bar -->
+	<tr>
+		<td id="controlstd" width="100%" align="center" class="commonbuttonbar">
+		<table cellpadding="0" cellspacing="0" border="0" width="100%" height="100%">
+			<tr>
+				<td style="padding-left: 15;"><input class="button" type="button" name="cancelbutton"
+					id="cancelbutton" value="Cancel" onClick="cancel()" /></td>
+				<td width="50%" align="right">
+				<table cellpadding="0" cellspacing="0" border="0">
+					<tr>
+						<td style="padding-left: 15; padding-right: 15"><input class="button" type="button" name="submitbutton"
+							id="submitbutton" value="OK"
+							onclick="document.getElementById('Submit').click();" /></td>
+					</tr>
+				</table>
+				</td>
+			</tr>
+		</table>
+		</td>
+	</tr>
+
+<script language="javascript">
+
+function cancel()
+{   
+    if (confirmCancel())
+	{
+        cancelPopup();
+	}
+}
+
+/**
+   Set the initial button state when the page displays.
+**/
+function setButtonState()
+{
+	if (document.getElementById('Submit') == null)
+	   document.getElementById('submitbutton').disabled = true;
+	if (document.getElementById('Cancel') == null)
+	   document.getElementById('cancelbutton').disabled = true;
+}
+
+window.attachEvent("onload", setButtonState);
+
+</script>
+</ui:composition>

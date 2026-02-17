@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="County" name="County" trx="N/A"
+	functional.area="producer" business.function="maintenance" business.event="Authorization">
+	<revision.history>
+		<mod.comment reference="ENH905B" author="dbehki" type="add" source="BASE.ENHANCEMENT" change.date="4/24/2009" comment="Enhanced License and Appointment Online Process"/>
+	</revision.history>
+	<dev.details.uc axPackage="producer" generateBO="Y" generateService="Y" id="ProducerAuthorizationCounty" addeventtype="N" deleteeventtype="N" inquiryeventtype="N" updateeventtype="N" custom.init.code="initCustom()">
+		<custom.include name="ProducerAuthorizationCounty.js" type="javascript" />
+		<business.object name="ProducerCountyAppointmentSegment" package="producer"/>
+		<business.object name="CountyIndex" package="np"/>
+		
+	</dev.details.uc>
+	<specification>
+		<business.process.overview></business.process.overview>
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" updateable="N" />
+			<error.events applicable="N" updateable="N" />
+			<history reversable="N" type="None" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations></special.technical.considerations>
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field name="operation" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="tableGroup" occurrence="99">
+			<field controltype="text" readonly="yes" label="State" name="CountyIndex.state" properties="optional" datatype="text"
+				picsize="3">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Stat Company" name="CountyIndex.statCompany" properties="optional" datatype="text"
+				picsize="3">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Appt Type" name="CountyIndex.appointmentType" properties="optional" datatype="text"
+				picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="LicenseType"/>
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Appt Type" name="CountyIndex.status" properties="optional" datatype="text"
+				picsize="1">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="County" name="CountyIndex.county" properties="optional" datatype="text"
+				picsize="6">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="IssueCounty"/>
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Eff Date" name="CountyIndex.effDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Term Date" name="CountyIndex.termDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Term Date" name="CountyIndex.termReason" properties="optional" datatype="text"
+				picsize="60">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="" name="CountyIndex.lastChangeDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="" name="CountyIndex.lastChangeOperator" properties="optional" datatype="text"
+				picsize="15">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		<group name="caseGroup">
+			<field controltype="dropdown" readonly="no" label="State" name="ProducerCountyAppointmentSegment.stateCode" properties="required" datatype="text" picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="StateCode" />
+					<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Statutory Company" name="ProducerCountyAppointmentSegment.statutoryCompanyCode" properties="optional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="StatCompanyCode" />
+				<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Appointment Type" name="ProducerCountyAppointmentSegment.appointmentType" properties="required" datatype="text" picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="LicenseType" />
+					<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Status" name="ProducerCountyAppointmentSegment.countyStatus" properties="required" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="LicenseStatus" />
+				<conditions>
+					<cond action="enable" value="T" field="ProducerCountyAppointmentSegment.countyTermDate"></cond>
+					<cond action="enable" value="T" field="ProducerCountyAppointmentSegment.countyTermReasonCode"></cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			
+			<field controltype="date" readonly="no" label="Effective Date" name="ProducerCountyAppointmentSegment.countyEffDate" properties="optional" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			
+			<field controltype="dropdown" readonly="no" label="County" name="ProducerCountyAppointmentSegment.countyCode" properties="required" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="IssueCounty"/>
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="no" label="Term Date" name="ProducerCountyAppointmentSegment.countyTermDate" properties="optional" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Term Reason" name="ProducerCountyAppointmentSegment.countyTermReasonCode" properties="optional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="TerminationReason" />
+				<conditions/>
+			</field>
+			</group>
+			<group name="CommentsGroup">
+			<field controltype="text" readonly="no" label="Comments" name="ProducerCountyAppointmentSegment.userArea" properties="conditional" datatype="text" picsize="60">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="lastChange">
+			<field controltype="text" readonly="yes" label="Last Changed By" name="ProducerCountyAppointmentSegment.lastChangeOperator" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Last Changed Date" name="ProducerCountyAppointmentSegment.lastChangeDate" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" reset="Y" submit="Y" title="Producr Authorizations - County" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" />
+					<cancel action="processCancel()" />
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col"  name="mainGroup">
+					<pfield name="operation" hide="Y"></pfield>
+					<pfield name="confirm" hide="Y"></pfield>
+				</pgroup>
+				<pgroup  name="tableGroup" label="" align="center" layout="table" border="N" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+					<pfield	name="CountyIndex.status" hide="Y" />
+					<pfield	name="CountyIndex.termReason" hide="Y" />
+					<pfield	name="CountyIndex.lastChangeDate" hide="Y" />
+					<pfield	name="CountyIndex.lastChangeOperator" hide="Y" />
+				</pgroup>
+				<pgroup  name="caseGroup" label="" align="center" layout="2col">
+						<pfield name="ProducerCountyAppointmentSegment.stateCode"  row.col="1.1"/>
+						<pfield name="ProducerCountyAppointmentSegment.statutoryCompanyCode" row.col="1.2" />
+						<pfield name="ProducerCountyAppointmentSegment.appointmentType" row.col="2.1" />
+						<pfield name="ProducerCountyAppointmentSegment.countyStatus" row.col="2.2" />
+						<pfield name="ProducerCountyAppointmentSegment.countyEffDate"  row.col="3.1"  />
+						<pfield name="ProducerCountyAppointmentSegment.countyCode" row.col="3.2" />
+						<pfield name="ProducerCountyAppointmentSegment.countyTermDate"  row.col="4.1"  />
+						<pfield name="ProducerCountyAppointmentSegment.countyTermReasonCode"  row.col="4.2"  />
+				</pgroup>
+				<pgroup layout="1col" name="CommentsGroup" align="center">
+					<pfield name="ProducerCountyAppointmentSegment.userArea" />
+				</pgroup>
+				<pgroup name="lastChange" layout="1col" align="center" >
+				</pgroup>
+				<pgroup layout="1col" align="center" >
+					 <button name="add" type="other" label="Add County" action="processAdd()" onclick="onAdd()" >
+						 	<description/>
+					 </button>	
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

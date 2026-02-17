@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+                        
+<sqlMap namespace="TOB1O">
+    <typeAlias alias="TOB1O" type="com.csc.fsg.life.pplus.arch.bo.Tob1oModelImpl" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+
+    <resultMap id="TOB1OResult" class="TOB1O">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        
+        <!--  
+             userArea must never use any custom type handler, because that would break
+             the process of discovery of high-value character used for business rules access. 
+          -->
+        <result property="userArea" column="USER_AREA" />
+        
+        <result property="companyName" column="COMPANY_NAME" typeHandler="StringHandler" />
+        <result property="companyNameAbbrv" column="COMPANY_NAME_ABBRV" typeHandler="StringHandler" />
+    </resultMap>
+
+    <select id="selectByPrimaryKeyFromTOB1O" resultMap="TOB1OResult" parameterClass="TOB1O">
+        SELECT COMPANY_CODE,
+               USER_AREA,
+               COMPANY_NAME,
+               COMPANY_NAME_ABBRV
+
+        FROM ${schema}.TOB1O
+
+       WHERE COMPANY_CODE = #companyCode#
+         AND USER_AREA = #userArea#
+    </select>
+
+    <select id="selectListFromTOB1O" resultMap="TOB1OResult" parameterClass="TOB1O">
+        SELECT COMPANY_CODE,
+               USER_AREA,
+               COMPANY_NAME,
+               COMPANY_NAME_ABBRV
+
+        FROM ${schema}.TOB1O
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+            <isNotEmpty prepend="AND" property="userArea">
+                USER_AREA = #userArea#
+            </isNotEmpty>
+            <isNotEmpty prepend="AND" property="companyName">
+                COMPANY_NAME = #companyName#
+            </isNotEmpty>
+            <isNotEmpty prepend="AND" property="companyNameAbbrv">
+                COMPANY_NAME_ABBRV = #companyNameAbbrv#
+            </isNotEmpty>
+        </dynamic>
+    </select>
+
+    <insert id="insertTOB1OFromBytes" parameterClass="TOB1O">
+      INSERT into ${schema}.TOB1O
+                  (COMPANY_CODE,
+                   USER_AREA,
+                   COMPANY_NAME,
+                   COMPANY_NAME_ABBRV)
+
+           VALUES (#companyCode#,
+                   #userAreaBytes#,
+                   #companyName#,
+                   #companyNameAbbrv#)    
+    </insert>
+
+    <delete id="deleteFromTOB1O" parameterClass="TOB1O">
+      DELETE FROM ${schema}.TOB1O 
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+            <isNotEmpty prepend="AND" property="userArea">
+                USER_AREA = #userArea#
+            </isNotEmpty>
+        </dynamic>
+    </delete>
+</sqlMap>

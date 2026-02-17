@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PPR">
+	
+	<typeAlias alias="PPR" type="com.csc.fsg.life.pplus.arch.bo.PprModelImpl" />
+	
+	<resultMap id="PPRResult" class="PPR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lvl1AgentRoleCd" column="LVL1_AGENT_ROLE_CD" />
+		<result property="level1AgentId" column="LEVEL1_AGENT_ID" />
+		<result property="level1AgtPro" column="LEVEL1_AGT_PRO" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="commPctSplit1st" column="COMM_PCT_SPLIT_1ST" />
+		<result property="commPctSplitRnl" column="COMM_PCT_SPLIT_RNL" />
+		<result property="prodPctSplit1st" column="PROD_PCT_SPLIT_1ST" />
+		<result property="prodPctSplitRnl" column="PROD_PCT_SPLIT_RNL" />
+		<result property="hierOrideInd" column="HIER_ORIDE_IND" />
+		<result property="regionNumber" column="REGION_NUMBER" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPPR" resultMap="PPRResult" parameterClass="PPR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			TERMINATION_DTE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGT_PRO) as LEVEL1_AGT_PRO,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			COMM_PCT_SPLIT_1ST,	
+			COMM_PCT_SPLIT_RNL,	
+			PROD_PCT_SPLIT_1ST,	
+			PROD_PCT_SPLIT_RNL,	
+			HIER_ORIDE_IND,	
+			RTRIM(REGION_NUMBER) as REGION_NUMBER	
+		FROM ${schema}.PPR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			PRODUCER_GRP_CODE = #producerGrpCode# AND			
+			TERMINATION_DTE = #terminationDte# AND			
+			LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd# AND			
+			LEVEL1_AGENT_ID = #level1AgentId# AND			
+			LEVEL1_AGT_PRO = #level1AgtPro# AND			
+			LAST_CHG_OPERATOR = #lastChgOperator# AND			
+			LAST_CHANGE_DTE = #lastChangeDte# AND			
+			EFFECTIVE_DTE = #effectiveDte# AND			
+			COMM_PCT_SPLIT_1ST = #commPctSplit1st# AND			
+			COMM_PCT_SPLIT_RNL = #commPctSplitRnl# AND			
+			PROD_PCT_SPLIT_1ST = #prodPctSplit1st# AND			
+			PROD_PCT_SPLIT_RNL = #prodPctSplitRnl# AND			
+			HIER_ORIDE_IND = #hierOrideInd# AND			
+			REGION_NUMBER = #regionNumber#
+	</select>
+	
+	<select id="selectListFromPPR" resultMap="PPRResult" parameterClass="PPR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			TERMINATION_DTE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGT_PRO) as LEVEL1_AGT_PRO,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			COMM_PCT_SPLIT_1ST,	
+			COMM_PCT_SPLIT_RNL,	
+			PROD_PCT_SPLIT_1ST,	
+			PROD_PCT_SPLIT_RNL,	
+			HIER_ORIDE_IND,	
+			RTRIM(REGION_NUMBER) as REGION_NUMBER	
+		FROM ${schema}.PPR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lvl1AgentRoleCd">
+				LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentId">
+				LEVEL1_AGENT_ID = #level1AgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgtPro">
+				LEVEL1_AGT_PRO = #level1AgtPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commPctSplit1st">
+				COMM_PCT_SPLIT_1ST = #commPctSplit1st#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commPctSplitRnl">
+				COMM_PCT_SPLIT_RNL = #commPctSplitRnl#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prodPctSplit1st">
+				PROD_PCT_SPLIT_1ST = #prodPctSplit1st#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prodPctSplitRnl">
+				PROD_PCT_SPLIT_RNL = #prodPctSplitRnl#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="hierOrideInd">
+				HIER_ORIDE_IND = #hierOrideInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="regionNumber">
+				REGION_NUMBER = #regionNumber#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:config="http://www.csc.com/schema/config"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+						http://www.springframework.org/schema/beans/spring-beans.xsd 
+						http://www.csc.com/schema/config 
+						http://www.csc.com/schema/config/config.xsd">
+
+	<!-- Specify converter as 'asciiConverter' for NETEXPRESS -->
+	<config:environment id="PPLUS" displayName="PPLUS" dataSchema="PPSPP01" rulesSchema="PPSPP01"
+		dataFile="E" rulesFile="E" converter="cicsConverter" databaseId="DB2G">
+	    <!-- serviceManager="com.csc.fsg.life.xg.ws.CICSServiceManager"-->
+		
+		<config:datasource ref="mfDataSource" />
+		<config:connection systemId="PP" transactionId="VIXT" ipAddress="mfwebt.conseco.com" port="51006"
+			timeout="60000" />
+	</config:environment>
+</beans>

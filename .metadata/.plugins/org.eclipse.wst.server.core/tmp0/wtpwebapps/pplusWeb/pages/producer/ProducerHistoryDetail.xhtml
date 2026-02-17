@@ -1,0 +1,635 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerHistoryDetail_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerHistoryDetail" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerHistoryDetailBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerHistoryDetailBackingBean" value="#{ProducerHistoryDetailBackingBean}"/>
+   	 <t:saveState id="ProducerHistoryBackingBean" value="#{ProducerHistoryBackingBean}"/>
+   	 <t:saveState id="PolicyHistoryBackingBean" value="#{PolicyHistoryBackingBean}"/>
+   	 <t:saveState id="PreCalcCompensationHistoryBackingBean" value="#{PreCalcCompensationHistoryBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerHistoryDetailBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerHistoryDetailBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelTransIdLabel" forceId="true" value="#{msg.agthistModelTransId}"/><t:htmlTag id="agthistModelTransIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelTransId" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.transId}" styleClass="text"/>
+
+					<t:message for="agthistModelTransId" id="agthistModelTransIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPolicyNumberLabel" forceId="true" value="#{msg.agthistModelPolicyNumber}"/><t:htmlTag id="agthistModelPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPolicyNumber" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.policyNumber}" styleClass="text"/>
+
+					<t:message for="agthistModelPolicyNumber" id="agthistModelPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelOriginalTrxCodeLabel" forceId="true" value="#{msg.agthistModelOriginalTrxCode}"/><t:htmlTag id="agthistModelOriginalTrxCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelOriginalTrxCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.originalTrxCode}" styleClass="text"/>
+
+					<t:message for="agthistModelOriginalTrxCode" id="agthistModelOriginalTrxCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelEffectiveDateLabel" forceId="true" value="#{msg.agthistModelEffectiveDate}"/><t:htmlTag id="agthistModelEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agthistModelEffectiveDate" value="#{ProducerHistoryDetailBackingBean.agthistModel.effectiveDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agthistModelEffectiveDate" id="agthistModelEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelProcessDateLabel" forceId="true" value="#{msg.agthistModelProcessDate}"/><t:htmlTag id="agthistModelProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agthistModelProcessDate" value="#{ProducerHistoryDetailBackingBean.agthistModel.processDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agthistModelProcessDate" id="agthistModelProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAmountPaidLabel" forceId="true" value="#{msg.agthistModelAmountPaid}"/><t:htmlTag id="agthistModelAmountPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelAmountPaid" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.amountPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelAmountPaid" id="agthistModelAmountPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelProductTypeLabel" forceId="true" value="#{msg.agthistModelProductType}"/><t:htmlTag id="agthistModelProductTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelProductType" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.productType}" styleClass="text"/>
+
+					<t:message for="agthistModelProductType" id="agthistModelProductTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCoveragePlanCodeLabel" forceId="true" value="#{msg.agthistModelCoveragePlanCode}"/><t:htmlTag id="agthistModelCoveragePlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCoveragePlanCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.coveragePlanCode}" styleClass="text"/>
+
+					<t:message for="agthistModelCoveragePlanCode" id="agthistModelCoveragePlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCoverageSeqNoLabel" forceId="true" value="#{msg.agthistModelCoverageSeqNo}"/><t:htmlTag id="agthistModelCoverageSeqNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCoverageSeqNo" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.coverageSeqNo}" styleClass="text"/>
+
+					<t:message for="agthistModelCoverageSeqNo" id="agthistModelCoverageSeqNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPayIndicatorLabel" forceId="true" value="#{msg.agthistModelPayIndicator}"/><t:htmlTag id="agthistModelPayIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agthistModelPayIndicator" value="#{ProducerHistoryDetailBackingBean.agthistModel.payIndicator}" styleClass="text">
+					   <f:converter converterId="BooleanDisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="agthistModelPayIndicator" id="agthistModelPayIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPremiumAmountLabel" forceId="true" value="#{msg.agthistModelPremiumAmount}"/><t:htmlTag id="agthistModelPremiumAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelPremiumAmount" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.premiumAmount}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelPremiumAmount" id="agthistModelPremiumAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelReversalCodeLabel" forceId="true" value="#{msg.agthistModelReversalCode}"/><t:htmlTag id="agthistModelReversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelReversalCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.reversalCode}" styleClass="text"/>
+
+					<t:message for="agthistModelReversalCode" id="agthistModelReversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelDebitCreditCodeLabel" forceId="true" value="#{msg.agthistModelDebitCreditCode}"/><t:htmlTag id="agthistModelDebitCreditCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelDebitCreditCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.debitCreditCode}" styleClass="text"/>
+
+					<t:message for="agthistModelDebitCreditCode" id="agthistModelDebitCreditCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelContraPremiumIndLabel" forceId="true" value="#{msg.agthistModelContraPremiumInd}"/><t:htmlTag id="agthistModelContraPremiumIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelContraPremiumInd" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.contraPremiumInd}" styleClass="text"/>
+
+					<t:message for="agthistModelContraPremiumInd" id="agthistModelContraPremiumIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.paidProducerDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelBasisAmountLabel" forceId="true" value="#{msg.agthistModelBasisAmount}"/><t:htmlTag id="agthistModelBasisAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelBasisAmount" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.basisAmount}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelBasisAmount" id="agthistModelBasisAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAgentIdLabel" forceId="true" value="#{msg.agthistModelAgentId}"/><t:htmlTag id="agthistModelAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelAgentId" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.agentId}" styleClass="text"/>
+
+					<t:message for="agthistModelAgentId" id="agthistModelAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaidAgentProfileLabel" forceId="true" value="#{msg.agthistModelPaidAgentProfile}"/><t:htmlTag id="agthistModelPaidAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaidAgentProfile" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.paidAgentProfile}" styleClass="text"/>
+
+					<t:message for="agthistModelPaidAgentProfile" id="agthistModelPaidAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaidAgentLevelLabel" forceId="true" value="#{msg.agthistModelPaidAgentLevel}"/><t:htmlTag id="agthistModelPaidAgentLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaidAgentLevel" value="#{ProducerHistoryDetailBackingBean.agthistModel.paidAgentLevel}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="agthistModelPaidAgentLevel" id="agthistModelPaidAgentLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaidAgtRoleCdLabel" forceId="true" value="#{msg.agthistModelPaidAgtRoleCd}"/><t:htmlTag id="agthistModelPaidAgtRoleCdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaidAgtRoleCd" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.paidAgtRoleCd}" styleClass="text"/>
+
+					<t:message for="agthistModelPaidAgtRoleCd" id="agthistModelPaidAgtRoleCdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommPctSplitLabel" forceId="true" value="#{msg.agthistModelCommPctSplit}"/><t:htmlTag id="agthistModelCommPctSplitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelCommPctSplit" value="#{ProducerHistoryDetailBackingBean.agthistModel.commPctSplit}" displayValueOnly="true" styleClass="text">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelCommPctSplit" id="agthistModelCommPctSplitMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommissionRateLabel" forceId="true" value="#{msg.agthistModelCommissionRate}"/><t:htmlTag id="agthistModelCommissionRateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelCommissionRate" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commissionRate}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="5"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelCommissionRate" id="agthistModelCommissionRateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAdvancePlanCodeLabel" forceId="true" value="#{msg.agthistModelAdvancePlanCode}"/><t:htmlTag id="agthistModelAdvancePlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelAdvancePlanCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.advancePlanCode}" styleClass="text"/>
+
+					<t:message for="agthistModelAdvancePlanCode" id="agthistModelAdvancePlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPctPdNumMonPdLabel" forceId="true" value="#{msg.agthistModelPctPdNumMonPd}"/><t:htmlTag id="agthistModelPctPdNumMonPdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelPctPdNumMonPd" value="#{ProducerHistoryDetailBackingBean.agthistModel.pctPdNumMonPd}" displayValueOnly="true" styleClass="text">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelPctPdNumMonPd" id="agthistModelPctPdNumMonPdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelVestingPercentLabel" forceId="true" value="#{msg.agthistModelVestingPercent}"/><t:htmlTag id="agthistModelVestingPercentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelVestingPercent" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.vestingPercent}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="3"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelVestingPercent" id="agthistModelVestingPercentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommCalcRuleLabel" forceId="true" value="#{msg.agthistModelCommCalcRule}"/><t:htmlTag id="agthistModelCommCalcRuleReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCommCalcRule" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commCalcRule}" styleClass="text"/>
+
+					<t:message for="agthistModelCommCalcRule" id="agthistModelCommCalcRuleMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelFundNumberLabel" forceId="true" value="#{msg.agthistModelFundNumber}"/><t:htmlTag id="agthistModelFundNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelFundNumber" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.fundNumber}" styleClass="text"/>
+
+					<t:message for="agthistModelFundNumber" id="agthistModelFundNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommOptionCodeLabel" forceId="true" value="#{msg.agthistModelCommOptionCode}"/><t:htmlTag id="agthistModelCommOptionCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCommOptionCode" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commOptionCode}" styleClass="text"/>
+
+					<t:message for="agthistModelCommOptionCode" id="agthistModelCommOptionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelSurrenderedCommLabel" forceId="true" value="#{msg.agthistModelSurrenderedComm}"/><t:htmlTag id="agthistModelSurrenderedCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agthistModelSurrenderedComm" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.surrenderedComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agthistModelSurrenderedComm" id="agthistModelSurrenderedCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommRteVarCdeALabel" forceId="true" value="#{msg.agthistModelCommRteVarCdeA}"/><t:htmlTag id="agthistModelCommRteVarCdeAReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCommRteVarCdeA" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commRteVarCdeA}" styleClass="text"/>
+
+					<t:message for="agthistModelCommRteVarCdeA" id="agthistModelCommRteVarCdeAMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommRteVarCdeBLabel" forceId="true" value="#{msg.agthistModelCommRteVarCdeB}"/><t:htmlTag id="agthistModelCommRteVarCdeBReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCommRteVarCdeB" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commRteVarCdeB}" styleClass="text"/>
+
+					<t:message for="agthistModelCommRteVarCdeB" id="agthistModelCommRteVarCdeBMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCommRteVarCdeCLabel" forceId="true" value="#{msg.agthistModelCommRteVarCdeC}"/><t:htmlTag id="agthistModelCommRteVarCdeCReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCommRteVarCdeC" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.commRteVarCdeC}" styleClass="text"/>
+
+					<t:message for="agthistModelCommRteVarCdeC" id="agthistModelCommRteVarCdeCMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelNsfIndicatorLabel" forceId="true" value="#{msg.agthistModelNsfIndicator}"/><t:htmlTag id="agthistModelNsfIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelNsfIndicator" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.nsfIndicator}" styleClass="text"/>
+
+					<t:message for="agthistModelNsfIndicator" id="agthistModelNsfIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.accountDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelMiscDescriptionLabel" forceId="true" value="#{msg.agthistModelMiscDescription}"/><t:htmlTag id="agthistModelMiscDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelMiscDescription" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.miscDescription}" styleClass="text"/>
+
+					<t:message for="agthistModelMiscDescription" id="agthistModelMiscDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaymentAccountLabel" forceId="true" value="#{msg.agthistModelPaymentAccount}"/><t:htmlTag id="agthistModelPaymentAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaymentAccount" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.paymentAccount}" styleClass="text"/>
+
+					<t:message for="agthistModelPaymentAccount" id="agthistModelPaymentAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAccountNumberLabel" forceId="true" value="#{msg.agthistModelAccountNumber}"/><t:htmlTag id="agthistModelAccountNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelAccountNumber" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.accountNumber}" styleClass="text"/>
+
+					<t:message for="agthistModelAccountNumber" id="agthistModelAccountNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCheckDateLabel" forceId="true" value="#{msg.agthistModelCheckDate}"/><t:htmlTag id="agthistModelCheckDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agthistModelCheckDate" value="#{ProducerHistoryDetailBackingBean.agthistModel.checkDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agthistModelCheckDate" id="agthistModelCheckDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelCheckNumberLabel" forceId="true" value="#{msg.agthistModelCheckNumber}"/><t:htmlTag id="agthistModelCheckNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelCheckNumber" value="#{ProducerHistoryDetailBackingBean.agthistModel.checkNumber}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="agthistModelCheckNumber" id="agthistModelCheckNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.additionalProducerDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaySubordAgentLabel" forceId="true" value="#{msg.agthistModelPaySubordAgent}"/><t:htmlTag id="agthistModelPaySubordAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaySubordAgent" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.paySubordAgent}" styleClass="text"/>
+
+					<t:message for="agthistModelPaySubordAgent" id="agthistModelPaySubordAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPaySubordLevelLabel" forceId="true" value="#{msg.agthistModelPaySubordLevel}"/><t:htmlTag id="agthistModelPaySubordLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPaySubordLevel" value="#{ProducerHistoryDetailBackingBean.agthistModel.paySubordLevel}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="agthistModelPaySubordLevel" id="agthistModelPaySubordLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelPositionTypeIndLabel" forceId="true" value="#{msg.agthistModelPositionTypeInd}"/><t:htmlTag id="agthistModelPositionTypeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelPositionTypeInd" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.positionTypeInd}" styleClass="text"/>
+
+					<t:message for="agthistModelPositionTypeInd" id="agthistModelPositionTypeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelTradePtnrIdNumLabel" forceId="true" value="#{msg.agthistModelTradePtnrIdNum}"/><t:htmlTag id="agthistModelTradePtnrIdNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelTradePtnrIdNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.tradePtnrIdNum}" styleClass="text"/>
+
+					<t:message for="agthistModelTradePtnrIdNum" id="agthistModelTradePtnrIdNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelTradePtnrCtlNumLabel" forceId="true" value="#{msg.agthistModelTradePtnrCtlNum}"/><t:htmlTag id="agthistModelTradePtnrCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelTradePtnrCtlNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.tradePtnrCtlNum}" styleClass="text"/>
+
+					<t:message for="agthistModelTradePtnrCtlNum" id="agthistModelTradePtnrCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelApplCtlNumLabel" forceId="true" value="#{msg.agthistModelApplCtlNum}"/><t:htmlTag id="agthistModelApplCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelApplCtlNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.applCtlNum}" styleClass="text"/>
+
+					<t:message for="agthistModelApplCtlNum" id="agthistModelApplCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelClrngHouseNameLabel" forceId="true" value="#{msg.agthistModelClrngHouseName}"/><t:htmlTag id="agthistModelClrngHouseNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelClrngHouseName" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.clrngHouseName}" styleClass="text"/>
+
+					<t:message for="agthistModelClrngHouseName" id="agthistModelClrngHouseNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelClrngHousCtlNumLabel" forceId="true" value="#{msg.agthistModelClrngHousCtlNum}"/><t:htmlTag id="agthistModelClrngHousCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelClrngHousCtlNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.clrngHousCtlNum}" styleClass="text"/>
+
+					<t:message for="agthistModelClrngHousCtlNum" id="agthistModelClrngHousCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAdmnPostNumberLabel" forceId="true" value="#{msg.agthistModelAdmnPostNumber}"/><t:htmlTag id="agthistModelAdmnPostNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelAdmnPostNumber" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.admnPostNumber}" styleClass="text"/>
+
+					<t:message for="agthistModelAdmnPostNumber" id="agthistModelAdmnPostNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelDistrCustActNumLabel" forceId="true" value="#{msg.agthistModelDistrCustActNum}"/><t:htmlTag id="agthistModelDistrCustActNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelDistrCustActNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.distrCustActNum}" styleClass="text"/>
+
+					<t:message for="agthistModelDistrCustActNum" id="agthistModelDistrCustActNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelDistrTrxIdNumLabel" forceId="true" value="#{msg.agthistModelDistrTrxIdNum}"/><t:htmlTag id="agthistModelDistrTrxIdNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelDistrTrxIdNum" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.distrTrxIdNum}" styleClass="text"/>
+
+					<t:message for="agthistModelDistrTrxIdNum" id="agthistModelDistrTrxIdNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelAssigneeTaxIdLabel" forceId="true" value="#{msg.agthistModelAssigneeTaxId}"/><t:htmlTag id="agthistModelAssigneeTaxIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelAssigneeTaxId" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.assigneeTaxId}" styleClass="text"/>
+
+					<t:message for="agthistModelAssigneeTaxId" id="agthistModelAssigneeTaxIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agthistModelDetCompElementLabel" forceId="true" value="#{msg.agthistModelDetCompElement}"/><t:htmlTag id="agthistModelDetCompElementReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelDetCompElement" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.detCompElement}" styleClass="text"/>
+
+					<t:message for="agthistModelDetCompElement" id="agthistModelDetCompElementMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agthistModelDetCompEleDescLabel" forceId="true" value="#{msg.agthistModelDetCompEleDesc}"/><t:htmlTag id="agthistModelDetCompEleDescReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agthistModelDetCompEleDesc" forceId="true" value="#{ProducerHistoryDetailBackingBean.agthistModel.detCompEleDesc}" styleClass="text"/>
+
+					<t:message for="agthistModelDetCompEleDesc" id="agthistModelDetCompEleDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="40%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdShowPolicyHistory" forceId="true" styleClass="button"  action="#{ProducerHistoryDetailBackingBean.showPolicyHistory}" value="#{msg.cmdShowPolicyHistory}" immediate="false"  disabled="#{ProducerHistoryDetailBackingBean.showPolicyHistoryDisabled}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdShowProducerHistoryIndex" forceId="true" styleClass="button"  action="#{ProducerHistoryDetailBackingBean.showProducerHistoryIndex}" value="#{msg.cmdShowProducerHistoryIndex}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerHistoryDetailBackingBean.submit}" 
+           rendered="#{ProducerHistoryDetailBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerHistoryDetailBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerHistoryDetailBackingBean.delete}" 
+           rendered="#{ProducerHistoryDetailBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

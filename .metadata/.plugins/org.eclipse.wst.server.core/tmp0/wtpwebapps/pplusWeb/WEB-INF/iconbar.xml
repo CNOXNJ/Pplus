@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!-- 
+  This document contains all configuration data for the icon bar.
+-->
+<beans>
+	<!-- Data for Icon Bar -->
+	<bean id="IconBar" class="com.csc.fsg.life.webapp.iconbar.Icons" singleton="true">
+		<property name="icons">
+			<list>
+				<ref bean="SearchIcon"/>
+				<ref bean="AdvancedSearchIcon"/>
+				<ref bean="LogoutIcon"/>
+				<ref bean="MainIcon"/>
+				<ref bean="PendingEventsIcon"/>
+				<ref bean="ErrorEventsIcon"/>
+			</list>
+		</property>	
+	</bean>
+	<bean id="SearchIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_search"/>
+		<property name="iconEnabledText" value="Simple Search"/>
+		<property name="iconBlinkText" value="Simple Search"/>
+		<property name="iconDisabledText" value="Simple Search"/>
+		<property name="iconId" value="SimpleSearch"/>
+		<property name="iconStateId" value="3"/>
+		<property name="iconActionType" value="1"/>
+		<property name="iconAction" value="return nameSearch();"/>
+	</bean>
+	<bean id="AdvancedSearchIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_detail_search"/>
+		<property name="iconEnabledText" value="Detailed Search"/>
+		<property name="iconBlinkText" value="Detailed Search"/>
+		<property name="iconDisabledText" value="Detailed Search"/>
+		<property name="iconId" value="DetailedSearch"/>
+		<property name="iconStateId" value="3"/>
+		<property name="iconActionType" value="0"/>
+		<property name="iconAction" value="/pages/search/DetailedSearch.jsf"/>
+	</bean>
+	<bean id="LogoutIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_exit"/>
+		<property name="iconEnabledText" value="Logout"/>
+		<property name="iconBlinkText" value="Logout"/>
+		<property name="iconDisabledText" value="Logout"/>
+		<property name="iconId" value="Exit"/>
+		<property name="iconStateId" value="0"/>
+		<property name="iconActionType" value="0"/>
+		<property name="iconAction" value="/login.jsf"/>
+	</bean>
+	<bean id="MainIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_main"/>
+		<property name="iconEnabledText" value="Main Page"/>
+		<property name="iconBlinkText" value="Main Page"/>
+		<property name="iconDisabledText" value="Main Page"/>
+		<property name="iconId" value="Main"/>
+		<property name="iconStateId" value="1"/>
+		<property name="iconActionType" value="0"/>
+		<property name="iconAction" value="/main.jsf"/>
+	</bean>
+	<bean id="PendingEventsIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_datacollect"/> <!-- Name Shared with VTG -->
+		<property name="iconEnabledText" value="Pending Events"/>
+		<property name="iconBlinkText" value="Transaction Pending"/>
+		<property name="iconDisabledText" value="Pending Events"/>
+		<property name="iconId" value="PendingEvents"/>
+		<property name="iconStateId" value="4"/>
+		<property name="iconActionType" value="0"/>
+		<property name="iconAction" value="/action/general/PendingEvents"/>
+	</bean>
+	<bean id="ErrorEventsIcon" class="com.csc.fsg.life.webapp.iconbar.IconData">
+		<property name="iconName" value="icon_revolvingerror"/>  <!-- Name Shared with VTG -->
+		<property name="iconEnabledText" value="Error Events"/>
+		<property name="iconBlinkText" value="Transaction in Error Events"/>
+		<property name="iconDisabledText" value="Error Events"/>
+		<property name="iconId" value="ErrorEvents"/>
+		<property name="iconStateId" value="5"/>
+		<property name="iconActionType" value="0"/>
+		<property name="iconAction" value="/action/general/ErrorEvents"/>
+	</bean>
+</beans>
+

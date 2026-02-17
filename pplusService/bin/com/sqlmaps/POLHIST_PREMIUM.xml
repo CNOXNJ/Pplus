@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST_PREMIUM">
+	
+	<typeAlias alias="POLHIST_PREMIUM" type="com.csc.fsg.life.pplus.arch.bo.Polhist_premiumModelImpl" />
+	
+	<resultMap id="POLHIST_PREMIUMResult" class="POLHIST_PREMIUM">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="policyStatus" column="POLICY_STATUS" />
+		<result property="coverageQualifier" column="COVERAGE_QUALIFIER" />
+		<result property="cvgType" column="CVG_TYPE" />
+		<result property="cvgEffDte" column="CVG_EFF_DTE" />
+		<result property="cvgAppSignDte" column="CVG_APP_SIGN_DTE" />
+		<result property="cvgPlanCode" column="CVG_PLAN_CODE" />
+		<result property="cvgPiece" column="CVG_PIECE" />
+		<result property="premiumCategory" column="PREMIUM_CATEGORY" />
+		<result property="commissionIndicator" column="COMMISSION_INDICATOR" />
+		<result property="multiplePymtInd" column="MULTIPLE_PYMT_IND" />
+		<result property="ten35Indicator" column="TEN35_INDICATOR" />
+		<result property="initialPaymentIndicator" column="INITIAL_PAYMENT_INDICATOR" />
+		<result property="percentOverride" column="PERCENT_OVERRIDE" />
+		<result property="durationOverride" column="DURATION_OVERRIDE" />
+		<result property="durationAdjustment" column="DURATION_ADJUSTMENT" />
+		<result property="surrenderedAmount" column="SURRENDERED_AMOUNT" />
+		<result property="surrdByFileCode" column="SURRD_BY_FILE_CODE" />
+		<result property="userArea1" column="USER_AREA1" />
+		<result property="userArea2" column="USER_AREA2" />
+		<result property="trxDescription" column="TRX_DESCRIPTION" />
+		<result property="percentOverrideIndicator" column="PERCENT_OVERRIDE_INDICATOR" />
+		<result property="specialClassCode" column="SPECIAL_CLASS_CODE" />
+		<result property="premiumClassCode" column="PREMIUM_CLASS_CODE" />
+		<result property="sequenceCapIndicator" column="SEQUENCE_CAP_INDICATOR" />
+		<result property="planFirstDepositDate" column="PLAN_FIRST_DEPOSIT_DATE" />
+		<result property="premiumRateFactor" column="PREMIUM_RATE_FACTOR" />
+		<result property="contraPremiumInd" column="CONTRA_PREMIUM_IND" />
+		<result property="commRteVarCdeA" column="COMM_RTE_VAR_CDE_A" />
+		<result property="commRteVarCdeB" column="COMM_RTE_VAR_CDE_B" />
+		<result property="commRteVarCdeC" column="COMM_RTE_VAR_CDE_C" />
+		<result property="nonStandardIndicator" column="NON_STANDARD_INDICATOR" />
+		<result property="specialClassCommissionCode" column="SPECIAL_CLASS_COMMISSION_CODE" />
+		<result property="specialClassCommissionInd" column="SPECIAL_CLASS_COMMISSION_IND" />
+		<result property="specialClassPremium" column="SPECIAL_CLASS_PREMIUM" />
+		<result property="ratingFactorCommissionCode" column="RATING_FACTOR_COMMISSION_CODE" />
+		<result property="ratingFactorCommissionInd" column="RATING_FACTOR_COMMISSION_IND" />
+		<result property="ratingFactorPremium" column="RATING_FACTOR_PREMIUM" />
+		<result property="basisAmount" column="BASIS_AMOUNT" />
+		<result property="priorPaidToDate" column="PRIOR_PAID_TO_DATE" />
+		<result property="paidToDate" column="PAID_TO_DATE" />
+		<result property="totalPolicyCommissions" column="TOTAL_POLICY_COMMISSIONS" />
+		<result property="lastFinActivityDate" column="LAST_FIN_ACTIVITY_DATE" />
+		<result property="premiumDuration" column="PREMIUM_DURATION" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIST_PREMIUM" resultMap="POLHIST_PREMIUMResult" parameterClass="POLHIST_PREMIUM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			POLICY_STATUS,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			RTRIM(CVG_TYPE) as CVG_TYPE,	
+			CVG_EFF_DTE,	
+			CVG_APP_SIGN_DTE,	
+			RTRIM(CVG_PLAN_CODE) as CVG_PLAN_CODE,	
+			CVG_PIECE,	
+			PREMIUM_CATEGORY,	
+			COMMISSION_INDICATOR,	
+			RTRIM(MULTIPLE_PYMT_IND) as MULTIPLE_PYMT_IND,	
+			TEN35_INDICATOR,	
+			INITIAL_PAYMENT_INDICATOR,	
+			PERCENT_OVERRIDE,	
+			DURATION_OVERRIDE,	
+			DURATION_ADJUSTMENT,	
+			SURRENDERED_AMOUNT,	
+			SURRD_BY_FILE_CODE,	
+			RTRIM(USER_AREA1) as USER_AREA1,	
+			RTRIM(USER_AREA2) as USER_AREA2,	
+			RTRIM(TRX_DESCRIPTION) as TRX_DESCRIPTION,	
+			PERCENT_OVERRIDE_INDICATOR,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			PREMIUM_CLASS_CODE,	
+			SEQUENCE_CAP_INDICATOR,	
+			PLAN_FIRST_DEPOSIT_DATE,	
+			PREMIUM_RATE_FACTOR,	
+			CONTRA_PREMIUM_IND,	
+			RTRIM(COMM_RTE_VAR_CDE_A) as COMM_RTE_VAR_CDE_A,	
+			RTRIM(COMM_RTE_VAR_CDE_B) as COMM_RTE_VAR_CDE_B,	
+			RTRIM(COMM_RTE_VAR_CDE_C) as COMM_RTE_VAR_CDE_C,	
+			NON_STANDARD_INDICATOR,	
+			SPECIAL_CLASS_COMMISSION_CODE,	
+			SPECIAL_CLASS_COMMISSION_IND,	
+			SPECIAL_CLASS_PREMIUM,	
+			RATING_FACTOR_COMMISSION_CODE,	
+			RATING_FACTOR_COMMISSION_IND,	
+			RATING_FACTOR_PREMIUM,	
+			BASIS_AMOUNT,	
+			PRIOR_PAID_TO_DATE,	
+			PAID_TO_DATE,	
+			TOTAL_POLICY_COMMISSIONS,	
+			LAST_FIN_ACTIVITY_DATE,	
+			RTRIM(PREMIUM_DURATION) as PREMIUM_DURATION	
+		FROM ${schema}.POLHIST_PREMIUM WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			FILE_CODE = #fileCode#
+	</select>
+	
+	<select id="selectListFromPOLHIST_PREMIUM" resultMap="POLHIST_PREMIUMResult" parameterClass="POLHIST_PREMIUM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			POLICY_STATUS,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			RTRIM(CVG_TYPE) as CVG_TYPE,	
+			CVG_EFF_DTE,	
+			CVG_APP_SIGN_DTE,	
+			RTRIM(CVG_PLAN_CODE) as CVG_PLAN_CODE,	
+			CVG_PIECE,	
+			PREMIUM_CATEGORY,	
+			COMMISSION_INDICATOR,	
+			RTRIM(MULTIPLE_PYMT_IND) as MULTIPLE_PYMT_IND,	
+			TEN35_INDICATOR,	
+			INITIAL_PAYMENT_INDICATOR,	
+			PERCENT_OVERRIDE,	
+			DURATION_OVERRIDE,	
+			DURATION_ADJUSTMENT,	
+			SURRENDERED_AMOUNT,	
+			SURRD_BY_FILE_CODE,	
+			RTRIM(USER_AREA1) as USER_AREA1,	
+			RTRIM(USER_AREA2) as USER_AREA2,	
+			RTRIM(TRX_DESCRIPTION) as TRX_DESCRIPTION,	
+			PERCENT_OVERRIDE_INDICATOR,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			PREMIUM_CLASS_CODE,	
+			SEQUENCE_CAP_INDICATOR,	
+			PLAN_FIRST_DEPOSIT_DATE,	
+			PREMIUM_RATE_FACTOR,	
+			CONTRA_PREMIUM_IND,	
+			RTRIM(COMM_RTE_VAR_CDE_A) as COMM_RTE_VAR_CDE_A,	
+			RTRIM(COMM_RTE_VAR_CDE_B) as COMM_RTE_VAR_CDE_B,	
+			RTRIM(COMM_RTE_VAR_CDE_C) as COMM_RTE_VAR_CDE_C,	
+			NON_STANDARD_INDICATOR,	
+			SPECIAL_CLASS_COMMISSION_CODE,	
+			SPECIAL_CLASS_COMMISSION_IND,	
+			SPECIAL_CLASS_PREMIUM,	
+			RATING_FACTOR_COMMISSION_CODE,	
+			RATING_FACTOR_COMMISSION_IND,	
+			RATING_FACTOR_PREMIUM,	
+			BASIS_AMOUNT,	
+			PRIOR_PAID_TO_DATE,	
+			PAID_TO_DATE,	
+			TOTAL_POLICY_COMMISSIONS,	
+			LAST_FIN_ACTIVITY_DATE,	
+			RTRIM(PREMIUM_DURATION) as PREMIUM_DURATION	
+		FROM ${schema}.POLHIST_PREMIUM
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredLastName">
+				INSURED_LAST_NAME = #insuredLastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyStatus">
+				POLICY_STATUS = #policyStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageQualifier">
+				COVERAGE_QUALIFIER = #coverageQualifier#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgType">
+				CVG_TYPE = #cvgType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgEffDte">
+				CVG_EFF_DTE = #cvgEffDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgAppSignDte">
+				CVG_APP_SIGN_DTE = #cvgAppSignDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgPlanCode">
+				CVG_PLAN_CODE = #cvgPlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgPiece">
+				CVG_PIECE = #cvgPiece#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumCategory">
+				PREMIUM_CATEGORY = #premiumCategory#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionIndicator">
+				COMMISSION_INDICATOR = #commissionIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="multiplePymtInd">
+				MULTIPLE_PYMT_IND = #multiplePymtInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ten35Indicator">
+				TEN35_INDICATOR = #ten35Indicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="initialPaymentIndicator">
+				INITIAL_PAYMENT_INDICATOR = #initialPaymentIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="percentOverride">
+				PERCENT_OVERRIDE = #percentOverride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="durationOverride">
+				DURATION_OVERRIDE = #durationOverride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="durationAdjustment">
+				DURATION_ADJUSTMENT = #durationAdjustment#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrenderedAmount">
+				SURRENDERED_AMOUNT = #surrenderedAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrdByFileCode">
+				SURRD_BY_FILE_CODE = #surrdByFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxDescription">
+				TRX_DESCRIPTION = #trxDescription#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="percentOverrideIndicator">
+				PERCENT_OVERRIDE_INDICATOR = #percentOverrideIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCode">
+				SPECIAL_CLASS_CODE = #specialClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumClassCode">
+				PREMIUM_CLASS_CODE = #premiumClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceCapIndicator">
+				SEQUENCE_CAP_INDICATOR = #sequenceCapIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planFirstDepositDate">
+				PLAN_FIRST_DEPOSIT_DATE = #planFirstDepositDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumRateFactor">
+				PREMIUM_RATE_FACTOR = #premiumRateFactor#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="contraPremiumInd">
+				CONTRA_PREMIUM_IND = #contraPremiumInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commRteVarCdeA">
+				COMM_RTE_VAR_CDE_A = #commRteVarCdeA#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commRteVarCdeB">
+				COMM_RTE_VAR_CDE_B = #commRteVarCdeB#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commRteVarCdeC">
+				COMM_RTE_VAR_CDE_C = #commRteVarCdeC#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardIndicator">
+				NON_STANDARD_INDICATOR = #nonStandardIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCommissionCode">
+				SPECIAL_CLASS_COMMISSION_CODE = #specialClassCommissionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCommissionInd">
+				SPECIAL_CLASS_COMMISSION_IND = #specialClassCommissionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassPremium">
+				SPECIAL_CLASS_PREMIUM = #specialClassPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFactorCommissionCode">
+				RATING_FACTOR_COMMISSION_CODE = #ratingFactorCommissionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFactorCommissionInd">
+				RATING_FACTOR_COMMISSION_IND = #ratingFactorCommissionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFactorPremium">
+				RATING_FACTOR_PREMIUM = #ratingFactorPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="basisAmount">
+				BASIS_AMOUNT = #basisAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="priorPaidToDate">
+				PRIOR_PAID_TO_DATE = #priorPaidToDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="paidToDate">
+				PAID_TO_DATE = #paidToDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="totalPolicyCommissions">
+				TOTAL_POLICY_COMMISSIONS = #totalPolicyCommissions#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastFinActivityDate">
+				LAST_FIN_ACTIVITY_DATE = #lastFinActivityDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumDuration">
+				PREMIUM_DURATION = #premiumDuration#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

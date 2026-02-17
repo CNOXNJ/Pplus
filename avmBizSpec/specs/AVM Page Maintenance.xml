@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Page Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="PageMaintenance" axPackage="page" inquiryeventtype="N" updateeventtype="N" addeventtype="N" deleteeventtype="N" custom.init.code="init()">
+		<custom.include name="PageMaintenance.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageIndexSelectedCriteria">
+			<field controltype="dropdown" datatype="text" label="Application" name="applicationId" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Search Text" name="searchText" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<tech.notes/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Search By" name="pageSearchOption" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="PageSearchBy"/>
+			</field>
+		</group>
+		<group name="PageIndexTable" occurrence="100">
+			<dev.details.g existingJbo="AvailablePagesModel"/>
+			<field controltype="text" datatype="text" label="Application" name="PageIndex.applId" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page Id" name="PageIndex.pageId" picsize="100" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="PageIndex.pageDesc" picsize="60" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="PageIndex.lstChangedBy" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="PageIndex.lstChangeDate" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="PageMaintenanceDetail">
+			<field controltype="dropdown" datatype="text" label="Application" name="AvailablePagesModel.applKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Page Id" name="AvailablePagesModel.pageId" picsize="100" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AvailablePagesModel.pageDesc" picsize="70" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AvailablePagesModel.lstChangedBy" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="AvailablePagesModel.lstChangeDate" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="PageIndex" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Page Index">
+				<pgroup border="N" heading="Y" label="Page Filter Criteria" layout="3col" name="PageIndexSelectedCriteria">
+					<pfield name="applicationId" colspan="3"/>
+					<button align="left" label="View Results" name="viewResults" row.col="2.3" type="other" action="viewResults()">
+						<description>Fetch all Pages the meet the search criteria</description>
+					</button>
+				</pgroup>
+				<pgroup heading="Y" label="Available Pages" layout="table" name="PageIndexTable" table.pageable="Y" table.rows="14">
+					<dev.details.pgroup selection="single" sort="Y" table.dblclick="N"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<button label="Add" name="add" type="other" action="addPage()">
+						<description>Redirects user to the Page Maintenance Page in Add Mode</description>
+					</button>
+					<button label="Maintain" name="maintain" type="other" action="updatePage()" onclick="maintainClicked()">
+						<description>Redirects user to the Page Maintenance Page for the row selected</description>
+					</button>
+				</pgroup>
+			</page>
+			<page id="PageDetail" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Page Maintenance">
+				<pgroup heading="Y" label="Page Information" layout="1col" name="PageMaintenanceDetail" vspace.after="1" vspace.before="1">
+					<pfield name="AvailablePagesModel.pageId" visible.picsize="45"/>
+					<pfield name="AvailablePagesModel.pageDesc" visible.picsize="45"/>
+				</pgroup>
+				<pgroup layout="4col">
+					<button label="Process" name="process" type="other" action="process()">
+						<description>Processes Insert/Update</description>
+					</button>
+					<button label="Cancel" name="cancel" type="cancel" action="cancel()">
+						<description>Cancels any chages and redirects user back to Index Page</description>
+					</button>
+					<button label="Delete" name="delete" type="other" action="delete()" onclick="confirmDelete()">
+						<description>Removes the page from the AVPAGE Table</description>
+						<custom.cond type="java" function="addMode" action="disable"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

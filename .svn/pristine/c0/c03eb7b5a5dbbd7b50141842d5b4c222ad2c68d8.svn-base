@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
+    "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<bean id="dataModelSqlMapGeneratorProp"
+		class="com.csc.fsg.life.tools.database.DataModelSqlMapGeneratorProp">
+		<property name="sqlToJavaDataType">
+			<map>
+				<entry key="DECimal" value="Double"></entry>
+				<entry key="DECIMAL" value="Double"></entry>
+				<entry key="INTeger" value="Integer"></entry>
+				<entry key="INTEGER" value="Integer"></entry>
+				<entry key="SMALLINT" value="Integer"></entry>
+				<entry key="BIGINT" value="Integer"></entry>
+				<entry key="CHAR" value="String"></entry>
+				<entry key="Double" value="Double"></entry>
+				<entry key="DATE" value="Date"></entry>
+				<entry key="TIMESTAMP" value="Timestamp"></entry>
+				<entry key="LONG VARCHAR" value="String"></entry>
+				<entry key="VARCHAR" value="String"></entry>
+				<entry key="VARCHAR2" value="String"></entry>
+				<entry key="LONG VARCHAR FOR BIT DATA" value="String"></entry>
+				<entry key="TIME" value="Timestamp"></entry>				
+			</map>
+		</property>
+		<!-- <property name="dataModelPackageName" value="com.csc.fsg.life.biz.bo" />
+		<property name="dataAccessObjectPackageName" value="com.csc.fsg.life.wma" /> -->
+		<property name="basePackage" value="com.csc.fsg.life.avm" />
+		<property name="checkedInSourceLocation" value="..\..\avmService\src" />
+		<property name="sourceLocation" value="..\..\avmService\src-gen" />
+		<property name="checkedInSqlMapDir" value="..\..\avmService\source\sqlmaps" />
+		<property name="sqlMapLocation" value="..\..\avmService\src-gen\sqlmaps" />
+		<property name="dataSectionLocation" value="..\..\avmBizSpec\arch" />
+		<property name="velocityTemplateLocation"
+			value="..\src\com\csc\fsg\life\tools\database\templates" />
+		<property name="jndiDataSource" ref="avmdataSource" />
+		<!-- property name="databaseSchema" value="VCSTST99" / -->
+		<property name="databaseSchema" value="avm" />
+		<property name="generator" ref="genImpl" />
+	</bean>
+
+	<bean id="genImpl"
+		class="com.csc.fsg.life.tools.database.DataModelSqlMapGenerator" />
+
+	<bean id="avmdataSource"
+		class="org.apache.commons.dbcp.BasicDataSource"
+		destroy-method="close">
+		<property name="driverClassName"
+			value="com.ibm.db2.jcc.DB2Driver" />
+		<property name="url" value="jdbc:db2://cscdbbehc001:50013/AVMPRDA" />
+		<property name="username" value="db2admin" />
+		<property name="password" value="DB2@min5" />
+	</bean>		
+
+</beans>
+
+

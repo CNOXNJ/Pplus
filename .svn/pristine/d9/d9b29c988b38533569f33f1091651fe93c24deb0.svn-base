@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="CGRP">
+	
+	<typeAlias alias="CGRP" type="com.csc.fsg.life.pplus.arch.bo.CgrpModelImpl" />
+	
+	<resultMap id="CGRPResult" class="CGRP">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="compElement" column="COMP_ELEMENT" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="compElementDesc" column="COMP_ELEMENT_DESC" />
+		<result property="compEleShrtDesc" column="COMP_ELE_SHRT_DESC" />
+		<result property="detailGroupInd" column="DETAIL_GROUP_IND" />
+		<result property="distributableInd" column="DISTRIBUTABLE_IND" />
+		<result property="careerPensionInd" column="CAREER_PENSION_IND" />
+		<result property="taxableInd" column="TAXABLE_IND" />
+		<result property="reportableInd" column="REPORTABLE_IND" />
+		<result property="debitEntryInd" column="DEBIT_ENTRY_IND" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="nonDistAcctId" column="NON_DIST_ACCT_ID" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromCGRP" resultMap="CGRPResult" parameterClass="CGRP">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(COMP_ELEMENT) as COMP_ELEMENT,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(COMP_ELEMENT_DESC) as COMP_ELEMENT_DESC,	
+			RTRIM(COMP_ELE_SHRT_DESC) as COMP_ELE_SHRT_DESC,	
+			DETAIL_GROUP_IND,	
+			DISTRIBUTABLE_IND,	
+			CAREER_PENSION_IND,	
+			TAXABLE_IND,	
+			REPORTABLE_IND,	
+			DEBIT_ENTRY_IND,	
+			TIME_STAMP,	
+			RTRIM(NON_DIST_ACCT_ID) as NON_DIST_ACCT_ID	
+		FROM ${schema}.CGRP WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			COMP_ELEMENT = #compElement#
+	</select>
+	
+	<select id="selectListFromCGRP" resultMap="CGRPResult" parameterClass="CGRP">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(COMP_ELEMENT) as COMP_ELEMENT,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(COMP_ELEMENT_DESC) as COMP_ELEMENT_DESC,	
+			RTRIM(COMP_ELE_SHRT_DESC) as COMP_ELE_SHRT_DESC,	
+			DETAIL_GROUP_IND,	
+			DISTRIBUTABLE_IND,	
+			CAREER_PENSION_IND,	
+			TAXABLE_IND,	
+			REPORTABLE_IND,	
+			DEBIT_ENTRY_IND,	
+			TIME_STAMP,	
+			RTRIM(NON_DIST_ACCT_ID) as NON_DIST_ACCT_ID	
+		FROM ${schema}.CGRP
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compElement">
+				COMP_ELEMENT = #compElement#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compElementDesc">
+				COMP_ELEMENT_DESC = #compElementDesc#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compEleShrtDesc">
+				COMP_ELE_SHRT_DESC = #compEleShrtDesc#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="detailGroupInd">
+				DETAIL_GROUP_IND = #detailGroupInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distributableInd">
+				DISTRIBUTABLE_IND = #distributableInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="careerPensionInd">
+				CAREER_PENSION_IND = #careerPensionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxableInd">
+				TAXABLE_IND = #taxableInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reportableInd">
+				REPORTABLE_IND = #reportableInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitEntryInd">
+				DEBIT_ENTRY_IND = #debitEntryInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonDistAcctId">
+				NON_DIST_ACCT_ID = #nonDistAcctId#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<insert id="insertCGRP" parameterClass="CGRP">
+		INSERT into ${schema}.CGRP(
+		COMPANY_CODE,
+		COMP_ELEMENT,
+		COMP_ELE_SHRT_DESC,
+		COMP_ELEMENT_DESC,
+		DETAIL_GROUP_IND,
+		DISTRIBUTABLE_IND,
+		NON_DIST_ACCT_ID,
+		LAST_CHG_OPERATOR,
+		LAST_CHANGE_DTE
+		)VALUES (
+			#companyCode#,
+			#compElement#,
+			#compEleShrtDesc#,
+			#compElementDesc#,
+			#detailGroupInd#,
+			#distributableInd#,
+			#nonDistAcctId#,
+			#lastChgOperator#,
+			#lastChangeDte#	
+		)
+	</insert>
+	<update id="updateCGRP" parameterClass="CGRP">
+		UPDATE ${schema}.CGRP SET 
+			COMP_ELEMENT_DESC = #compElementDesc#,
+			COMP_ELE_SHRT_DESC = #compEleShrtDesc#,
+			DETAIL_GROUP_IND = #detailGroupInd#,
+			DISTRIBUTABLE_IND = #distributableInd#,
+			NON_DIST_ACCT_ID = #nonDistAcctId#,
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#
+		WHERE
+			COMPANY_CODE = #companyCode# AND
+			COMP_ELEMENT = #compElement#
+	</update>
+	<delete id="deleteCGRP" parameterClass="CGRP">
+		DELETE FROM ${schema}.CGRP
+		WHERE 
+		COMPANY_CODE =#companyCode# AND
+		COMP_ELEMENT = #compElement#
+	</delete>
+</sqlMap>

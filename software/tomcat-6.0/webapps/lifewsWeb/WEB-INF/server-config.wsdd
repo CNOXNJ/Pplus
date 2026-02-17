@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deployment xmlns="http://xml.apache.org/axis/wsdd/"
+            xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+   <globalConfiguration>
+      <parameter name="adminPassword" value="admin"/>
+      <parameter name="attachments.Directory" value="//tomcatconfigs/pplusfiles/axis/WEB-INF/attachments"/>
+      <parameter name="sendMultiRefs" value="true"/>
+      <parameter name="sendXsiTypes" value="true"/>
+      <parameter name="attachments.implementation" value="org.apache.axis.attachments.AttachmentsImpl"/>
+      <parameter name="sendXMLDeclaration" value="true"/>
+      <parameter name="axis.sendMinimizedElements" value="true"/>
+      <requestFlow>
+         <handler type="java:org.apache.axis.handlers.JWSHandler">
+            <parameter name="scope" value="session"/>
+         </handler>
+         <handler type="java:org.apache.axis.handlers.JWSHandler">
+            <parameter name="scope" value="request"/>
+            <parameter name="extension" value=".jwr"/>
+         </handler>
+      </requestFlow>
+      <!-- XMLG specific parameters -->
+      <parameter name="serviceClassName" value="com.csc.fsg.life.xg.ws.ServiceManagerWebService" />
+      <parameter name="mroIndicator" value="N"/>
+      <parameter name="mroControlRegion" value=""/>
+      <parameter name="rtdc" value="R"/>
+      <parameter name="overrideErrors" value="Y"/>
+      <parameter name="returnOverrides" value="Y"/>
+      <parameter name="hostCode" value="EBCDIC"/>
+      <parameter name="forceUpCase" value="Y"/>
+      
+      <parameter name="allowedMethods" value="service"/>
+      <parameter name="className" value="com.csc.fsg.life.xg.ws.LifeWebService"/>
+      <parameter name="system" value="PPLUS"/>
+   </globalConfiguration>
+
+   <handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder"/>
+   <handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper"/>
+   <handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler"/>
+   <handler name="soapdebug" type="java:com.csc.fsg.life.xg.ws.DebugHandler"/>
+
+   <!--
+    <service name="AdminService" provider="java:MSG">
+     <parameter name="allowedMethods" value="AdminService"/>
+     <parameter name="enableRemoteAdmin" value="false"/>
+     <parameter name="className" value="org.apache.axis.utils.Admin"/>
+     <parameter name="className" value="org.apache.axis.utils.Admin"/>
+     <namespace>http://xml.apache.org/axis/wsdd/</namespace>
+    </service>
+
+    <service name="echo" provider="java:MSG" style="message" use="literal">
+     <requestFlow>
+      <handler type="soapdebug"/>
+     </requestFlow>
+    </service>
+
+    <service name="Version" provider="java:RPC">
+     <parameter name="allowedMethods" value="getVersion"/>
+     <parameter name="className" value="org.apache.axis.Version"/>
+    </service>
+   -->
+
+   <!-- PPLUS  -->
+   <service name="Tx103_1000500022" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="103"/>
+      <wsdlFile>/wsdl/Tx103_1000500022.wsdl</wsdlFile>
+      <documentation>PPlus Agent Advances</documentation>
+   </service>
+   <!-- Arch, PPLUS -->
+   <service name="Tx186" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="186"/>
+      <wsdlFile>/wsdl/Tx186.wsdl</wsdlFile>
+      <documentation>Client Update and Banking add/change</documentation>
+   </service>
+   <!-- PPLUS -->
+   <service name="Tx206" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="206"/>
+      <wsdlFile>/wsdl/Tx206.wsdl</wsdlFile>
+      <documentation>PPlus Producer Summary</documentation>
+   </service>
+
+   <!-- PPLUS -->
+   <service name="Tx228" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="228"/>
+      <wsdlFile>/wsdl/Tx228.wsdl</wsdlFile>
+      <documentation>PPlus Agent profile search</documentation>
+   </service>
+   <!-- PPLUS -->
+   <service name="Tx22800" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="22800"/>
+      <wsdlFile>/wsdl/Tx22800.wsdl</wsdlFile>
+      <documentation>PPlus Agent Demographics</documentation>
+   </service>
+   <!-- PPLUS -->
+   <service name="Tx22812" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="22812"/>
+      <wsdlFile>/wsdl/Tx22812.wsdl</wsdlFile>
+      <documentation>PPlus Agent Validation</documentation>
+   </service>
+   <!-- PPLUS -->
+   <service name="Tx50500" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="505"/>
+      <wsdlFile>/wsdl/Tx50500.wsdl</wsdlFile>
+      <documentation>Status Change</documentation>
+   </service>
+   <service name="Map" provider="java:MSG" style="message" use="literal">
+      <parameter name="transactionType" value="Mapper"/>
+      <parameter name="serviceClassName" value="com.csc.fsg.life.xg.ws.MapWebService" />
+      <wsdlFile>/wsdl/Map.wsdl</wsdlFile>
+      <documentation>Map Service</documentation>
+   </service>
+   <transport name="http">
+      <requestFlow>
+         <handler type="URLMapper"/>
+         <handler type="java:org.apache.axis.handlers.http.HTTPAuthHandler"/>
+      </requestFlow>
+   </transport>
+
+   <transport name="local">
+      <responseFlow>
+         <handler type="LocalResponder"/>
+      </responseFlow>
+   </transport>
+
+</deployment>

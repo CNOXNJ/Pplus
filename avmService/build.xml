@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="avmService" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="avmService.classpath">
+		<pathelement location="${avmService.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Commons Logging 1.1.1" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${avmService.indent}Building ${ant.project.name}..." />
+		<avmService.externalToolBuilder file="Manifest Builder.xml" />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${avmService.indent}Cleaning ${ant.project.name}..." />
+		<avmService.externalToolBuilder file="Manifest Builder.xml" target="clean" />
+		<echo message="${avmService.indent}  Cleaning compiler output..." />
+		<delete dir="${avmService.output}" />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${avmService.indent}Refreshing ${ant.project.name}..." />
+		<avmService.externalToolBuilder file="Manifest Builder.xml" target="refresh" />
+		<echo message="${avmService.indent}  Refreshing compiler output..." />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${avmService.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/avmService" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${avmService.root}">
+				<patternset>
+					<exclude name="${avmService.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${avmService.indent}  Compiling..." />
+		<mkdir dir="${avmService.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${avmService.output}">
+			<path refid="avmService.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${avmService.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="avmService.src" />
+			<classpath refid="avmService.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${avmService.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="avmService.externalToolBuilder">
+		<attribute name="project.root" default="${avmService.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${avmService.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="avmService.indent" value="${parent.indent}  " />
+	</target>
+</project>

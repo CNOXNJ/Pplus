@@ -1,0 +1,454 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyHierarchyReplacement.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableSubButton();
+          disableFeildsForHistory();
+          enableSubButton();
+          enableSubButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("PolicyHierarchyRecordsPolicyHierarchy_SelectedRows")!=null)	
+          onLoadSelect("PolicyHierarchyRecordsPolicyHierarchy");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyHierarchyReplacement_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyHierarchyReplacement" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyHierarchyReplacementBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyHierarchyReplacementBackingBean" value="#{PolicyHierarchyReplacementBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.operation}" />
+		<t:inputHidden id="requestedFrom" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.requestedFrom}" />
+		<t:inputHidden id="errorMsg" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.errorMsg}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="general"/>
+		<table  id="general"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerGpLabel" forceId="true" value="#{msg.producerGp}"/><t:htmlTag id="producerGpReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerGp" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.producerGp}" styleClass="text"/>
+
+					<t:message for="producerGp" id="producerGpMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="effDateLabel" forceId="true" value="#{msg.effDate}"/><t:htmlTag id="effDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="effDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyHierarchyReplacementBackingBean.effDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableSubButton();"/>
+
+					<t:message for="effDate" id="effDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="roleLabel" forceId="true" value="#{msg.role}"/><t:htmlTag id="roleReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="role" forceId="true" styleClass="textInput"   value="#{PolicyHierarchyReplacementBackingBean.role}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="roleSelectItems" value="#{PolicyHierarchyReplacementBackingBean.roleOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="role" id="roleMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="revFileCodeLabel" forceId="true" value="#{msg.revFileCode}"/><t:htmlTag id="revFileCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="revFileCode" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.revFileCode}" styleClass="text"/>
+
+					<t:message for="revFileCode" id="revFileCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="displayOrigProducers" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.displayOrigProducers}"  immediate="true" valueChangeListener="#{PolicyHierarchyReplacementBackingBean.displayOrigProducersOnChange}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="displayOrigProducers" id="displayOrigProducersMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="displayOrigProducersLabel" forceId="true" value="#{msg.displayOrigProducers}"/><t:htmlTag id="displayOrigProducersReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="reverseEvent" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.reverseEvent}"  onclick="setFieldChange(true);;disableFeildsForHistory();"  />
+
+					<t:message for="reverseEvent" id="reverseEventMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="reverseEventLabel" forceId="true" value="#{msg.reverseEvent}"/><t:htmlTag id="reverseEventReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="processDateLabel" forceId="true" value="#{msg.processDate}"/><t:htmlTag id="processDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="processDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyHierarchyReplacementBackingBean.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableSubButton();"/>
+
+					<t:message for="processDate" id="processDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cvBatchCodeLabel" forceId="true" value="#{msg.cvBatchCode}"/><t:htmlTag id="cvBatchCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="cvBatchCode" forceId="true" value="#{PolicyHierarchyReplacementBackingBean.cvBatchCode}"  onclick="setFieldChange(true);;enableSubButton();"  />
+
+					<t:message for="cvBatchCode" id="cvBatchCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PolicyHierarchyRecordsPolicyHierarchyDiv" width="75%">
+		<a name="producerHierarchyIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolicyHierarchyRecordsPolicyHierarchy_SelectedRows" 
+                        value="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchySelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchySelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolicyHierarchyRecordsPolicyHierarchy" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchyTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchyData}"
+		   rowOnClick="selectRow(this, 'PolicyHierarchyRecordsPolicyHierarchy', false, event);"
+		   sortColumn="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchySorter.sort}"
+		   sortAscending="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchySorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.hierarchyReplacementGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyHierarchyLevelHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="hierarchyLevel" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyHierarchyLevelHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyHierarchyLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyAgentIdHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyAgentIdHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsPolicyHierarchyAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyAgentProfileHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="agentProfile" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyAgentProfileHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCorporateNameHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="corporateName" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCorporateNameHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCorporateName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCorporateName" forceId="true" forceIdIndex="true" value="#{row.corporateName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyContractTypeCodeHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="contractTypeCode" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyContractTypeCodeHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyContractTypeCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyContractTypeCode" forceId="true" forceIdIndex="true" value="#{row.contractTypeCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCommissionRateOrHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="commissionRateOr" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCommissionRateOrHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCommissionRateOr}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyCommissionRateOr" forceId="true" forceIdIndex="true" value="#{row.commissionRateOr}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyTableEntryOrHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="tableEntryOr" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyTableEntryOrHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyTableEntryOr}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyTableEntryOr" forceId="true" forceIdIndex="true" value="#{row.tableEntryOr}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyHierarchyEffectiveDateHeader" onclick="clearSelection('PolicyHierarchyRecordsPolicyHierarchy');" columnName="hierarchyEffectiveDate" arrow="true" immediate="true">
+					       <h:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyHierarchyEffectiveDateHeaderText" value="#{msg.policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyHierarchyEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyHierarchyRecordsPolicyHierarchyRecordsProducerHierarchyHierarchyEffectiveDate" forceId="true" forceIdIndex="true" value="#{row.hierarchyEffectiveDate}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolicyHierarchyRecordsPolicyHierarchyScroll"
+							for="PolicyHierarchyRecordsPolicyHierarchy"
+							binding="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchyDataScroller}"
+							fastStep="10"
+							pageCountVar="PolicyHierarchyRecordsPolicyHierarchyPageCount"
+							pageIndexVar="PolicyHierarchyRecordsPolicyHierarchyPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyHierarchyReplacementBackingBean.policyHierarchyRecordsPolicyHierarchyClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolicyHierarchyRecordsPolicyHierarchyScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="producerHierarchyReplaceGroup"/>
+		<table  id="producerHierarchyReplaceGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentIdLabel" forceId="true" value="#{msg.agentId}"/><t:htmlTag id="agentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentId" forceId="true" styleClass="textInput"  value="#{PolicyHierarchyReplacementBackingBean.agentId}" required="false" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentId" id="agentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionRateOrLabel" forceId="true" value="#{msg.commissionRateOr}"/><t:htmlTag id="commissionRateOrReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="commissionRateOr" forceId="true" styleClass="textInput numberText" value="#{PolicyHierarchyReplacementBackingBean.commissionRateOr}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="commissionRateOr" id="commissionRateOrMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="addProducer" forceId="true" styleClass="button"  action="#{PolicyHierarchyReplacementBackingBean.addProducer}" value="#{msg.addProducer}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="removeProducer" forceId="true" styleClass="button"  action="#{PolicyHierarchyReplacementBackingBean.removeProducer}" value="#{msg.removeProducer}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentProfileLabel" forceId="true" value="#{msg.agentProfile}"/><t:htmlTag id="agentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentProfile" forceId="true" styleClass="textInput"  value="#{PolicyHierarchyReplacementBackingBean.agentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentProfile" id="agentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="tableEntryOrLabel" forceId="true" value="#{msg.tableEntryOr}"/><t:htmlTag id="tableEntryOrReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="tableEntryOr" forceId="true" styleClass="textInput"  value="#{PolicyHierarchyReplacementBackingBean.tableEntryOr}" required="false" maxlength="5" size="7"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="tableEntryOr" id="tableEntryOrMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="refresh" forceId="true" styleClass="button"  action="#{PolicyHierarchyReplacementBackingBean.refresh}" value="#{msg.refresh}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyHierarchyReplacementBackingBean.processSubmit}" 
+           rendered="#{PolicyHierarchyReplacementBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyHierarchyReplacementBackingBean.processCancel}" 
+           rendered="#{PolicyHierarchyReplacementBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyHierarchyReplacementBackingBean.processDelete}" 
+           rendered="#{PolicyHierarchyReplacementBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

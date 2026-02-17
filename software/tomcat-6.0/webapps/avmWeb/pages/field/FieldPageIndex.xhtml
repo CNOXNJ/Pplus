@@ -1,0 +1,320 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/FieldPageMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/field/FieldPageIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.field.FieldPageIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{FieldPageMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="FieldPageMaintenanceBackingBean" value="#{FieldPageMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{FieldPageMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{FieldPageMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{FieldPageMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{FieldPageMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="FieldInformation"/>
+		<table  id="fieldInformation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelApplidLabel" forceId="true" value="#{msg.avFieldIndexModelApplid}"/><t:htmlTag id="avFieldIndexModelApplidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avFieldIndexModelApplid" forceId="true" value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.applid}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelApplid" id="avFieldIndexModelApplidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelEnvrnmntidLabel" forceId="true" value="#{msg.avFieldIndexModelEnvrnmntid}"/><t:htmlTag id="avFieldIndexModelEnvrnmntidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avFieldIndexModelEnvrnmntid" forceId="true" value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.envrnmntid}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelEnvrnmntid" id="avFieldIndexModelEnvrnmntidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelProjectIdLabel" forceId="true" value="#{msg.avFieldIndexModelProjectId}"/><t:htmlTag id="avFieldIndexModelProjectIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.projectId}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelProjectId" id="avFieldIndexModelProjectIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelCompanyKeyLabel" forceId="true" value="#{msg.avFieldIndexModelCompanyKey}"/><t:htmlTag id="avFieldIndexModelCompanyKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.companyKey}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelCompanyKey" id="avFieldIndexModelCompanyKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelProductKeyLabel" forceId="true" value="#{msg.avFieldIndexModelProductKey}"/><t:htmlTag id="avFieldIndexModelProductKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.productKey}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelProductKey" id="avFieldIndexModelProductKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelTrxCodeKeyLabel" forceId="true" value="#{msg.avFieldIndexModelTrxCodeKey}"/><t:htmlTag id="avFieldIndexModelTrxCodeKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.trxCodeKey}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelTrxCodeKey" id="avFieldIndexModelTrxCodeKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldTypeLabel" forceId="true" value="#{msg.avFieldIndexModelFieldType}"/><t:htmlTag id="avFieldIndexModelFieldTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.fieldType}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelFieldType" id="avFieldIndexModelFieldTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelPageKeyLabel" forceId="true" value="#{msg.avFieldIndexModelPageKey}"/><t:htmlTag id="avFieldIndexModelPageKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.pageKey}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelPageKey" id="avFieldIndexModelPageKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="avFieldIndexModelFieldStatusLabel" forceId="true" value="#{msg.avFieldIndexModelFieldStatus}"/><t:htmlTag id="avFieldIndexModelFieldStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.fieldStatus}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelFieldStatus" id="avFieldIndexModelFieldStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldNameLabel" forceId="true" value="#{msg.avFieldIndexModelFieldName}"/><t:htmlTag id="avFieldIndexModelFieldNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avFieldIndexModelFieldName" forceId="true" value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.fieldName}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelFieldName" id="avFieldIndexModelFieldNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldDescLabel" forceId="true" value="#{msg.avFieldIndexModelFieldDesc}"/><t:htmlTag id="avFieldIndexModelFieldDescReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:outputText id="avFieldIndexModelFieldDesc" forceId="true" value="#{FieldPageMaintenanceBackingBean.avFieldIndexModel.fieldDesc}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelFieldDesc" id="avFieldIndexModelFieldDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AvmFieldPageListDiv">
+		<a name="FieldPageIndexTable"/>
+        <t:dataTable id="AvmFieldPageList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{FieldPageMaintenanceBackingBean.avmFieldPageListTableModel}"
+		   var="row"
+		   rows="12"
+		   binding="#{FieldPageMaintenanceBackingBean.avmFieldPageListData}"
+		   sortColumn="#{FieldPageMaintenanceBackingBean.avmFieldPageListSorter.sort}"
+		   sortAscending="#{FieldPageMaintenanceBackingBean.avmFieldPageListSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.pagesFieldIsAttachedToGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avmFieldPageListPageDescHeader" columnName="pageDesc" arrow="true" immediate="false">
+					       <h:outputText id="avmFieldPageListPageDescHeaderText" value="#{msg.avmFieldPageListPageDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avmFieldPageListPageDesc" forceId="true" forceIdIndex="true" value="#{row.pageDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avmFieldPageListPageIdHeader" columnName="pageId" arrow="true" immediate="false">
+					       <h:outputText id="avmFieldPageListPageIdHeaderText" value="#{msg.avmFieldPageListPageId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avmFieldPageListPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avmFieldPageListEnvrnmntIdHeader" columnName="envrnmntId" arrow="true" immediate="false">
+					       <h:outputText id="avmFieldPageListEnvrnmntIdHeaderText" value="#{msg.avmFieldPageListEnvrnmntId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avmFieldPageListEnvrnmntId" forceId="true" forceIdIndex="true" value="#{row.envrnmntId}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AvmFieldPageListScroll"
+							for="AvmFieldPageList"
+							binding="#{FieldPageMaintenanceBackingBean.avmFieldPageListDataScroller}"
+							fastStep="12"
+							pageCountVar="AvmFieldPageListPageCount"
+							pageIndexVar="AvmFieldPageListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AvmFieldPageListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AvmFieldPageListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AvmFieldPageListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AvmFieldPageListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AvmFieldPageListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AvmFieldPageListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="attachToPage" forceId="true" styleClass="button"  action="#{FieldPageMaintenanceBackingBean.attachToPage}" value="#{msg.attachToPage}" immediate="false"  onclick="return attachToPageClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="back" forceId="true" styleClass="button"  action="#{FieldPageMaintenanceBackingBean.back}" value="#{msg.back}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{FieldPageMaintenanceBackingBean.submit}" 
+           rendered="#{FieldPageMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{FieldPageMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

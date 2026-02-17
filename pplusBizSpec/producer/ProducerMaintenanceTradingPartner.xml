@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Trading Partner Id" name="Producer Maintenance - Deductions" trx=""
+	functional.area="producer" business.function="maintenance" business.event="tradingpartner">
+	<revision.history/>
+	<dev.details.uc axPackage="producer" generateBO="N" custom.init.code="initCustom()" id="ProducerMaintenanceTradingPartner" generateService="N" >
+		<custom.include name="ProducerMaintenanceTradingPartner.js" type="javascript"/>
+		<business.object name="AgentPersonal" package="producer"/>
+		<business.object name="AgentPersonalBrokerDealerData" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>		
+		</group>
+		<group name="ECommerce" occurrence="99">
+			<field controltype="text" datatype="text" label="Clearing House Name" name="AgentPersonal.AgentPersonalBrokerDealerData.clearinghouseName" picsize="30" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ClearingHouseName"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Trade Partner Id" name="AgentPersonal.AgentPersonalBrokerDealerData.tradePartnerIdNum" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Start Date" name="AgentPersonal.AgentPersonalBrokerDealerData.startDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="End Date" name="AgentPersonal.AgentPersonalBrokerDealerData.eendDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="ECommerceInfo">
+			<field controltype="dropdown" datatype="text" label="Clearinghouse Name" name="AgentPersonalBrokerDealerData.clearinghouseName" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ClearingHouseName"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Trade Partner Id" name="AgentPersonalBrokerDealerData.tradePartnerIdNum" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Start Date" name="AgentPersonalBrokerDealerData.startDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		<field controltype="date" datatype="date" label="End Date" name="AgentPersonalBrokerDealerData.eendDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field> 
+		</group>
+	</data>
+	<presentation>
+		
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Maintenance - Trading Partner IDs" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>					
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="mainGroup" vspace.before="1">
+						<pfield hide="Y" name="operation"/>
+					</pgroup>
+					<pgroup border="N" heading="Y" label="Trading Partner Index" layout="table" name="ECommerce" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+						<pfield name="AgentPersonal.AgentPersonalBrokerDealerData.clearinghouseName" width="25%"/>
+						<pfield name="AgentPersonal.AgentPersonalBrokerDealerData.tradePartnerIdNum" width="30%"/>
+						<pfield name="AgentPersonal.AgentPersonalBrokerDealerData.startDate" width="22%"/>
+						<pfield name="AgentPersonal.AgentPersonalBrokerDealerData.eendDate" width="23%"/>
+					</pgroup><pgroup layout="1col" align="center">
+						<button label="Add Trading Partner" name="add"  type="other" onclick="tradingPartner_OnAdd()" action="processAdd()">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup layout="composite.group">
+						<pgroup border="Y" heading="Y" label="Trading Partner Information" layout="1col" name="ECommerceInfo" vspace.before="1"/>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

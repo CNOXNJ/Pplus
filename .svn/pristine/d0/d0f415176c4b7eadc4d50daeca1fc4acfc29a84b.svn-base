@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="pplusService Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pplusService.library.filename" value="${library.dir}/pplusService.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${pplusService.output}" />
+		<uptodate property="pplusService.library.uptodate" targetfile="${pplusService.library.filename}">
+			<srcfiles dir="${pplusService.output}" />
+		</uptodate>
+		<antcall target="build.pplusService.library" />
+	</target>
+
+	<target name="build.pplusService.library" unless="pplusService.library.uptodate" depends="uptodateMessage">
+		<echo message="${pplusService Library Builder.indent}Building pplusService library..." />
+		<mkdir dir="${pplusService.output}" />
+		<jar jarfile="${pplusService.library.filename}" manifest="${pplusService.output}/META-INF/MANIFEST.MF">
+			<fileset dir="${pplusService.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="pplusService.library.uptodate">
+		<echo message="${pplusService Library Builder.indent}pplusService library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pplusService]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusService Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

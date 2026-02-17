@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.template" menuitem="Address" name="Producer Template Inquiry/ Maintenance - Addresses" trx="N/A" functional.area="producer" business.function="template" business.event="addresstemplate">
+	<revision.history/>
+	<dev.details.uc custom.init.code="initCustom()" axPackage="template" generateBO="N" id="AddressTemplateMaintenance" inquiryeventtype="Y" updateeventtype="Y">
+		<custom.include name="AddressTemplateMaintenance.js" type="javascript"/>
+		<business.object name="AddressDetail" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>This Primary Address if entered will be used for all Producer Primary Addresses added with this template.</P>
+			<BOLD>Primary Scenario</BOLD>
+			<BOLD>MaintainTemplate Address Information</BOLD>
+			<BOLD>Primary Scenario</BOLD>
+			<OL>
+				<LI>The Template Inquiry/Maintenance -Addresses page is displayed.</LI>
+				<LI>The user enters the required address fields..</LI>
+				<LI>The user clicks 'Process'.</LI>
+			</OL>
+			<BOLD>Primary Scenario - Post Conditions</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The addressr template is updated on the database.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Address Template Producer Maintenance page is redisplayed.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation>Addresses</navigation>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history reversable="N" type="Maintenance"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<OL>
+				<LI>103A-Producer Template Maintenance </LI>
+			</OL>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>The zipCodeGroup should be right aligned with the addressGroup.</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="addressGroup">
+			<field controltype="text" datatype="text" label="Line 1" name="AddressDetail.addressLine1" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="I012" type="JBO">Please enter an address</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 2" name="AddressDetail.addressLine2" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 3" name="AddressDetail.addressLine3" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 4" name="AddressDetail.addressLine4" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="City" name="AddressDetail.cityCode" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="CE03" type="JBO">Please enter a city</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="State" name="AddressDetail.stateCode" picsize="20" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Country Code" name="AddressDetail.countryCode" picsize="13" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="United States"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" name="statusMessage" picsize="80" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="zipCodeGroup">
+			<field controltype="text" datatype="number" label="Zip/Postal Code" name="AddressDetail.zipPostalCode" picsize="5" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A008" type="JBO">Please enter a valid zip code</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" " name="zipSuffix" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="metadataGroup">
+			<!--PPLUSBASEIXX-2766: Fields in this group are not intended to be rendered on this page, thus the group need not be part of any pgroup element.  The sole purpose of the group is to establish metadata required by edits in the Alternate Producer Add process.-->
+			<field controltype="text" datatype="text" name="AddressDetail.physicalRefer" picsize="1" properties="required" readonly="no">
+				<dev.details.f/>
+				<allowable.values ref="PhysicalReferential"/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="N" dynamic.title="N" reset="Y" submit="Y" title="Producer Template  Maintenance - Addresses" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()"/>
+				</standard.buttons>
+				<pgroup border="N" heading="Y" label="Address Information" layout="1col" name="addressGroup" vspace.before="2" width="560">
+					<label>Primary Address</label>
+					<pfield hide="Y" name="statusMessage"/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<pgroup align="left" layout="2col" name="zipCodeGroup" width="300">
+						<pfield flip="Y" name="zipSuffix"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

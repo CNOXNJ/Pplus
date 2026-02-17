@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp2 U (http://www.altova.com) by Chris Colebourn (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menuitem="Producer" name="Producer Initial" menu="not.on.menus" trx="N/A"
+		functional.area="producer" business.function="add" business.event="producerAddInit">
+	<revision.history/>
+	<dev.details.uc axPackage="producer" custom.init.code="initCustom()" generateBO="N" id="ProducerInitial" event.condition.handler="ProducerInitialEventConditionHandler">
+		<custom.include name="ProducerInitial.js" type="javascript"/>
+		<business.object name="AgentTemplates" package="producer" />
+		<business.object package="producer" name="AgentTemplatesAgtList"/>
+		<business.object name="Producer" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="dropdown" datatype="text" label="Company" name="Producer.companyCode" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes>
+					<code id="CXXX" type="JBO">Please select a company</code>
+				</error.codes>
+				<allowable.values ref="CompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			
+			<field controltype="text" datatype="text" label="Agent ID" name="Producer.producerId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Tax ID" name="Producer.taxId" picsize="9" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Tax Suffix" name="Producer.taxSuffix" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Template ID" name="templateId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Template Name" name="templateName" picsize="35" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="templates" occurrence="99">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="Template Name" name="AgentTemplates.AgentTemplatesAgtList.name" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Template ID" name="AgentTemplates.AgentTemplatesAgtList.agentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="N" dynamic.title="N" reset="Y" submit="N" title="Producer Add Initial" topOfPage="N">
+				<pgroup layout="2col" name="mainGroup" vspace.before="2">
+						<pfield colspan="2" name="Producer.companyCode"/>
+						<pfield colspan="2" name="Producer.producerId" visible.picsize="10"/>
+						<pfield name="Producer.taxId" visible.picsize="9"/>
+						<pfield name="Producer.taxSuffix" visible.picsize="1"/>
+						<pfield name="templateId"/>
+						<pfield name="templateName" visible.picsize="25"/>
+						<blank/>
+						<blank/>
+					</pgroup>
+					<pgroup layout="1col" align="center">
+						<button name="producerAddBtn" type="other" label="Enter" action="initiateProducerAdd()">
+							<description></description> 
+						</button>
+					</pgroup>
+					<pgroup align="center" height="108" layout="table" name="templates" width="50%" table.pageable="Y" table.rows="10">
+						<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" use.selection.event="Y"/>
+						<pfield name="AgentTemplates.AgentTemplatesAgtList.name"/>
+						<pfield name="AgentTemplates.AgentTemplatesAgtList.agentId"/>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

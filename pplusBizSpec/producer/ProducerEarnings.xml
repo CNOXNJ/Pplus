@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Earnings" name="Producer Financial Balance Maintenance" trx=" "
+	functional.area="producer" business.function="performance" business.event="earnings">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="producer" custom.init.code="initCustom()" generateBO="N" generateService="Y" id="ProducerEarnings" event.condition.handler="ProducerEarningsEventConditionHandler">
+		<custom.include name="ProducerEarnings.js" type="javascript"/>
+		<business.object name="Earnings" package="np"/>
+		<business.object name="EarningsIndex" package="producer"/>
+		<business.object name="MiscellaneousEarnings" package="producer"/>
+		<business.object name="EarningsIndexEarns" package="producer"/>
+		<business.object name="MiscellaneousEarningsAccumEarnOcc" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="EarningPeriodSelectionCriteria">
+			<field controltype="text" datatype="text" label="" name="operation" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref=""/>
+				<conditions>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentId" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref=""/>
+				<conditions>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="companyCode" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref=""/>
+				<conditions>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Earnings Period" name="earningPeriod" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="Earning_Period"/>
+				<conditions>
+					<custom.cond action="onchange" function="earningPeriod_Changed(this)" type="javascript"/>
+					<custom.cond action="onchange" function="earningPeriodChanged" type="java"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Prior Year" name="priorYearEndDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PriorYearEndDate"/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="EarningIndexPeriodSelectionCriteria">
+			<field controltype="dropdown" datatype="text" label="Earnings Period" name="earningIndexPeriodInd" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="Earning_Period"/>
+				<conditions>
+					<custom.cond action="onchange" function="earningsIndexEarningPeriod_Changed()" type="javascript"/>
+					<custom.cond action="onchange" function="earningsIndexEarningPeriodChanged" type="java"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Prior Year" name="earningIndexPriorYearEndDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PriorYearEndDate"/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="PeriodEndDates">
+			<field controltype="date" datatype="date" label="" name="earningsEndDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningsIndexPeriodEndDates">
+			<field controltype="date" datatype="date" label="" name="earningsIndexEndDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="BusinessCodeSelectionCriteria">
+			<field controltype="radio" datatype="text" label="" name="businessCodeInd" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="EarningsBusinessCode"/>
+				<conditions>
+					<custom.cond action="onclick" function="businessCodeInd_Changed(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="" name="businessCode" picsize="30" properties="optional" readonly="no">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="BusinessCode"/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="currency" label="Taxable Income" name="taxableIncome" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="EarningIndexBusinessCodeSelectionCriteria">
+			<field controltype="radio" datatype="text" label="" name="earningIndexBusinessCodeInd" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="EarningsBusinessCode"/>
+				<conditions>
+					<custom.cond action="onclick" function="earningsIndexBusinessCodeInd_Changed(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="" name="earningIndexBusinessCode" picsize="30" properties="optional" readonly="no">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="BusinessCode"/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningsIndex" occurrence="99">
+			<field controltype="text" datatype="text" label="Business code / Earnings Category" name="Earnings.earningCat" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Writing" name="Earnings.writing" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Overwriting" name="Earnings.overWriting" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningsIndexEarnsTable" occurrence="99">
+			<field controltype="text" datatype="text" label="Co" name="EarningsIndexEarns.companyCode" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer ID" name="EarningsIndexEarns.agentId" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="text" label="Bus CD" name="EarningsIndexEarns.businessCodeDesc" picsize="30" properties="optional" readonly="yes">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="BusinessCode"/>
+				<!-- SHK -->
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Writing First Year" name="EarningsIndexEarns.level1FirstYear" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Writing Renewals" name="EarningsIndexEarns.level1Renewals" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Overwriting First Year" name="EarningsIndexEarns.overwriteFirstYear" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" displayZeroes="yes" label="Overwriting Renewals" name="EarningsIndexEarns.overwriteRenewals" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningsTotalGroup">
+			<field controltype="text" datatype="currency" label="" name="writingFirstYearTotal" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="writingRenewalsTotal" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="overWritingFirstYearTotal" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="overWritingRenewalsTotal" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalEarnings" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningMiscMain">
+			<field controltype="dropdown" datatype="text" label="Earnings Period" name="segmentId" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="CY"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AccumulatorSegmentId"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Prior Year" name="miscellaneousPriorYearEndDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PriorYearEndDate"/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="date" datatype="date" label="Period End Date" name="MiscellaneousEarningsAccumEarnOcc.periodEndDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="EarningsDetail">
+			<field controltype="text" datatype="currency" label="Non Commission" name="nonCommissionEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Salary" name="salaryEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Expense Reimbursement" name="expenseReimbursements" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Advance Interest Charges" name="advanceInterestCharges" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Secondary-1 Interest Charges" name="secondary1InterestCharges" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Secondary-2 Interest Charges" name="secondary2InterestCharges" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Interest" name="interestEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Unrecognized Interest" name="unrecognizedInterest" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Miscellaneous Non-Taxable" name="miscNonTaxableEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Taxable Assignee Paid" name="taxablePayeePaidEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Non-Taxable Assignee Paid" name="nontaxablePayeePaidEarnings" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Total Miscellaneous Deductions" name="totalMiscDeductions" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Earnings" topOfPage="Y">
+				<standard.buttons>
+					<cancel action="processCancel()"/>
+				</standard.buttons>
+				<pgroup height="100%" layout="panel.bar" width="100%">
+					<pgroup heading="Y" label="Miscellaneous Earnings" layout="1col">
+						<pgroup layout="composite.group">
+							<pgroup border="Y" heading="Y" label="Selection Criteria" layout="2col" name="EarningMiscMain" width="100%">
+									<button action="showEarning()" label="Show Earnings" name="showEarning" row.col="2.1" type="other">
+										<description/>
+									</button>
+								</pgroup>
+							<pgroup border="Y" heading="Y" label="Earnings" layout="2col" name="EarningsDetail" vspace.before="1" width="100%"/>
+						</pgroup>
+					</pgroup>
+				
+					<pgroup heading="Y" label="Producer Earnings" layout="1col">
+						<pgroup layout="3col" width="75%">
+							<pgroup layout="1col">
+								<pgroup layout="1col" name="EarningPeriodSelectionCriteria">
+									<pfield hide="Y" name="operation"/>
+									<pfield hide="Y" name="agentId"/>
+									<pfield hide="Y" name="companyCode"/>
+									<pfield name="earningPeriod" />
+								</pgroup>
+							</pgroup>
+							<pgroup layout="1col">
+								<label row.col="1.1">Period End</label>
+								<pgroup layout="1col" name="PeriodEndDates">
+								</pgroup>	
+							</pgroup>
+							<pgroup layout="1col">
+								<pgroup layout="1col" name="BusinessCodeSelectionCriteria">
+										<next.field/>
+										<pfield name="businessCodeInd" vertical="Y"/>
+										<next.field/>
+										<blank/>
+										<blank/>
+										<button action="showEarnings()" label="Show Earnings" name="showEarnings" type="other">
+											<description>Shows Earnings</description>
+										</button>
+									</pgroup>
+							</pgroup>
+						</pgroup>
+					<pgroup layout="table" name="EarningsIndex" table.pageable="Y" table.rows="12" width="75%"/>
+				</pgroup>
+				
+				<pgroup heading="Y" label="Producer Earnings Index" layout="1col">
+						<pgroup layout="3col" width="75%">
+							<pgroup layout="1col">
+								<pgroup layout="1col" name="EarningIndexPeriodSelectionCriteria">
+									<pfield name="earningIndexPeriodInd" />
+								</pgroup>
+							</pgroup>
+							<pgroup layout="1col">
+								<label row.col="1.1">Period End</label>
+								<pgroup layout="1col" name="EarningsIndexPeriodEndDates">
+								</pgroup>	
+							</pgroup>
+							<pgroup layout="1col">
+								<pgroup layout="1col" name="EarningIndexBusinessCodeSelectionCriteria">
+										<next.field/>
+										<pfield name="earningIndexBusinessCodeInd" vertical="Y"/>
+										<next.field/>
+										<blank/>
+										<blank/>
+										<button action="showEarningsIndexEarns()" label="Show Earnings" name="showEarningsIndex" type="other">
+											<description>Shows Earnings</description>
+										</button>
+									</pgroup>
+							</pgroup>
+						</pgroup>
+					<pgroup layout="table" name="EarningsIndexEarnsTable" table.pageable="Y" table.rows="10" width="75%">
+					</pgroup>
+					<pgroup layout="5col" name="EarningsTotalGroup" width="75%">
+						<label header="Y" row.col="1.1"> TOTAL </label>
+						<pfield name="writingFirstYearTotal" row.col="1.2"/>
+						<pfield name="writingRenewalsTotal" row.col="1.3"/>
+						<pfield name="overWritingFirstYearTotal" row.col="1.4"/>
+						<pfield name="overWritingRenewalsTotal" row.col="1.5"/>
+						<label header="Y" row.col="2.1"> TOTAL EARNINGS</label>
+						<pfield name="totalEarnings" row.col="2.2"/>
+					</pgroup>
+				</pgroup>
+					
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

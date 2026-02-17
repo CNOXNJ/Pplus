@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Reposition" menuitem="Reposition" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policyreposition">
+	<revision.history>
+		<mod.comment reference="SPR 165" author="VA" type="modified" source="SPR" change.date="8/4/2008" comment="changed the size of the Reason field"/>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="Y" axPackage="policy" deleteeventtype="N" generateBO="N" id="PolicyReposition" inquiryeventtype="N" updateeventtype="N" custom.init.code="initCustom()" event.condition.handler="PolicyRepositionEventConditionHandler">
+		<custom.include name="PolicyReposition.js" type="javascript"/>
+		<business.object name="RepositionTrx" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="general">
+			<field name="operation" picsize="20" readonly="no" label="" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="RepositionTrx.effectiveDate" picsize="10" readonly="no" label="Reposition Effective Date" properties="required" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="RepositionTrx.RepositionTrxTransactionInformation.processDate" label="Process Effective Date" picsize="10" readonly="no" properties="required" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="restrictionCode" label="Restriction Code" picsize="10" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RestrictionCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="RepositionTrx.RepositionTrxTransactionInformation.reasonMsg" label="Reason" picsize="61" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Details - Reposition">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete available="Y" action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup name="general" layout="1col" label="Policy Reposition" heading="Y" width="75%">
+					<pfield name="operation" hide="Y"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

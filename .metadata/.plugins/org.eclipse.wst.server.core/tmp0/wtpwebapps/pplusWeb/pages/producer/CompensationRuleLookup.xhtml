@@ -1,0 +1,1316 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/AgreementInquiryMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/CompensationRuleLookup_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.CompensationRuleLookup" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AgreementInquiryMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AgreementInquiryMaintenanceBackingBean" value="#{AgreementInquiryMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.operation}" />
+		<t:inputHidden id="supAgtInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.supAgtInd}" />
+		<t:inputHidden id="overrideC763" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.overrideC763}" />
+		<t:inputHidden id="savedCompanyCode" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.savedCompanyCode}" />
+		<t:inputHidden id="savedTerminationDate" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.savedTerminationDate}" converter="DateConverter" />
+		<t:inputHidden id="moreIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.moreIndicator}" />
+		<t:inputHidden id="previousIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.previousIndicator}" />
+		<t:inputHidden id="statusMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.statusMessage}" />
+		<t:inputHidden id="idChangeDisplay" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.idChangeDisplay}" />
+		<t:inputHidden id="rateOverrideDisplayMode" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.rateOverrideDisplayMode}" />
+		<t:inputHidden id="isRulesLookupInputDialogVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupInputDialogVisible}" />
+		<t:inputHidden id="isRulesLookupPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupPageVisible}" />
+		<t:inputHidden id="isDisplayHierarchyPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isDisplayHierarchyPageVisible}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oB2CommissionSpecificationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="Ob2RulesDiv" width="100%">
+		<a name="ob2RulesGroup"/>
+        <t:dataTable id="Ob2Rules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-right, list-column-left, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.ob2RulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCompanyCodeHeaderText" value="#{msg.ob2RulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesProductCodeHeaderText" value="#{msg.ob2RulesProductCode}" />
+					</f:facet>
+					<t:outputText id="ob2RulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesBaseCovPlanCdHeaderText" value="#{msg.ob2RulesBaseCovPlanCd}" />
+					</f:facet>
+					<t:outputText id="ob2RulesBaseCovPlanCd" forceId="true" forceIdIndex="true" value="#{row.baseCovPlanCd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesContractTypeHeaderText" value="#{msg.ob2RulesContractType}" />
+					</f:facet>
+					<t:outputText id="ob2RulesContractType" forceId="true" forceIdIndex="true" value="#{row.contractType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesLevelIndicatorHeaderText" value="#{msg.ob2RulesLevelIndicator}" />
+					</f:facet>
+					<t:outputText id="ob2RulesLevelIndicator" forceId="true" forceIdIndex="true" value="#{row.levelIndicator}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommOptionHeaderText" value="#{msg.ob2RulesCommOption}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommOption" forceId="true" forceIdIndex="true" value="#{row.commOption}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesAgentRoleCodeHeaderText" value="#{msg.ob2RulesAgentRoleCode}" />
+					</f:facet>
+					<t:outputText id="ob2RulesAgentRoleCode" forceId="true" forceIdIndex="true" value="#{row.agentRoleCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesIssueStateHeaderText" value="#{msg.ob2RulesIssueState}" />
+					</f:facet>
+					<t:outputText id="ob2RulesIssueState" forceId="true" forceIdIndex="true" value="#{row.issueState}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesEffectiveDateHeaderText" value="#{msg.ob2RulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommRateTbl1HeaderText" value="#{msg.ob2RulesCommRateTbl1}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommRateTbl1" forceId="true" forceIdIndex="true" value="#{row.commRateTbl1}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommRateTbl2HeaderText" value="#{msg.ob2RulesCommRateTbl2}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommRateTbl2" forceId="true" forceIdIndex="true" value="#{row.commRateTbl2}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommRateTbl3HeaderText" value="#{msg.ob2RulesCommRateTbl3}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommRateTbl3" forceId="true" forceIdIndex="true" value="#{row.commRateTbl3}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommCalcRuleHeaderText" value="#{msg.ob2RulesCommCalcRule}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommCalcRule" forceId="true" forceIdIndex="true" value="#{row.commCalcRule}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesReferralFeeHeaderText" value="#{msg.ob2RulesReferralFee}" />
+					</f:facet>
+					<t:outputText id="ob2RulesReferralFee" forceId="true" forceIdIndex="true" value="#{row.referralFee}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesCommMaxDurationHeaderText" value="#{msg.ob2RulesCommMaxDuration}" />
+					</f:facet>
+					<t:outputText id="ob2RulesCommMaxDuration" forceId="true" forceIdIndex="true" value="#{row.commMaxDuration}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesExpAllowRuleHeaderText" value="#{msg.ob2RulesExpAllowRule}" />
+					</f:facet>
+					<t:outputText id="ob2RulesExpAllowRule" forceId="true" forceIdIndex="true" value="#{row.expAllowRule}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesExpAllowDurHeaderText" value="#{msg.ob2RulesExpAllowDur}" />
+					</f:facet>
+					<t:outputText id="ob2RulesExpAllowDur" forceId="true" forceIdIndex="true" value="#{row.expAllowDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesExpAllowTblHeaderText" value="#{msg.ob2RulesExpAllowTbl}" />
+					</f:facet>
+					<t:outputText id="ob2RulesExpAllowTbl" forceId="true" forceIdIndex="true" value="#{row.expAllowTbl}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob2RulesSerFeeMaxDurHeaderText" value="#{msg.ob2RulesSerFeeMaxDur}" />
+					</f:facet>
+					<t:outputText id="ob2RulesSerFeeMaxDur" forceId="true" forceIdIndex="true" value="#{row.serFeeMaxDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.ob2RulesTableMessageFound}" >
+
+		<a name="ob2RulesMessageGroup"/>
+		<table  id="ob2RulesMessageGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="1" >
+			<tr>
+				<td align="right">
+					<t:outputText id="ob2RulesMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.ob2RulesMessage}" styleClass="text"/>
+
+					<t:message for="ob2RulesMessage" id="ob2RulesMessageMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="ob2RulesMessageLabel" forceId="true" value="#{msg.ob2RulesMessage}"/><t:htmlTag id="ob2RulesMessageReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oBCCoverageSpecificationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="ObcRulesDiv" width="100%">
+		<a name="obcRulesGroup"/>
+        <t:dataTable id="ObcRules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.obcRulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesCompanyCodeHeaderText" value="#{msg.obcRulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="obcRulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesProductCodeHeaderText" value="#{msg.obcRulesProductCode}" />
+					</f:facet>
+					<t:outputText id="obcRulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesBaseCovPlanCdHeaderText" value="#{msg.obcRulesBaseCovPlanCd}" />
+					</f:facet>
+					<t:outputText id="obcRulesBaseCovPlanCd" forceId="true" forceIdIndex="true" value="#{row.baseCovPlanCd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesContractTypeHeaderText" value="#{msg.obcRulesContractType}" />
+					</f:facet>
+					<t:outputText id="obcRulesContractType" forceId="true" forceIdIndex="true" value="#{row.contractType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesLevelIndicatorHeaderText" value="#{msg.obcRulesLevelIndicator}" />
+					</f:facet>
+					<t:outputText id="obcRulesLevelIndicator" forceId="true" forceIdIndex="true" value="#{row.levelIndicator}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesCommOptionHeaderText" value="#{msg.obcRulesCommOption}" />
+					</f:facet>
+					<t:outputText id="obcRulesCommOption" forceId="true" forceIdIndex="true" value="#{row.commOption}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesAgentRoleCodeHeaderText" value="#{msg.obcRulesAgentRoleCode}" />
+					</f:facet>
+					<t:outputText id="obcRulesAgentRoleCode" forceId="true" forceIdIndex="true" value="#{row.agentRoleCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesIssueStateHeaderText" value="#{msg.obcRulesIssueState}" />
+					</f:facet>
+					<t:outputText id="obcRulesIssueState" forceId="true" forceIdIndex="true" value="#{row.issueState}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="obcRulesEffectiveDateHeaderText" value="#{msg.obcRulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesCommRateTbl1HeaderText" value="#{msg.obcRulesCommRateTbl1}" />
+					</f:facet>
+					<t:outputText id="obcRulesCommRateTbl1" forceId="true" forceIdIndex="true" value="#{row.commRateTbl1}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesCommRateTbl2HeaderText" value="#{msg.obcRulesCommRateTbl2}" />
+					</f:facet>
+					<t:outputText id="obcRulesCommRateTbl2" forceId="true" forceIdIndex="true" value="#{row.commRateTbl2}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obcRulesCommRateTbl3HeaderText" value="#{msg.obcRulesCommRateTbl3}" />
+					</f:facet>
+					<t:outputText id="obcRulesCommRateTbl3" forceId="true" forceIdIndex="true" value="#{row.commRateTbl3}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oB3CommissionRatesGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="Ob3RulesDiv" width="100%">
+		<a name="ob3RulesGroup"/>
+        <t:dataTable id="Ob3Rules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-right, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-right, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.ob3RulesTableModel}"
+		   var="row"
+		   sortColumn="#{AgreementInquiryMaintenanceBackingBean.ob3RulesSorter.sort}"
+		   sortAscending="#{AgreementInquiryMaintenanceBackingBean.ob3RulesSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCompanyCodeHeader" columnName="companyCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCompanyCodeHeaderText" value="#{msg.ob3RulesCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesTableSubsetHeader" columnName="tableSubset" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesTableSubsetHeaderText" value="#{msg.ob3RulesTableSubset}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesTableSubset" forceId="true" forceIdIndex="true" value="#{row.tableSubset}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesStatCompCodeHeader" columnName="statCompCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesStatCompCodeHeaderText" value="#{msg.ob3RulesStatCompCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesStatCompCode" forceId="true" forceIdIndex="true" value="#{row.statCompCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesNumberOfLivesHeader" columnName="numberOfLives" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesNumberOfLivesHeaderText" value="#{msg.ob3RulesNumberOfLives}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesNumberOfLives" forceId="true" forceIdIndex="true" value="#{row.numberOfLives}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesEffectiveDateHeader" columnName="effectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="ob3RulesEffectiveDateHeaderText" value="#{msg.ob3RulesEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesIssueAgeHeader" columnName="issueAge" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesIssueAgeHeaderText" value="#{msg.ob3RulesIssueAge}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesIssueAge" forceId="true" forceIdIndex="true" value="#{row.issueAge}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesDurationHeader" columnName="duration" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesDurationHeaderText" value="#{msg.ob3RulesDuration}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesDuration" forceId="true" forceIdIndex="true" value="#{row.duration}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesBusinessTypeHeader" columnName="businessType" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesBusinessTypeHeaderText" value="#{msg.ob3RulesBusinessType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesBusinessType" forceId="true" forceIdIndex="true" value="#{row.businessType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesInsuredSexHeader" columnName="insuredSex" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesInsuredSexHeaderText" value="#{msg.ob3RulesInsuredSex}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesInsuredSex" forceId="true" forceIdIndex="true" value="#{row.insuredSex}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesTrxTypeHeader" columnName="trxType" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesTrxTypeHeaderText" value="#{msg.ob3RulesTrxType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesTrxType" forceId="true" forceIdIndex="true" value="#{row.trxType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesPremiumClassCodeHeader" columnName="premiumClassCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesPremiumClassCodeHeaderText" value="#{msg.ob3RulesPremiumClassCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesPremiumClassCode" forceId="true" forceIdIndex="true" value="#{row.premiumClassCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesSpecialClassCodeHeader" columnName="specialClassCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesSpecialClassCodeHeaderText" value="#{msg.ob3RulesSpecialClassCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesSpecialClassCode" forceId="true" forceIdIndex="true" value="#{row.specialClassCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesFundNumberHeader" columnName="fundNumber" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesFundNumberHeaderText" value="#{msg.ob3RulesFundNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesFundNumber" forceId="true" forceIdIndex="true" value="#{row.fundNumber}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRteVarCdesHeader" columnName="commRteVarCdes" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRteVarCdesHeaderText" value="#{msg.ob3RulesCommRteVarCdes}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRteVarCdes" forceId="true" forceIdIndex="true" value="#{row.commRteVarCdes}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCcpaAmountHeader"  columnName="ccpaAmount" arrow="true" immediate="false">
+					       <h:outputText id="ob3RulesCcpaAmountHeaderText" value="#{msg.ob3RulesCcpaAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="ob3RulesCcpaAmount" value="#{row.ccpaAmount}" displayValueOnly="true">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesLegendCodeHeader" columnName="legendCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesLegendCodeHeaderText" value="#{msg.ob3RulesLegendCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesLegendCode" forceId="true" forceIdIndex="true" value="#{row.legendCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesEntryDefHeader" columnName="entryDef" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesEntryDefHeaderText" value="#{msg.ob3RulesEntryDef}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesEntryDef" forceId="true" forceIdIndex="true" value="#{row.entryDef}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRateAmountHeader" columnName="commRateAmount" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRateAmountHeaderText" value="#{msg.ob3RulesCommRateAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRateAmount" forceId="true" forceIdIndex="true" value="#{row.commRateAmount}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRateCodeHeader" columnName="commRateCode" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRateCodeHeaderText" value="#{msg.ob3RulesCommRateCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRateCode" forceId="true" forceIdIndex="true" value="#{row.commRateCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRteVarCdeAHeader" columnName="commRteVarCdeA" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRteVarCdeAHeaderText" value="#{msg.ob3RulesCommRteVarCdeA}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRteVarCdeA" forceId="true" forceIdIndex="true" value="#{row.commRteVarCdeA}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRteVarCdeBHeader" columnName="commRteVarCdeB" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRteVarCdeBHeaderText" value="#{msg.ob3RulesCommRteVarCdeB}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRteVarCdeB" forceId="true" forceIdIndex="true" value="#{row.commRteVarCdeB}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="ob3RulesCommRteVarCdeCHeader" columnName="commRteVarCdeC" arrow="true" immediate="true">
+					       <h:outputText id="ob3RulesCommRteVarCdeCHeaderText" value="#{msg.ob3RulesCommRteVarCdeC}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="ob3RulesCommRteVarCdeC" forceId="true" forceIdIndex="true" value="#{row.commRteVarCdeC}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.ob3RulesTableMessageFound}" >
+
+		<a name="ob3RulesMessageGroup"/>
+		<table  id="ob3RulesMessageGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="1" >
+			<tr>
+				<td align="right">
+					<t:outputText id="ob3RulesMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.ob3RulesMessage}" styleClass="text"/>
+
+					<t:message for="ob3RulesMessage" id="ob3RulesMessageMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="ob3RulesMessageLabel" forceId="true" value="#{msg.ob3RulesMessage}"/><t:htmlTag id="ob3RulesMessageReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.advancePlanFound}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oB4AdvancePlanGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="Ob4RulesDiv" width="100%">
+		<a name="ob4RulesGroup"/>
+        <t:dataTable id="Ob4Rules" 
+           align="center"
+           width="100%"
+           rendered="#{AgreementInquiryMaintenanceBackingBean.advancePlanFound}"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.ob4RulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesCompanyCodeHeaderText" value="#{msg.ob4RulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesProductCodeHeaderText" value="#{msg.ob4RulesProductCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesAdvPlanCodeHeaderText" value="#{msg.ob4RulesAdvPlanCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesAdvPlanCode" forceId="true" forceIdIndex="true" value="#{row.advPlanCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesEffectiveDateHeaderText" value="#{msg.ob4RulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesCovPlanCodeHeaderText" value="#{msg.ob4RulesCovPlanCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesCovPlanCode" forceId="true" forceIdIndex="true" value="#{row.covPlanCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesTrxTypeHeaderText" value="#{msg.ob4RulesTrxType}" />
+					</f:facet>
+					<t:outputText id="ob4RulesTrxType" forceId="true" forceIdIndex="true" value="#{row.trxType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesDurationHeaderText" value="#{msg.ob4RulesDuration}" />
+					</f:facet>
+					<t:outputText id="ob4RulesDuration" forceId="true" forceIdIndex="true" value="#{row.duration}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesLevelCodeHeaderText" value="#{msg.ob4RulesLevelCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesLevelCode" forceId="true" forceIdIndex="true" value="#{row.levelCode}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesAgentRoleCodeHeaderText" value="#{msg.ob4RulesAgentRoleCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesAgentRoleCode" forceId="true" forceIdIndex="true" value="#{row.agentRoleCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesAdvanceBasisHeaderText" value="#{msg.ob4RulesAdvanceBasis}" />
+					</f:facet>
+					<t:outputText id="ob4RulesAdvanceBasis" forceId="true" forceIdIndex="true" value="#{row.advanceBasis}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd1HeaderText" value="#{msg.ob4RulesBillOptCd1}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd1" forceId="true" forceIdIndex="true" value="#{row.billOptCd1}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd2HeaderText" value="#{msg.ob4RulesBillOptCd2}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd2" forceId="true" forceIdIndex="true" value="#{row.billOptCd2}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd3HeaderText" value="#{msg.ob4RulesBillOptCd3}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd3" forceId="true" forceIdIndex="true" value="#{row.billOptCd3}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd4HeaderText" value="#{msg.ob4RulesBillOptCd4}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd4" forceId="true" forceIdIndex="true" value="#{row.billOptCd4}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd5HeaderText" value="#{msg.ob4RulesBillOptCd5}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd5" forceId="true" forceIdIndex="true" value="#{row.billOptCd5}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesBillOptCd6HeaderText" value="#{msg.ob4RulesBillOptCd6}" />
+					</f:facet>
+					<t:outputText id="ob4RulesBillOptCd6" forceId="true" forceIdIndex="true" value="#{row.billOptCd6}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesPctMonUseCodeHeaderText" value="#{msg.ob4RulesPctMonUseCode}" />
+					</f:facet>
+					<t:outputText id="ob4RulesPctMonUseCode" forceId="true" forceIdIndex="true" value="#{row.pctMonUseCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesAdvancePctHeaderText" value="#{msg.ob4RulesAdvancePct}" />
+					</f:facet>
+					<t:inputText id="ob4RulesAdvancePct" forceId="true" value="#{row.advancePct}" displayValueOnly="true">
+						<a:percentConverter scale="2" displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob4RulesAdvanceMonHeaderText" value="#{msg.ob4RulesAdvanceMon}" />
+					</f:facet>
+					<t:outputText id="ob4RulesAdvanceMon" forceId="true" forceIdIndex="true" value="#{row.advanceMon}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.ob4RulesTableMessageFound}" >
+
+		<a name="ob4RulesMessageGroup"/>
+		<table  id="ob4RulesMessageGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="1" >
+			<tr>
+				<td align="right">
+					<t:outputText id="ob4RulesMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.ob4RulesMessage}" styleClass="text"/>
+
+					<t:message for="ob4RulesMessage" id="ob4RulesMessageMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="ob4RulesMessageLabel" forceId="true" value="#{msg.ob4RulesMessage}"/><t:htmlTag id="ob4RulesMessageReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oB5ChargebackProcessingGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="Ob5RulesDiv" width="100%">
+		<a name="ob5RulesGroup"/>
+        <t:dataTable id="Ob5Rules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.ob5RulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesCompanyCodeHeaderText" value="#{msg.ob5RulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="ob5RulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesProductCodeHeaderText" value="#{msg.ob5RulesProductCode}" />
+					</f:facet>
+					<t:outputText id="ob5RulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesBaseCovPlanCdHeaderText" value="#{msg.ob5RulesBaseCovPlanCd}" />
+					</f:facet>
+					<t:outputText id="ob5RulesBaseCovPlanCd" forceId="true" forceIdIndex="true" value="#{row.baseCovPlanCd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesContractTypeHeaderText" value="#{msg.ob5RulesContractType}" />
+					</f:facet>
+					<t:outputText id="ob5RulesContractType" forceId="true" forceIdIndex="true" value="#{row.contractType}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesLevelIndicatorHeaderText" value="#{msg.ob5RulesLevelIndicator}" />
+					</f:facet>
+					<t:outputText id="ob5RulesLevelIndicator" forceId="true" forceIdIndex="true" value="#{row.levelIndicator}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesEffectiveDateHeaderText" value="#{msg.ob5RulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesChgbkEventHeaderText" value="#{msg.ob5RulesChgbkEvent}" />
+					</f:facet>
+					<t:outputText id="ob5RulesChgbkEvent" forceId="true" forceIdIndex="true" value="#{row.chgbkEvent}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesTrxCodeHeaderText" value="#{msg.ob5RulesTrxCode}" />
+					</f:facet>
+					<t:outputText id="ob5RulesTrxCode" forceId="true" forceIdIndex="true" value="#{row.trxCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesIssueAgeHeaderText" value="#{msg.ob5RulesIssueAge}" />
+					</f:facet>
+					<t:outputText id="ob5RulesIssueAge" forceId="true" forceIdIndex="true" value="#{row.issueAge}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesDurationHeaderText" value="#{msg.ob5RulesDuration}" />
+					</f:facet>
+					<t:outputText id="ob5RulesDuration" forceId="true" forceIdIndex="true" value="#{row.duration}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="ob5RulesChgbkPercentHeaderText" value="#{msg.ob5RulesChgbkPercent}" />
+					</f:facet>
+					<t:inputText id="ob5RulesChgbkPercent" forceId="true" value="#{row.chgbkPercent}" displayValueOnly="true">
+						<a:percentConverter scale="4" displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oBACompensationPolicyPlanGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="ObaRulesDiv" width="100%">
+		<a name="obaRulesGroup"/>
+        <t:dataTable id="ObaRules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-right, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.obaRulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesCompanyCodeHeaderText" value="#{msg.obaRulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="obaRulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesProductCodeHeaderText" value="#{msg.obaRulesProductCode}" />
+					</f:facet>
+					<t:outputText id="obaRulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesBasePlanCodeHeaderText" value="#{msg.obaRulesBasePlanCode}" />
+					</f:facet>
+					<t:outputText id="obaRulesBasePlanCode" forceId="true" forceIdIndex="true" value="#{row.basePlanCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="obaRulesEffectiveDateHeaderText" value="#{msg.obaRulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesBandingDefHeaderText" value="#{msg.obaRulesBandingDef}" />
+					</f:facet>
+					<t:outputText id="obaRulesBandingDef" forceId="true" forceIdIndex="true" value="#{row.bandingDef}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesBandingMethodHeaderText" value="#{msg.obaRulesBandingMethod}" />
+					</f:facet>
+					<t:outputText id="obaRulesBandingMethod" forceId="true" forceIdIndex="true" value="#{row.bandingMethod}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesCommRateDurDefHeaderText" value="#{msg.obaRulesCommRateDurDef}" />
+					</f:facet>
+					<t:outputText id="obaRulesCommRateDurDef" forceId="true" forceIdIndex="true" value="#{row.commRateDurDef}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesCoverageIndHeaderText" value="#{msg.obaRulesCoverageInd}" />
+					</f:facet>
+					<t:outputText id="obaRulesCoverageInd" forceId="true" forceIdIndex="true" value="#{row.coverageInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesPremiumIndHeaderText" value="#{msg.obaRulesPremiumInd}" />
+					</f:facet>
+					<t:outputText id="obaRulesPremiumInd" forceId="true" forceIdIndex="true" value="#{row.premiumInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesMinPremEndDurHeaderText" value="#{msg.obaRulesMinPremEndDur}" />
+					</f:facet>
+					<t:outputText id="obaRulesMinPremEndDur" forceId="true" forceIdIndex="true" value="#{row.minPremEndDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesCoiBegDurHeaderText" value="#{msg.obaRulesCoiBegDur}" />
+					</f:facet>
+					<t:outputText id="obaRulesCoiBegDur" forceId="true" forceIdIndex="true" value="#{row.coiBegDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesCoiEndDurHeaderText" value="#{msg.obaRulesCoiEndDur}" />
+					</f:facet>
+					<t:outputText id="obaRulesCoiEndDur" forceId="true" forceIdIndex="true" value="#{row.coiEndDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesTableSubsetHeaderText" value="#{msg.obaRulesTableSubset}" />
+					</f:facet>
+					<t:outputText id="obaRulesTableSubset" forceId="true" forceIdIndex="true" value="#{row.tableSubset}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesChrbkIndHeaderText" value="#{msg.obaRulesChrbkInd}" />
+					</f:facet>
+					<t:outputText id="obaRulesChrbkInd" forceId="true" forceIdIndex="true" value="#{row.chrbkInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesChrbkMaxDurHeaderText" value="#{msg.obaRulesChrbkMaxDur}" />
+					</f:facet>
+					<t:outputText id="obaRulesChrbkMaxDur" forceId="true" forceIdIndex="true" value="#{row.chrbkMaxDur}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesChrbkBasisHeaderText" value="#{msg.obaRulesChrbkBasis}" />
+					</f:facet>
+					<t:outputText id="obaRulesChrbkBasis" forceId="true" forceIdIndex="true" value="#{row.chrbkBasis}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesChrbkCntrlHeaderText" value="#{msg.obaRulesChrbkCntrl}" />
+					</f:facet>
+					<t:outputText id="obaRulesChrbkCntrl" forceId="true" forceIdIndex="true" value="#{row.chrbkCntrl}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesChrbkDurDefHeaderText" value="#{msg.obaRulesChrbkDurDef}" />
+					</f:facet>
+					<t:outputText id="obaRulesChrbkDurDef" forceId="true" forceIdIndex="true" value="#{row.chrbkDurDef}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesAgeDefHeaderText" value="#{msg.obaRulesAgeDef}" />
+					</f:facet>
+					<t:outputText id="obaRulesAgeDef" forceId="true" forceIdIndex="true" value="#{row.ageDef}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obaRulesHighWaterIndHeaderText" value="#{msg.obaRulesHighWaterInd}" />
+					</f:facet>
+					<t:outputText id="obaRulesHighWaterInd" forceId="true" forceIdIndex="true" value="#{row.highWaterInd}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.oBEAssetBasedCommissionsGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="ObeRulesDiv" width="100%">
+		<a name="obeRulesGroup"/>
+        <t:dataTable id="ObeRules" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.obeRulesTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesCompanyCodeHeaderText" value="#{msg.obeRulesCompanyCode}" />
+					</f:facet>
+					<t:outputText id="obeRulesCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesStatCoCodeHeaderText" value="#{msg.obeRulesStatCoCode}" />
+					</f:facet>
+					<t:outputText id="obeRulesStatCoCode" forceId="true" forceIdIndex="true" value="#{row.statCoCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesProductCodeHeaderText" value="#{msg.obeRulesProductCode}" />
+					</f:facet>
+					<t:outputText id="obeRulesProductCode" forceId="true" forceIdIndex="true" value="#{row.productCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesCovPlanCodeHeaderText" value="#{msg.obeRulesCovPlanCode}" />
+					</f:facet>
+					<t:outputText id="obeRulesCovPlanCode" forceId="true" forceIdIndex="true" value="#{row.covPlanCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="obeRulesEffectiveDateHeaderText" value="#{msg.obeRulesEffectiveDate}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesCommOptionHeaderText" value="#{msg.obeRulesCommOption}" />
+					</f:facet>
+					<t:outputText id="obeRulesCommOption" forceId="true" forceIdIndex="true" value="#{row.commOption}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesAbcValFreqHeaderText" value="#{msg.obeRulesAbcValFreq}" />
+					</f:facet>
+					<t:outputText id="obeRulesAbcValFreq" forceId="true" forceIdIndex="true" value="#{row.abcValFreq}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesAbcValMethodHeaderText" value="#{msg.obeRulesAbcValMethod}" />
+					</f:facet>
+					<t:outputText id="obeRulesAbcValMethod" forceId="true" forceIdIndex="true" value="#{row.abcValMethod}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="obeRulesWaitingPeriodHeaderText" value="#{msg.obeRulesWaitingPeriod}" />
+					</f:facet>
+					<t:outputText id="obeRulesWaitingPeriod" forceId="true" forceIdIndex="true" value="#{row.waitingPeriod}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="obeRulesMinAssetValueHeaderText" value="#{msg.obeRulesMinAssetValue}" />
+					</f:facet>
+					<t:inputText id="obeRulesMinAssetValue" value="#{row.minAssetValue}" displayValueOnly="true">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.submit}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.returnFromBusinessRuleLookup}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.delete}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

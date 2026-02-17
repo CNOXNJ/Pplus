@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+
+<project name="Generator" default="build" basedir="..">
+	<property environment="env" />
+	<property name="sofware.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${sofware.home}/antLibraries.xml" />
+
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifeCommon/build-path.xml" optional="true" />
+	<import file="${basedir}/../tools/build-path.xml" optional="true" />
+	<import file="${basedir}/../pplusBizSpec/build-path.xml" optional="true" />
+	<import file="${basedir}/../pplusService/build-path.xml" optional="true" />
+	<import file="${basedir}/../pplusWeb/build-path.xml" optional="true" />
+
+	<property name="logger.quiet.tasks" value="@java@attribute-compiler@" />
+
+	<!-- classpaths -->
+	<path id="gen.class.path">
+		<pathelement path="${pplusTools.output}" />
+		<pathelement path="${tools.output}" />
+		<pathelement path="${lifeCommon.output}" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Velocity 1.6.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="IBM DB2 JDBC Universal Driver" />
+		<path refid="MF XDB JDBC Driver" />
+	</path>
+	<path id="gendataaccess.class.path">
+		<path refid="gen.class.path" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Log4j 1.2.15" />
+	</path>
+
+	<!-- genui related -->
+	<property name="genui.completed.file" location="${pplusTools.root}/build/genuiCompleted.txt" />
+	<property name="genui.debug" value="0" />
+	<property name="genui.usecase" value="" />
+	<property name="genui.generator" value="10" />
+	<!-- appProperties.props - genui configuration -->
+	<property name="genui.config.res" value="com/csc/fsg/life/tools/pplusgen/appProperties.props" />
+	<!-- metadata.xml - created by genui - used by gencopyobjects & gendataaccess -->
+	<property name="genui.metadata.file" location="${pplusBizSpec.root}/copybooks/metadata.xml" />
+	<!-- navigationItems.xml - created by genui - used by pplus application -->
+	<property name="genui.navigation.file" location="${pplusWeb.web.content}/WEB-INF/navigationItems.xml" />
+	<!-- faces-config-trx.xml - created by genui - used by pplus application -->
+	<property name="genui.faces.config.trx.file" location="${pplusWeb.web.content}/WEB-INF/faces-config-trx.xml" />
+
+	<!-- gencopyobjects related -->
+	<property name="gencopyobjects.completed.file" location="${pplusTools.root}/build/gencopyobjectsCompleted.txt" />
+	<!-- SourceGenerator.properties - gencopyobjects configuration -->
+	<property name="gencopyobjects.config.res" value="/com/csc/fsg/life/tools/ppluscopybookgen/SourceGenerator.properties" />
+	<!-- copybooklist.xml - static input file stored in cvs - used by gencopyobjects -->
+	<property name="gencopyobjects.copybook.file" location="${pplusBizSpec.root}/copybooks/copybooklist.xml" />
+
+	<!-- gendataaccess related -->
+	<!-- dataModelSqlMapGenConfig.xml - gendataaccess configuration -->
+	<property name="gendataaccess.config.file.local" location="${pplusBizSpec.root}/daogen/dataModelSqlMapGenConfig.xml" />
+	<!-- gen_sqlmap.xml - static input file stored in cvs - used by gendataaccess -->
+	<property name="gendataaccess.sqlmap.file" location="${pplusBizSpec.root}/daogen/gen_sqlmap.xml" />
+
+	<target name="build" description="Runs Generator" depends="ant.init" if="pplusService.pplusWeb.present">
+		<antcall target="genui" />
+		<antcall target="gencopyobjects" />
+		<antcall target="eclipse.refresh" />
+		<antcall target="generator.uptodate.message" />
+	</target>
+
+	<target name="clean" description="Cleans generator output" depends="ant.init">
+		<antcall target="clean.message" />
+		<delete includeEmptyDirs="true" failonerror="false">
+			<!-- Generator output -->
+			<fileset file="${genui.metadata.file}" />
+			<fileset file="${genui.navigation.file}" />
+			<fileset file="${genui.faces.config.trx.file}" />
+			<fileset dir="${pplusService.root}/src-gen" includes="*/" />
+			<fileset dir="${pplusWeb.root}/src-gen" includes="*/" />
+			<fileset dir="${pplusWeb.root}/tst/display-gen" includes="*/" />
+			<fileset dir="${pplusWeb.web.content}/pages" includes="*/" />
+			<!-- Completion flags -->
+			<fileset file="${genui.completed.file}" />
+			<fileset file="${gencopyobjects.completed.file}" />
+		</delete>
+		<property name="do.eclipse.refresh" value="true" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<target name="clean.message" description="Cleans generator output message" depends="ant.init" if="pplusService.pplusWeb.present">
+		<echo message="${Generator.indent}Cleaning generator output..." />
+	</target>
+
+	<target name="refresh" description="Refreshes generator output" depends="ant.init">
+		<antcall target="refresh.message" />
+		<antcall target="eclipse.refresh.run" />
+	</target>
+	<target name="refresh.message" description="Refreshes generator output" depends="ant.init" if="pplusService.pplusWeb.present">
+		<echo message="${Generator.indent}Refreshing generator output..." />
+	</target>
+
+	<target name="eclipse.refresh" description="Refreshes eclipse resources" depends="ant.init" if="do.eclipse.refresh">
+		<antcall target="eclipse.refresh.run" />
+	</target>
+	<target name="eclipse.refresh.run" description="Refreshes eclipse resources" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="pplusTools/build" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusBizSpec/copybooks" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusService/src-gen" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/src-gen" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/tst/display-gen" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/WebContent/pages" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/WebContent/WEB-INF" depth="infinite" />
+	</target>
+
+	<target name="generator.uptodate.message" description="Display message if all generated code is up-to-date" depends="ant.init" if="generator.uptodate">
+		<echo message="${Generator.indent}Generated code is up-to-date" />
+	</target>
+
+	<target name="genuifromusecase" description="Generates UI from a use case" depends="ant.init" if="pplusService.pplusWeb.present">
+		<condition property="genui.usecase.name" value="${genui.usecase}">
+			<not>
+				<isset property="genui.usecase.name" />
+			</not>
+		</condition>
+		<echo message="${Generator.indent}Generating UI for &quot;${genui.usecase.name}&quot; use case..." />
+		<property name="logger.indent" value="${Generator.indent}  " />
+		<java classname="com.csc.fsg.life.tools.xgen2.UseCaseGenerator" failonerror="true">
+			<arg value="-props" />
+			<arg value="${genui.config.res}" />
+			<arg value="-debug" />
+			<arg value="${genui.debug}" />
+			<arg value="-rootdir" />
+			<arg value="${workspace.root.dir}/" />
+			<arg value="-overwrite" />
+			<arg value="-usecase" />
+			<arg value="${genui.usecase}" />
+			<arg value="-generator" />
+			<arg value="${genui.generator}" />
+			<classpath refid="gen.class.path" />
+		</java>
+	</target>
+
+	<macrodef name="genuifromlist">
+		<attribute name="file" />
+		<sequential>
+			<antcall target="genuifromlist">
+				<param name="listfile" value="@{file}" />
+			</antcall>
+		</sequential>
+	</macrodef>
+	<target name="genuifromlist" description="Generates UI from a list of use cases" depends="ant.init">
+		<property name="logger.indent" value="${Generator.indent}    " />
+		<echo message="${Generator.indent}  Processing &quot;${listfile}&quot; use case list..." />
+		<java classname="com.csc.fsg.life.tools.xgen2.UseCaseGenerator" failonerror="true">
+			<arg value="-props" />
+			<arg value="${genui.config.res}" />
+			<arg value="-debug" />
+			<arg value="${genui.debug}" />
+			<arg value="-rootdir" />
+			<arg value="${workspace.root.dir}/" />
+			<arg value="-overwrite" />
+			<arg value="-usecaselist" />
+			<arg file="${pplusBizSpec.root}/${listfile}" />
+			<arg value="-generator" />
+			<arg value="${genui.generator}" />
+			<classpath refid="gen.class.path" />
+		</java>
+	</target>
+
+	<target name="genui" description="Generates UI from use cases" depends="ant.init" if="genui.run">
+		<antcall target="clean" />
+		<echo message="${Generator.indent}Generating UI from use cases..." />
+		<genuifromlist file="gen_list.txt" />
+		<mkdir dir="${pplusTools.root}/build" />
+		<echo message="Completed" file="${genui.completed.file}" />
+	</target>
+
+	<target name="gencopyobjects" description="Generates copy objects" depends="ant.init" if="gencopyobjects.run">
+		<echo message="${Generator.indent}Generating copy objects..." />
+		<property name="logger.indent" value="${Generator.indent}  " />
+		<java classname="com.csc.fsg.life.tools.copybook.CopyObjectGeneratorFromList" failonerror="true">
+			<classpath refid="gen.class.path" />
+			<arg value="${gencopyobjects.config.res}" />
+			<arg value="${gencopyobjects.copybook.file}" />
+			<arg value="${genui.metadata.file}" />
+			<arg value="${workspace.root.dir}/" />
+		</java>
+		<echo message="Completed" file="${gencopyobjects.completed.file}" />
+	</target>
+
+	<target name="gendataaccess" description="Generates data access components - DAOs, Models, and SQLMaps" depends="ant.init" if="pplusService.pplusWeb.present">
+		<echo message="${Generator.indent}Generating data access components..." />
+		<property name="logger.indent" value="${Generator.indent}  " />
+		<java classname="com.csc.fsg.life.tools.database.GenerateSqlMapDataModelFromXml" failonerror="true">
+			<classpath refid="gendataaccess.class.path" />
+			<arg value="${gendataaccess.config.file.local}" />
+			<arg value="${genui.metadata.file}" />
+			<arg value="${gendataaccess.sqlmap.file}" />
+			<arg value="${workspace.root.dir}/" />
+		</java>
+	</target>
+
+	<target name="ant.init">
+		<!-- Determine which portions of the generator need to run -->
+		<condition property="genui.run">
+			<and>
+				<isset property="pplusService.pplusWeb.present" />
+				<not>
+					<available file="${genui.completed.file}" />
+				</not>
+			</and>
+		</condition>
+		<condition property="gencopyobjects.run">
+			<and>
+				<isset property="pplusService.pplusWeb.present" />
+				<or>
+					<not>
+						<available file="${gencopyobjects.completed.file}" />
+					</not>
+					<isset property="genui.run" />
+				</or>
+			</and>
+		</condition>
+		<!-- Determine if eclipse refresh is needed -->
+		<condition property="do.eclipse.refresh">
+			<and>
+				<isset property="eclipse.running" />
+				<or>
+					<isset property="genui.run" />
+					<isset property="gencopyobjects.run" />
+				</or>
+			</and>
+		</condition>
+		<!-- Determine if all generated code is up to date -->
+		<condition property="generator.uptodate">
+			<not>
+				<or>
+					<isset property="genui.run" />
+					<isset property="gencopyobjects.run" />
+				</or>
+			</not>
+		</condition>
+		<!-- Indent setup -->
+		<condition property="parent.indent" value="[pplusTools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Generator.indent" value="${parent.indent}  " />
+	</target>
+</project>

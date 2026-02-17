@@ -1,0 +1,504 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ErrorEvents.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          searchType_changed();
+          typeOfDate_changed();
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+          enableButton(this);
+	  if(document.getElementById("ErrorEventReverrIndexLine_SelectedRows")!=null)	
+          onLoadSelect("ErrorEventReverrIndexLine");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ErrorEvents_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ErrorEvents" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ErrorEventsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ErrorEventsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ErrorEventsBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="fieldChangeVal" forceId="true" value="#{ErrorEventsBackingBean.fieldChangeVal}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="first"/>
+		<table  id="first"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchTypeLabel" forceId="true" value="#{msg.searchType}"/><t:htmlTag id="searchTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="searchType" forceId="true" value="#{ErrorEventsBackingBean.searchType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						immediate="true" valueChangeListener="#{ErrorEventsBackingBean.PendingEventsSearchOptionChanged}"						onclick="setFieldChange(true); searchType_changed();this.form.onsubmit();this.form.submit(); "
+						>
+						<f:selectItems value="#{ErrorEventsBackingBean.searchTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="searchType" id="searchTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="typeOfDateLabel" forceId="true" value="#{msg.typeOfDate}"/><t:htmlTag id="typeOfDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="typeOfDate" forceId="true" value="#{ErrorEventsBackingBean.typeOfDate}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); typeOfDate_changed(); "
+						>
+						<f:selectItems value="#{ErrorEventsBackingBean.typeOfDateOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="typeOfDate" id="typeOfDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="second"/>
+		<table  id="second"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="errorCdLabel" forceId="true" value="#{msg.errorCd}"/><t:htmlTag id="errorCdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="errorCd" forceId="true" styleClass="textInput"  value="#{ErrorEventsBackingBean.errorCd}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton(this);">
+					</t:inputText>
+
+					<t:message for="errorCd" id="errorCdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountIdLabel" forceId="true" value="#{msg.accountId}"/><t:htmlTag id="accountIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountId" forceId="true" styleClass="textInput"  value="#{ErrorEventsBackingBean.accountId}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton(this);">
+					</t:inputText>
+
+					<t:message for="accountId" id="accountIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="numberOfDaysLabel" forceId="true" value="#{msg.numberOfDays}"/><t:htmlTag id="numberOfDaysReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="numberOfDays" forceId="true" styleClass="textInput"  value="#{ErrorEventsBackingBean.numberOfDays}" required="false" maxlength="4" size="5"  onblur=";blurUnitControl(this,4,-1);" 
+ onchange="setFieldChange(true);enableButton(this);">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="numberOfDays" id="numberOfDaysMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="originatorCodeLabel" forceId="true" value="#{msg.originatorCode}"/><t:htmlTag id="originatorCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="originatorCode" forceId="true" styleClass="textInput"  value="#{ErrorEventsBackingBean.originatorCode}" required="false" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton(this);">
+					</t:inputText>
+
+					<t:message for="originatorCode" id="originatorCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="startDateLabel" forceId="true" value="#{msg.startDate}"/><t:htmlTag id="startDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="startDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ErrorEventsBackingBean.startDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton(this);"/>
+
+					<t:message for="startDate" id="startDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerIdLabel" forceId="true" value="#{msg.producerId}"/><t:htmlTag id="producerIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerId" forceId="true" styleClass="textInput"  value="#{ErrorEventsBackingBean.producerId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton(this);">
+					</t:inputText>
+
+					<t:message for="producerId" id="producerIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="endDateLabel" forceId="true" value="#{msg.endDate}"/><t:htmlTag id="endDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="endDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ErrorEventsBackingBean.endDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton(this);"/>
+
+					<t:message for="endDate" id="endDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="eventTypeLabel" forceId="true" value="#{msg.eventType}"/><t:htmlTag id="eventTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="eventType" forceId="true" styleClass="textInput"   value="#{ErrorEventsBackingBean.eventType}" 
+ onchange="setFieldChange(true);;enableButton(this);">
+						<f:selectItems id="eventTypeSelectItems" value="#{ErrorEventsBackingBean.eventTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="eventType" id="eventTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="third"/>
+		<table  id="third"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="chkBox" forceId="true" value="#{ErrorEventsBackingBean.chkBox}"  immediate="true" valueChangeListener="#{ErrorEventsBackingBean.dispPrimaryErrorChanged}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="chkBox" id="chkBoxMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="chkBoxLabel" forceId="true" value="#{msg.chkBox}"/><t:htmlTag id="chkBoxReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="searchBtn" forceId="true" styleClass="button"  action="#{ErrorEventsBackingBean.processSearch}" value="#{msg.searchBtn}" immediate="false" />
+
+
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ErrorEventReverrIndexLineDiv">
+		<a name="IndexGroup"/>
+        <t:inputHidden forceId="true" id="ErrorEventReverrIndexLine_SelectedRows" 
+                       value="#{ErrorEventsBackingBean.errorEventReverrIndexLineSelectedRows}" />
+        <t:dataTable id="ErrorEventReverrIndexLine" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ErrorEventsBackingBean.errorEventReverrIndexLineTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ErrorEventsBackingBean.errorEventReverrIndexLineData}"
+		   rowOnClick="selectRow(this, 'ErrorEventReverrIndexLine', false, event);"
+		   sortColumn="#{ErrorEventsBackingBean.errorEventReverrIndexLineSorter.sort}"
+		   sortAscending="#{ErrorEventsBackingBean.errorEventReverrIndexLineSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineDeletedRevisedIndHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="deletedRevisedInd" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineDeletedRevisedIndHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineDeletedRevisedInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineDeletedRevisedInd" forceId="true" forceIdIndex="true" value="#{row.deletedRevisedInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLinePolicyNumberHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="policyNumber" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLinePolicyNumberHeaderText" value="#{msg.errorEventErrorEventReverrIndexLinePolicyNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLinePolicyNumber" forceId="true" forceIdIndex="true" value="#{row.policyNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineCoverageSeqNumHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="coverageSeqNum" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineCoverageSeqNumHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineCoverageSeqNum}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineCoverageSeqNum" forceId="true" forceIdIndex="true" value="#{row.coverageSeqNum}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineTrxCodeHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="trxCode" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineTrxCodeHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineTrxCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineTrxCode" forceId="true" forceIdIndex="true" value="#{row.trxCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineReversalCodeHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="reversalCode" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineReversalCodeHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineReversalCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineReversalCode" forceId="true" forceIdIndex="true" value="#{row.reversalCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineErrorCodeHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="errorCode" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineErrorCodeHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineErrorCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineErrorCode" forceId="true" forceIdIndex="true" value="#{row.errorCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineAgentIdHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineAgentIdHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineEffDateHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="effDate" arrow="true" immediate="false">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineEffDateHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineEffDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineProcessDateHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="processDate" arrow="true" immediate="false">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineProcessDateHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineProcessDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.processDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineLastNameHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="lastName" arrow="true" immediate="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineLastNameHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineLastName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="errorEventErrorEventReverrIndexLineLastName" forceId="true" forceIdIndex="true" value="#{row.lastName}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="trxAmountHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="trxAmount" arrow="true" immediate="false">
+					       <h:outputText id="trxAmountHeaderText" value="#{msg.trxAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="trxAmount" value="#{row.trxAmount}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="errorEventErrorEventReverrIndexLineDeleteFlagHeader" onclick="clearSelection('ErrorEventReverrIndexLine');" columnName="deleteFlag" arrow="true">
+					       <h:outputText id="errorEventErrorEventReverrIndexLineDeleteFlagHeaderText" value="#{msg.errorEventErrorEventReverrIndexLineDeleteFlag}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:selectOneMenu id="errorEventErrorEventReverrIndexLineDeleteFlag" forceId="true" value="#{row.deleteFlag}" styleClass="textInput" onchange="setFieldChange(true);;this.form.onsubmit();this.form.submit();" immediate="true" valueChangeListener="#{ErrorEventsBackingBean.onErrorEventReverrIndexLineRowSelection}" >
+						<f:selectItems id="errorEventErrorEventReverrIndexLineDeleteFlagSelectItems" value="#{ErrorEventsBackingBean.errorEventErrorEventReverrIndexLineDeleteFlagOptions}"/>
+					</t:selectOneMenu>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ErrorEventReverrIndexLineScroll"
+							for="ErrorEventReverrIndexLine"
+							binding="#{ErrorEventsBackingBean.errorEventReverrIndexLineDataScroller}"
+							fastStep="10"
+							pageCountVar="ErrorEventReverrIndexLinePageCount"
+							pageIndexVar="ErrorEventReverrIndexLinePageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ErrorEventsBackingBean.errorEventReverrIndexLineClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ErrorEventReverrIndexLineScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ErrorEventReverrIndexLineScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ErrorEventReverrIndexLineScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ErrorEventReverrIndexLineScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ErrorEventReverrIndexLineScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ErrorEventReverrIndexLineScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="detailBtn" forceId="true" styleClass="button"  action="#{ErrorEventsBackingBean.viewDetail}" value="#{msg.detailBtn}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="deleteAllBtn" forceId="true" styleClass="button"  action="#{ErrorEventsBackingBean.markAllForDelete}" value="#{msg.deleteAllBtn}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ErrorEventsBackingBean.submit}" 
+           rendered="#{ErrorEventsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ErrorEventsBackingBean.processCancel}" 
+           onclick="onClick()" 
+           rendered="#{ErrorEventsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ErrorEventsBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ErrorEventsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

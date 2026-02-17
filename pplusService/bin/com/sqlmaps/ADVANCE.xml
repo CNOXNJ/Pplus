@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ADVANCE">
+	
+	<typeAlias alias="ADVANCE" type="com.csc.fsg.life.pplus.arch.bo.AdvanceModelImpl" />
+	
+	<resultMap id="ADVANCEResult" class="ADVANCE">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="lvl1AgentRoleCd" column="LVL1_AGENT_ROLE_CD" />
+		<result property="level1AgentId" column="LEVEL1_AGENT_ID" />
+		<result property="level1AgentPro" column="LEVEL1_AGENT_PRO" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="coverageSeqNo" column="COVERAGE_SEQ_NO" />
+		<result property="advEffectiveDte" column="ADV_EFFECTIVE_DTE" />
+		<result property="initialAdvAmt" column="INITIAL_ADV_AMT" />
+		<result property="offsetRecoupTot" column="OFFSET_RECOUP_TOT" />
+		<result property="schedRecoupDte" column="SCHED_RECOUP_DTE" />
+		<result property="advanceToDte" column="ADVANCE_TO_DTE" />
+		<result property="userArea1" column="USER_AREA_1" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromADVANCE" resultMap="ADVANCEResult" parameterClass="ADVANCE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(COVERAGE_SEQ_NO) as COVERAGE_SEQ_NO,	
+			ADV_EFFECTIVE_DTE,	
+			INITIAL_ADV_AMT,	
+			OFFSET_RECOUP_TOT,	
+			SCHED_RECOUP_DTE,	
+			ADVANCE_TO_DTE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1	
+		FROM ${schema}.ADVANCE WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			PRODUCER_GRP_CODE = #producerGrpCode# AND			
+			LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd# AND			
+			LEVEL1_AGENT_ID = #level1AgentId# AND			
+			LEVEL1_AGENT_PRO = #level1AgentPro# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			COVERAGE_SEQ_NO = #coverageSeqNo# AND			
+			ADV_EFFECTIVE_DTE = #advEffectiveDte# AND			
+			INITIAL_ADV_AMT = #initialAdvAmt# AND			
+			OFFSET_RECOUP_TOT = #offsetRecoupTot# AND			
+			SCHED_RECOUP_DTE = #schedRecoupDte# AND			
+			ADVANCE_TO_DTE = #advanceToDte# AND			
+			USER_AREA_1 = #userArea1#
+	</select>
+	
+	<select id="selectListFromADVANCE" resultMap="ADVANCEResult" parameterClass="ADVANCE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(COVERAGE_SEQ_NO) as COVERAGE_SEQ_NO,	
+			ADV_EFFECTIVE_DTE,	
+			INITIAL_ADV_AMT,	
+			OFFSET_RECOUP_TOT,	
+			SCHED_RECOUP_DTE,	
+			ADVANCE_TO_DTE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1	
+		FROM ${schema}.ADVANCE
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lvl1AgentRoleCd">
+				LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentId">
+				LEVEL1_AGENT_ID = #level1AgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentPro">
+				LEVEL1_AGENT_PRO = #level1AgentPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageSeqNo">
+				COVERAGE_SEQ_NO = #coverageSeqNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advEffectiveDte">
+				ADV_EFFECTIVE_DTE = #advEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="initialAdvAmt">
+				INITIAL_ADV_AMT = #initialAdvAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="offsetRecoupTot">
+				OFFSET_RECOUP_TOT = #offsetRecoupTot#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="schedRecoupDte">
+				SCHED_RECOUP_DTE = #schedRecoupDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceToDte">
+				ADVANCE_TO_DTE = #advanceToDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

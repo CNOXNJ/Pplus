@@ -1,0 +1,312 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CompensationElementTableIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/CompensationElementTableIndexMaintenanceGroup_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.CompensationElementTableIndexMaintenanceGroup" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CompensationElementTableIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CompensationElementTableIndexBackingBean" value="#{CompensationElementTableIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CompensationElementTableIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CompensationElementTableIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{CompensationElementTableIndexBackingBean.page}" />
+		<t:inputHidden id="processMessage" forceId="true" value="#{CompensationElementTableIndexBackingBean.processMessage}" />
+		<t:inputHidden id="companyCode" forceId="true" value="#{CompensationElementTableIndexBackingBean.companyCode}" />
+		<t:inputHidden id="compElement" forceId="true" value="#{CompensationElementTableIndexBackingBean.compElement}" />
+		<t:inputHidden id="detailMode" forceId="true" value="#{CompensationElementTableIndexBackingBean.detailMode}" />
+		<t:inputHidden id="tableModelEmpty" forceId="true" value="#{CompensationElementTableIndexBackingBean.tableModelEmpty}" />
+		<t:inputHidden id="compCode" forceId="true" value="#{CompensationElementTableIndexBackingBean.compCode}" />
+		<t:inputHidden id="mainDetailMode" forceId="true" value="#{CompensationElementTableIndexBackingBean.mainDetailMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageNavigation"/>
+		<table  id="pageNavigation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageFields"/>
+		<table  id="pageFields"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="CGRPS1KeyInfo"/>
+     	<table  id="cGRPS1KeyInfo"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="compElement1Label" forceId="true" value="#{msg.compElement1}"/><t:htmlTag id="compElement1Req" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="compElement1" forceId="true" value="#{CompensationElementTableIndexBackingBean.compElement1}" styleClass="text"/>
+
+					<t:message for="compElement1" id="compElement1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="compEleShrtDesc1Label" forceId="true" value="#{msg.compEleShrtDesc1}"/><t:htmlTag id="compEleShrtDesc1Req" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="compEleShrtDesc1" forceId="true" value="#{CompensationElementTableIndexBackingBean.compEleShrtDesc1}" styleClass="text"/>
+
+					<t:message for="compEleShrtDesc1" id="compEleShrtDesc1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="CGRPS1DetailInfo"/>
+     	<table  id="cGRPS1DetailInfo"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.distributionGroupDetailsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="distGroupLabel" forceId="true" value="#{msg.distGroup}"/><t:htmlTag id="distGroupReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="distGroup" forceId="true" styleClass="textInput"   value="#{CompensationElementTableIndexBackingBean.distGroup}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="distGroupSelectItems" value="#{CompensationElementTableIndexBackingBean.distGroupOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="distGroup" id="distGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="groupPriorityLabel" forceId="true" value="#{msg.groupPriority}"/><t:htmlTag id="groupPriorityReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="groupPriority" forceId="true" styleClass="textInput"  value="#{CompensationElementTableIndexBackingBean.groupPriority}" required="true" maxlength="2" size="3"  onblur=";blurUnitControl(this,2,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="groupPriority" id="groupPriorityMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="LastChangedData"/>
+     	<table  id="lastChangedData"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="600">
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.lastChangedDetailsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChgOperatorLabel" forceId="true" value="#{msg.lastChgOperator}"/><t:htmlTag id="lastChgOperatorReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="lastChgOperator" forceId="true" value="#{CompensationElementTableIndexBackingBean.lastChgOperator}" styleClass="text"/>
+
+					<t:message for="lastChgOperator" id="lastChgOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChangeDteLabel" forceId="true" value="#{msg.lastChangeDte}"/><t:htmlTag id="lastChangeDteReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="lastChangeDte" value="#{CompensationElementTableIndexBackingBean.lastChangeDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="lastChangeDte" id="lastChangeDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="backToIndex1" forceId="true" styleClass="button"  action="#{CompensationElementTableIndexBackingBean.backBtnClick}" value="#{msg.backToIndex1}" immediate="false"  onclick="return onBackBtnClick()"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CompensationElementTableIndexBackingBean.processSubmit}" 
+           rendered="#{CompensationElementTableIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{CompensationElementTableIndexBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{CompensationElementTableIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CompensationElementTableIndexBackingBean.processDelete}" 
+           onclick="onCancel()" 
+           rendered="#{CompensationElementTableIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

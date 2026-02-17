@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Natalia Seguro-Wright (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.financials" menuitem="Distribution" name="1066A-Mod9-Producer Distribution Table Number Index" trx="N/A" functional.area="producer" 
+business.function="financial" business.event="distribution">
+	<revision.history/>
+	<dev.details.uc axPackage="financials" custom.init.code="initCustom()" id="ProducerDistributionTableIndex" jboType="DB2BO" event.condition.handler="ProducerDistributionTableIndexEventConditionHandler">
+		<custom.include name="ProducerDistributionTableIndex.js" type="javascript"/>
+		<business.object name="DistModel" package="np"/>
+		<business.object name="Dists1Model" package="np"/>
+		<business.object name="AprModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>
+				The Producer level table specifies how the Compensation Elements Attributes are to be allocated (credited or debited to a Producer’s Financial Accounts Table). The Producer’s Agreement
+				will contain the table number to be used for the distribution of the Compensation Element Attributes.
+			</P>
+			<P>The following 3 pages support the Producer Distribution Table:</P>
+			<TABLE border="1">
+				<TR>
+					<TD>Use Case Number</TD>
+					<TD>Name of Page</TD>
+					<TD>Purpose of Page</TD>
+				</TR>
+				<TR>
+					<TD>1066A</TD>
+					<TD>Producer Distribution Table Number Index</TD>
+					<TD>
+						Index page of Table Numbers and their corresponding Termination Dates - used to access the Producer Distribution Table Add-Maintenance Index, to clone a row in the table or to
+						terminate a row in the table.
+					</TD>
+				</TR>
+				<TR>
+					<TD>1066B</TD>
+					<TD>Producer Distribution Table Add-Maintenance Index</TD>
+					<TD>
+						Used to access the Producer Distribution Add-Maintenance Detail page to either add or maintain commission split details as they relate to a Compensation Element and
+						Product/Plan. Also used to Validate any adds or changes made to this table.
+					</TD>
+				</TR>
+				<TR>
+					<TD>1066C</TD>
+					<TD>Producer Distribution Add-Maintenance Detail</TD>
+					<TD>This page is used to either add or maintain a specific Compensation Element and Product/Plan and the commission split details associated with them.</TD>
+				</TR>
+			</TABLE>
+			<P>This Use Case describes the Producer Distribution Table Number Index page (1066A).</P>
+			<P>
+				When the User accesses this page and there are no Table Numbers defined on the table, the index displayed will be empty. The User's only choice at this point is to add a new Table
+				Number by clicking on the Add button and the Producer Distribution Table Add-Maintenance Index page (1066B) will display. The Maintain button will be disabled.
+			</P>
+			<P>
+				When this page is accessed and there are Table Numbers defined in the Product Hierarchy Table, the Table Numbers will be displayed in the table along with their termination dates (All
+				9s represent an active row). To view and/or maintain an existing row in the table, the user can doubleclick on the row. Alternatively, the User may highlight the row and click on the
+				Maintain button. In either case, the details for the row will display in the Producer Distribution Table Add-Maintenance Index page (Use Case 1066B).
+			</P>
+			<P>
+				To "Clone" a row in the table, the User can key in a table number to represent the new row being created, highlight the row they wish to clone and select the "Clone" button. This will
+				display the Producer Distribution Table Add-Maintenance Index page (1066B) with the fields defaulting from the Table number highlighted.
+			</P>
+			<P>
+				To "Terminate" a row in the table, the User can highlight the row they wish to terminate and select the "Terminate" button. This will display the Producer Distribution Table
+				Add-Maintenance Index page (1066B) with the termination date enabled.
+			</P>
+			<P>
+				To delete a row, the User may highlight the row to be deleted and click on the static "Delete" button located on the lower lefthand corner of the application. The User, however, will
+				not be able to delete an active row.
+			</P>
+			<P>The Reset button located on the lower lefthand side of the application will be enabled on this page to provide the ability to clear data if needed.</P>
+			<P>The Process button located on the lower lefthand side of the application will be disabled on this page.</P>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1066B-Mod9-Producer Distribution Table Add-Maintenance Index" src="1066B-Mod9-Producer Distribution Table Add-Maintenance Index.html"/>
+			<LINK name="1066C-Mod9--Producer Distribution Add-Maintenance Detail" src="1066C-Mod9--Producer Distribution Add-Maintenance Detail.html"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>
+					A warning edit will display when the User attempts to delete a row in the Index. This edit will be a warning popup message requiring the User to select either "Yes" or "Cancel".
+					Selecting "Yes" will finalize the delete and close the popup message, "Cancel" will cancel the delete and close the popup message.
+				</P>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageNavigation">
+			<field controltype="text" datatype="text" name="page" picsize="2" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<!-- ProducerDistributionTableIndex -->
+		<group name="ProducerDistributionTableKeys" occurrence="">
+			<field controltype="text" datatype="number" label="Serial Key No" name="indexSerialKeyNo" picsize="4" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="ProducerDistributionTableIndexGrp" occurrence="99">
+			<dev.details.g existingJbo="DistModel"/>
+			<field controltype="text" datatype="text" label="Table Number" name="DistModel.distTableId" picsize="3" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="DistModel.terminationDte" picsize="8" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="cloneInformation">
+			<field controltype="text" datatype="text" label="Table Number" name="tableNumber" picsize="3" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="tableNumberChange()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="activateTerminateInformation">
+			<field controltype="date" datatype="date" label="Termination Date" name="terminationDate" picsize="8" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<!--	ProducerDistributionIndexMaintenance  -->
+		<group name="ProducerDistributionIndexMaintenanceKeys" occurrence="">
+			<field controltype="text" datatype="text" name="indMainDetailMode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="AddNewTemplate" occurrence="">
+			<field controltype="text" datatype="text" label="Template ID" name="templateId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>
+					The User may enter the Template ID, if known, and can then select the "Use Template" button to start the templating process. If the Template ID is not know, the User can select the
+					"Get Template" button which will in turn display a Template Selection Popup page. (Usecase 1071)
+				</tech.notes>
+			</field>
+			<field controltype="text" datatype="text" label="Template Name" name="templateName" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>This field is populated by the System based on the Template ID Input/selected.</tech.notes>
+			</field>
+		</group>
+		<group name="ProducerDistributionIndexMaintenanceTable" occurrence="99">
+			<dev.details.g existingJbo="Dists1Model"/>
+			<field controltype="date" datatype="date" label="Compensation Begin Date" name="Dists1Model.compStartDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The first date the Compensation Element can be used.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Compensation End Date" name="Dists1Model.compEndDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The last date the Compensation Element can be used. Nines represent no end date.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Distributed Agent ID" name="Dists1Model.credtPyeeAgtId" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>
+					Values are Pending (P) or (Y) and (N). Accounts defined as templates may be used to pre-populate page data when creating Financial Account records for a Producer.
+				</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Template Indicator" name="Dists1Model.templateInd" picsize="1" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>
+					Values are Pending (P) or (Y) and (N). Accounts defined as templates may be used to pre-populate page data when creating Financial Account records for a Producer.
+				</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Compensation Element" name="Dists1Model.compElemntOrGrp" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The Compensation Element or the Superior Group the Compensation Element.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Product Group" name="Dists1Model.productOrGroup" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The Plan or the Superior Plan Group.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="Split" name="Dists1Model.percentSplit" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The percentage to be allocated to the credit and/or debit payee. Must be whole percentages.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="Newfields">
+			<field controltype="date" datatype="date" label="Last Validation Date" name="validationDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This represents the date the table has been validated. If no date is present then the table must be validated prior to its use.</description>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>This field is stored on a parent level DB2 table</tech.notes>
+			</field>
+		</group>
+		<group name="LastChangedData">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="lastChgOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The operator ID of the person responsible for the last change this distribution table.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="lastChangeDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>System identifier for the last User to change the record.</description>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<!-- ProducerDistributionMaintenance -->
+		<group name="PageFields">
+			<field controltype="text" datatype="text" name="mainDetailMode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="DistributionKeyInfo">
+			<field controltype="text" datatype="text" label="Table Number" name="distTableId" picsize="3" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>This field should be enabled only on an "Add"</tech.notes>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="terminationDte" picsize="8" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="Details">
+			<field controltype="dropdown" datatype="text" label="Compensation Element" name="compElemntOrGrp" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Compensation Element or the Superior Group the Compensation Element.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+				<tech.notes>Allowable Values should be retrieved from the Comp Element Group Table</tech.notes>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product Group" name="productOrGroup" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Plan or the Superior Plan Group.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+				<tech.notes>Allowable Values should be retrieved from the Product Hierarchy Table</tech.notes>
+			</field>
+		</group>
+		<group name="SplitDetails">
+			<field controltype="text" datatype="percent" label="Percentage Split(in %)" name="percentSplit" picsize="3.0" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The percentage to be allocated to the credit and/or debit payee. Must be whole percentages.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Compensation Begin Date" name="compStartDte" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The first date the Compensation Element can be used.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Compensation End Date" name="compEndDte" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The last date the Compensation Element can be used. Nines represent no end date.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Distribution Producer Id" name="credtPyeeAgtId" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Producer ID for the Producer’s Financial Account is to be credited.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Distribution Account" name="credtAgtAcctId" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The account number for the Producer’s financial Account to be credited.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<!-- TemplateSelection -->
+		<group name="TemplateType">
+			<field controltype="dropdown" datatype="text" label="Template Type" name="templateType" picsize="30" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This is a read only field showing the Template Type under which all of the Template ID/Names are housed.</description>
+				<allowable.values ref="TemplateType"/>
+				<tech.notes>This is a read only field showing the Template Type under which all of the Template ID/Names are housed.</tech.notes>
+			</field>
+		</group>
+		<group name="TemplateTable" occurrence="99">
+			<dev.details.g existingJbo="AprModel"/>
+			<field controltype="text" datatype="text" label="Template ID" name="AprModel.agentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Template Name" name="AprModel.corporateName" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" id="ProducerDistributionTableIndex" reset="Y" submit="N" title="Producer Distribution Table Index" topOfPage="Y">
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield hide="Y" name="page"/>
+				</pgroup>
+				<pgroup layout="1col" name="ProducerDistributionTableKeys">
+					<pfield hide="Y" name="indexSerialKeyNo"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="175" label="Distribution Table Index" layout="table" name="ProducerDistributionTableIndexGrp" table.pageable="Y" table.rows="10" vspace.before="1" width="75%">
+					<pfield name="DistModel.distTableId" width="40%"/>
+					<pfield name="DistModel.terminationDte" width="60%"/>
+					<dev.details.pgroup selection="single" simple="Y" sort="N"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" heading="Y" label="Add/Clone Processing" layout="2col" name="cloneInformation" width="80%">
+						<button action="processIndexClone()" label="Clone" name="clone" onclick="cloneOnClick()" row.col="1.2" type="other">
+							<description>Clicking this button will display the Producer Distribution Index page in clone mode.</description>
+						</button>
+					</pgroup>
+					<pgroup layout="2col" width="75%">
+						<button action="processAdd()" align="center" label="Add" name="indexAdd" onclick="addOnClick()" type="other">
+							<description>Clicking this button will display the Producer Distribution Index page in add mode.</description>
+						</button>
+						<button action="processMaintain()" align="center" label="Maintain" name="indexMaintain" onclick="maintainOnClick()" type="other">
+							<description>Clicking this button will display the Producer Distribution Index page in maintenance mode.</description>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Activate/Terminate Processing" layout="2col" name="activateTerminateInformation" width="75%">
+						<button action="processIndexTerminate()" label="Terminate/Activate" name="indexTerminate" onclick="terminateOnClick()" row.col="1.2" type="other">
+							<description>By clicking this button, the User will be able to either Terminate the row highlighted or activate the row highlighted.</description>
+						</button>
+					</pgroup>
+					<pgroup align="center" border="N" heading="N" layout="1col" width="75%">
+						<button action="processDelete()" align="center" label="Delete" name="indexDelete" onclick="onDelete()" type="other">
+							<description>By clicking this button, the User will be able to Delete the row highlighted</description>
+						</button>
+					</pgroup>
+				</pgroup>
+			</page>
+			<page delete="Y" dynamic.title="N" id="ProducerDistributionIndexMaintenance" reset="Y" submit="N" title="Producer Distribution Table Maintenance Index" topOfPage="Y">
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield hide="Y" name="page"/>
+				</pgroup>
+				<pgroup layout="1col" name="ProducerDistributionIndexMaintenanceKeys">
+					<pfield hide="Y" name="indMainDetailMode"/>
+				</pgroup>
+				<pgroup layout="composite.group" width="75%">
+					<pgroup layout="1col"><blank/></pgroup>
+					<pgroup border="Y" heading="Y" label="Table information" layout="2col" name="DistributionKeyInfo" width="100%"/>
+					<pgroup border="Y" heading="Y" height="" label="Select a Template" layout="3col" name="AddNewTemplate" width="100%">
+						<pfield colspan="3" name="templateName"/>
+						<button action="selectTemplate()" label="Select Template" name="selectTemplate" row.col="2.1" type="other">
+							<description>Displays the "Select a Template" Popup box.</description>
+						</button>
+						<button action="processTemplate()" label="Use Template" name="useTemplate" onclick="useTemplateOnClick()" row.col="2.2" type="other">
+							<description>Accesses the database for all Financial Account records associated with the Template ID and populates the index with those records.</description>
+						</button>
+					</pgroup>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="150" label="Producer Distribution Index" layout="table" name="ProducerDistributionIndexMaintenanceTable" vspace.before="1">
+					<pfield name="Dists1Model.compStartDte" />
+					<pfield name="Dists1Model.compEndDte" />
+					<pfield name="Dists1Model.compElemntOrGrp" />
+					<pfield name="Dists1Model.productOrGroup" />
+					<pfield name="Dists1Model.percentSplit" />
+					<dev.details.pgroup selection="single" sort="N"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="3col" width="75%">
+						<button action="processAdd()" align="center" label="Add" name="indMainAdd" type="other">
+							<description>Clicking this button will display the Producer Distribution Details page in add mode.</description>
+						</button>
+						<button action="processMaintain()" align="center" label="Maintain" name="indMainMaintain" type="other">
+							<description>Clicking this button will display the Producer DistributionDetails page in maintenance mode.</description>
+						</button>
+						<button action="processDelete()" align="center" label="Delete" name="indMainDelete" type="other">
+							<description>Clicking this button will display the Producer DistributionDetails page in maintenance mode.</description>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Validation and Authorization" layout="2col" name="Newfields" width="80%">
+						<!--<blank row.col="1.1"/>-->
+						<button action="processValidate()" label="Validate" name="indMainValidate" row.col="1.2" type="other">
+							<description>This is the Validate Button</description>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Last Changed Details" layout="5col" name="LastChangedData" width="80%"/>
+					<pgroup layout="1col">
+						<button action="processBackToIndex()" label="Back To Index" name="indMainBackToIndex" onclick="onCancel()" row.col="1.1" type="other">
+							<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+						</button>
+					</pgroup>
+				</pgroup>
+			</page>
+			<page delete="Y" dynamic.title="N" id="ProducerDistributionMaintenance" reset="Y" submit="Y" title="Producer Distribution Detail" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" available="Y"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield hide="Y" name="page"/>
+				</pgroup>
+				<pgroup layout="1col" name="PageFields">
+					<pfield hide="Y" name="mainDetailMode"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="1col"><blank/></pgroup>
+					<pgroup border="Y" heading="Y" label="Table information" layout="2col" name="DistributionKeyInfo"/>
+					<pgroup align="center" border="Y" heading="N" layout="2col" name="Details" width="80%"/>
+					<pgroup border="Y" heading="Y" label="Commission Split Details" layout="2col" name="SplitDetails" width="80%">
+						<blank row.col="1.2"/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Last Changed Details" layout="5col" name="LastChangedData" width="80%"/>
+					<pgroup layout="1col">
+						<button action="processBackToIndex()" label="Back To Index" name="mainBackToIndex" onclick="onCancel()" row.col="1.1" type="other">
+						<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+						</button>
+					</pgroup>
+				</pgroup>
+			</page>
+			<page delete="N" dynamic.title="N" id="TemplateSelection" reset="N" submit="N" title="Template Selection" topOfPage="N">
+				<pgroup align="center" border="Y" heading="Y" label="Template Information" layout="1col" name="TemplateType" vspace.after="1" vspace.before="1"/>
+				<pgroup height="200" layout="table" name="TemplateTable" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N"/>
+					<pfield name="AprModel.corporateName" width="50%"/>
+					<pfield name="AprModel.agentId" width="50%"/>
+				</pgroup>
+				<pgroup layout="2col" width="50%">
+					<button action="processSelect()" label="Select" name="select" type="other">
+						<description>
+							Closes the Template Selection popup while choosing a specific template. Returns the User to the previous page with all data prefilled in the appropriate fields.
+						</description>
+					</button>
+					<button action="cancelTemplate()" label="Cancel" name="cancel" type="cancel">
+						<description>Closes the Template Selection popup without choosing a specific template, and returns the User to the previous page.</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

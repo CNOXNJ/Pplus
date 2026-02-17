@@ -1,0 +1,747 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CaseInfo.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          operation_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("PlanInfoIndexPlanInformation_SelectedRows")!=null)	
+          onLoadSelect("PlanInfoIndexPlanInformation");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/CaseInfo_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function operation_changed()
+    {
+        if (getById("operation") == null)
+            return;
+        var fieldValue = getById("operation").value
+        if (fieldValue == "ADD")
+        {
+			var obj = getById("changeEffDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("changeEffDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("changeEffDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("changeEffDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "UPDATE")
+        {
+			var obj = getById("planInfoPlanTermDte");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("planInfoPlanTermDteCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("planInfoPlanTermDte");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("planInfoPlanTermDteCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("planInfoCommissionOptionCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("planInfoCommissionOptionCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE")
+        {
+			var obj = getById("planInfoTermReasonCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("planInfoTermReasonCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("advanceIndicator");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("advanceIndicator");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("preferredProducer");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("preferredProducer");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("specialCaseIndicator");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("specialCaseIndicator");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("billingIndicator");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("billingIndicator");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("planInfoPlanDurDef");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("planInfoPlanDurDef");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("planInfoGroupParticipantInd");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("planInfoGroupParticipantInd");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("planInfoPlanLastChangeOperator");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("planInfoPlanLastChangeOperator");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("planInfoPlanLastChangeDte");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("planInfoPlanLastChangeDteCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("planInfoPlanLastChangeDte");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("planInfoPlanLastChangeDteCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "ADD")
+        {
+            if (getById("planInfoPlanTermDte") != null) {
+                getById("planInfoPlanTermDte").value = '';
+            }
+        }
+
+        if (fieldValue == "ADD")
+        {
+            if (getById("planInfoTermReasonCode") != null) {
+                getById("planInfoTermReasonCode").value = ' ';
+            }
+        }
+
+        if (fieldValue == "ADD")
+        {
+            getById("advanceIndicator").checked = false;
+        }
+
+        if (fieldValue == "ADD")
+        {
+            getById("preferredProducer").checked = false;
+        }
+
+        if (fieldValue == "ADD")
+        {
+            getById("specialCaseIndicator").checked = false;
+        }
+
+        if (fieldValue == "ADD")
+        {
+            getById("billingIndicator").checked = false;
+        }
+
+        if (fieldValue == "ADD")
+        {
+            if (getById("planInfoPlanDurDef") != null) {
+                getById("planInfoPlanDurDef").value = '';
+            }
+        }
+
+        if (fieldValue == "ADD")
+        {
+            if (getById("planInfoGroupParticipantInd") != null) {
+                getById("planInfoGroupParticipantInd").value = '';
+            }
+        }
+
+        if (fieldValue == "INQUIRY" || 
+             fieldValue == "ADD")
+        {
+            if (getById("planInfoPlanLastChangeOperator") != null) {
+                getById("planInfoPlanLastChangeOperator").value = '';
+            }
+        }
+
+        if (fieldValue == "INQUIRY" || 
+             fieldValue == "ADD")
+        {
+            if (getById("planInfoPlanLastChangeDte") != null) {
+                getById("planInfoPlanLastChangeDte").value = '';
+            }
+        }
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.CaseInfo" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CaseInfoBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CaseInfoBackingBean" value="#{CaseInfoBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CaseInfoBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CaseInfoBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{CaseInfoBackingBean.operation}" />
+		<t:inputHidden id="segment" forceId="true" value="#{CaseInfoBackingBean.segment}" />
+		<t:inputHidden id="planUsedByPcr" forceId="true" value="#{CaseInfoBackingBean.planUsedByPcr}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<h:outputText value="#{msg.caseFirstDepositDate}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PlanInfoIndexPlanInformationDiv" width="75%">
+		<a name="tableGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PlanInfoIndexPlanInformation_SelectedRows" 
+                        value="#{CaseInfoBackingBean.planInfoIndexPlanInformationSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{CaseInfoBackingBean.planInfoIndexPlanInformationSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PlanInfoIndexPlanInformation" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{CaseInfoBackingBean.planInfoIndexPlanInformationTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'PlanInfoIndexPlanInformation', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.caseInformationIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="planInfoIndexPlanInfoIndexPlanInformationPlanEffDteHeaderText" value="#{msg.planInfoIndexPlanInfoIndexPlanInformationPlanEffDte}" />
+					</f:facet>
+					<h:outputText value="#{row.planEffDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="planInfoIndexPlanInfoIndexPlanInformationPlanTermDteHeaderText" value="#{msg.planInfoIndexPlanInfoIndexPlanInformationPlanTermDte}" />
+					</f:facet>
+					<h:outputText value="#{row.planTermDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="planInfoIndexPlanInfoIndexPlanInformationTermReasonCodeHeaderText" value="#{msg.planInfoIndexPlanInfoIndexPlanInformationTermReasonCode}" />
+					</f:facet>
+					<t:outputText id="planInfoIndexPlanInfoIndexPlanInformationTermReasonCode" forceId="true" forceIdIndex="true" value="#{row.termReasonCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="planInfoIndexPlanInfoIndexPlanInformationCommissionOptionCodeHeaderText" value="#{msg.planInfoIndexPlanInfoIndexPlanInformationCommissionOptionCode}" />
+					</f:facet>
+					<t:outputText id="planInfoIndexPlanInfoIndexPlanInformationCommissionOptionCode" forceId="true" forceIdIndex="true" value="#{row.commissionOptionCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="planInfoIndexPlanInfoIndexPlanInformationGroupParticipantIndHeaderText" value="#{msg.planInfoIndexPlanInfoIndexPlanInformationGroupParticipantInd}" />
+					</f:facet>
+					<t:outputText id="planInfoIndexPlanInfoIndexPlanInformationGroupParticipantInd" forceId="true" forceIdIndex="true" value="#{row.groupParticipantInd}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{CaseInfoBackingBean.processAdd}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.caseInformationDetailGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="changeEffDateLabel" forceId="true" value="#{msg.changeEffDate}"/><t:htmlTag id="changeEffDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="changeEffDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{CaseInfoBackingBean.changeEffDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="changeEffDate" id="changeEffDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanEffDteLabel" forceId="true" value="#{msg.planInfoPlanEffDte}"/><t:htmlTag id="planInfoPlanEffDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="planInfoPlanEffDte" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{CaseInfoBackingBean.planInfo.planEffDte}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="planInfoPlanEffDte" id="planInfoPlanEffDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanTermDteLabel" forceId="true" value="#{msg.planInfoPlanTermDte}"/><t:htmlTag id="planInfoPlanTermDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="planInfoPlanTermDte" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{CaseInfoBackingBean.planInfo.planTermDte}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="planInfoPlanTermDte" id="planInfoPlanTermDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoCommissionOptionCodeLabel" forceId="true" value="#{msg.planInfoCommissionOptionCode}"/><t:htmlTag id="planInfoCommissionOptionCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="planInfoCommissionOptionCode" forceId="true" styleClass="textInput"   value="#{CaseInfoBackingBean.planInfo.commissionOptionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="planInfoCommissionOptionCodeSelectItems" value="#{CaseInfoBackingBean.planInfoCommissionOptionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="planInfoCommissionOptionCode" id="planInfoCommissionOptionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoTermReasonCodeLabel" forceId="true" value="#{msg.planInfoTermReasonCode}"/><t:htmlTag id="planInfoTermReasonCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="planInfoTermReasonCode" forceId="true" styleClass="textInput"   value="#{CaseInfoBackingBean.planInfo.termReasonCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="planInfoTermReasonCodeSelectItems" value="#{CaseInfoBackingBean.planInfoTermReasonCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="planInfoTermReasonCode" id="planInfoTermReasonCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceIndicatorLabel" forceId="true" value="#{msg.advanceIndicator}"/><t:htmlTag id="advanceIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="advanceIndicator" forceId="true" value="#{CaseInfoBackingBean.advanceIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="advanceIndicator" id="advanceIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="preferredProducerLabel" forceId="true" value="#{msg.preferredProducer}"/><t:htmlTag id="preferredProducerReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="preferredProducer" forceId="true" value="#{CaseInfoBackingBean.preferredProducer}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="preferredProducer" id="preferredProducerMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="specialCaseIndicatorLabel" forceId="true" value="#{msg.specialCaseIndicator}"/><t:htmlTag id="specialCaseIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="specialCaseIndicator" forceId="true" value="#{CaseInfoBackingBean.specialCaseIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="specialCaseIndicator" id="specialCaseIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="billingIndicatorLabel" forceId="true" value="#{msg.billingIndicator}"/><t:htmlTag id="billingIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="billingIndicator" forceId="true" value="#{CaseInfoBackingBean.billingIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="billingIndicator" id="billingIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoPlanDurDefLabel" forceId="true" value="#{msg.planInfoPlanDurDef}"/><t:htmlTag id="planInfoPlanDurDefReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="planInfoPlanDurDef" forceId="true" value="#{CaseInfoBackingBean.planInfo.planDurDef}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{CaseInfoBackingBean.planInfoPlanDurDefOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="planInfoPlanDurDef" id="planInfoPlanDurDefMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoGroupParticipantIndLabel" forceId="true" value="#{msg.planInfoGroupParticipantInd}"/><t:htmlTag id="planInfoGroupParticipantIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="planInfoGroupParticipantInd" forceId="true" value="#{CaseInfoBackingBean.planInfo.groupParticipantInd}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true);"
+						>
+						<f:selectItems value="#{CaseInfoBackingBean.planInfoGroupParticipantIndOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="planInfoGroupParticipantInd" id="planInfoGroupParticipantIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanLastChangeOperatorLabel" forceId="true" value="#{msg.planInfoPlanLastChangeOperator}"/><t:htmlTag id="planInfoPlanLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="planInfoPlanLastChangeOperator" forceId="true" value="#{CaseInfoBackingBean.planInfo.planLastChangeOperator}" styleClass="text"/>
+
+					<t:message for="planInfoPlanLastChangeOperator" id="planInfoPlanLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanLastChangeDteLabel" forceId="true" value="#{msg.planInfoPlanLastChangeDte}"/><t:htmlTag id="planInfoPlanLastChangeDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="planInfoPlanLastChangeDte" value="#{CaseInfoBackingBean.planInfo.planLastChangeDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="planInfoPlanLastChangeDte" id="planInfoPlanLastChangeDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CaseInfoBackingBean.processSubmit}" 
+           rendered="#{CaseInfoBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{CaseInfoBackingBean.processCancel}" 
+           rendered="#{CaseInfoBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CaseInfoBackingBean.processDelete}" 
+           rendered="#{CaseInfoBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

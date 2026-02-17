@@ -1,0 +1,419 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerDistributionTableIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("Dists1Model_SelectedRows")!=null)	
+          onLoadSelect("Dists1Model");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/ProducerDistributionIndexMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.ProducerDistributionIndexMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerDistributionTableIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerDistributionTableIndexBackingBean" value="#{ProducerDistributionTableIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.page}" />
+		<t:inputHidden id="indexSerialKeyNo" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.indexSerialKeyNo}" />
+		<t:inputHidden id="indMainDetailMode" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.indMainDetailMode}" />
+		<t:inputHidden id="mainDetailMode" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.mainDetailMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageNavigation"/>
+		<table  id="pageNavigation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ProducerDistributionIndexMaintenanceKeys"/>
+		<table  id="producerDistributionIndexMaintenanceKeys"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.tableInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="distTableIdLabel" forceId="true" value="#{msg.distTableId}"/><t:htmlTag id="distTableIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="distTableId" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.distTableId}" styleClass="text"/>
+
+					<t:message for="distTableId" id="distTableIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="terminationDteLabel" forceId="true" value="#{msg.terminationDte}"/><t:htmlTag id="terminationDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="terminationDte" value="#{ProducerDistributionTableIndexBackingBean.terminationDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="terminationDte" id="terminationDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.selectATemplateGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="templateIdLabel" forceId="true" value="#{msg.templateId}"/><t:htmlTag id="templateIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="templateId" forceId="true" styleClass="textInput"  value="#{ProducerDistributionTableIndexBackingBean.templateId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="templateId" id="templateIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="templateNameLabel" forceId="true" value="#{msg.templateName}"/><t:htmlTag id="templateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:outputText id="templateName" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.templateName}" styleClass="text"/>
+
+					<t:message for="templateName" id="templateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="selectTemplate" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.selectTemplate}" value="#{msg.selectTemplate}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="useTemplate" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processTemplate}" value="#{msg.useTemplate}" immediate="false"  onclick="return useTemplateOnClick()"/>
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="Dists1ModelDiv">
+		<a name="ProducerDistributionIndexMaintenanceTable"/>
+        <t:inputHidden forceId="true" id="Dists1Model_SelectedRows" 
+                       value="#{ProducerDistributionTableIndexBackingBean.dists1ModelSelectedRows}" />
+        <t:dataTable id="Dists1Model" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerDistributionTableIndexBackingBean.dists1ModelTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'Dists1Model', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producerDistributionIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelCompStartDteHeaderText" value="#{msg.dists1ModelCompStartDte}" />
+					</f:facet>
+					<h:outputText value="#{row.compStartDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelCompEndDteHeaderText" value="#{msg.dists1ModelCompEndDte}" />
+					</f:facet>
+					<h:outputText value="#{row.compEndDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelCredtPyeeAgtIdHeaderText" value="#{msg.dists1ModelCredtPyeeAgtId}" />
+					</f:facet>
+					<t:outputText id="dists1ModelCredtPyeeAgtId" forceId="true" forceIdIndex="true" value="#{row.credtPyeeAgtId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelTemplateIndHeaderText" value="#{msg.dists1ModelTemplateInd}" />
+					</f:facet>
+					<t:outputText id="dists1ModelTemplateInd" forceId="true" forceIdIndex="true" value="#{row.templateInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelCompElemntOrGrpHeaderText" value="#{msg.dists1ModelCompElemntOrGrp}" />
+					</f:facet>
+					<t:outputText id="dists1ModelCompElemntOrGrp" forceId="true" forceIdIndex="true" value="#{row.compElemntOrGrp}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelProductOrGroupHeaderText" value="#{msg.dists1ModelProductOrGroup}" />
+					</f:facet>
+					<t:outputText id="dists1ModelProductOrGroup" forceId="true" forceIdIndex="true" value="#{row.productOrGroup}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="dists1ModelPercentSplitHeaderText" value="#{msg.dists1ModelPercentSplit}" />
+					</f:facet>
+					<t:inputText id="dists1ModelPercentSplit" forceId="true" value="#{row.percentSplit}" displayValueOnly="true">
+						<a:percentConverter scale="-1" displayZeroes="false"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="indMainAdd" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processAdd}" value="#{msg.indMainAdd}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="indMainMaintain" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processMaintain}" value="#{msg.indMainMaintain}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="indMainDelete" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processDelete}" value="#{msg.indMainDelete}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="10">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.validationAndAuthorizationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="validationDteLabel" forceId="true" value="#{msg.validationDte}"/><t:htmlTag id="validationDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="validationDte" value="#{ProducerDistributionTableIndexBackingBean.validationDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="validationDte" id="validationDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="indMainValidate" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processValidate}" value="#{msg.indMainValidate}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="10">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.lastChangedDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChgOperatorLabel" forceId="true" value="#{msg.lastChgOperator}"/><t:htmlTag id="lastChgOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="lastChgOperator" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.lastChgOperator}" styleClass="text"/>
+
+					<t:message for="lastChgOperator" id="lastChgOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChangeDteLabel" forceId="true" value="#{msg.lastChangeDte}"/><t:htmlTag id="lastChangeDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="lastChangeDte" value="#{ProducerDistributionTableIndexBackingBean.lastChangeDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="lastChangeDte" id="lastChangeDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="4">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="10">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="indMainBackToIndex" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processBackToIndex}" value="#{msg.indMainBackToIndex}" immediate="false"  onclick="return onCancel()"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerDistributionTableIndexBackingBean.submit}" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerDistributionTableIndexBackingBean.delete}" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

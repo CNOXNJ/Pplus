@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="pplusService" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+	<import file="../lifewsWeb/build-path.xml" optional="true"/>
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="pplusService.classpath">
+		<pathelement location="${pplusService.output}" />
+		<pathelement location="${pplusService.root}/jar/pw.jar" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Commons Logging 1.1.1" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${pplusService.indent}Building ${ant.project.name}..." />
+		<externalToolBuilder file="Manifest Builder.xml" />
+		<antcall target="Java Builder" />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${pplusService.indent}Cleaning ${ant.project.name}..." />
+		<externalToolBuilder file="Manifest Builder.xml" target="clean" />
+		<echo message="${pplusService.indent}  Cleaning compiler output..." />
+		<delete dir="${pplusService.output}" />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" target="clean"/>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pplusService.indent}Refreshing ${ant.project.name}..." />
+		<externalToolBuilder file="Manifest Builder.xml" target="refresh" />
+		<echo message="${pplusService.indent}  Refreshing compiler output..." />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" target="refresh"/>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${pplusService.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/pplusService" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${pplusService.root}">
+				<patternset>
+					<exclude name="${pplusService.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<condition property="javac.fork">
+			<not>
+				<equals arg1="${build.compiler}" arg2="org.eclipse.jdt.core.JDTCompilerAdapter" casesensitive="false" trim="true" />
+			</not>
+		</condition>
+		<mkdir dir="${pplusService.output}" />
+		<antcall target="Java Builder.no.fork" />
+		<antcall target="Java Builder.fork" />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="Java Builder.no.fork" depends="ant.init" unless="javac.fork">
+		<echo message="${pplusService.indent}  Compiling..." />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${pplusService.output}">
+			<path refid="pplusService.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${pplusService.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="pplusService.src" />
+			<classpath refid="pplusService.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+	</target>
+	<target name="Java Builder.fork" depends="ant.init" if="javac.fork">
+		<echo message="${pplusService.indent}  Compiling (forked)..." />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${pplusService.output}">
+			<path refid="pplusService.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${pplusService.output}" source="${javac.source}" target="${javac.target}" fork="true" memoryMaximumSize="896m">
+			<compilerarg compiler="modern" line="-nowarn" />
+			<src refid="pplusService.src" />
+			<classpath refid="pplusService.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${pplusService.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="externalToolBuilder">
+		<attribute name="project.root" default="${pplusService.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${pplusService.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusService.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="xgRuntime Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgRuntime.library.filename" value="${library.dir}/xgRuntime.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${xgRuntime.output}"/>
+		<uptodate property="xgRuntime.library.uptodate" targetfile="${xgRuntime.library.filename}">
+			<srcfiles dir="${xgRuntime.output}" />
+		</uptodate>
+		<antcall target="build.xgRuntime.library" />
+	</target>
+
+	<target name="build.xgRuntime.library" unless="xgRuntime.library.uptodate" depends="uptodateMessage">
+		<echo message="${xgRuntime Library Builder.indent}Building xgRuntime library..." />
+		<mkdir dir="${xgRuntime.output}" />
+		<jar jarfile="${xgRuntime.library.filename}">
+			<fileset dir="${xgRuntime.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="xgRuntime.library.uptodate">
+		<echo message="${xgRuntime Library Builder.indent}xgRuntime library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgRuntime]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgRuntime Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

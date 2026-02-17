@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="LIMRAAML">
+	<typeAlias alias="LIMRAAML" type="com.conseco.limraaml.LimraAmlModelImpl" />
+
+	<resultMap id="LIMRAAMLResult" class="LIMRAAML">
+		<result property="taxAgentId" column="TAX_AGENT_ID" />
+		<result property="courseNumber" column="COURSE_NUMBER" />
+		<result property="lastChangeDate" column="LAST_CHANGE_DTE" />
+	</resultMap>
+
+	<select id="selectByPrimaryKeyFromLIMRAAML" resultMap="LIMRAAMLResult" parameterClass="LIMRAAML">
+		SELECT
+			TAX_AGENT_ID,
+			COURSE_NUMBER,
+			LAST_CHANGE_DTE
+		FROM ${schema}.LIMRA_AML
+		WHERE TAX_AGENT_ID = #taxAgentId#
+		AND COURSE_NUMBER = #courseNumber#
+	</select>
+
+	<insert id="insertLIMRAAML" parameterClass="LIMRAAML">
+		INSERT into ${schema}.LIMRA_AML (
+			TAX_AGENT_ID,
+			COURSE_NUMBER,
+			LAST_CHANGE_DTE
+		) VALUES (
+			#taxAgentId#,
+			#courseNumber#,
+			#lastChangeDate#
+		)
+	</insert>
+
+	<delete id="deleteLIMRAAML" parameterClass="LIMRAAML">
+		DELETE from ${schema}.LIMRA_AML
+		WHERE TAX_AGENT_ID = #taxAgentId#
+		AND COURSE_NUMBER = #courseNumber#
+	</delete>
+</sqlMap>

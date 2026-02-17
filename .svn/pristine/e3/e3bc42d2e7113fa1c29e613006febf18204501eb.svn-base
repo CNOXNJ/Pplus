@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem="" name="Producer Licenses" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="producer" deleteeventtype="N" generateBO="N" id="ProducerLicenseQT" inquiryeventtype="N" updateeventtype="N" quickView="Y">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<business.object name="LicenseModel" package="np"/>
+		<business.object name="ApptsModel" package="np"/>
+		<business.object name="ApptModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ProducerLicense" occurrence="99">
+			<field name="LicenseModel.stateCode" label="State" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.licenseType" label="Type" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.statCompanyCode" label="Stat Co" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.licEffectiveDte" label="Eff Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.licenseStatus" label="Status" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.terminationDte" label="Term Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseModel.licRenewalDte" label="Ren Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ProducerAppointment" occurrence="99">
+			<field name="ApptModel.stateCode" label="State" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptModel.statCompanyCode" label="Stat Co" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptModel.apptType" label="Type" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptModel.apptEffectiveDte" label="Eff Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptModel.appointmentStatus" label="Status" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptModel.apptRenewalDte" label="Ren. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="LineOfAuthority" occurrence="99">
+			<field name="ApptsModel.stateCode" label="State" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptsModel.statCompanyCode" label="Stat Co" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptsModel.apptType" label="Type" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptsModel.lobCode" label="LOA" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+			</field>
+			<field name="ApptsModel.lobEffectiveDate" label="Eff Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptsModel.lobApptStatus" label="Status" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="ApptsModel.lobTermDate" label="Term Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Producer Detail">
+				<pgroup name="ProducerLicense" width="100%" border="N" heading="Y" label="License Index" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" width="100%">
+					<button align="center" name="licenseBtn" label="Edit License" type="other" action="licenseBtnClick()" onclick="LicenseListBtnOnClick()">
+						<description>Go To Account List Screen</description>
+					</button>
+				</pgroup>
+				<pgroup name="ProducerAppointment" width="100%" border="N" heading="Y" label="Appointment Index" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" width="100%">
+					<button align="center" name="apptBtn" label="Edit Appt." type="other" action="appointmentBtnClick()" onclick="AppointmentListBtnOnClick()">
+						<description>Go To Account List Screen</description>
+					</button>
+				</pgroup>
+				<pgroup name="LineOfAuthority" width="100%" border="N" heading="Y" label="Line-Of-Authority Index" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single"/>
+				</pgroup>
+				<pgroup layout="1col" width="100%">
+					<button align="center" name="lobBtn" label="Edit LOB" type="other" action="lobBtnClick()" onclick="LOBListBtnOnClick()">
+						<description>Go To Account List Screen</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

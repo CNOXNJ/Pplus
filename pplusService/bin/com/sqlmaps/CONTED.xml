@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="CONTED">
+	
+	<typeAlias alias="CONTED" type="com.csc.fsg.life.pplus.arch.bo.ContedModelImpl" />
+	
+	<resultMap id="CONTEDResult" class="CONTED">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="productTraining" column="PRODUCT_TRAINING" />
+		<result property="ceuEffectiveDt" column="CEU_EFFECTIVE_DT" />
+		<result property="ceuExpirationDt" column="CEU_EXPIRATION_DT" />
+		<result property="courseHours" column="COURSE_HOURS" />
+		<result property="lastChangeOper" column="LAST_CHANGE_OPER" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<!-- SHK -->
+		<result property="courseNumber" column="COURSE_NUMBER" />
+		<!-- SHK -->
+	</resultMap>
+
+	<!-- SHK -->
+	<select id="selectByPrimaryKeyFromCONTED" resultMap="CONTEDResult" parameterClass="CONTED">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(PRODUCT_TRAINING) as PRODUCT_TRAINING,	
+			CEU_EFFECTIVE_DT,	
+			CEU_EXPIRATION_DT,	
+			COURSE_HOURS,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP
+			,COURSE_NUMBER
+		FROM ${schema}.CONTED WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND			
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode# AND			
+			PRODUCT_TRAINING = #productTraining# AND			
+			CEU_EFFECTIVE_DT = #ceuEffectiveDt#
+	</select>
+	<!-- SHK -->
+
+	<!-- SHK -->
+	<select id="selectListFromCONTED" resultMap="CONTEDResult" parameterClass="CONTED">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(PRODUCT_TRAINING) as PRODUCT_TRAINING,	
+			CEU_EFFECTIVE_DT,	
+			CEU_EXPIRATION_DT,	
+			COURSE_HOURS,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP
+			,COURSE_NUMBER
+		FROM ${schema}.CONTED
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productTraining">
+				PRODUCT_TRAINING = #productTraining#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ceuEffectiveDt">
+				CEU_EFFECTIVE_DT = #ceuEffectiveDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ceuExpirationDt">
+				CEU_EXPIRATION_DT = #ceuExpirationDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="courseHours">
+				COURSE_HOURS = #courseHours#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeOper">
+				LAST_CHANGE_OPER = #lastChangeOper#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="courseNumber">
+				COURSE_NUMBER = #courseNumber#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<!-- SHK -->
+</sqlMap>

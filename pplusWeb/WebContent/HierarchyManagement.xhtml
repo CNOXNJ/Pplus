@@ -1,0 +1,844 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition template="/template.xhtml" 
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:t="http://myfaces.apache.org/tomahawk"
+                xmlns:a4j="http://richfaces.org/a4j"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://www.csc-fsg.com/accelerator">  
+
+  <ui:define name="includes">
+    <script type="text/javascript">
+    <!--
+     
+     var initialHeight;
+    
+     /**
+      *  This function is called automatically after the page body
+      *  has completed loading.
+      */
+      function onLoadMain()
+      {
+          var panel = getById("searchPanel");
+          initialHeight = panel.clientHeight;
+          resizePanels();
+          
+          var contentDiv = getById("contentdivtd");
+          contentDiv.attachEvent("onresize", resizePanels);
+          window.attachEvent("onunload", detachCustomEventHandlers);
+      }
+
+      /**
+       * Adjust width of each panel used to host a hierarchy tree, so that the total width
+       * does not exceed that available.
+       */
+      function resizePanels()
+      {
+          var contentDiv = getById("contentdivtd");
+          var searchPanel = getById("searchPanel");
+          var mainToolbar = getById("mainToolBar");
+          
+          var adjustedWidth = (contentDiv.clientWidth - searchPanel.clientWidth) / 2 - 15;
+          if (adjustedWidth < 1)
+              adjustedWidth = 1;
+          
+          var adjustedHeight = contentDiv.clientHeight - mainToolbar.clientHeight - 60;
+          if (adjustedHeight < initialHeight)
+              adjustedHeight = initialHeight;
+
+          searchPanel.style.height = adjustedHeight;
+          
+          var sourcePanel = getById("sourceTreePanel");
+          sourcePanel.style.width = adjustedWidth;
+          sourcePanel.style.height = adjustedHeight;
+          
+          var targetPanel = getById("targetTreePanel");
+          targetPanel.style.width = adjustedWidth;
+          targetPanel.style.height = adjustedHeight;
+      }
+
+      /**
+       * Deactivate custom event handlers.
+       */
+      function detachCustomEventHandlers()
+      {
+          var contentDiv = getById("contentdivtd");
+          contentDiv.detachEvent("onresize", resizePanels);
+          window.detachEvent("onunload", detachCustomEventHandlers);
+      }
+      
+      /**
+       * Initialize applicable input fields, and display 
+       * the Locate modal panel.
+       */
+      function showLocatePanel(locateRequestOrigin)
+      {
+          var origin = getById("locateRequestOrigin");
+          var producerIdInput = getById("locateProduceId");
+          var producerProfileInput = getById("locateProduceProfile"); 
+
+          origin.value = locateRequestOrigin;
+          producerIdInput.value = "";
+          producerProfileInput.value = "";
+          
+          Richfaces.showModalPanel("locatePanel");
+          producerIdInput.focus();     
+      }
+        
+      /**
+       * Hide the Locate modal panel. 
+       */
+      function hideLocatePanel()
+      {
+          Richfaces.hideModalPanel("locatePanel");
+      }
+
+      /**
+       * Show the All Changes modal panel. 
+       */
+      function showAllChangesPanel()
+      {
+          var isHierarchyChanged = getById("isHierarchyChanged");
+          if (isHierarchyChanged != null && isHierarchyChanged.value == "true")
+              Richfaces.showModalPanel("allChangesPanel");
+          
+          onAjaxComplete();
+      }
+
+      /**
+       * Show the All Changes modal panel in 
+       * the process results presentation mode. 
+       */
+      function showResultsPanel()
+      {
+          var changesProcessingComplete = getById("isChangesProcessingComplete");
+          if (changesProcessingComplete != null && changesProcessingComplete.value == "true")
+              Richfaces.showModalPanel("allChangesPanel");
+          
+          onAjaxComplete();
+      }
+      
+      /**
+       * Hide the All Changes modal panel. 
+       */
+      function hideAllChangesPanel()
+      {
+          var changesProcessingComplete = getById("isChangesProcessingComplete");
+          if (changesProcessingComplete != null && changesProcessingComplete.value == "true")
+          {
+              onAjaxSubmit();
+              clearProcessedChanges();
+          }
+              
+          Richfaces.hideModalPanel("allChangesPanel");
+      }
+
+      /**
+       * Respond to click on the Exit button.
+       */
+      function onExitClick()
+      {
+          if (confirmCancel())
+          {
+              wait();
+              return true;
+          }
+          else
+          {
+              return false;
+          }
+      }
+
+      /**
+       * Respond to click on the Cancel button.
+       */
+      function onCancelClick()
+      {
+          if (confirmCancel())
+          {
+              onAjaxSubmit();              
+              return true;
+          }   
+          else
+          {
+              return false;
+          }   
+      }
+
+    -->
+    </script>
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/popup.js" />
+    
+    <style type="text/css">
+      .gridColumnTopAlignment { 
+          vertical-align: top;
+      }
+
+      .gridColumnWidth50Percent {
+          width: 50%;
+          height: 100%;
+      }
+    </style>     
+  </ui:define>
+  
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.hierarchy.HierarchyManagement" var="msg" />
+  </ui:define>
+  
+  <ui:define name="title">
+    #{msg.pageTitle}
+  </ui:define>
+  
+  <ui:define name="init">
+    <a:InitBean bean="#{HierarchyManagementBackingBean}" />
+  </ui:define>
+  
+  <ui:define name="body">
+    <t:saveState id="HierarchyManagementBackingBean" value="#{HierarchyManagementBackingBean}" />
+    <p>
+      <rich:messages ajaxRendered="true" id="errorMessages" showDetail="true" showSummary="false" styleClass="globalError" />
+    </p>
+    
+    <a4j:form id="mainform" ajaxSubmit="true">
+      <t:inputHidden id="fieldChangeInd" forceId="true" value="#{HierarchyManagementBackingBean.fieldChangeInd}" />
+      <t:inputHidden id="scrollOffset" forceId="true" value="#{HierarchyManagementBackingBean.scrollOffset}" />
+      
+      <h:panelGrid id="hierarchyPanelGrid" columns="3" width="100%" height="100%" 
+                   columnClasses="gridColumnTopAlignment,gridColumnWidth50Percent,gridColumnWidth50Percent">
+                   
+        <rich:panel id="searchPanel" style="width:100%">
+          <f:facet name="header">
+            <t:div>
+              #{msg.searchInput}
+            </t:div>
+          </f:facet>
+      
+          <table cellpadding="0" cellspacing="0">
+            <t:htmlTag value="tbody">
+              <tr>
+                <td class="textLabel" style="text-align:left">
+                  <t:outputText id="companyCodeLabel" forceId="true" value="#{msg.companyCode}" />
+                  <t:htmlTag value="span" styleClass="textLabelRequired">*</t:htmlTag>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <t:selectOneMenu id="companyCode" forceId="true" styleClass="textInput" onchange="setFieldChange(true)"
+                                   value="#{HierarchyManagementBackingBean.companyCode}"
+                                   disabled="#{HierarchyManagementBackingBean.source.treeRendered}">
+                    <f:selectItems id="companyCodeSelectItems" value="#{HierarchyManagementBackingBean.companyCodeOptions}" />
+                  </t:selectOneMenu>
+                  <t:message id="companyCodeMessage" for="companyCode" showDetail="true" showSummary="false" />
+                </td>
+              </tr>
+              
+              <tr>
+                <td><rich:spacer height="1" /></td>
+              </tr>
+              
+              <tr>
+                <td class="textLabel" style="text-align:left">
+                  <t:outputText id="effectiveDateLabel" forceId="true" value="#{msg.effectiveDate}" />
+                  <t:htmlTag value="span" styleClass="textLabelRequired">*</t:htmlTag>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <t:inputCalendar id="effectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader"
+                                   renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 
+                                   styleClass="textInput" currentDayCellClass="currentDayCell" 
+                                   value="#{HierarchyManagementBackingBean.effectiveDate}" renderAsPopup="true"
+                                   popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" 
+                                   converter="DateConverter" onblur="formatDate(this)" onchange="setFieldChange(true)" 
+                                   disabled="#{HierarchyManagementBackingBean.source.treeRendered}" />
+                  <t:message id="effectiveDateMessage" for="effectiveDate" showDetail="true" showSummary="false" />
+                </td>
+              </tr>
+              
+              <tr>
+                <td><rich:spacer height="1" /></td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <rich:tabPanel switchType="client">
+                    <rich:tab label="#{msg.from}" disabled="#{HierarchyManagementBackingBean.source.treeRendered}">
+                      <table cellpadding="0" cellspacing="0" width="100%">
+                        <t:htmlTag value="tbody">
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="sourceTaxIdLabel" forceId="true" value="#{msg.taxId}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="sourceTaxId" forceId="true" styleClass="textInput"
+                                           value="#{HierarchyManagementBackingBean.source.taxId}" 
+                                           maxlength="10" size="12" onchange="setFieldChange(true)" />
+                              <t:message for="sourceTaxId" showDetail="true" showSummary="false" />
+                              <rich:spacer width="3" />
+                              <a4j:commandButton id="cmdSourceProducerByTaxIdSearch" image="/images/find.gif" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.searchSourceProducerByTaxId}"
+                                                 reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="sourceProducerNameLabel" forceId="true" value="#{msg.producerName}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="sourceProducerName" forceId="true" styleClass="textInput"
+                                           value="#{HierarchyManagementBackingBean.source.name}" 
+                                           maxlength="10" size="12" onchange="setFieldChange(true)" />
+                              <t:message for="sourceProducerName" showDetail="true" showSummary="false" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left"><t:outputText id="sourceProducerIdLabel" forceId="true" value="#{msg.producerId}" /></td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="sourceProducerId" forceId="true" styleClass="textInput"
+                                           rendered="#{!HierarchyManagementBackingBean.source.idSelectRendered}"
+                                           value="#{HierarchyManagementBackingBean.source.id}" 
+                                           maxlength="10" size="10" onchange="setFieldChange(true)" />
+                              <t:message for="sourceProducerId" showDetail="true" showSummary="false" 
+                                         rendered="#{!HierarchyManagementBackingBean.source.idSelectRendered}" />
+
+                              <t:selectOneMenu id="sourceProducerIdSelect" styleClass="textInput"
+                                               rendered="#{HierarchyManagementBackingBean.source.idSelectRendered}"
+                                               value="#{HierarchyManagementBackingBean.source.id}">
+                                <a4j:support event="onchange" reRender="sourceProducerProfileSelect" ajaxSingle="true"
+                                             action="#{HierarchyManagementBackingBean.source.clearProfile}" 
+                                             onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                                <f:selectItems id="sourceProducerIdSelectItems" 
+                                               value="#{HierarchyManagementBackingBean.source.idOptions}" />
+                              </t:selectOneMenu>
+                              <t:message for="sourceProducerIdSelect" showDetail="true" showSummary="false"
+                                         rendered="#{HierarchyManagementBackingBean.source.idSelectRendered}" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="sourceProducerProfileLabel" forceId="true" value="#{msg.producerProfile}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="sourceProducerProfile" forceId="true" styleClass="textInput"
+                                           rendered="#{!HierarchyManagementBackingBean.source.profileSelectRendered}"
+                                           value="#{HierarchyManagementBackingBean.source.profile}" 
+                                           maxlength="3" size="3" onchange="setFieldChange(true)" />
+                              <t:message for="sourceProducerProfile" showDetail="true" showSummary="false"
+                                         rendered="#{!HierarchyManagementBackingBean.source.profileSelectRendered}" />
+
+                              <t:selectOneMenu id="sourceProducerProfileSelect" styleClass="textInput" onchange="setFieldChange(true)"
+                                               rendered="#{HierarchyManagementBackingBean.source.profileSelectRendered}"
+                                               value="#{HierarchyManagementBackingBean.source.profile}">
+                                <f:selectItems id="sourceProducerProfileSelectItems" 
+                                               value="#{HierarchyManagementBackingBean.source.profileOptions}" />
+                              </t:selectOneMenu>
+                              <t:message for="sourceProducerProfileSelect" showDetail="true" showSummary="false" 
+                                         rendered="#{HierarchyManagementBackingBean.source.profileSelectRendered}" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="10" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td style="text-align:center">
+                              <a4j:commandButton id="cmdSourceSearch" styleClass="button" value="#{msg.search}" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.uplineSearchSource}" 
+                                                 reRender="sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox,searchPanel,sourceTreePanel,mainToolbar" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete(); adjustTreePanelsWidth()" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="text-align:center">
+                              <a4j:commandButton id="cmdSourceClear" styleClass="button" value="#{msg.clear}" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.clearSearchSourcePanel}" 
+                                                 reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                            </td>
+                          </tr>
+                        </t:htmlTag>
+                      </table>
+                    </rich:tab>
+                    
+                    <rich:tab label="#{msg.to}" disabled="#{!HierarchyManagementBackingBean.source.treeRendered}">
+                      <table cellpadding="0" cellspacing="0" width="100%">
+                        <t:htmlTag value="tbody">
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="targetTaxIdLabel" forceId="true" value="#{msg.taxId}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="targetTaxId" forceId="true" styleClass="textInput" 
+                                           value="#{HierarchyManagementBackingBean.target.taxId}" 
+                                           maxlength="10" size="12" onchange="setFieldChange(true)" />
+                              <t:message for="targetTaxId" showDetail="true" showSummary="false" />
+                              <rich:spacer width="3" />
+                              <a4j:commandButton id="cmdTargetProducerByTaxIdSearch" image="/images/find.gif" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.searchTargetProducerByTaxId}"
+                                                 reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="targetProducerNameLabel" forceId="true" value="#{msg.producerName}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="targetProducerName" forceId="true" styleClass="textInput"
+                                           value="#{HierarchyManagementBackingBean.target.name}" 
+                                           maxlength="10" size="12" onchange="setFieldChange(true)" />
+                              <t:message for="targetProducerName" showDetail="true" showSummary="false" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="targetProducerIdLabel" forceId="true" value="#{msg.producerId}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="targetProducerId" forceId="true" styleClass="textInput"
+                                           rendered="#{!HierarchyManagementBackingBean.target.idSelectRendered}"
+                                           value="#{HierarchyManagementBackingBean.target.id}" 
+                                           maxlength="10" size="10" onchange="setFieldChange(true)" />
+                              <t:message for="targetProducerId" showDetail="true" showSummary="false"
+                                         rendered="#{!HierarchyManagementBackingBean.target.idSelectRendered}" />
+
+                              <t:selectOneMenu id="targetProducerIdSelect" styleClass="textInput"
+                                               rendered="#{HierarchyManagementBackingBean.target.idSelectRendered}"
+                                               value="#{HierarchyManagementBackingBean.target.id}">
+                                <a4j:support event="onchange" reRender="targetProducerProfileSelect" ajaxSingle="true"
+                                             action="#{HierarchyManagementBackingBean.target.clearProfile}" 
+                                             onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                                <f:selectItems id="targetProducerIdSelectItems" 
+                                               value="#{HierarchyManagementBackingBean.target.idOptions}" />
+                              </t:selectOneMenu>
+                              <t:message for="targetProducerIdSelect" showDetail="true" showSummary="false" 
+                                         rendered="#{HierarchyManagementBackingBean.target.idSelectRendered}" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="1" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td class="textLabel" style="text-align:left">
+                              <t:outputText id="targetProducerProfileLabel" forceId="true" value="#{msg.producerProfile}" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <t:inputText id="targetProducerProfile" forceId="true" styleClass="textInput"
+                                           rendered="#{!HierarchyManagementBackingBean.target.profileSelectRendered}"
+                                           value="#{HierarchyManagementBackingBean.target.profile}" 
+                                           maxlength="3" size="3" onchange="setFieldChange(true)" />
+                              <t:message for="targetProducerProfile" showDetail="true" showSummary="false"
+                                         rendered="#{!HierarchyManagementBackingBean.target.profileSelectRendered}" />
+
+                              <t:selectOneMenu id="targetProducerProfileSelect" styleClass="textInput" onchange="setFieldChange(true)"
+                                               rendered="#{HierarchyManagementBackingBean.target.profileSelectRendered}"
+                                               value="#{HierarchyManagementBackingBean.target.profile}">
+                                <f:selectItems id="targetProducerProfileSelectItems" 
+                                               value="#{HierarchyManagementBackingBean.target.profileOptions}" />
+                              </t:selectOneMenu>
+                              <t:message for="targetProducerProfileSelect" showDetail="true" showSummary="false" 
+                                         rendered="#{HierarchyManagementBackingBean.target.profileSelectRendered}" />
+                            </td>
+                          </tr>
+                          
+                          <tr>
+                            <td><rich:spacer height="5" /></td>
+                          </tr>
+                          
+                          <tr>
+                            <td style="text-align:center">
+                              <a4j:commandButton id="cmdTargetSearch" styleClass="button" value="#{msg.search}" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.uplineSearchTarget}" 
+                                                 reRender="sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox,searchPanel,targetTreePanel,cmdUndo,cmdShowAllChanges,cmdProcess" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete(); adjustTreePanelsWidth()" />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="text-align:center">
+                              <a4j:commandButton id="cmdTargetClear" styleClass="button" value="#{msg.clear}" immediate="false"
+                                                 action="#{HierarchyManagementBackingBean.clearSearchTargetPanel}"
+                                                 reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox" 
+                                                 onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+                            </td>
+                          </tr>
+                        </t:htmlTag>
+                      </table>
+
+                    </rich:tab>
+                  </rich:tabPanel>
+                  
+                </td>
+              </tr>
+            </t:htmlTag>
+            
+          </table>
+                    
+          <rich:spacer height="8" />
+          
+          <rich:panel>
+            <f:facet name="header">
+              <t:div>
+                #{msg.selectProcess}
+              </t:div>
+            </f:facet>
+      
+            <t:selectOneRadio id="processType"
+                              layout="pageDirection" 
+                              forceId="true" 
+                              value="#{HierarchyManagementBackingBean.processType}" 
+                              styleClass="radioLabel"
+                              onchange="setFieldChange(true)">
+              <f:selectItems value="#{HierarchyManagementBackingBean.processTypeOptions}" />
+            </t:selectOneRadio>
+            <t:message for="processType" showDetail="true" showSummary="false" />
+          </rich:panel>
+        </rich:panel>
+        
+        <rich:panel id="sourceTreePanel" style="width:100%; height:100%; overflow:auto">
+          <f:facet name="header">
+            <t:div>
+              #{msg.sourceSearchInfo}
+              <t:outputText id="sourceSearchInfo" forceId="true" value="#{HierarchyManagementBackingBean.source.treeViewLabel}" />
+            </t:div>
+          </f:facet>
+          <a:hierarchyTree id="sourceTree"
+                           isSourceHierarchy="true"
+                           msg="#{msg}"
+                           view="#{HierarchyManagementBackingBean.source}"
+                           showLocatePanel="showLocatePanel('SOURCE')" 
+                           containerComponentsToRerender="sourceTreePanel,sourceProducerNameSuggestionBox" />
+        </rich:panel>
+        
+        <rich:panel id="targetTreePanel" style="width:100%; height:100%; overflow:auto">
+          <f:facet name="header">
+            <t:div>
+              #{msg.targetSearchInfo}
+              <t:outputText id="targetSearchInfo" forceId="true" value="#{HierarchyManagementBackingBean.target.treeViewLabel}" />
+            </t:div>
+          </f:facet>
+          <a:hierarchyTree id="targetTree" 
+                           isSourceHierarchy="false"
+                           msg="#{msg}"
+                           view="#{HierarchyManagementBackingBean.target}"
+                           showLocatePanel="showLocatePanel('TARGET')" 
+                           containerComponentsToRerender="targetTreePanel,targetProducerNameSuggestionBox" />
+        </rich:panel>
+      </h:panelGrid>
+
+      <rich:spacer height="10" />
+      
+      <rich:toolBar id="mainToolbar" itemSeparator="disc">
+        <rich:toolBarGroup location="left">
+          <t:div>
+            <a4j:commandButton id="cmdCopyCheckboxes" styleClass="button" 
+                               value="#{msg.copyCheckboxes}" immediate="false"
+                               disabled="#{!HierarchyManagementBackingBean.source.treeRendered}"
+                               action="#{HierarchyManagementBackingBean.source.copyCheckboxes}" 
+                               onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+            <a4j:commandButton id="cmdClearCheckboxes" styleClass="button" 
+                               value="#{msg.clearCheckboxes}" immediate="false"
+                               disabled="#{!HierarchyManagementBackingBean.source.treeRendered}"
+                               action="#{HierarchyManagementBackingBean.clearAllTreeInput}"
+                               onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+          </t:div>
+        </rich:toolBarGroup>
+      
+        <rich:toolBarGroup location="right">
+          <t:div>
+            <a4j:commandButton id="cmdExit" styleClass="button" 
+                               rendered="#{HierarchyManagementBackingBean.exitButtonRendered}"
+                               value="#{msg.exit}" immediate="true"
+                               action="AGREEMENTS" 
+                               onclick="if (!onExitClick()) return false" />
+            <a4j:commandButton id="cmdCancel" styleClass="button" 
+                               value="#{msg.cancel}" immediate="false"
+                               action="#{HierarchyManagementBackingBean.cancel}"
+                               reRender="mainform,locatePanel,allChangesPanel" 
+                               onclick="if (!onCancelClick()) return false" oncomplete="onAjaxComplete()" />
+          </t:div>
+        </rich:toolBarGroup>
+        
+        <!-- 
+             Buttons in this toolbar group are enabled as long as the target tree is 
+             rendered, even if no changes have been made.  This is due to RichFaces bug,
+             which causes the reRender attribute in rich:tree and rich:treeNode not to
+             work; this prevents dynamic enabling of buttons in response to completed
+             changes.  See RichFaces JIRA bug RF-2315 for more details.
+         -->        
+          <rich:toolBarGroup location="right"><t:div>
+            <a4j:commandButton id="cmdUndo" styleClass="button" 
+                               value="#{msg.undo}" immediate="false"
+                               disabled="#{!HierarchyManagementBackingBean.target.treeRendered}"
+                               action="#{HierarchyManagementBackingBean.undo}" 
+                               reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox,sourceTreePanel,sourceTreePanel,mainToolbar" 
+                               onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()" />
+            <a4j:commandButton id="cmdShowAllChanges" styleClass="button" 
+                               value="#{msg.showAllChanges}" immediate="false"
+                               disabled="#{!HierarchyManagementBackingBean.target.treeRendered}"
+                               action="#{HierarchyManagementBackingBean.showAllChanges}" 
+                               reRender="sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox,allChangesPanel" 
+                               onclick="onAjaxSubmit()" oncomplete="setTimeout(showAllChangesPanel, 50)" />
+          </t:div>
+        </rich:toolBarGroup>
+        
+        <rich:toolBarGroup location="right">
+          <a4j:commandButton id="cmdProcess" styleClass="button" 
+                             value="#{msg.process}" immediate="false" 
+                             disabled="#{!HierarchyManagementBackingBean.target.treeRendered}"
+                             action="#{HierarchyManagementBackingBean.process}" 
+                             reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox,sourceTreePanel,sourceTreePanel,allChangesPanel" 
+                             onclick="onAjaxSubmit()" oncomplete="setTimeout(showResultsPanel, 50)" />
+        </rich:toolBarGroup>
+      </rich:toolBar>
+
+      <rich:suggestionbox id="sourceProducerNameSuggestionBox" for="sourceProducerName" tokens="," 
+                          ignoreDupResponses="true" rules="none" border="1" cellpadding="2"
+                          first="0" minChars="1" var="result" fetchValue="#{result}" nothingLabel="#{msg.noRecords}" 
+                          suggestionAction="#{HierarchyManagementBackingBean.getProducerNameSuggestions}"
+                          reRender="errorMessages,companyCode,companyCodMessage,effectiveDate,effectiveDateMessage"                          
+                          onselect="onAjaxSubmit();setSelectedSourceNameSuggestion(suggestion.getCurrentEntry().autocompleteIndex)"
+                          onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" eventsQueue="NameEventsQueue">
+        <h:column>
+          <h:outputText value="#{result}" />
+        </h:column>
+      </rich:suggestionbox>
+            
+      <a4j:jsFunction name="setSelectedSourceNameSuggestion" 
+                      action="#{HierarchyManagementBackingBean.setSelectedSourceProducer}"
+                      reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox"
+                      oncomplete="onAjaxComplete()">  
+        <a4j:actionparam name="selectedSourceNameSuggestionIndex" 
+                         assignTo="#{HierarchyManagementBackingBean.selectedNameSuggestionIndex}" />
+      </a4j:jsFunction>
+      
+      <rich:suggestionbox id="targetProducerNameSuggestionBox" for="targetProducerName" tokens="," 
+                          ignoreDupResponses="true" rules="none" border="1" cellpadding="2"
+                          first="0" minChars="1" var="result" fetchValue="#{result}" nothingLabel="#{msg.noRecords}" 
+                          suggestionAction="#{HierarchyManagementBackingBean.getProducerNameSuggestions}"
+                          reRender="errorMessages,companyCodMessage,effectiveDateMessage"
+                          onselect="onAjaxSubmit();setSelectedTargetNameSuggestion(suggestion.getCurrentEntry().autocompleteIndex)"
+                          onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" eventsQueue="NameEventsQueue">
+        <h:column>
+          <h:outputText value="#{result}" />
+        </h:column>
+      </rich:suggestionbox>      
+      
+      <a4j:jsFunction name="setSelectedTargetNameSuggestion" 
+                      action="#{HierarchyManagementBackingBean.setSelectedTargetProducer}"
+                      reRender="searchPanel,sourceProducerNameSuggestionBox,targetProducerNameSuggestionBox"
+                      oncomplete="onAjaxComplete()">
+        <a4j:actionparam name="selectedTargetNameSuggestionIndex" 
+                         assignTo="#{HierarchyManagementBackingBean.selectedNameSuggestionIndex}" />
+      </a4j:jsFunction>
+    </a4j:form>
+
+    <rich:modalPanel id="locatePanel" autosized="true">
+    <!-- locatePanel resides here, rather than inside the component <a:hierarchyTree>, 
+         due to the requirement, that it must contain its own form element in order 
+         to submit contents.  This in turn is a result of a bug in the Internet Explorer
+         (see RichFaces Developer's guide section 6.57.5 for more details). 
+         Access to locatePanel is parametrised by providing value of the attribute 
+         "showLocatePanel" of the component <a:hierarchyTree>. -->
+         
+      <f:facet name="header">
+        <h:outputText value="#{msg.locatePanelHeader}" />
+      </f:facet>
+  
+      <f:facet name="controls">
+        <h:panelGroup>
+          <h:graphicImage value="/images/close.png" 
+                          style="cursor:pointer" 
+                          onclick="hideLocatePanel()" />
+        </h:panelGroup>
+      </f:facet>
+  
+      <a4j:form id="locateform" ajaxSubmit="true">
+        <t:inputHidden id="locateRequestOrigin" forceId="true" value="#{HierarchyManagementBackingBean.locateRequestOrigin}" />
+      
+        <table style="margin: 5px;" cellpadding="1" cellspacing="0" align="center" >
+          <tr>
+            <td class="textLabel">
+              <t:outputText id="locateProduceIdLabel" forceId="true" 
+                            value="#{msg.locatePanelProducerId}" />
+            </td>
+            <td>
+              <t:inputText id="locateProduceId" forceId="true" styleClass="textInput"
+                           required="false" value="#{HierarchyManagementBackingBean.locateId}"  
+                           maxlength="10" size="12" onchange="setFieldChange(true)" />
+              <t:message for="locateProduceId" showDetail="true" showSummary="false" />
+            </td>
+          </tr>
+              
+          <tr>
+            <td class="textLabel">
+              <t:outputText id="locateProduceProfileLabel" forceId="true" 
+                            value="#{msg.locatePanelProducerProfile}" />
+            </td>
+            <td>
+              <t:inputText id="locateProduceProfile" forceId="true" styleClass="textInput" 
+                           required="false" value="#{HierarchyManagementBackingBean.locateProfile}"
+                           maxlength="3" size="3" onchange="setFieldChange(true)" />
+              <t:message for="locateProduceProfile" showDetail="true" showSummary="false" />
+            </td>
+          </tr>
+              
+          <tr>
+            <td colspan="2" align="center">
+              <rich:spacer height="10" />
+              <br />
+              <a4j:commandButton id="cmdLocate" immediate="false" styleClass="button" 
+                                 value="#{msg.locatePanelButtonLabel}"
+                                 ajaxSingle="false" reRender="errorMessages,sourceTree,targetTree" 
+                                 action="#{HierarchyManagementBackingBean.locate}" 
+                                 onclick="onAjaxSubmit()"
+                                 oncomplete="hideLocatePanel(); onAjaxComplete()" />
+            </td>
+          </tr>
+        </table>
+      </a4j:form>    
+    </rich:modalPanel>
+    
+    <rich:modalPanel id="allChangesPanel" autosized="true">
+      <f:facet name="header">
+        <h:outputText value="#{HierarchyManagementBackingBean.changesProcessingComplete ? msg.allChangesPanelHeader_Results : msg.allChangesPanelHeader_AllChanges}" />
+      </f:facet>
+  
+      <f:facet name="controls">
+        <h:panelGroup>
+          <!-- In response to a click on this graphic image, the function 
+               hideAllChangesPanel() is not called directly, because under certain 
+               conditions it may result in calling clearProcessedChanges(), which 
+               requires that the action be originating from inside a form container. -->
+          <h:graphicImage value="/images/close.png" 
+                          style="cursor:pointer" 
+                          onclick="getById('allChangesForm:allChangesOk').click()" />
+        </h:panelGroup>
+      </f:facet>
+    
+      <a4j:form id="allChangesForm"> 
+        <t:inputHidden id="isHierarchyChanged" forceId="true" value="#{HierarchyManagementBackingBean.hierarchyChanged}" />
+        <t:inputHidden id="isChangesProcessingComplete" forceId="true" value="#{HierarchyManagementBackingBean.changesProcessingComplete}" />
+        
+        <table cellpadding="0" cellspacing="0">
+          <tr>
+            <td>
+              <t:div style="height: 16em; overflow-y:auto"> 
+                <rich:dataTable id="allChangesTable"
+                                onRowMouseOver="this.style.backgroundColor='#F1F1F1'"
+                                onRowMouseOut="this.style.backgroundColor='white'"
+                                columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left"
+                                cellpadding="0" cellspacing="0"
+                                value="#{HierarchyManagementBackingBean.allChanges}" var="row" >
+                  <f:facet name="header">
+                    <rich:columnGroup>
+                      <rich:column rendered="#{HierarchyManagementBackingBean.changesProcessingComplete}">
+                        <h:outputText value="#{msg.allChangesResult}" styleClass="plainText" />
+                      </rich:column>
+                      <rich:column>
+                        <h:outputText value="#{msg.allChangesProducerId}" styleClass="plainText" />
+                      </rich:column>
+                      <rich:column>
+                        <h:outputText value="#{msg.allChangesProducerProfile}" styleClass="plainText" />
+                      </rich:column>
+                      <rich:column rendered="#{!HierarchyManagementBackingBean.changesProcessingComplete}">
+                        <h:outputText value="#{msg.allChangesName}" styleClass="plainText" />
+                      </rich:column>
+                      <rich:column rendered="#{!HierarchyManagementBackingBean.changesProcessingComplete}">
+                        <h:outputText value="#{msg.allChangesLevel}" styleClass="plainText" />
+                      </rich:column>
+                      <rich:column rendered="#{HierarchyManagementBackingBean.changesProcessingComplete}">
+                        <h:outputText value="#{msg.allChangesMessage}" styleClass="plainText" />
+                      </rich:column>
+                    </rich:columnGroup>
+                  </f:facet>
+
+                  <rich:column rendered="#{HierarchyManagementBackingBean.changesProcessingComplete}">
+                    <h:outputText value="#{row.result}" styleClass="plainText" />
+                  </rich:column>
+                  <rich:column>
+                    <h:outputText value="#{row.sourceData.model.agentId}" styleClass="plainText" />
+                  </rich:column>
+                  <rich:column>
+                    <h:outputText value="#{row.sourceData.model.agentProfile}" styleClass="plainText" />
+                  </rich:column>
+                  <rich:column rendered="#{!HierarchyManagementBackingBean.changesProcessingComplete}">
+                    <h:outputText value="#{row.sourceData.nodeAgentName}" styleClass="plainText" />
+                  </rich:column>
+                  <rich:column rendered="#{!HierarchyManagementBackingBean.changesProcessingComplete}">
+                    <h:outputText value="#{row.sourceData.model.hierarchyLevel}" styleClass="plainText" />
+                  </rich:column>
+                  <rich:column rendered="#{HierarchyManagementBackingBean.changesProcessingComplete}">
+                    <h:outputText value="#{row.message}" styleClass="plainText" />
+                  </rich:column>
+                </rich:dataTable>
+              </t:div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center">
+              <rich:spacer height="8" />
+              <br />
+              <a4j:commandButton id="allChangesOk" styleClass="button" value="#{msg.allChangesOk}" 
+                                 onclick="hideAllChangesPanel(); return false" />
+            </td>
+          </tr>
+        </table>
+      </a4j:form>
+    </rich:modalPanel>
+          
+    <a4j:jsFunction name="clearProcessedChanges"
+                    action="#{HierarchyManagementBackingBean.clearProcessedChanges}"
+                    oncomplete="onAjaxComplete()">  
+    </a4j:jsFunction>
+  </ui:define>
+  
+</ui:composition>

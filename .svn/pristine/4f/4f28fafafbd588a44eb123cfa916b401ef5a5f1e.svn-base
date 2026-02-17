@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="ppluswsService Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="ppluswsService.library.filename" value="${library.dir}/ppluswsService.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${ppluswsService.output}"/>
+		<uptodate property="ppluswsService.library.uptodate" targetfile="${ppluswsService.library.filename}">
+			<srcfiles dir="${ppluswsService.output}" />
+		</uptodate>
+		<antcall target="build.ppluswsService.library" />
+	</target>
+
+	<target name="build.ppluswsService.library" unless="ppluswsService.library.uptodate" depends="uptodateMessage">
+		<echo message="${ppluswsService Library Builder.indent}Building ppluswsService library..." />
+		<mkdir dir="${ppluswsService.output}" />
+		<jar jarfile="${ppluswsService.library.filename}">
+			<fileset dir="${ppluswsService.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="ppluswsService.library.uptodate">
+		<echo message="${ppluswsService Library Builder.indent}ppluswsService library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[ppluswsService]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="ppluswsService Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

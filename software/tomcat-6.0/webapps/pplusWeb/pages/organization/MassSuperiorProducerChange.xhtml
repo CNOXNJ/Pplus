@@ -1,0 +1,423 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/MassSuperiorProducerChange.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          reversalCode_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/organization/MassSuperiorProducerChange_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function reversalCode_changed()
+    {
+        if (getById("reversalCode") == null)
+            return;
+        var fieldValue;
+		if (getById("reversalCode").checked)
+		    fieldValue = "Y";
+	    else
+		    fieldValue = "N";
+        if (fieldValue == "Y")
+        {
+			var obj = getById("massSupProdChangeMassSupProdChangeHeaderInfoProcessDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("massSupProdChangeMassSupProdChangeHeaderInfoProcessDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("massSupProdChangeMassSupProdChangeHeaderInfoProcessDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("massSupProdChangeMassSupProdChangeHeaderInfoProcessDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.organization.MassSuperiorProducerChange" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{MassSuperiorProducerChangeBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="MassSuperiorProducerChangeBackingBean" value="#{MassSuperiorProducerChangeBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeEffectiveDateLabel" forceId="true" value="#{msg.massSupProdChangeEffectiveDate}"/><t:htmlTag id="massSupProdChangeEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="massSupProdChangeEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="massSupProdChangeEffectiveDate" id="massSupProdChangeEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorIdLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorId}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorId" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.oldSuperiorId}" required="true" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorId" id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfile" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.oldSuperiorProfile}" required="true" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfile" id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfileLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfile}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationOldSuperiorProfileReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="oldSuperiorNameLabel" forceId="true" value="#{msg.oldSuperiorName}"/><t:htmlTag id="oldSuperiorNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="oldSuperiorName" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.oldSuperiorName}" styleClass="text"/>
+
+					<t:message for="oldSuperiorName" id="oldSuperiorNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorIdLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorId}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorId" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.newSuperiorId}" required="true" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorId" id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfile" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.newSuperiorProfile}" required="true" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfile" id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfileLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfile}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationNewSuperiorProfileReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="newSuperiorNameLabel" forceId="true" value="#{msg.newSuperiorName}"/><t:htmlTag id="newSuperiorNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="newSuperiorName" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.newSuperiorName}" styleClass="text"/>
+
+					<t:message for="newSuperiorName" id="newSuperiorNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="massSupProdChangeMassSupProdChangeTransactionInformationReplacementIndLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationReplacementInd}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationReplacementIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="massSupProdChangeMassSupProdChangeTransactionInformationReplacementInd" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.replacementInd}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{MassSuperiorProducerChangeBackingBean.massSupProdChangeMassSupProdChangeTransactionInformationReplacementIndOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationReplacementInd" id="massSupProdChangeMassSupProdChangeTransactionInformationReplacementIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdVerify" forceId="true" styleClass="button"  action="#{MassSuperiorProducerChangeBackingBean.processVerify}" value="#{msg.cmdVerify}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="reversalCodeLabel" forceId="true" value="#{msg.reversalCode}"/><t:htmlTag id="reversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="reversalCode" forceId="true" value="#{MassSuperiorProducerChangeBackingBean.reversalCode}"  onclick="setFieldChange(true);reversalCode_changed();enableButton();"  />
+
+					<t:message for="reversalCode" id="reversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCodeLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCode}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCode" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeHeaderInfo.reversalFileCode}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCode" id="massSupProdChangeMassSupProdChangeHeaderInfoReversalFileCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeHeaderInfoProcessDateLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeHeaderInfoProcessDate}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeHeaderInfoProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="massSupProdChangeMassSupProdChangeHeaderInfoProcessDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeHeaderInfo.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="massSupProdChangeMassSupProdChangeHeaderInfoProcessDate" id="massSupProdChangeMassSupProdChangeHeaderInfoProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationCommentLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationComment}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationCommentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationComment" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.comment}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationComment" id="massSupProdChangeMassSupProdChangeTransactionInformationCommentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.selectionCriteriaOptionalGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationProfileSelectLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationProfileSelect}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationProfileSelectReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationProfileSelect" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.profileSelect}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationProfileSelect" id="massSupProdChangeMassSupProdChangeTransactionInformationProfileSelectMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="massSupProdChangeMassSupProdChangeTransactionInformationContractTypeLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationContractType}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationContractTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="massSupProdChangeMassSupProdChangeTransactionInformationContractType" forceId="true" styleClass="textInput"   value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.contractType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="massSupProdChangeMassSupProdChangeTransactionInformationContractTypeSelectItems" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChangeMassSupProdChangeTransactionInformationContractTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationContractType" id="massSupProdChangeMassSupProdChangeTransactionInformationContractTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumberLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumber}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumber" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.agencyNumber}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumber" id="massSupProdChangeMassSupProdChangeTransactionInformationAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="reversalNameLabel" forceId="true" value="#{msg.reversalName}"/><t:htmlTag id="reversalNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="reversalName" forceId="true" styleClass="textInput"  value="#{MassSuperiorProducerChangeBackingBean.reversalName}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="reversalName" id="reversalNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="massSupProdChangeMassSupProdChangeTransactionInformationRegionCodeLabel" forceId="true" value="#{msg.massSupProdChangeMassSupProdChangeTransactionInformationRegionCode}"/><t:htmlTag id="massSupProdChangeMassSupProdChangeTransactionInformationRegionCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="massSupProdChangeMassSupProdChangeTransactionInformationRegionCode" forceId="true" styleClass="textInput"   value="#{MassSuperiorProducerChangeBackingBean.massSupProdChange.massSupProdChangeTransactionInformation.regionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="massSupProdChangeMassSupProdChangeTransactionInformationRegionCodeSelectItems" value="#{MassSuperiorProducerChangeBackingBean.massSupProdChangeMassSupProdChangeTransactionInformationRegionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="massSupProdChangeMassSupProdChangeTransactionInformationRegionCode" id="massSupProdChangeMassSupProdChangeTransactionInformationRegionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{MassSuperiorProducerChangeBackingBean.processSubmit}" 
+           rendered="#{MassSuperiorProducerChangeBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{MassSuperiorProducerChangeBackingBean.processCancel}" 
+           rendered="#{MassSuperiorProducerChangeBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{MassSuperiorProducerChangeBackingBean.processDelete}" 
+           rendered="#{MassSuperiorProducerChangeBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

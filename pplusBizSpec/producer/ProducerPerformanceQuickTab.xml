@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 rel. 3 sp1 (http://www.altova.com) by dan (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem="" name="Producer Quick Tab" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="producer" deleteeventtype="N" generateBO="Y" id="ProducerPerformanceQT" inquiryeventtype="N" updateeventtype="N" quickView="Y">
+			<business.object type="new" package="np" name="GoalItem"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="goalsGroup">
+			<field name="GoalItem.awardLevelLastYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="GoalItem.awardLevelPriorYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="GoalItem.partnershipAffiliationsLastYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="GoalItem.partnershipAffiliationsPriorYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>	
+			<field name="GoalItem.industryAchievementsLastYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>	
+			<field name="GoalItem.industryAchievementsPriorYear" label="" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>												
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer Detail">
+				<pgroup width="100%" layout="3col" name="goalsGroup" border="N" heading="Y" label="Goals And Achievements">
+					<blank row.col="1.1"/>
+					<label row.col="1.2" align="left">Last Year</label>
+					<label row.col="1.3" align="left">Prior Year</label>
+					<label row.col="2.1" align="left">Company Award Level:</label>
+					<pfield row.col="2.2" name="GoalItem.awardLevelLastYear"/>
+					<pfield row.col="2.3" name="GoalItem.awardLevelPriorYear"/>
+					<label row.col="3.1" align="left">Partnership Affiliations:</label>
+					<pfield row.col="3.2" name="GoalItem.partnershipAffiliationsLastYear"/>
+					<pfield row.col="3.3" name="GoalItem.partnershipAffiliationsPriorYear"/>					
+					<label row.col="4.1" align="left">Industry Achievements:</label>
+					<pfield row.col="4.2" name="GoalItem.industryAchievementsLastYear"/>
+					<pfield row.col="4.3" name="GoalItem.industryAchievementsPriorYear"/>
+				</pgroup>
+				<pgroup layout="1col" width="100%">
+					<button name="viewAchievementsBtn" label="View Achievements" type="other" action="viewAchievementsLink()" onclick="ViewAchievementsBtnOnClick()">
+						<description>View Achievements</description>
+					</button>
+				</pgroup>
+				
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

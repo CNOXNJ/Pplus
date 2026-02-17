@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!DOCTYPE usecase SYSTEM "../usecase.dtd">
+<usecase name="${tableName}" trx="NA" productcode="A1" menuitem=" " top.level.menu.item="not.on.menus" actclient="account">
+	<revision.history/>
+	<dev.details.uc id="${tableName}" axPackage="${axpackage}" inquiryeventtype="Y" updateeventtype="N" generateBO="N" addeventtype="N" deleteeventtype="N">
+		<business.object name="${businessObject}" alias="${businessObject}" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.overview>
+			<current.mainframe.processing/>
+			<ota.processing/>
+		</business.overview>
+		<ota.specific.processing>
+			<navigation/>
+			<table.lookup.fields/>
+			<disqualifying.event.processing applicable="Y"/>
+			<data.collect updateable="Y" reversal.updateable="N" applicable="Y"/>
+			<revolving.error updateable="Y" reversal.updateable="N" applicable="Y"/>
+			<trx.history reversable="Y" applicable="Y"/>
+			<reversals/>
+			<common.controls/>
+			<page.errors/>
+		</ota.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="${tableName}Group">
+			<dev.details.g/>
+#foreach($columnData in $ColumnDataList)	
+#if(!($columnData.modelColumnType.equals("Timestamp")))
+#if(($columnData.modelColumnType.equals("String")))
+			<field name="${interFaceName}.$columnData.modelColumnName" label="$utility.getFieldLabel($columnData.modelColumnName)" picsize="$columnData.modelColumnSize" datatype="text" readonly="no" properties="optional" controltype="$utility.getControlType($columnData.modelColumnType)">
+#elseif(($columnData.modelColumnType.equals("Date")))
+			<field name="${interFaceName}.$columnData.modelColumnName" label="$utility.getFieldLabel($columnData.modelColumnName)" picsize="$columnData.modelColumnSize" datatype="date" readonly="no" properties="optional" controltype="$utility.getControlType($columnData.modelColumnType)">	
+#else 
+			<field name="${interFaceName}.$columnData.modelColumnName" label="$utility.getFieldLabel($columnData.modelColumnName)" picsize="$columnData.modelColumnSize" datatype="$columnData.modelColumnType" readonly="no" properties="optional" controltype="$utility.getControlType($columnData.modelColumnType)">		
+#end
+				<dev.details.f/>
+				<description/>
+			</field>	
+#end
+#end
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="${tableName}" submit="Y" reset="Y" repeat="Y" remove.suspend="Y" remove.restrict="Y" realtime="Y" override="Y" inhibit.confirm="N" dynamic.title="N">
+				<pgroup name="${tableName}Group" layout="2col"/>
+			</page>
+		</pages>
+	</presentation>
+</usecase>

@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Producer Financial Advances" menuitem="Advances" menu="producer"
+	functional.area="producer" business.function="financial" business.event="advances">
+	<revision.history />
+	<dev.details.uc axPackage="financials" generateBO="N" id="FinancialAdvances" inquiryeventtype="Y" event.condition.handler="FinancialAdvancesEventConditionHandler">
+		<custom.include name="FinancialAdvances.js" type="javascript" />
+		<business.object package="policy" name="PolicyAdvancesInq" />
+		<business.object package="policy" name="PolicyAdvancesInqAdvanceArea" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="HiddenGroup">
+			<field controltype="text" datatype="text" name="searchOption" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="SearchOptions">
+			<field name="searchType" picsize="2" readonly="no" label="" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="A" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="AdvancesSearchOpt" />
+				<conditions>
+					<custom.cond function="searchType_changed()" type="javascript" action="onclick"></custom.cond>
+				</conditions>
+			</field>
+			<field name="dateSearchType" label="" picsize="1" readonly="no" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="RecoupEffectiveDate" />
+				<conditions>
+					<custom.cond function="date_Changed()" type="javascript" action="onclick"></custom.cond>
+				</conditions>
+			</field>
+			<field name="startDate" label="Start Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="accountName" label="Policy" picsize="15" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="endDate" label="End Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="AdvanceProducerIndex" occurrence="99">
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.policyNumber" label="Policy" picsize="8" readonly="yes" properties="optional" datatype="text"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.level1AgentId" label="Writing Producer" picsize="20" readonly="yes" properties="optional" datatype="text"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.hierarchyLevel" label="Lvl" picsize="15" readonly="yes" properties="optional" datatype="number"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.level1AgentRoleCode" label="Role" picsize="15" readonly="yes" properties="optional" datatype="text"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.coverageSequenceNo" label="Cvg/Seq" picsize="1" readonly="yes" properties="optional" datatype="text"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.producerGroupCode" label="Prod Grp" picsize="2" readonly="yes" properties="optional" datatype="text"
+				controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.offsetRecoupTotal" label="Advance Balance" picsize="9.2" readonly="yes" properties="optional"
+				datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.scheduledRecoupmentDate" label="Ultimate Recoup Date" picsize="2" readonly="yes" properties="optional" datatype="date"
+				controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="PolicyAdvancesInq.PolicyAdvancesInqAdvanceArea.advanceEffectiveDate" label="Effective Date" picsize="2" readonly="yes" properties="optional"
+				datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="AdvanceDetail">
+			<field name="account" label="Policy" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="covSeq" label="Coverage/Sequence" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advanceEffDate" label="Advance Effective Date" picsize="20" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="prodGp" label="Producer Group" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advToDate" label="Ultimate Recoupment Date" picsize="1" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="producerRole" label="Role" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="origAdvAmount" label="Original Advance Amount" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="writingProducer" label="Writing Producer" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advBalance" label="Advance Balance" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="writingProdName" label="Name" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advProducer" label="Advance Producer" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advLevel" label="Advance Level" picsize="2" readonly="yes" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="advProdName" label="Name" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer Financial - Advances">
+				<pgroup name="HiddenGroup" layout="1col">
+					<pfield name="searchOption" hide="Y" />
+				</pgroup>
+				<pgroup name="SearchOptions" layout="3col" label="Advance    Index" heading="Y" width="75%">
+					<pfield name="searchType" row.col="1.1" vertical="Y" />
+					<blank row.col="1.2" />
+					<button name="Search" label="Search" row.col="1.3" align="right" type="other" action="processSearch()">
+						<description />
+					</button>
+
+					<blank row.col="2.1" />
+					<pfield name="accountName" align="left" row.col="2.2" />
+
+					<pfield name="dateSearchType" row.col="2.3" vertical="Y" />
+
+					<blank row.col="3.1" />
+					<pfield name="startDate" align="left" colspan="2" row.col="3.3" />
+
+					<blank row.col="4.1" />
+					<pfield name="endDate" align="left" colspan="2" row.col="4.3" />
+				</pgroup>
+
+				<pgroup name="AdvanceProducerIndex" layout="table" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" use.selection.event="Y" />
+				</pgroup>
+
+				<pgroup name="AdvanceDetail" layout="2col" width="75%" label="Advance    Detail" heading="Y">
+					<blank row.col="1.2" />
+					<blank row.col="6.2" />
+				</pgroup>
+
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

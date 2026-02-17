@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC Financial Services Group (CSC Financial Services Group) -->
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Application Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="ApplicationMaintenance" axPackage="application" inquiryeventtype="N" addeventtype="N" updateeventtype="N" deleteeventtype="N" jboType="DB2BO" custom.init.code="init()">
+		<custom.include name="ApplicationMaintenance.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ApplicationIndexTable" occurrence="99">
+			<dev.details.g existingJbo="AvapplModel"/>
+			<field controltype="text" datatype="text" label="Application" name="avApplList.applId" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="avApplList.applDesc" picsize="60" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="avApplList.lstChangedBy" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Change Date" name="avApplList.lstChangeDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ApplicationMaintenanceDetail">
+			<field controltype="text" datatype="text" label="Application" name="AvapplModel.applId" picsize="15" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AvapplModel.applDesc" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AvapplModel.lstChangedBy" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Change Date" name="AvapplModel.lstChangeDate" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Index" id="ApplicationIndex">
+				<pgroup name="ApplicationIndexTable" label="Available Applications" heading="Y" layout="table" table.pageable="Y" table.rows="18">
+					<dev.details.pgroup selection="single" sort="Y"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<button name="cmdAdd" label="Add" type="other" action="addApplication()">
+						<description>Redirects user to the Application Maintenance Page in Add Mode</description>
+					</button>
+					<button name="cmdMaintain" label="Maintain" type="other" action="maintainApplication()">
+						<description>Redirects user to the Application Maintenance Page for the row selected</description>
+					</button>
+				</pgroup>
+			</page>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Maintenance" id="ApplicationDetail">
+				<pgroup name="ApplicationMaintenanceDetail" label="Application Information" heading="Y" layout="1col">
+					<pfield name="AvapplModel.applDesc" visible.picsize="40"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<button label="Process" name="cmdProcess" type="other" action="submit()">
+						<description>Processes Insert/Update</description>
+					</button>
+					<button label="Cancel" name="cancel" type="cancel" action="cancel()">
+						<description>Cancels any chages and redirects user back to Application Index Page</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+
+<project name="pwCommon Timestamp Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pwCommon.timestamp.class.file" location="${pwCommon.root}/src/com/csc/fsg/life/pw/common/util/ProductWizardVersion.java" />
+	<property name="pwCommon.timestamp.class.tmpl.file" location="${pwCommon.root}/src/com/csc/fsg/life/pw/common/util/ProductWizardVersion.java.tmpl" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${pwCommon Timestamp Builder.indent}Building timestamp..." />
+		<tstamp />
+		<delete file="${pwCommon.timestamp.class.file}"/>
+		<copy file="${pwCommon.timestamp.class.tmpl.file}" tofile="${pwCommon.timestamp.class.file}" />
+		<replace file="${pwCommon.timestamp.class.file}" token="BUILD_TIMESTAMP" value="${TODAY} @ ${TSTAMP}" />
+		<replace file="${pwCommon.timestamp.class.file}" token="BUILD_VERSION" value="${version}" />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${pwCommon Timestamp Builder.indent}Cleaning timestamp..." />
+		<delete file="${pwCommon.timestamp.class.file}" />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pwCommon Timestamp Builder.indent}Refreshing timestamp class..." />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="eclipse.refresh.meta-inf" if="eclipse.running">
+		<eclipse.refreshLocal resource="pwCommon/src/com/csc/fsg/life/pw/common/util" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pwCommon Timestamp Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

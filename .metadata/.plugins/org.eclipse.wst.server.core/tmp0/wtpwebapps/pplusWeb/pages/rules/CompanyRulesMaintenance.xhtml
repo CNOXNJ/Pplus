@@ -1,0 +1,927 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CompanyRulesMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          setDefault(this);
+          setDefault(this);
+          setDefault(this);
+          setDefault(this);
+          setDefault(this);
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/CompanyRulesMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.CompanyRulesMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CompanyRulesMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CompanyRulesMaintenanceBackingBean" value="#{CompanyRulesMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="statusMessage" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.statusMessage}" />
+		<t:inputHidden id="timeStamp" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.timeStamp}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesLastChangeOperatorLabel" forceId="true" value="#{msg.companyRulesLastChangeOperator}"/><t:htmlTag id="companyRulesLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="companyRulesLastChangeOperator" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.companyRules.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="companyRulesLastChangeOperator" id="companyRulesLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="companyRulesLastChangeDateLabel" forceId="true" value="#{msg.companyRulesLastChangeDate}"/><t:htmlTag id="companyRulesLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="companyRulesLastChangeDate" value="#{CompanyRulesMaintenanceBackingBean.companyRules.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="companyRulesLastChangeDate" id="companyRulesLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.corporateInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesCompanyNameLabel" forceId="true" value="#{msg.companyRulesCompanyName}"/><t:htmlTag id="companyRulesCompanyNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesCompanyName" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.companyName}" required="false" maxlength="46" size="62"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesCompanyName" id="companyRulesCompanyNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesCompanyTaxIdLabel" forceId="true" value="#{msg.companyRulesCompanyTaxId}"/><t:htmlTag id="companyRulesCompanyTaxIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesCompanyTaxId" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.companyTaxId}" required="false" maxlength="9" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesCompanyTaxId" id="companyRulesCompanyTaxIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesCompanyTaxIndLabel" forceId="true" value="#{msg.companyRulesCompanyTaxInd}"/><t:htmlTag id="companyRulesCompanyTaxIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesCompanyTaxInd" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.companyTaxInd}" required="false" maxlength="1" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesCompanyTaxInd" id="companyRulesCompanyTaxIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.addressInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesAddress1Label" forceId="true" value="#{msg.companyRulesAddress1}"/><t:htmlTag id="companyRulesAddress1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesAddress1" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.address1}" required="false" maxlength="35" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesAddress1" id="companyRulesAddress1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesAddress2Label" forceId="true" value="#{msg.companyRulesAddress2}"/><t:htmlTag id="companyRulesAddress2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesAddress2" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.address2}" required="false" maxlength="35" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesAddress2" id="companyRulesAddress2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesAddress3Label" forceId="true" value="#{msg.companyRulesAddress3}"/><t:htmlTag id="companyRulesAddress3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesAddress3" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.address3}" required="false" maxlength="35" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesAddress3" id="companyRulesAddress3Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesAddress4Label" forceId="true" value="#{msg.companyRulesAddress4}"/><t:htmlTag id="companyRulesAddress4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="companyRulesAddress4" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.address4}" required="false" maxlength="35" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesAddress4" id="companyRulesAddress4Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesCityCodeLabel" forceId="true" value="#{msg.companyRulesCityCode}"/><t:htmlTag id="companyRulesCityCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:inputText id="companyRulesCityCode" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.cityCode}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesCityCode" id="companyRulesCityCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesStateCodeLabel" forceId="true" value="#{msg.companyRulesStateCode}"/><t:htmlTag id="companyRulesStateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesStateCode" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesStateCodeSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesStateCode" id="companyRulesStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="companyRulesZipCodePrefLabel" forceId="true" value="#{msg.companyRulesZipCodePref}"/><t:htmlTag id="companyRulesZipCodePrefReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesZipCodePref" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.zipCodePref}" required="false" maxlength="5" size="7"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesZipCodePref" id="companyRulesZipCodePrefMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="companyRulesZipCodeSuff" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.zipCodeSuff}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesZipCodeSuff" id="companyRulesZipCodeSuffMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="companyRulesZipCodeSuffLabel" forceId="true" value="#{msg.companyRulesZipCodeSuff}"/><t:htmlTag id="companyRulesZipCodeSuffReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesCountryCodeLabel" forceId="true" value="#{msg.companyRulesCountryCode}"/><t:htmlTag id="companyRulesCountryCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesCountryCode" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesCountryCodeSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesCountryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesCountryCode" id="companyRulesCountryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.processingParametersGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesHomeOfficeAgentIdLabel" forceId="true" value="#{msg.companyRulesHomeOfficeAgentId}"/><t:htmlTag id="companyRulesHomeOfficeAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeAgentId" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeAgentId" id="companyRulesHomeOfficeAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesHomeOfficeAgentProfileLabel" forceId="true" value="#{msg.companyRulesHomeOfficeAgentProfile}"/><t:htmlTag id="companyRulesHomeOfficeAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeAgentProfile" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeAgentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeAgentProfile" id="companyRulesHomeOfficeAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesHomeOfficeRevrAgentLabel" forceId="true" value="#{msg.companyRulesHomeOfficeRevrAgent}"/><t:htmlTag id="companyRulesHomeOfficeRevrAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeRevrAgent" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeRevrAgent}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeRevrAgent" id="companyRulesHomeOfficeRevrAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="companyRulesHomeOfficeRevrProfileLabel" forceId="true" value="#{msg.companyRulesHomeOfficeRevrProfile}"/><t:htmlTag id="companyRulesHomeOfficeRevrProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeRevrProfile" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeRevrProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeRevrProfile" id="companyRulesHomeOfficeRevrProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesHomeOfficeRevrLevelLabel" forceId="true" value="#{msg.companyRulesHomeOfficeRevrLevel}"/><t:htmlTag id="companyRulesHomeOfficeRevrLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeRevrLevel" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeRevrLevel}" required="false" maxlength="2" size="3"  onblur=";blurUnitControl(this,2,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeRevrLevel" id="companyRulesHomeOfficeRevrLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesHomeOfficeAccountIdLabel" forceId="true" value="#{msg.companyRulesHomeOfficeAccountId}"/><t:htmlTag id="companyRulesHomeOfficeAccountIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesHomeOfficeAccountId" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.homeOfficeAccountId}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="companyRulesHomeOfficeAccountId" id="companyRulesHomeOfficeAccountIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesMinimumCheckAmountLabel" forceId="true" value="#{msg.companyRulesMinimumCheckAmount}"/><t:htmlTag id="companyRulesMinimumCheckAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesMinimumCheckAmount" forceId="true" styleClass="textInput numberText" value="#{CompanyRulesMaintenanceBackingBean.companyRules.minimumCheckAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;setDefault(this);">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="companyRulesMinimumCheckAmount" id="companyRulesMinimumCheckAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesMinimumEftAmountLabel" forceId="true" value="#{msg.companyRulesMinimumEftAmount}"/><t:htmlTag id="companyRulesMinimumEftAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesMinimumEftAmount" forceId="true" styleClass="textInput numberText" value="#{CompanyRulesMaintenanceBackingBean.companyRules.minimumEftAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;setDefault(this);">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="companyRulesMinimumEftAmount" id="companyRulesMinimumEftAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesMinimumAssgChkAmountLabel" forceId="true" value="#{msg.companyRulesMinimumAssgChkAmount}"/><t:htmlTag id="companyRulesMinimumAssgChkAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesMinimumAssgChkAmount" forceId="true" styleClass="textInput numberText" value="#{CompanyRulesMaintenanceBackingBean.companyRules.minimumAssgChkAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;setDefault(this);">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="companyRulesMinimumAssgChkAmount" id="companyRulesMinimumAssgChkAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesMinimumAssgEftAmountLabel" forceId="true" value="#{msg.companyRulesMinimumAssgEftAmount}"/><t:htmlTag id="companyRulesMinimumAssgEftAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesMinimumAssgEftAmount" forceId="true" styleClass="textInput numberText" value="#{CompanyRulesMaintenanceBackingBean.companyRules.minimumAssgEftAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;setDefault(this);">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="companyRulesMinimumAssgEftAmount" id="companyRulesMinimumAssgEftAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesMaximumAdvanceAmountLabel" forceId="true" value="#{msg.companyRulesMaximumAdvanceAmount}"/><t:htmlTag id="companyRulesMaximumAdvanceAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesMaximumAdvanceAmount" forceId="true" styleClass="textInput numberText" value="#{CompanyRulesMaintenanceBackingBean.companyRules.maximumAdvanceAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;setDefault(this);">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="companyRulesMaximumAdvanceAmount" id="companyRulesMaximumAdvanceAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesAdvanceTaxableIndLabel" forceId="true" value="#{msg.companyRulesAdvanceTaxableInd}"/><t:htmlTag id="companyRulesAdvanceTaxableIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesAdvanceTaxableInd" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.advanceTaxableInd}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesAdvanceTaxableIndSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesAdvanceTaxableIndOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesAdvanceTaxableInd" id="companyRulesAdvanceTaxableIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesDeleteAfterDaysLabel" forceId="true" value="#{msg.companyRulesDeleteAfterDays}"/><t:htmlTag id="companyRulesDeleteAfterDaysReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesDeleteAfterDays" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.deleteAfterDays}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesDeleteAfterDays" id="companyRulesDeleteAfterDaysMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="historyDesiredInd" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.historyDesiredInd}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="historyDesiredInd" id="historyDesiredIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="historyDesiredIndLabel" forceId="true" value="#{msg.historyDesiredInd}"/><t:htmlTag id="historyDesiredIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="retainedJournalIndicator" forceId="true" value="#{CompanyRulesMaintenanceBackingBean.retainedJournalIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="retainedJournalIndicator" id="retainedJournalIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="retainedJournalIndicatorLabel" forceId="true" value="#{msg.retainedJournalIndicator}"/><t:htmlTag id="retainedJournalIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesEarningsDirectionIndLabel" forceId="true" value="#{msg.companyRulesEarningsDirectionInd}"/><t:htmlTag id="companyRulesEarningsDirectionIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesEarningsDirectionInd" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.earningsDirectionInd}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesEarningsDirectionIndSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesEarningsDirectionIndOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesEarningsDirectionInd" id="companyRulesEarningsDirectionIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesAgentDistribDateUsageCodeLabel" forceId="true" value="#{msg.companyRulesAgentDistribDateUsageCode}"/><t:htmlTag id="companyRulesAgentDistribDateUsageCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesAgentDistribDateUsageCode" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.agentDistribDateUsageCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesAgentDistribDateUsageCodeSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesAgentDistribDateUsageCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesAgentDistribDateUsageCode" id="companyRulesAgentDistribDateUsageCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesAgentVerifyDateUsageCodeLabel" forceId="true" value="#{msg.companyRulesAgentVerifyDateUsageCode}"/><t:htmlTag id="companyRulesAgentVerifyDateUsageCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesAgentVerifyDateUsageCode" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.agentVerifyDateUsageCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesAgentVerifyDateUsageCodeSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesAgentVerifyDateUsageCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesAgentVerifyDateUsageCode" id="companyRulesAgentVerifyDateUsageCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="companyRulesRecoupmentDateCalcIndicatorLabel" forceId="true" value="#{msg.companyRulesRecoupmentDateCalcIndicator}"/><t:htmlTag id="companyRulesRecoupmentDateCalcIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="companyRulesRecoupmentDateCalcIndicator" forceId="true" styleClass="textInput"   value="#{CompanyRulesMaintenanceBackingBean.companyRules.recoupmentDateCalcIndicator}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="companyRulesRecoupmentDateCalcIndicatorSelectItems" value="#{CompanyRulesMaintenanceBackingBean.companyRulesRecoupmentDateCalcIndicatorOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyRulesRecoupmentDateCalcIndicator" id="companyRulesRecoupmentDateCalcIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="6" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.maximumDaysForRecoupmentGroup} </td>
+		  </tr>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesSubmitRecoupmentDaysAnnuityLabel" forceId="true" value="#{msg.companyRulesSubmitRecoupmentDaysAnnuity}"/><t:htmlTag id="companyRulesSubmitRecoupmentDaysAnnuityReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesSubmitRecoupmentDaysAnnuity" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.submitRecoupmentDaysAnnuity}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesSubmitRecoupmentDaysAnnuity" id="companyRulesSubmitRecoupmentDaysAnnuityMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesSubmitRecoupmentDaysLifeLabel" forceId="true" value="#{msg.companyRulesSubmitRecoupmentDaysLife}"/><t:htmlTag id="companyRulesSubmitRecoupmentDaysLifeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesSubmitRecoupmentDaysLife" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.submitRecoupmentDaysLife}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesSubmitRecoupmentDaysLife" id="companyRulesSubmitRecoupmentDaysLifeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesIssueRecoupmentDaysAnnuityLabel" forceId="true" value="#{msg.companyRulesIssueRecoupmentDaysAnnuity}"/><t:htmlTag id="companyRulesIssueRecoupmentDaysAnnuityReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesIssueRecoupmentDaysAnnuity" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.issueRecoupmentDaysAnnuity}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesIssueRecoupmentDaysAnnuity" id="companyRulesIssueRecoupmentDaysAnnuityMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesIssueRecoupmentDaysLifeLabel" forceId="true" value="#{msg.companyRulesIssueRecoupmentDaysLife}"/><t:htmlTag id="companyRulesIssueRecoupmentDaysLifeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesIssueRecoupmentDaysLife" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.issueRecoupmentDaysLife}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesIssueRecoupmentDaysLife" id="companyRulesIssueRecoupmentDaysLifeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyRulesIncreaseRecoupmentDaysLabel" forceId="true" value="#{msg.companyRulesIncreaseRecoupmentDays}"/><t:htmlTag id="companyRulesIncreaseRecoupmentDaysReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="companyRulesIncreaseRecoupmentDays" forceId="true" styleClass="textInput"  value="#{CompanyRulesMaintenanceBackingBean.companyRules.increaseRecoupmentDays}" required="false" maxlength="3" size="4"  onblur=";blurUnitControl(this,3,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="companyRulesIncreaseRecoupmentDays" id="companyRulesIncreaseRecoupmentDaysMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CompanyRulesMaintenanceBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{CompanyRulesMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{CompanyRulesMaintenanceBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{CompanyRulesMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CompanyRulesMaintenanceBackingBean.processDelete}" 
+           onclick="onSubmit()" 
+           rendered="#{CompanyRulesMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

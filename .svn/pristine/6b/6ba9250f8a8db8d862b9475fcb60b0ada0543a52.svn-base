@@ -1,0 +1,289 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyDeposits.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          operation_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyDeposits_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyDeposits" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyDepositsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyDepositsBackingBean" value="#{PolicyDepositsBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyDepositsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyDepositsBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyDepositsBackingBean.operation}" />
+		<t:inputHidden id="requestedFromHistory" forceId="true" value="#{PolicyDepositsBackingBean.requestedFromHistory}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="depositInformation"/>
+		<table  id="depositInformation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="depositAdjustment"/>
+		<table  id="depositAdjustment"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.depositAdjustmentGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionCoverageSequenceNoLabel" forceId="true" value="#{msg.paymentTransactionCoverageSequenceNo}"/><t:htmlTag id="paymentTransactionCoverageSequenceNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="paymentTransactionCoverageSequenceNo" forceId="true" styleClass="textInput"   value="#{PolicyDepositsBackingBean.paymentTransaction.coverageSequenceNo}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="paymentTransactionCoverageSequenceNoSelectItems" value="#{PolicyDepositsBackingBean.paymentTransactionCoverageSequenceNoOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="paymentTransactionCoverageSequenceNo" id="paymentTransactionCoverageSequenceNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionEffectiveDateLabel" forceId="true" value="#{msg.paymentTransactionEffectiveDate}"/><t:htmlTag id="paymentTransactionEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="paymentTransactionEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyDepositsBackingBean.paymentTransaction.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="paymentTransactionEffectiveDate" id="paymentTransactionEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="eventTypeLabel" forceId="true" value="#{msg.eventType}"/><t:htmlTag id="eventTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="eventType" forceId="true" styleClass="textInput"   value="#{PolicyDepositsBackingBean.eventType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="eventTypeSelectItems" value="#{PolicyDepositsBackingBean.eventTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="eventType" id="eventTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionTrxAmountLabel" forceId="true" value="#{msg.paymentTransactionTrxAmount}"/><t:htmlTag id="paymentTransactionTrxAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="paymentTransactionTrxAmount" forceId="true" styleClass="textInput numberText" value="#{PolicyDepositsBackingBean.paymentTransaction.trxAmount}" required="false" maxlength="13"								 onblur="blurUnitControl(this,9,2);"
+						         onchange="setFieldChange(true);;enableButton();">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+
+					<t:message for="paymentTransactionTrxAmount" id="paymentTransactionTrxAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionFundNumberLabel" forceId="true" value="#{msg.paymentTransactionFundNumber}"/><t:htmlTag id="paymentTransactionFundNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="paymentTransactionFundNumber" forceId="true" styleClass="textInput"  value="#{PolicyDepositsBackingBean.paymentTransaction.fundNumber}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="paymentTransactionFundNumber" id="paymentTransactionFundNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="paymentTransactionPremiumCategoryLabel" forceId="true" value="#{msg.paymentTransactionPremiumCategory}"/><t:htmlTag id="paymentTransactionPremiumCategoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="paymentTransactionPremiumCategory" forceId="true" styleClass="textInput"   value="#{PolicyDepositsBackingBean.paymentTransaction.premiumCategory}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="paymentTransactionPremiumCategorySelectItems" value="#{PolicyDepositsBackingBean.paymentTransactionPremiumCategoryOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="paymentTransactionPremiumCategory" id="paymentTransactionPremiumCategoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionDurationOverrideLabel" forceId="true" value="#{msg.paymentTransactionDurationOverride}"/><t:htmlTag id="paymentTransactionDurationOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="paymentTransactionDurationOverride" forceId="true" styleClass="textInput"  value="#{PolicyDepositsBackingBean.paymentTransaction.durationOverride}" required="false" maxlength="4" size="5"  onblur=";blurUnitControl(this,4,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="paymentTransactionDurationOverride" id="paymentTransactionDurationOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionTrxDescriptionLabel" forceId="true" value="#{msg.paymentTransactionTrxDescription}"/><t:htmlTag id="paymentTransactionTrxDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="paymentTransactionTrxDescription" forceId="true" styleClass="textInput"  value="#{PolicyDepositsBackingBean.paymentTransaction.trxDescription}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="paymentTransactionTrxDescription" id="paymentTransactionTrxDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionProcessDateLabel" forceId="true" value="#{msg.paymentTransactionProcessDate}"/><t:htmlTag id="paymentTransactionProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="paymentTransactionProcessDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyDepositsBackingBean.paymentTransaction.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="paymentTransactionProcessDate" id="paymentTransactionProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentTransactionCoverageQualifierLabel" forceId="true" value="#{msg.paymentTransactionCoverageQualifier}"/><t:htmlTag id="paymentTransactionCoverageQualifierReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="paymentTransactionCoverageQualifier" forceId="true" value="#{PolicyDepositsBackingBean.paymentTransaction.coverageQualifier}" styleClass="text"/>
+
+					<t:message for="paymentTransactionCoverageQualifier" id="paymentTransactionCoverageQualifierMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="limitOverrideLabel" forceId="true" value="#{msg.limitOverride}"/><t:htmlTag id="limitOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="limitOverride" forceId="true" value="#{PolicyDepositsBackingBean.limitOverride}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="limitOverride" id="limitOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyDepositsBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyDepositsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyDepositsBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyDepositsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyDepositsBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{PolicyDepositsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

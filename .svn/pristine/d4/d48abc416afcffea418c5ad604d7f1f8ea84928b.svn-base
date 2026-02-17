@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Id Change" name="ID Changes" trx="N/A"
+	functional.area="producer" business.function="id" business.event="change">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="Y" axPackage="producer" custom.init.code="initCustom()" deleteeventtype="Y" id="IdChange" updateeventtype="Y" event.condition.handler="IdChangeEventConditionHandler">
+		<custom.include name="IdChange.js" type="javascript"/>
+		<business.object name="IdChange" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="Y" return.navigation="Y"/>
+			<error.events applicable="Y" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" name="changeType" picsize="0" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" name="operation" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="newProducerChangeGroup">
+			<field controltype="radio" datatype="text" label="" name="taxIdAgentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values ref="RadioIdChange"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="" name="IdChange.oldAgentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="New ID" name="IdChange.newAgentId" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="" name="IdChange.oldTaxIdNumber19" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="number" label="" name="IdChange.oldTaxIdSuffix" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="number" label="New ID" name="IdChange.newTaxIdNumber19" picsize="9" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="IdChange.newTaxIdSuffix" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="profileChangeGroup">
+			<field controltype="text" datatype="text" label="Profile" name="IdChange.oldAgentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="New Id" name="IdChange.newAgentProfile" picsize="3" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="idChangeDetails">
+			<field controltype="text" datatype="text" label="Office ID" name="IdChange.oldAgencyNumber" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="New ID" name="IdChange.newAgencyNumber" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="ID Changes" topOfPage="Y" width="75%">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" available="Y"/>
+				</standard.buttons>
+				<pgroup align="center" layout="composite.group" width="75%">
+					<pgroup align="center" layout="5col" name="mainGroup" width="100%">
+						<blank row.col="1.1"/>
+						<pfield align="center" name="changeType" row.col="1.3" width="100%"/>
+						<pfield hide="Y" name="operation"/>
+					</pgroup>
+				</pgroup>
+				<pgroup align="center" layout="composite.group" width="75%">
+					<pgroup align="center" label="" layout="5col" width="100%">
+						<blank/>
+					</pgroup>
+					<pgroup align="center" heading="Y" label="Producer ID/Tax ID Change " layout="1col" width="100%">
+						<pgroup layout="5col" name="newProducerChangeGroup" width="65%">
+							<pfield name="taxIdAgentId" row.col="1.1" vertical="Y"/>
+							<pfield name="IdChange.oldAgentId" row.col="1.2" visible.picsize="10"/>
+							<blank row.col="1.3"/>
+							<pfield name="IdChange.newAgentId" row.col="1.4" visible.picsize="10"/>
+							<blank row.col="1.5"/>
+							<blank row.col="2.1"/>
+							<pfield name="IdChange.oldTaxIdNumber19" row.col="2.2" visible.picsize="10"/>
+							<pfield name="IdChange.oldTaxIdSuffix" row.col="2.3"/>
+							<pfield name="IdChange.newTaxIdNumber19" row.col="2.4" visible.picsize="10"/>
+							<pfield flip="Y" name="IdChange.newTaxIdSuffix" row.col="2.5"/>
+						</pgroup>
+					</pgroup>
+				</pgroup>
+				<pgroup align="center" layout="composite.group" width="75%">
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					<pgroup align="center" heading="Y" label="Profile Change" layout="1col" name="profileChangeGroup" width="100%"/>
+					<pgroup align="center" heading="Y" label="Office Change" layout="1col" name="idChangeDetails" width="100%"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

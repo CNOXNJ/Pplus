@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/popup.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator">  
+  
+  <head>
+  
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+     /**
+      *  This function is called automatically after the page body
+      *  has completed loading.
+      */
+      function onLoadMain()
+      {
+	     // Trigger main window to update.
+		 window.opener.wait();
+		 window.opener.document.mainform.submit();
+
+		 // Close popup.
+		 window.close();
+      }
+	
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="body">
+   </ui:define>
+
+ </body>
+ </ui:composition>

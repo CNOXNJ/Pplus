@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CompanyFinancialAccountIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("CompfaModel_SelectedRows")!=null)	
+          onLoadSelect("CompfaModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/CompanyFinancialAccountIndex_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.CompanyFinancialAccountIndex" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CompanyFinancialAccountIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CompanyFinancialAccountIndexBackingBean" value="#{CompanyFinancialAccountIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CompanyFinancialAccountIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CompanyFinancialAccountIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{CompanyFinancialAccountIndexBackingBean.page}" />
+		<t:inputHidden id="detailMode" forceId="true" value="#{CompanyFinancialAccountIndexBackingBean.detailMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageNavigation"/>
+		<table  id="pageNavigation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="CompfaModelDiv">
+		<a name="CompanyFinancialAccountsTable"/>
+        <t:inputHidden forceId="true" id="CompfaModel_SelectedRows" 
+                       value="#{CompanyFinancialAccountIndexBackingBean.compfaModelSelectedRows}" />
+        <t:dataTable id="CompfaModel" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{CompanyFinancialAccountIndexBackingBean.compfaModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{CompanyFinancialAccountIndexBackingBean.compfaModelData}"
+		   rowOnClick="selectRow(this, 'CompfaModel', false, event);"
+		   sortColumn="#{CompanyFinancialAccountIndexBackingBean.compfaModelSorter.sort}"
+		   sortAscending="#{CompanyFinancialAccountIndexBackingBean.compfaModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.companyFinancialAccountTableGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="compfaModelAgtAcctIdHeader" onclick="clearSelection('CompfaModel');" columnName="agtAcctId" arrow="true" immediate="true">
+					       <h:outputText id="compfaModelAgtAcctIdHeaderText" value="#{msg.compfaModelAgtAcctId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="compfaModelAgtAcctId" forceId="true" forceIdIndex="true" value="#{row.agtAcctId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="compfaModelStatusCdHeader" onclick="clearSelection('CompfaModel');" columnName="statusCd" arrow="true" immediate="true">
+					       <h:outputText id="compfaModelStatusCdHeaderText" value="#{msg.compfaModelStatusCd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="compfaModelStatusCd" forceId="true" forceIdIndex="true" value="#{row.statusCd}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="compfaModelAcctAbrevDescripHeader" onclick="clearSelection('CompfaModel');" columnName="acctAbrevDescrip" arrow="true" immediate="true">
+					       <h:outputText id="compfaModelAcctAbrevDescripHeaderText" value="#{msg.compfaModelAcctAbrevDescrip}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="compfaModelAcctAbrevDescrip" forceId="true" forceIdIndex="true" value="#{row.acctAbrevDescrip}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="compfaModelAcctTypeCodeHeader" onclick="clearSelection('CompfaModel');" columnName="acctTypeCode" arrow="true" immediate="true">
+					       <h:outputText id="compfaModelAcctTypeCodeHeaderText" value="#{msg.compfaModelAcctTypeCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="compfaModelAcctTypeCode" forceId="true" forceIdIndex="true" value="#{row.acctTypeCode}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="CompfaModelScroll"
+							for="CompfaModel"
+							binding="#{CompanyFinancialAccountIndexBackingBean.compfaModelDataScroller}"
+							fastStep="10"
+							pageCountVar="CompfaModelPageCount"
+							pageIndexVar="CompfaModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{CompanyFinancialAccountIndexBackingBean.compfaModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="CompfaModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="CompfaModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="CompfaModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="CompfaModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="CompfaModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="CompfaModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="500" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{CompanyFinancialAccountIndexBackingBean.processAdd}" value="#{msg.add}" immediate="false"  onclick="return addOnClick()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{CompanyFinancialAccountIndexBackingBean.processMaintain}" value="#{msg.maintain}" immediate="false"  onclick="return maintainOnClick()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CompanyFinancialAccountIndexBackingBean.submit}" 
+           rendered="#{CompanyFinancialAccountIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{CompanyFinancialAccountIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CompanyFinancialAccountIndexBackingBean.processDelete}" 
+           rendered="#{CompanyFinancialAccountIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

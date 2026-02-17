@@ -1,0 +1,33 @@
+   CREATE TABLESPACE TAVRNG
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVRNG')
+  ;
+   CREATE TABLE AVM.AVRNG
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         ALLRNG_KEY               CHAR(25)  NOT NULL WITH DEFAULT,
+         MIN_VALUE                DEC(12,3) NOT NULL WITH DEFAULT,
+         MAX_VALUE                DEC(12,3) NOT NULL WITH DEFAULT,
+         ALLRNG_PROJECT           CHAR(15)  NOT NULL WITH DEFAULT,
+         ALLRNG_STATUS            CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         CACHEIND                 BIGINT    NOT NULL WITH DEFAULT -1,
+        PRIMARY KEY (FIELD_KEY,
+                      ALLRNG_KEY),
+         FOREIGN KEY RCAVRNG
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT
+       )
+       IN TAVRNG
+  ;
+   CREATE UNIQUE INDEX AVM.IAVRNG2
+         ON AVM.AVRNG
+          (FIELD_KEY            ASC,
+           MIN_VALUE            ASC,
+           MAX_VALUE            ASC)
+  ;
+   COMMIT
+  ;

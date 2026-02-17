@@ -1,0 +1,57 @@
+##
+## Macro used to render setter/getter documentation
+## @param cd ColumnData object describing the property.
+##
+#macro( rendermeta $cd)
+#if($cd.modelColumnType != "Date")
+#if ($cd.Double)
+	@MetaData (size=$cd.modelColumnSize, scale=$cd.scale)
+#else
+	@MetaData (size=$cd.modelColumnSize#if($cd.avRef == ""))#else, avref="${cd.avRef}") #end
+	
+#end
+#end
+#end
+package $package;
+
+import java.util.*;
+import java.sql.Timestamp;
+import java.sql.Time;
+#if(${includeArchPackage})
+import ${archPackage}.*;
+#end
+
+import com.csc.fsg.life.biz.meta.*;
+import com.csc.fsg.life.context.UserContextAware;
+
+
+/**'
+   Data transfer interface that represents data in the $td.name table.
+**/
+public interface $interfaceName 
+	extends UserContextAware#if($td.customInterface), $td.customInterfaceName #end	 
+{
+
+##generate setters and getters
+#foreach($columnData in $ColumnDataList)	
+##setter Method
+#set($fieldName = $columnData.modelColumnName)
+#set($upperCaseField = $columnData.getUpperCaseFieldName($fieldName))
+	/**
+	 *  Sets a new value to the $fieldName property.  
+	 *  @param value New value for $fieldName property.
+	 *  @see #get$upperCaseField
+	 */
+	public void set$upperCaseField($columnData.modelColumnType value);
+	
+	/**
+	 *  Returns the current value of the $fieldName property.
+	 *  @return The value of the $fieldName property.
+	 *  @see #set$upperCaseField
+	 */
+#rendermeta($columnData)
+	public $columnData.modelColumnType get${upperCaseField}();
+	
+#end
+
+}

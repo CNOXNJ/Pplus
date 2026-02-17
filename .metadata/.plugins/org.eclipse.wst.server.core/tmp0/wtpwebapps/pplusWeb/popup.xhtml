@@ -1,0 +1,53 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+<head>
+  <title>#{msg.pageTitle}</title>
+
+  <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css"/>
+
+  <script type="text/javascript" language="javascript" 
+          src="#{facesContext.externalContext.requestContextPath}/scripts/common.js"> </script>
+  <!-- Table -->
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsf_table.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_date.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_num.js"> </script>
+
+  <ui:insert name="includes"> </ui:insert>
+
+  <script language="javascript">
+      // allow access to context in javascript
+      var context = "#{facesContext.externalContext.requestContextPath}";
+
+      function onBodyLoad() { onLoadMain(); }
+  </script>
+	  
+</head>
+
+<body class="quickviewbody" onload="onBodyLoad()">
+  <f:view>
+    <span id="title" style="display:none; visibility: hidden;"><ui:insert name="title"></ui:insert></span>
+  	<ui:insert name="bundle"></ui:insert>
+	  
+	<ui:insert name="init"></ui:insert>
+	  	  
+    <table height="100%" width="100%" cellspacing="0" cellpadding="0" border="0">
+      <tr>
+        <td id="contentdivtd" height="100%" width="100%" class="popupbody"> 
+          <div id="contentdiv">
+           <ui:insert name="body">Default Body</ui:insert>
+          </div>
+        </td>
+      </tr>
+      <ui:insert name="buttonbar"/>
+	</table>
+  </f:view>
+</body>
+	
+</html>
+
+
+
+

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Promote Application Environment" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="ApplicationEnvironmentPromote" axPackage="promotion" jboType="DB2BO"/>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="promoteOptions">
+			<field name="promotionOption" label="Option" controltype="dropdown" datatype="text" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="PromoteOption"/>
+				<conditions>
+					<cond value="NOT D" action="disable.and.set-value" field="promotionChgDate" target.value=""/>
+					<cond value="NOT P" action="disable.and.set-value" field="promotionProject" target.value=""/>
+				</conditions>
+			</field>
+			<field name="promotionDesc" label="Description" controltype="text" datatype="text" picsize="45" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="promotionChgDate" label="Change Date" controltype="date" datatype="date" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="promotionProject" label="Project" controltype="dropdown" datatype="text" picsize="15" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="promoteApplicationEnvironmentTable" occurrence="99">
+			<field name="ApplicationEnvironmentIndexModel.envrnmntId" label="Environment" controltype="text" datatype="text" picsize="33" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentIndexModel.fromPrmtDate" label="Last Promotion Date" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentIndexModel.fromPrmtEnvrm" label="From Environment" controltype="text" datatype="text" picsize="25" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentIndexModel.fromPrmtOption" label="Option Used" controltype="dropdown" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="PromoteOption"/>
+			</field>
+			<field name="ApplicationEnvironmentIndexModel.fromPrmtChgDate" label="Change Date Used" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentIndexModel.fromPrmtChgProj" label="Project Used" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="reviewPromotionOptions">
+			<field name="ApplicationEnvironmentPromoteModel.toEnvironmentId" label="To Environment" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.promotionDesc" label="Description" controltype="text" datatype="text" picsize="30" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.promotionOption" label="Option" controltype="dropdown" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="C"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="PromoteOption"/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.promotionChgDate" label="Change Date" controltype="date" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.promotionProject" label="Change Project" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="reviewPromoteResultsTable" occurrence="99">
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.fieldName" label="Field Name" controltype="text" datatype="text" picsize="80" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.pageId" label="Page" controltype="text" datatype="text" picsize="100" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.companyKey" label="Company" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.product" label="Product" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.trxCode" label="Trx Code" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.fieldProject" label="Project" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.fieldStatus" label="Status" controltype="text" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.lstChangedBy" label="Last Changed By" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentPromoteModel.PromoteAvalfldModelList.lstChangeDate" label="Last Change Date" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="reviewPromoteExportFile">
+			<field name="ApplicationEnvironmentPromoteModel.exportFileName" label="Export File Name" controltype="text" datatype="text" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond type="java" function="promoteMode" action="disable"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Promotion/Export" id="ApplicationEnvironmentPromotionRequest">
+				<pgroup name="promoteOptions" label="Promotion/Export Information" heading="Y" layout="2col">
+					<pfield name="promotionDesc" visible.picsize="30"/>
+				</pgroup>
+				<pgroup name="promoteApplicationEnvironmentTable" label="Available Promote to Environments" heading="Y" layout="table" table.pageable="Y" table.rows="15">
+					<dev.details.pgroup selection="single" sort="N"/>
+				</pgroup>
+				<pgroup layout="3col">
+					<button label="Review Promotion" name="cmdReviewPromotion" type="other" action="reviewPromotion()">
+						<description>Displays Promotion Review Page</description>
+					</button>
+					<button label="Review Export" name="cmdReviewExport" type="other" action="reviewExport()">
+						<description>Displays Promotion Review Page</description>
+					</button>
+					<button label="Cancel" name="cmdCancel" type="cancel" action="CANCEL">
+						<description>Cancel Promotion and return to Application/Environment Index Page</description>
+					</button>
+				</pgroup>
+			</page>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Promotion/Export Request Review" id="ApplicationEnvironmentPromotionReview">
+				<pgroup name="reviewPromotionOptions" label="Promotion/Export  Options Chosen" heading="Y" layout="3col" border="Y">
+					<pfield colspan="3" name="ApplicationEnvironmentPromoteModel.promotionDesc"/>
+					<blank row.col="3.1"/>
+					<blank row.col="3.2"/>
+					<blank row.col="3.3"/>
+				</pgroup>
+				<pgroup name="reviewPromoteResultsTable" label="Requested Promotion Results" heading="Y" layout="table" table.pageable="Y" table.rows="15">
+					<dev.details.pgroup selection="none" sort="N"/>
+				</pgroup>
+				<pgroup name="reviewPromoteExportFile" layout="4col">
+					<button label="Export" name="cmdExport" type="other" action="exportValues()" row.col="1.2">
+						<description>Creates an export field which retains all data required to represent the promotion</description>
+						<custom.cond type="java" action="hide" function="exportMode"/>
+					</button>
+					<button label="Promote" name="cmdPromote" type="other" action="promoteValues()" row.col="1.3">
+						<description>Commits Promotion</description>
+						<custom.cond type="java" action="hide" function="promoteMode"/>
+					</button>
+					<button label="Cancel" name="cmdCancelReview" type="other" action="cancelReview()" row.col="1.4">
+						<description>Cancels Promotion</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

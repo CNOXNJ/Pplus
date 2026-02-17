@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PCR_XREF">
+
+	<typeAlias alias="Pcrxref" type="com.csc.fsg.life.pplus.arch.bo.PcrxrefModelImpl" />
+
+	<resultMap id="PcrxrefResult" class="Pcrxref">
+		<result property="polNumber" column="POLICY_NUMBER" />
+		<result property="polEffDate" column="POLICY_EFFECT_DTE" />
+		<result property="appSignedDate" column="APP_SIGNED_DTE" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="issueState" column="ISSUE_STATE" />
+		<result property="residentState" column="RESIDENT_STATE" />
+	</resultMap>
+   <!-- SHK -->
+   <select id="selectListFromPcrxref" resultMap="PcrxrefResult" parameterClass="Pcrxref">
+      Select distinct
+         P.POLICY_NUMBER, P.POLICY_EFFECT_DTE, P.APP_SIGNED_DTE, P.INSURED_LAST_NAME, P.ISSUE_STATE , P.RESIDENT_STATE
+      FROM
+         ${schema}.PCR as P,
+         ${schema}.XREF as X
+      where
+         X.AGENT_ID = #agentID# and
+         X.RECORD_TYPE = '1' and
+         X.COMPANY_CD = #companyCode# and
+         P.COMPANY_CODE = X.COMPANY_CD and
+         P.POLICY_NUMBER = X.POLICY_NUM ORDER BY P.POLICY_EFFECT_DTE DESC FETCH FIRST 100 ROWS ONLY
+   </select>
+   <!-- SHK -->
+</sqlMap>

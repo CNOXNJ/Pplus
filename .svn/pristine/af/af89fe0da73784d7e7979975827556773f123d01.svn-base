@@ -1,0 +1,29 @@
+   CREATE TABLESPACE TAVPROJ
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVPROJ')
+  ;
+   CREATE TABLE AVM.AVPROJ
+       (
+         PROJECT_ID               CHAR(15)  NOT NULL WITH DEFAULT,
+         PROJECT_DESC             CHAR(60)  NOT NULL WITH DEFAULT,
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         STATUS_IND               CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (PROJECT_ID,
+                      APPL_KEY),
+         FOREIGN KEY RCAVPRJ1
+                     (APPL_KEY
+                     ) REFERENCES AVM.AVAPPL
+                     ON DELETE RESTRICT
+       )
+       IN TAVPROJ
+  ;
+   CREATE UNIQUE INDEX AVM.IAVPROJ2
+         ON AVM.AVPROJ
+          (PROJECT_DESC           ASC,
+           APPL_KEY               ASC)
+  ;
+   COMMIT
+  ;

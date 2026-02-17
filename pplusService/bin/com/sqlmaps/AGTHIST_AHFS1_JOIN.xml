@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AGTHIST_AHFS1">
+	
+	<typeAlias alias="OneHistory" type="com.csc.fsg.life.pplus.arch.bo.AgthistAhfs1ModelImpl" />
+	
+	<resultMap id="OneHistoryResult" class="OneHistory">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="processDate" column="PROCESS_DATE" />
+		<result property="payEvent" column="PAY_EVENT" />
+		<result property="reversalCode" column="REVERSAL_CODE" />
+		<result property="contraPremiumInd" column="CONTRA_IND" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="profile" column="PROFILE" />
+		<result property="distribAgentId" column="DISTRIBUTED_AGENT_ID" />
+		<result property="distribFileCode" column="DISTRIBUTED_FILE_CODE" />
+		<result property="distribPercent" column="DISTRIBUTION_PERCENT" />
+		<result property="payInd" column="PAY_IND" />
+		<result property="amount" column="AMOUNT" />
+		<result property="amountSign" column="AMOUNT_SIGN" />
+		<result property="distribAcctId" column="DISTRIBUTION_ACCOUNT_ID" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="agentFileCode" column="AGENT_FILE_CODE" />
+		<result property="policyFileCode" column="POLICY_FILE_CODE" />
+		<result property="type" column="TYPE" />
+		<!-- SHK 2/14/2012 124778 -->
+		<result property="coverageSequence" column="COVERAGE_SEQ_NO" />
+		<result property="premiumAmount" column="PREMIUM_AMOUNT" />
+		<result property="originalTransaction" column="ORIGINAL_TRX_CODE" />
+		<result property="planCode" column="COVERAGE_PLAN_CODE" />
+		<result property="paidProducerLevel" column="PAID_AGENT_LEVEL" />
+		<!-- SHK 2/14/2012 124778 -->
+	</resultMap>
+
+	<select id="selectListFromOneHistory" resultMap="OneHistoryResult" parameterClass="OneHistory">
+		SELECT 'DIST' AS TYPE,
+				D.COMPANY_CODE,
+				D.POLICY_NUMBER,
+				D.CONTRA_PREMIUM_IND AS CONTRA_IND,
+				D.AGENT_ID AS AGENT_ID,
+				D.PAY_IND AS PAY_IND,
+				D.DISTRIB_AMT AS AMOUNT,
+				D.DEBIT_CREDIT_IND AS AMOUNT_SIGN,
+				D.DISTRIB_AGENT_ID AS DISTRIBUTED_AGENT_ID,
+				D.DISTRIB_FILE_CODE AS DISTRIBUTED_FILE_CODE,
+				D.DISTRIB_SPLIT AS DISTRIBUTION_PERCENT,
+				D.DISTRIB_ACCT_ID AS DISTRIBUTION_ACCOUNT_ID,
+				A.TRANS_ID AS PAY_EVENT,
+				A.REVERSAL_CODE AS REVERSAL_CODE,
+				A.PAID_AGENT_PROFILE AS PROFILE,
+				A.PROCESS_DTE AS PROCESS_DATE,
+				D.POSTING_DTE AS EFFECTIVE_DATE,
+				A.POLICY_FILE_CODE AS POLICY_FILE_CODE,
+				A.AGENT_FILE_CODE AS AGENT_FILE_CODE
+				, A.COVERAGE_SEQ_NO as COVERAGE_SEQ_NO
+				, A.PREMIUM_AMOUNT as PREMIUM_AMOUNT
+				, A.ORIGINAL_TRX_CODE as ORIGINAL_TRX_CODE
+				, A.COVERAGE_PLAN_CODE as COVERAGE_PLAN_CODE
+				, A.PAID_AGENT_LEVEL as PAID_AGENT_LEVEL
+
+		   FROM ${schema}.AHFS1 AS D,
+				${schema}.AGTHIST AS A
+
+		WHERE D.COMPANY_CODE = #companyCode#
+		 AND (D.AGENT_ID = #agentId# OR D.DISTRIB_AGENT_ID = #agentId#)
+
+		<dynamic>
+			<isNotEmpty prepend="AND" property="payEvent">
+				A.TRANS_ID = #payEvent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				D.POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="profile">
+				A.PAID_AGENT_PROFILE = #profile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAcctId">
+				D.DISTRIB_ACCT_ID = #distribAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAgentId">
+				D.DISTRIB_AGENT_ID = #distribAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payorAgentId">
+				D.AGENT_ID = #payorAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDateBegin">
+				<![CDATA[ A.EFFECTIVE_DTE >= #effectiveDateBegin#]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDateEnd">
+				<![CDATA[ A.EFFECTIVE_DTE <= #effectiveDateEnd#]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateBegin">
+				<![CDATA[ D.POSTING_DTE >= #processDateBegin#]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateEnd">
+				<![CDATA[ D.POSTING_DTE <= #processDateEnd#]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateBegin">
+				<![CDATA[ A.PROCESS_DTE >= #processDateBegin#]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateEnd">
+				<![CDATA[ A.PROCESS_DTE <= #processDateEnd#]]>
+			</isNotEmpty>
+		</dynamic>
+
+			AND A.COMPANY_CODE = D.COMPANY_CODE
+			AND A.POLICY_NUMBER = D.POLICY_NUMBER
+			AND A.POLICY_FILE_CODE = D.POLICY_FILE_CODE
+			AND A.AGENT_ID = D.AGENT_ID
+			AND A.AGENT_FILE_CODE = D.AGENT_FILE_CODE
+
+		UNION
+    
+		SELECT 'PROD' as TYPE, 
+			a.company_code, 
+			a.policy_number, 
+			a.contra_premium_ind as CONTRA_IND, 
+			a.agent_id as AGENT_ID, 
+			a.pay_indicator as PAY_IND, 
+			a.amount_paid as AMOUNT, 
+			a.debit_credit_code as AMOUNT_SIGN,
+			'' as DISTRIBUTED_AGENT_ID,
+			0 as DISTRIBUTED_FILE_CODE,
+			0 as DISTRIBUTION_PERCENT,
+			'' as DISTRIBUTION_ACCOUNT_ID,
+			a.trans_id as PAY_EVENT,
+			a.reversal_code as REVERSAL_CODE,
+			a.PAID_AGENT_PROFILE as PROFILE,
+			a.process_dte as PROCESS_DATE,
+			a.effective_dte as EFFECTIVE_DATE,
+			a.policy_file_code as POLICY_FILE_CODE,
+			a.agent_file_code as AGENT_FILE_CODE
+			, A.COVERAGE_SEQ_NO as COVERAGE_SEQ_NO
+			, A.PREMIUM_AMOUNT as PREMIUM_AMOUNT
+			, A.ORIGINAL_TRX_CODE as ORIGINAL_TRX_CODE
+			, A.COVERAGE_PLAN_CODE as COVERAGE_PLAN_CODE
+			, A.PAID_AGENT_LEVEL as PAID_AGENT_LEVEL
+		FROM ${schema}.AGTHIST as a LEFT OUTER JOIN ${schema}.AHFS1 as d
+		ON A.COMPANY_CODE = D.COMPANY_CODE
+		AND a.POLICY_NUMBER = D.POLICY_NUMBER
+		AND a.POLICY_FILE_CODE = D.POLICY_FILE_CODE
+		AND a.AGENT_ID = D.AGENT_ID
+		AND a.AGENT_FILE_CODE = D.AGENT_FILE_CODE
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				a.company_code = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty property="agentId">			
+				<isNotEmpty prepend="AND" property="payorAgentId">
+					a.agent_ID = #payorAgentId#
+				</isNotEmpty>
+				<isEmpty prepend="AND" property="payorAgentId">
+					a.AGENT_ID = #agentId#
+				</isEmpty>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payEvent">
+				a.TRANS_ID = #payEvent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				a.POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>	
+			<isNotEmpty prepend="AND" property="profile">
+				a.PAID_AGENT_PROFILE = #profile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDateBegin">
+				<![CDATA[ a.effective_dte >= #effectiveDateBegin# ]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDateEnd">
+				<![CDATA[	a.effective_dte <= #effectiveDateEnd# ]]>		
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateBegin">
+				<![CDATA[ a.process_dte >= #processDateBegin# ]]>
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDateEnd">
+				<![CDATA[ a.process_dte <= #processDateEnd#	]]>		
+			</isNotEmpty>	
+			<isNotEmpty prepend="AND" property="distribAcctId">
+				d.distrib_acct_id = #distribAcctId#
+			</isNotEmpty> 
+		    <isNotEmpty prepend="AND" property="distribAgentId">
+				d.distrib_agent_id = #distribAgentId#
+			</isNotEmpty>
+		</dynamic>
+		<!-- SHK -->
+		FETCH FIRST 1000 ROWS ONLY
+		<!-- SHK -->
+	</select>
+</sqlMap>

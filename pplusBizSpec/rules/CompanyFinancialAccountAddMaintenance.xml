@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Nancy (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Company Financial Accounts" name="Company Financial Account Add_Maintenance Index" trx="N/A"
+	functional.area="rules" business.function="company" business.event="companyfinancialaccount">
+	<revision.history/>
+	<dev.details.uc axPackage="rules" custom.init.code="initCustom()" id="CompanyFinancialAccountIndex" jboType="DB2BO" existingJbo="CompfaModel" generateService="N" event.condition.handler="CompanyFinancialAccountIndexEventConditionHandler">
+		<custom.include name="CompanyFinancialAccountIndex.js" type="javascript"/>
+		<business.object name="CompfaModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>The universe of Financial Accounts available to a Producer must be established first at the Company level. The Financial Accounts, along with their default processing rules, must be defined to the database prior to creating Financial Accounts for a Producer. The user may create multiple iterations of the same account ‘type’ (e.g., payment/ clearing) as long as the Account Identifier is different. New data tables and user interface pages will support this function.</P>
+			<BOLD>Scenario 1 - Initiate adding a Company Level Financial Account</BOLD>
+			<OL>
+				<LI>The user clicks the Add button</LI>
+			</OL>
+			<BOLD>Scenario 1 - Post Conditions</BOLD>
+			<OL>
+				<LI>The Company Financial Account Add Maintenance Page is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Initiate maintaining an existing Company Level Financial Account</BOLD>
+			<OL>
+				<LI>The user clicks on a row in the index.</LI>
+				<LI>The user clicks the Maintain button.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Post Conditions</BOLD>
+			<OL>
+				<LI>The Company Financial Account Add Maintenance Page is displayed.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1050B-Mod11a-Company Financial Account Add_Maintenance Detail" src="1050B-Mod11a-Company Financial Account Add_Maintenance Detail.html"/>
+			<LINK name="1052A-Mod11a-Producer Financial Account Add_Maintenance Index" src="1052A-Mod11a-Producer Financial Account Add_Maintenance Index.html"/>
+			<LINK name="1052B-Mod11a-Producer Financial Account Add_Maintenance Detail" src="1052B-Mod11a-Producer Financial Account Add_Maintenance Detail.html"/>
+			<LINK name="1054A-Mod11a-Financial Account Template Index" src="1054A-Mod11a-Financial Account Template Index.html"/>
+			<LINK name="1054B-Mod11a-Financial Account Template Detail" src="1054B-Mod11a-Financial Account Template Detail.html"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>The Process, Reset, Delete and Top of page buttons will be disabled.</P>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageNavigation">
+			<field controltype="text" readonly="yes" name="page" properties="conditional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+<!-- CompanyFinancialAccount Index	 -->	
+		<group name="CompanyFinancialAccountsTable" occurrence="6">
+			<dev.details.g existingJbo="CompfaModel"/>
+			<field controltype="text" datatype="text" label="Account ID" name="CompfaModel.agtAcctId" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>User defined values available for use at in Producer Financial Account Table.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Status" name="CompfaModel.statusCd" picsize="1" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>There are two statuses: Active (A) and Inactive (I).  The account must have an “active” status in order to be used to build Producer Accounts.</description>
+				<error.codes/>
+				<allowable.values ref="StatusAI">
+					<code id="A">Active</code>
+					<code id="I">Inactive</code>
+				</allowable.values>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Abbreviated Description" name="CompfaModel.acctAbrevDescrip" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Literal used to define the account.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Account Type" name="CompfaModel.acctTypeCode" picsize="1" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Values are: Payment/ Clearing (P), Accumulation (A) (e.g., deferral/ surplus), and Debt/ Loan (D) and Non-Cash (N) (e.g., awards and credits/ “funny money”).</description>
+				<error.codes/>
+				<allowable.values>
+					<code id="P">Payment/Clearing </code>					
+					<code id="A">Accumulation</code>
+					<code id="D">Debt/Loan </code>
+					<code id="N">Non-Cash </code>
+				</allowable.values>
+				<conditions/>
+			</field>
+		</group>
+<!-- Company Financial Account Detail -->
+		<group name="PageFields" occurrence="">
+			<field controltype="text" datatype="text" name="detailMode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="KeyFields">
+			<field controltype="text" datatype="text" label="Account ID" name="agtAcctId" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The values defined here will be available for use in the Producer Financial Account Table.</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Account ID is Required</code>
+					<code id="Redline" type="Regular">Account ID already exists</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>The values defined here will be available for use in the Producer Financial Account Table.  Also, this fields will be display only when entering this page in maintenance mode.</tech.notes>
+			</field>
+			<field controltype="text" datatype="text" label="Account Description" name="acctDescrip" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Literal used to define the account.</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Account Description is Required</code>
+					<code id="Redline" type="Regular">Account Description already exists</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="FinancialAccountMaintenance">
+			<field controltype="text" datatype="text" label="Abbreviated Description" name="acctAbrevDescrip" picsize="6" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Literal used to define the account.</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Abbreviated Account Description is Required</code>
+					<code id="Redline" type="Regular">Abbreviated Account Description already exists</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>Must verify that no entry in index has same abbreviated description.</tech.notes>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Status" name="statusCd" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>There are two statuses: Active (A) and Inactive (I).  The account must have an “active” status in order to be used to build Producer Accounts.</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Status is required</code>
+				</error.codes>
+				<allowable.values ref="StatusCd">
+					<code id="A">Active</code>
+					<code id="I">Inactive</code>
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Account Type" name="acctTypeCode" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Values are: Payment/ Clearing (P), Assignee/Beneficiary Payment/Clearing (B), Accumulation (A) (e.g., deferral/ surplus), and Debt/ Loan (D) and Non-Cash (N) (e.g., awards and credits/ “funny money”).</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Account type is required</code>
+				</error.codes>
+				<allowable.values ref="AcctTypeCode">	
+					<code id="P">Payment/Clearing </code>					
+					<code id="A">Accumulation</code>
+					<code id="D">Debt/Loan </code>
+					<code id="N">Non-Cash </code>
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Pay Processing Frequency" name="processFreqCode" picsize="2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Values are Weekly (W), Bi-weekly (B), Semi-monthly (S), Monthly (M), Quarterly (Q), Semi-annually (2) and Annually (A)</description>
+				<error.codes>
+					<code id="Redline" type="Regular">Frequency code is required</code>
+				</error.codes>
+				<allowable.values ref="FrequencyValue">
+					<code id="W">Weekly</code>
+					<code id="B">Bi-weekly</code>
+					<code id="S">Semi-monthly</code>
+					<code id="M">Monthly</code>
+					<code id="Q">Quarterly</code>
+					<code id="D">Daily</code>
+					<code id="C">Calendar</code>
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="LastChangedData">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="lastChgOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This is the operator id of the User responsible for the last change to this entry in the table.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="lastChangeDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This is the last date on which this entry in the table was changed.  </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="CompanyFinancialAccountIndex" delete="Y" dynamic.title="N" reset="Y" submit="N" title="Company Financial Account Index" topOfPage="Y">
+				<standard.buttons>
+					<delete available="Y" action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="150" label="Company Financial Account Table" layout="table" name="CompanyFinancialAccountsTable" table.pageable="Y" table.rows="10">
+					<pfield name="CompfaModel.agtAcctId" width="150"/>
+					<pfield name="CompfaModel.statusCd" width="75"/>
+					<pfield name="CompfaModel.acctAbrevDescrip" width="100"/>
+					<pfield name="CompfaModel.acctTypeCode" width="100"/>
+					<dev.details.pgroup selection="single" sort="Y" />
+				</pgroup>
+				<pgroup layout="1col">
+					<blank/>
+				</pgroup>
+				<pgroup layout="2col" width="500">
+					<button align="center" label="Add" name="add" type="other" action="processAdd()" onclick="addOnClick()">
+						<description>Clicking this button will display the Company Financial Account Detail page so the User can attach a New Company Financial Account.</description>
+						<tech.notes>This button is enabled at all times.</tech.notes>
+					</button>
+					<button align="center" label="Maintain" name="maintain" type="other" action="processMaintain()" onclick="maintainOnClick()">
+						<description>Clicking this button will display the  Company Financial Account Detail  page.</description>
+						<tech.notes>This button is enabled only when a row is highlighted in the Index.</tech.notes>
+					</button>
+				</pgroup>
+			</page>
+			<page id="CompanyFinancialAccountMaintenance" delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Company Financial Account Details" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel onclick="onCancel()" action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="PageFields">
+					<pfield hide="Y" name="detailMode"/>
+				</pgroup>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" layout="2col" name="KeyFields">
+						<pfield name="acctDescrip" visible.picsize="20"/>
+					</pgroup>
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Company Financial Account Details" layout="2col" name="FinancialAccountMaintenance" width="550">
+						<blank row.col="4.1"/>
+						<blank row.col="4.1"/>
+						<pfield flip="N" name="acctTypeCode"/>
+					</pgroup>
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Last Changed Details" layout="2col" name="LastChangedData" width="550"/><pgroup layout="1col">
+						<blank/>
+					</pgroup>
+		 			<pgroup layout="1col">
+					<button align="center" label="Back To Index" name="backToIndex" type="other" action="backBtnClick()" onclick="onBackBtnClick()">
+						<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+					</button>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

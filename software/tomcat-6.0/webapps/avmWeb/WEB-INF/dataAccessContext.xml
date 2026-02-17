@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!-- 
+  This document contains all the Spring managed beans needed for data access.
+  This includes ALL data access objects (DAO), as well as, any data
+  source configuration.
+-->
+<beans>
+  <bean id="avm" class="org.springframework.jndi.JndiObjectFactoryBean">
+    <property name="jndiName">
+      <value>java:comp/env/jdbc/avmDataSource</value>
+    </property>
+  </bean>
+   
+  <bean id="avaepDAO" class="com.csc.fsg.life.avm.arch.dao.AvaepDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avcacheDAO" class="com.csc.fsg.life.avm.arch.dao.AvcacheDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avalfldDAO" class="com.csc.fsg.life.avm.arch.dao.AvalfldDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avapenDAO" class="com.csc.fsg.life.avm.arch.dao.AvapenDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avapplDAO" class="com.csc.fsg.life.avm.arch.dao.AvapplDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avenvDAO" class="com.csc.fsg.life.avm.arch.dao.AvenvDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avfldDAO" class="com.csc.fsg.life.avm.arch.dao.AvfldDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avpageDAO" class="com.csc.fsg.life.avm.arch.dao.AvpageDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avpfldDAO" class="com.csc.fsg.life.avm.arch.dao.AvpfldDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avprojDAO" class="com.csc.fsg.life.avm.arch.dao.AvprojDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avrngDAO" class="com.csc.fsg.life.avm.arch.dao.AvrngDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="avvalDAO" class="com.csc.fsg.life.avm.arch.dao.AvvalDAOImpl">
+    <property name="sqlMapClient" ref="sqlMapClient" />
+  </bean>
+
+  <bean id="sqlMapClient" class="org.springframework.orm.ibatis.SqlMapClientFactoryBean">
+    <property name="configLocation" value="classpath:com/csc/fsg/life/avm/arch/sqlmaps/sql-map-config.xml" />
+    <property name="dataSource" ref="avm" />
+  </bean>
+
+</beans>

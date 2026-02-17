@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="pplusWeb.path">
+	<property environment="env" />
+	<property name="sofware.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${sofware.home}/antLibraries.xml" />
+
+	<dirname property="pplusWeb.root" file="${ant.file.pplusWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="pplusWeb.linked.res" location="${pplusWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="pplusWeb.src">
+		<dirset dir="${pplusWeb.root}">
+			<include name="src" />
+			<include name="src-gen" />
+		</dirset>
+	</path>
+	<patternset id="pplusWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="pplusWeb.res">
+		<fileset dir="${pplusWeb.root}/src">
+			<patternset refid="pplusWeb.res.excludes" />
+		</fileset>
+		<fileset dir="${pplusWeb.root}/src-gen">
+			<patternset refid="pplusWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="pplusWeb.output.dir" value="build/classes" />
+	<property name="pplusWeb.output" location="${pplusWeb.root}/${pplusWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="pplusWeb.web.context.root" value="pplus" />
+	<property name="pplusWeb.web.content.dir" value="WebContent" />
+	<property name="pplusWeb.web.content" location="${pplusWeb.root}/${pplusWeb.web.content.dir}" />
+	<property name="pplusWeb.war" value="${pplusWeb.root}/build/pplusWeb.war" />
+
+	<!-- Web App libraries related -->
+	<path id="pplusWeb.web.app.libraries">
+		<path refid="JavaServer Faces 1.2" />
+		<path refid="MyFaces Tomahawk 1.1.8 JSF 1.2" />
+		<path refid="Facelets 1.1.15" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Sun XACML 1.2" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="RichFaces 3.3.0" />
+		<path refid="Axis 1.4" />
+	</path>
+	<!-- Commented out libraries below must be define as shared libraries under WebSphere -->
+	<path id="pplusWeb.web.app.libraries.ws">
+		<path refid="JavaServer Faces 1.2" />
+		<path refid="MyFaces Tomahawk 1.1.8 JSF 1.2" />
+		<path refid="Facelets 1.1.15" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Sun XACML 1.2" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Commons DBCP 1.2.1" />
+		<!-- path refid="Commons Logging 1.1.1" / -->
+		<path refid="RichFaces 3.3.0" />
+		<!-- path refid="Axis 1.4" / -->
+	</path>
+	<property name="pplusWeb.web.app.library.dir" value="${pplusWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="pplusWeb.web.app.library" location="${pplusWeb.root}/build/lib" />
+</project>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC Financial Services Group (CSC Financial Services Group) -->
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Project Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="ProjectMaintenance" axPackage="project" inquiryeventtype="N" updateeventtype="N" addeventtype="N" deleteeventtype="N" jboType="DB2BO" custom.init.code="init()">
+		<custom.include type="javascript" name="ProjectMaintenance.js"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ProjectIndexSelectedCriteria">
+			<field label="Application" name="applicationId" controltype="dropdown" datatype="text" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Display Disabled Projects" name="viewDisabledProjects" controltype="checkbox" datatype="boolean" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="true"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Search Text" name="searchText" controltype="text" datatype="text" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Search By" name="projectSearchOption" controltype="dropdown" datatype="text" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProjectSearchBy"/>
+			</field>
+		</group>
+		<group name="ProjectIndexTable" occurrence="99">
+			<dev.details.g existingJbo="ProjectIndexModel"/>
+			<field label="Application" name="avProjectList.applId" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Project Id" name="avProjectList.projectId" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Description" name="avProjectList.projectDesc" controltype="text" datatype="text" picsize="60" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Status" name="avProjectList.statusInd" controltype="text" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field label="Last Changed By" name="avProjectList.lstChangedBy" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Last Changed Date" name="avProjectList.lstChangeDate" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ProjectMaintenanceDetail">
+			<field label="Application" name="ProjectIndexModel.applKey" controltype="dropdown" datatype="text" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond type="java" function="updateMode" action="disable"/>
+				</conditions>
+			</field>
+			<field label="Project Id" name="ProjectIndexModel.projectId" controltype="text" datatype="text" picsize="15" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond type="java" function="updateMode" action="disable"/>
+				</conditions>
+			</field>
+			<field label="Description" name="ProjectIndexModel.projectDesc" controltype="text" datatype="text" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Status" name="ProjectIndexModel.statusInd" controltype="dropdown" datatype="text" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="ProjectStatus"/>
+			</field>
+			<field label="Last Changed By" name="ProjectIndexModel.lstChangedBy" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field label="Last Changed Date" name="ProjectIndexModel.lstChangeDate" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Project Index" id="ProjectIndex">
+				<pgroup name="ProjectIndexSelectedCriteria" label="Project Filter Criteria" heading="Y" layout="3col">
+					<pfield name="viewDisabledProjects" colspan="2"/>
+					<button name="viewResults" label="View Results" type="other" action="viewResults()" align="right" row.col="2.3">
+						<description>Fetch all Projects the meet the search criteria</description>
+					</button>
+				</pgroup>
+				<pgroup name="ProjectIndexTable" label="Available Projects" heading="Y" layout="table" table.pageable="Y" table.rows="14">
+					<dev.details.pgroup selection="single" sort="Y" table.dblclick="N"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<button name="add" label="Add" type="other" action="addProject()">
+						<description>Redirects user to the Project Maintenance Page in Add Mode</description>
+					</button>
+					<button name="maintain" label="Maintain" type="other" action="updateProject()" onclick="maintainClicked()">
+						<description>Redirects user to the Project Maintenance Page for the row selected</description>
+					</button>
+				</pgroup>
+			</page>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Project Maintenance" id="ProjectDetail">
+				<pgroup heading="Y" label="Project Information" layout="1col" name="ProjectMaintenanceDetail" vspace.after="1" vspace.before="1">
+					<pfield name="ProjectIndexModel.projectDesc" visible.picsize="40"/>
+				</pgroup>
+				<pgroup layout="3col">
+					<button name="process" label="Process" type="other" action="process()">
+						<description>Processes Insert/Update</description>
+					</button>
+					<button name="cancel" label="Cancel" type="cancel" action="cancel()">
+						<description>Cancels any chages and redirects user back to Index Page</description>
+					</button>
+					<button name="delete" label="Delete" type="other" action="delete()" onclick="confirmDelete()">
+						<description>Removes the project from the AVPROJ Table</description>
+						<custom.cond type="java" function="addMode" action="disable"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

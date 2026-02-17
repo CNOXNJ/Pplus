@@ -1,0 +1,1351 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Signing Agent" name="Signing Agent" trx="N/A"
+	functional.area="policy" business.function="signing" business.event="agents">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="SigningAgents" inquiryeventtype="Y" updateeventtype="N">
+		<custom.include name="SigningAgents.js" type="javascript"/>
+		<business.object name="RoleInfo" package="policy"/>
+		<business.object name="RoleTest" package="policy"/>
+		<business.object name="RoleTestRoleInfo" package="policy"/>
+		<business.object name="ActiveSgnAgents" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="Y"/>
+			<error.events applicable="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="3" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<!-- Setting Values to default when adding a new signing agent/role -->
+					<cond action="set-value" field="replaceHierarchy1" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy2" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy3" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy4" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy5" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy6" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy7" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy8" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy9" target.value="" value="ADD"/>
+					<cond action="set-value" field="replaceHierarchy10" target.value="" value="ADD"/>
+					<cond action="set-value" field="commission1stTot" target.value="" value="ADD"/>
+					<cond action="set-value" field="commissionRnlTot" target.value="" value="ADD"/>
+					<cond action="set-value" field="production1stTot" target.value="" value="ADD"/>
+					<cond action="set-value" field="productionRnlTot" target.value="" value="ADD"/>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" name="zeroField" picsize="3" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="indexGroup1">
+			<field controltype="radio" datatype="text" label="" name="recordsType" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="AL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="SigningAgentOptions"/>
+				<conditions>
+					<!--  				<cond action="enable" value="AL" field="sgnAgents" />
+						<cond action="enable" value="AC" field="accessDate" />-->
+					<custom.cond action="onclick" function="processSelection" type="java"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="indexGroup2">
+			<field controltype="dropdown" datatype="text" label="" name="sgnAgents" picsize="23" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Access Date" name="accessDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableGetRecords()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="activeRecordTableGrp" occurrence="99">
+			<field controltype="text" datatype="text" label="Signing Agent" name="ActiveSgnAgents.ActiveSgnAgents.signingAgent" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Role" name="ActiveSgnAgents.ActiveSgnAgents.roleCode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="RoleCode"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #1" name="ActiveSgnAgents.ActiveSgnAgents.producer1" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #2" name="ActiveSgnAgents.ActiveSgnAgents.producer2" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #3" name="ActiveSgnAgents.ActiveSgnAgents.producer3" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #4" name="ActiveSgnAgents.ActiveSgnAgents.producer4" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #5" name="ActiveSgnAgents.ActiveSgnAgents.producer5" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #6" name="ActiveSgnAgents.ActiveSgnAgents.producer6" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #7" name="ActiveSgnAgents.ActiveSgnAgents.producer7" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #8" name="ActiveSgnAgents.ActiveSgnAgents.producer8" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #9" name="ActiveSgnAgents.ActiveSgnAgents.producer9" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer #10" name="ActiveSgnAgents.ActiveSgnAgents.producer10" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="allRecordTableGrp" occurrence="99">
+			<field controltype="text" datatype="text" label="Signing Agent" name="RoleTest.RoleTestRoleInfo.signingAgent" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Role" name="RoleTest.RoleTestRoleInfo.roleCode" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="RoleCode"/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="RoleTest.RoleTestRoleInfo.roleEffDte" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="RoleTest.RoleTestRoleInfo.roleTermDte" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Termination Reason" name="RoleTest.RoleTestRoleInfo.termReasonCode" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="planLevelGroup">
+			<field controltype="checkbox" datatype="boolean" label="This is a PLAN LEVEL AGENT (Role and Producers are included in ALL Producer Groups)" name="planLevelAgent" picsize="12" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="planLevelAgentchanged()" type="javascript"/>
+					<!-- 				<cond action="set-value" value="Y" field="RoleInfo.signingAgent" target.value="PLANAGENT"></cond>
+						<cond action="disable" value="Y" field="RoleInfo.signingAgent"></cond> -->
+				</conditions>
+			</field>
+		</group>
+		<group name="buildAreaGroup">
+			<field controltype="text" datatype="text" label="Signing Agent ID" name="RoleInfo.signingAgent" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Role" name="RoleInfo.roleCode" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="RoleCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="boolean" label="" name="segment" picsize="2" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="ReplacementInd"/>
+				<conditions>
+					<custom.cond action="onclick" function="onSegmentClick()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Change Effective Date" name="changeEffDate" picsize="8" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Effective Date" name="RoleInfo.roleEffDte" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Termination Date" name="RoleInfo.roleTermDte" picsize="8" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Termination Reason" name="RoleInfo.termReasonCode" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="RoleInfo.roleLastChgOperator" picsize="8" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed On" name="RoleInfo.roleLastChgDte" picsize="8" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="grid">
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy1" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId1" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile1" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName1" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st1" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl1" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st1" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl1" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy2" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId2" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile2" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName2" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st2" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl2" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st2" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl2" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy3" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId3" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile3" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName3" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st3" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl3" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st3" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl3" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy4" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId4" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile4" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName4" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st4" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl4" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st4" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl4" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy5" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId5" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile5" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName5" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st5" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl5" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st5" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl5" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy6" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId6" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile6" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName6" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st6" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl6" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st6" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl6" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy7" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId7" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile7" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName7" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st7" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl7" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st7" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl7" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy8" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId8" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile8" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName8" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st8" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl8" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st8" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl8" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy9" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId9" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile9" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName9" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st9" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl9" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st9" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl9" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="" name="replaceHierarchy10" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onclick" function="enableClear()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentId10" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="RoleInfo.agentProfile10" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="agentName10" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplit1st10" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal1()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.commissionPercentSplitRnl10" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal2()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplit1st10" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal3()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent" label="" name="RoleInfo.productionPercentSplitRnl10" picsize="3.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="calculateTotal4()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="real.number" label="" name="commission1stTot" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="" name="commissionRnlTot" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="" name="production1stTot" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="" name="productionRnlTot" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="N" dynamic.title="N" reset="Y" submit="N" title="Signing Agents" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" available="Y" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield hide="Y" name="operation"/>
+					<pfield hide="Y" name="zeroField"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" heading="Y" label="Signing Agents Index" layout="2col" width="75%">
+						<pgroup layout="1col" name="indexGroup1">
+							<pfield name="recordsType" row.col="1.1" vertical="Y"/>
+						</pgroup>
+						<pgroup layout="2col" name="indexGroup2">
+							<blank row.col="1.1"/>
+							<pfield name="accessDate" row.col="1.2"/>
+							<blank row.col="2.1"/>
+							<blank row.col="2.2"/>
+							<blank row.col="3.1"/>
+							<blank row.col="3.2"/>
+							<pfield name="sgnAgents" row.col="4.1"/>
+							<button action="getRecords()" label="Get Records" name="getRecords" row.col="4.2" type="other">
+								<description>Get the Records</description>
+							</button>
+						</pgroup>
+					</pgroup>
+				</pgroup>
+				<pgroup border="N" heading="Y" label="Signing Agents/Role Active Records" layout="table" name="activeRecordTableGrp" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="40%" label="Signing Agents/Role Records" layout="table" name="allRecordTableGrp" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group" width="75%">
+					<pgroup layout="1col" name="planLevelGroup">
+						<pfield flip="Y" name="planLevelAgent"/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Signing Agent/Role Build Area" layout="3col" name="buildAreaGroup" vspace.before="20%" width="75%">
+						<pfield name="RoleInfo.signingAgent" row.col="1.1"/>
+						<blank row.col="1.2"/>
+						<pfield name="RoleInfo.roleCode" row.col="1.3"/>
+						<pfield name="segment" row.col="2.1"/>
+						<blank row.col="2.2"/>
+						<pfield name="changeEffDate" row.col="2.3"/>
+						<pfield name="RoleInfo.roleEffDte" row.col="3.1"/>
+						<blank row.col="3.2"/>
+						<pfield name="RoleInfo.roleTermDte" row.col="3.3"/>
+						<pfield name="RoleInfo.roleLastChgDte" row.col="4.1"/>
+						<blank row.col="4.2"/>
+						<pfield name="RoleInfo.termReasonCode" row.col="4.3"/>
+						<pfield name="RoleInfo.roleLastChgOperator" row.col="5.1"/>
+						<blank colspan="2" row.col="5.2"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="N" heading="N" layout="8col" name="grid" vspace.before="10%" width="75%">
+						<blank row.col="1.1"/>
+						<blank row.col="1.2"/>
+						<blank row.col="1.3"/>
+						<blank row.col="1.4"/>
+						<label row.col="1.5">Commission Split</label>
+						<blank row.col="1.6"/>
+						<label row.col="1.7">Production Split</label>
+						<blank row.col="1.8"/>
+						<button action="resetGrid()" label="Clear" name="clear" row.col="2.1" type="other">
+							<description>Clear</description>
+						</button>
+						<label row.col="2.2">Producer Id</label>
+						<label row.col="2.3">Profile</label>
+						<label row.col="2.4">Name</label>
+						<label row.col="2.5">1st Year</label>
+						<label row.col="2.6">Renewals</label>
+						<label row.col="2.7">1st Year</label>
+						<label row.col="2.8">Renewals</label>
+						<blank row.col="13.1"/>
+						<blank row.col="13.2"/>
+						<blank row.col="13.3"/>
+						<label row.col="13.4">Split Totals</label>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

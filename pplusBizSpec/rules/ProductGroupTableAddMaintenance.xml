@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="rules.distribution" menuitem="Cross-Reference" name="1084A-Mod9-Product Group Table Add-Maintenance Index" trx="N/A"
+	functional.area="rules" business.function="product" business.event="productgroup">
+	<revision.history/>
+	<dev.details.uc axPackage="rules" generateBO="N" id="ProductGroupIndex" jboType="DB2BO" generateService="Y" event.condition.handler="ProductGroupIndexEventConditionHandler">
+		<custom.include name="ProductGroupIndex.js" type="javascript"/>
+		<business.object name="PrcgxPrhiModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1084B-Mod9-Product Group Table Add-Maintenance Detail" src="1084B-Mod9-Product Group Table Add-Maintenance Detail.html"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>A warning edit will display when the User attempts to delete a row in the Index.  This edit will be a warning popup message requiring the User to select either "Yes" or "Cancel".  Selecting "Yes" will finalize the delete and close the popup message,  "Cancel" will cancel the delete and close the popup message.</P>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ProductGroupKeys">
+			 <field controltype="text" datatype="text" name="operation" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="ProductGroupTable" occurrence="99">
+		<field controltype="text" datatype="text" label="Product Group ID" name="PrcgxPrhiModel.productOrGroup" picsize="8" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions/>
+		</field>
+		<field controltype="text" datatype="text" label="Product Name" name="PrcgxPrhiModel.prodOrGrpDsc" picsize="30" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions/>
+		</field>
+		</group>
+		
+		<!-- 	                                      DETAIL GROUP                                           -->
+		
+		<group name="PageFields">
+			<field controltype="dropdown" datatype="text" label="Product Group" name="productOrGroup" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This field identifies the table entry number for a specific entry.  </description>
+				<error.codes>
+					<code id="CG01" type="JBO">Invalid Product Group</code>
+					<code id="CG02" type="Regular">Must select a Product Group</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="CompElementShuttleBox">
+			<field controltype="shuttle.listbox" datatype="text" label="" name="compElemntOrGrp" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This field defines the compensation codes that are commissionable for this table entry.  This is a multiple occurring field.  </description>
+				<error.codes>
+					<code id="CE21" type="JBO">Compensation Element is required</code>
+					<code id="CE28" type="JBO">Compensation Element not valid</code>
+					<code id="CG03" type="JBO">Duplicate Compensation Element Entered</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+				<tech.notes>Allowable Values should be retrieved from the Compensation Elements Table.  Example of valid value is EFYN.</tech.notes>
+			</field>
+		</group> 
+		<group name="GeneralGroup">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This is the operator id of the User responsible for the last change to this table.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed Date" name="lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>This is the last date on which the table was changed.  </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+	</data>
+	<presentation>
+		<pages>
+			<page custom.init.code="initCustom()" delete="Y" dynamic.title="N" id="ProductGroupIndex" reset="Y" submit="Y" title="Product Group Table Index" topOfPage="Y">
+					<standard.buttons>
+						<delete action="processDelete()" available="Y"/>
+					</standard.buttons>
+				 	<pgroup layout="1col" name="ProductGroupKeys" width="75%">
+				 		<pfield hide="Y" name="operation"/>
+					</pgroup>
+					<pgroup border="N" heading="N" label="Product Hierarchy Table" layout="table" name="ProductGroupTable" width="75%">
+						<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N"/>
+					</pgroup>
+					<pgroup layout="2col" width="75%">
+						<button action="viewAddBtnClick()" align="center" label="Add" name="add" type="other">
+							<description>Clicking this button will display the Product Group Selection page so the User can select a New Product Group and attach Compensation Elements to it.</description>
+						</button>
+						<button action="viewMaintBtnClick()" align="center" label="Maintain" name="maintain" type="other">
+							<description>Clicking this button will display the Product Group Selection page.</description>
+						</button>
+					</pgroup>
+			</page>
+			
+			<page custom.init.code="initDetailSection()" delete="Y" dynamic.title="N" id="ProductGroupMaintenance" reset="Y" submit="Y" title="Product Group-Compensation Element Details" topOfPage="Y">
+					<standard.buttons>
+						<submit action="processSubmit()" available="Y"/>
+						<cancel onclick="onCancel()" action="processCancel()"/>						
+						<delete action="processDelete()" available="Y"/>
+					</standard.buttons>
+					
+					<pgroup border="N" heading="Y" label="Product Group Details" layout="1col" name="PageFields" width="75%">
+						<!-- <pfield hide="Y" name="ProcessMessage"/> -->
+					</pgroup>
+					
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					
+					<pgroup layout="1col"><blank/></pgroup>
+					
+					<pgroup border="N" heading="Y" label="Compensation Elements/Groups" layout="1col" name="CompElementShuttleBox" width="75%">
+						<pfield align="center" name="compElemntOrGrp"/>
+					</pgroup>
+						
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					
+					<pgroup border="N" heading="Y" label="Last Changed Details" layout="2col" name="GeneralGroup" width="75%"/>
+					
+					<pgroup layout="1col">
+						<blank/>
+					</pgroup>
+					
+					<pgroup layout="1col" width="75%">
+						<button action="viewBackBtnClick()" align="center" label="Back To Index" name="back_to_index" row.col="1.1" type="other">
+							<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+						</button>
+						<blank/>
+					</pgroup>
+				
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

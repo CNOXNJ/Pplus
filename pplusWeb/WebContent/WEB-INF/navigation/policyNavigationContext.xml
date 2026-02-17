@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<!-- Navigation hierarchy for producer context -->
+	<bean id="policyNavigationHierarchy" class="com.csc.fsg.life.webapp.navigation.NavigationHierarchy">
+		<property name="navigationItems">
+			<list>
+				<ref bean="policyTab" />
+			</list>
+		</property>
+	</bean>
+	<bean id="policyTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem">
+		<property name="id" value="policy_tab" />
+		<property name="label" value="Policy" />
+		<property name="active" value="true" />
+		<property name="children">
+			<list>
+				<ref bean="navPolicyGeneral" />
+				<ref bean="navPolicySequence" />
+				<ref bean="navPolicyCoverage" />
+				<ref bean="navPolicyProducer" />
+				<ref bean="navPolicyHistory" />
+				<ref bean="navPolicyAdvances" />
+				<ref bean="navPolicyDeposits" />
+				<ref bean="navPolicyReposition" />
+				<ref bean="navPolicyAdjustments" />
+				<ref bean="navPolicyProducerChange" />
+				<ref bean="navPolicyHierarchyReplacement" />
+				<ref bean="navPolicyProducerReplacement" />
+			</list>
+		</property>
+	</bean>
+</beans>

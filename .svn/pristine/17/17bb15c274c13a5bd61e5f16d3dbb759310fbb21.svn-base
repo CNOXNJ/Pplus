@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.1 U (http://www.xmlspy.com) by Dave Romano (CSC Financial Services Group) -->
+<!ENTITY % tables SYSTEM "tables.dtd">
+%tables;
+<!ENTITY % mod.types "(PRU|SPR|BASE.ENHANCEMENT)">
+<!ELEMENT business.overview (current.mainframe.processing, ota.processing)>
+<!ELEMENT dev.details.c EMPTY>
+<!ATTLIST dev.details.c
+	scopeMergedFields (Y | N) #IMPLIED
+	jboSuperBizAttributeClass CDATA #IMPLIED
+	jboSuperBizAttributeMethodId CDATA #IMPLIED
+>
+<!ELEMENT dev.details.g EMPTY>
+<!ATTLIST dev.details.g
+	existingJbo CDATA #IMPLIED
+	jboGroupSuperClass CDATA #IMPLIED
+	jboInterface CDATA #IMPLIED
+	viewTable    CDATA  #IMPLIED
+	submitTableModel (Y | N) #IMPLIED
+>
+<!ELEMENT dev.details.pgroup EMPTY>
+<!ATTLIST dev.details.pgroup
+	table.dblclick (Y | N) #IMPLIED
+	table.add (Y | N) #IMPLIED
+	table.addMultiple (Y | N) #IMPLIED
+	table.delete (Y | N) #IMPLIED
+	postSelectionCallback CDATA #IMPLIED
+	sort (Y | N) #IMPLIED
+	sortCol IDREF #IMPLIED
+	sortDir (ascending | descending) #IMPLIED
+	selection (none | single | multi) #IMPLIED
+	use.selection.event (Y | N) #IMPLIED
+    simple (Y | N) #IMPLIED
+>
+<!ELEMENT dev.details.f EMPTY>
+<!ATTLIST dev.details.f
+	capitalization (none | lower_case | upper_case | name_cap) #IMPLIED
+	percent.picsize CDATA #IMPLIED
+	amount.picsize CDATA #IMPLIED
+	unit.picsize CDATA #IMPLIED
+	presentation.picsize CDATA #IMPLIED
+	attribute.id CDATA #IMPLIED
+	keyField (Y | N) #IMPLIED
+	use.allowable.values (Y | N) #IMPLIED
+	index.detail.type (Both | OnAdd | OnSelection | ReadOnly | No) #IMPLIED
+	axSuperFieldName CDATA #IMPLIED
+	jboSuperFieldName CDATA #IMPLIED
+	presentation.only (Y | N) #IMPLIED
+	control.value IDREF #IMPLIED
+	correspondingDetailField IDREF #IMPLIED
+	jboSuperBizAttributeClass CDATA #IMPLIED
+	jboSuperBizAttributeMethodId CDATA #IMPLIED
+	conditionState (disabled | readonly) #IMPLIED
+	dateDefault (ALL_ZEROES | ALL_SPACES | ALL_NINES) #IMPLIED
+	mapping CDATA #IMPLIED
+	binding (Y | N) #IMPLIED
+	row.options.unique (Y | N) #IMPLIED
+	metadataPrefix CDATA #IMPLIED
+>

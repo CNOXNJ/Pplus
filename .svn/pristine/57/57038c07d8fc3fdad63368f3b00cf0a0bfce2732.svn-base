@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<!-- Modifications: ENHT0085, CCCV-E799 -->
+
+<beans>
+
+  <!-- Business Service Definitions -->
+  <bean id="applicationEnvironmentExportService" class="com.csc.fsg.life.avm.arch.service.ApplicationEnvironmentExportServiceImpl">
+    <property name="applicationMaintenanceService" ref="applicationMaintenanceService" />
+    <property name="environmentMaintenanceService" ref="environmentMaintenanceService" />
+    <property name="projectMaintenanceService" ref="projectMaintenanceService" />
+    <property name="pageMaintenanceService" ref="pageMaintenanceService" />
+    <property name="avfldDAO" ref="avfldDAO" />
+    <property name="avalfldDAO" ref="avalfldDAO" />
+    <property name="avvalDAO" ref="avvalDAO" />
+    <property name="avrngDAO" ref="avrngDAO" />
+    <property name="avpfldDAO" ref="avpfldDAO" />
+    <property name="avaepDAO" ref="avaepDAO" />
+    <property name="avapenDAO" ref="avapenDAO" />
+  </bean>
+  <bean id="applicationEnvironmentImportService" class="com.csc.fsg.life.avm.arch.service.ApplicationEnvironmentImportServiceImpl">
+    <property name="fieldMaintenanceService" ref="fieldMaintenanceService" />
+    <property name="avapenDAO" ref="avapenDAO" />
+    <property name="avprojDAO" ref="avprojDAO" />
+    <property name="avpageDAO" ref="avpageDAO" />
+    <property name="avfldDAO" ref="avfldDAO" />
+    <property name="avalfldDAO" ref="avalfldDAO" />
+    <property name="avvalDAO" ref="avvalDAO" />
+    <property name="avrngDAO" ref="avrngDAO" />
+    <property name="avpfldDAO" ref="avpfldDAO" />
+    <property name="avaepDAO" ref="avaepDAO" />
+  </bean>
+  <bean id="applicationEnvironmentMaintenanceService" class="com.csc.fsg.life.avm.arch.service.ApplicationEnvironmentMaintenanceServiceImpl">
+    <property name="avapenDAO" ref="avapenDAO" />
+  </bean>
+  <bean id="applicationEnvironmentPageMaintenanceService" class="com.csc.fsg.life.avm.arch.service.ApplicationEnvironmentPageMaintenanceServiceImpl">
+    <property name="avaepDAO" ref="avaepDAO" />
+    <property name="avpfldDAO" ref="avpfldDAO" />
+  </bean>
+  <bean id="applicationEnvironmentPromoteService" class="com.csc.fsg.life.avm.arch.service.ApplicationEnvironmentPromoteServiceImpl">
+    <property name="avenvDAO" ref="avenvDAO" />
+    <property name="avfldDAO" ref="avfldDAO" />
+    <property name="avalfldDAO" ref="avalfldDAO" />
+    <property name="avvalDAO" ref="avvalDAO" />
+    <property name="avrngDAO" ref="avrngDAO" />
+    <property name="avapenDAO" ref="avapenDAO" />
+    <property name="applicationEnvironmentExportService" ref="applicationEnvironmentExportService" />
+    <property name="applicationEnvironmentImportService" ref="applicationEnvironmentImportService" />
+  </bean>
+  <bean id="applicationMaintenanceService" class="com.csc.fsg.life.avm.arch.service.ApplicationMaintenanceServiceImpl">
+    <property name="avapplDAO" ref="avapplDAO" />
+    <property name="applicationEnvironmentMaintenanceService" ref="applicationEnvironmentMaintenanceService" />
+    <property name="fieldMaintenanceService" ref="fieldMaintenanceService" />
+  </bean>
+  <bean id="cacheManager" class="com.csc.fsg.life.avm.arch.service.CacheManager" singleton="true">
+    <property name="avcacheDAO" ref="avcacheDAO" />
+  </bean>
+  <bean id="environmentMaintenanceService" class="com.csc.fsg.life.avm.arch.service.EnvironmentMaintenanceServiceImpl">
+    <property name="avenvDAO" ref="avenvDAO" />
+  </bean>
+  <bean id="fieldMaintenanceService" class="com.csc.fsg.life.avm.arch.service.FieldMaintenanceServiceImpl">
+    <property name="avalfldDAO" ref="avalfldDAO" />
+    <property name="avvalDAO" ref="avvalDAO" />
+    <property name="avfldDAO" ref="avfldDAO" />
+    <property name="avrngDAO" ref="avrngDAO" />
+    <property name="cacheManager" ref="cacheManager" />
+  </bean>
+  <bean id="fieldPageMaintenanceService" class="com.csc.fsg.life.avm.arch.service.FieldPageMaintenanceServiceImpl">
+    <property name="avpfldDAO" ref="avpfldDAO" />
+  </bean>
+  <bean id="pageMaintenanceService" class="com.csc.fsg.life.avm.arch.service.PageMaintenanceServiceImpl">
+    <property name="avpageDAO" ref="avpageDAO" />
+  </bean>
+  <bean id="projectMaintenanceService" class="com.csc.fsg.life.avm.arch.service.ProjectMaintenanceServiceImpl">
+    <property name="avprojDAO" ref="avprojDAO" />
+  </bean>
+  <bean id="selectionApplicationEnvironmentService" class="com.csc.fsg.life.avm.arch.service.SelectionApplicationEnvironmentServiceImpl">
+    <property name="avapenDAO" ref="avapenDAO" />
+    <property name="avprojDAO" ref="avprojDAO" />
+  </bean>
+  
+  <bean name="proxyCreator" class="org.springframework.aop.framework.autoproxy.BeanNameAutoProxyCreator">
+  	<property name="exposeProxy">
+  		<value type="boolean">true</value>
+  	</property>
+    <property name="beanNames" value="*Service" />
+    <property name="interceptorNames">
+      <list>
+        <value>serviceInterceptor</value>      
+      </list>
+    </property>
+  </bean>
+  <bean name="serviceInterceptor" class="com.csc.fsg.life.biz.service.ServiceInterceptor" />
+</beans>

@@ -1,0 +1,302 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name=" Producer/Distribution History" menuitem="History" menu="producer"
+	functional.area="producer" business.function="performance" business.event="history">
+	<revision.history/>
+	<dev.details.uc id="ProducerHistory" custom.init.code="initCustom()" generateBO="N" axPackage="producer" event.condition.handler="ProducerHistoryEventConditionHandler">
+		<custom.include name="ProducerHistory.js" type="javascript"/>
+		<business.object name="AgthistAhfs1Model" package="np"/>
+		<business.object name="AgthistModel" package="np"/>
+		<business.object name="Ahfs1Model" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>Producer/Distribution History lets you search for or inquire about commission or non-commission related events whether they are paid directly to the producer, distributed to another or being distributed to the producer</P>
+			<BOLD>Initial Display</BOLD>
+			<OL>
+				<LI>The system retrieves the Producer History and Distribution records for the previous 30 days from the current date and displays them in the index</LI>
+				<LI>Data elements for the fields in the list box will be retrieved for all records.  A series of </LI>
+				<LI>The user can click forwards and backwards thru the list of records.</LI>
+			</OL>
+			<BOLD>Sorting of records in the index</BOLD>
+			<OL>
+				<LI>Each column in the index is sortable</LI>
+				<LI>When the user clicks one of the headings, PerformancePlus will sort ALL records selected by the search by that one field and redisplay the records in the list box</LI>
+				<LI>The records are displayed in the list box.</LI>
+			</OL>
+			<BOLD>Using selection criteria</BOLD>
+			<OL>
+				<LI>The user can use the selection criteria fields to refine or broaden the search of records</LI>
+				<LI>Specific processing based on the selection criteria are discussed in the business specification</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="Y" updateable="Y"/>
+			<history type="None" reversable="N"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>There are field level errors on the Start and End Dates; the Start date must be less than or equal to the End date</LI>
+					<LI>If the user select "Not Date specific" in the Search By field, the dates that are displayed in the Start and End dates will be removed.</LI>
+					<LI>The user can click on any of the column headings of the index box to sort the entire select by that one field</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="selectOptiongroup">
+			<field name="searchType" label="Select" datatype="text" controltype="dropdown" readonly="no" properties="optional" picsize="20">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProducerHistorySelectOptions"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="searchOptiongroup">
+			<field name="searchTypeOption" label="" datatype="text" controltype="radio" readonly="no" properties="optional" picsize="2">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProducerHistorySearchOptions"/>
+				<conditions>
+					<cond action="disable" field="historyPolicyNumber" value="A"/>
+					<cond action="disable" field="trxCode" value="A"/>
+					<cond action="disable" field="profile" value="A"/>
+					<cond action="disable" field="startDate" value="A"/>
+					<cond action="disable" field="dateType" value="A"/>
+					<cond action="disable" field="endDate" value="A"/>
+					<cond action="disable" field="distAcct" value="A"/>
+					<cond action="disable" field="payorProdId" value="A"/>
+					<cond action="disable" field="distrProdId" value="A"/>
+					<custom.cond action="onclick" function="searchOptionChanged" type="java"/>									
+				</conditions>
+			</field>
+			<field name="trxCode" label="Event" datatype="text" controltype="dropdown" readonly="no" properties="optional" picsize="15">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="TransId"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="dateType" label="Search by" datatype="text" controltype="dropdown" readonly="no" properties="optional" picsize="20">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProducerHistorySearchByOptions"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="historyPolicyNumber" label="Policy" datatype="text" controltype="text" readonly="no" properties="optional" picsize="15">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="startDate" label="Start Date" datatype="date" controltype="date" readonly="no" properties="optional" picsize="8">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="profile" label="Profile" datatype="text" controltype="text" readonly="no" properties="optional" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="endDate" label="End Date" datatype="date" controltype="date" readonly="no" properties="optional" picsize="8">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="distAcct" label="Distrib Account" datatype="text" controltype="text" readonly="no" properties="optional" picsize="6">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="payorProdId" label="Payer's Producer ID" datatype="text" controltype="text" readonly="no" properties="optional" picsize="10">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="distrProdId" label="Distributed Agent Producer ID" datatype="text" controltype="text" readonly="no" properties="optional" picsize="10">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentHistoryRecord" occurrence="99">
+			<field name="AgthistAhfs1Model.type" picsize="4" label="Type" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.policyNumber" picsize="15" label="Policy" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.processDate" picsize="8" label="Proc Date" datatype="date" readonly="yes" properties="optional" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.payEvent" picsize="4" label="Event" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.reversalCode" picsize="1" label="Rev" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.contraPremiumInd" picsize="1" label="Contra" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.agentId" picsize="10" label="Prod ID" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.profile" picsize="3" label="Profile" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.payInd" picsize="1" label="Paid" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.amount" picsize="10" label="Amount" datatype="currency" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.effectiveDate" picsize="8" label="Eff Date" datatype="date" readonly="yes" properties="optional" controltype="date">
+				<dev.details.f/>
+			</field>
+			<!-- SHK 2/14/2012 124778 -->
+			<field name="AgthistAhfs1Model.coverageSequence" picsize="2" label="Cov Seq" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.premiumAmount" picsize="10" label="Prm Amt" datatype="currency" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.originalTransaction" picsize="4" label="Orig Trx" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.planCode" picsize="6" label="Plan Code" datatype="text" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="AgthistAhfs1Model.paidProducerLevel" picsize="2" label="PD Lvl" datatype="number" readonly="yes" properties="optional" controltype="text">
+				<dev.details.f/>
+			</field>
+			<!-- SHK 2/14/2012 124778 -->
+		</group>
+		<group name="DistributionHistoryDetails">
+			<field name="Ahfs1Model.policyNumber" picsize="15" readonly="yes" label="POLICY NUMBER" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.postingDte" picsize="8" readonly="yes" label="PROCESS DATE" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribAmt" picsize="12" readonly="yes" label="AMOUNT" properties="optional" datatype="number" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.agentId" picsize="10" readonly="yes" label="PAID PRODUCER ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribAgentId" picsize="10" readonly="yes" label="PAYER PRODUCER ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.payInd" picsize="1" readonly="yes" label="PAID?" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribAcctId" picsize="6" readonly="yes" label="ACCOUNT ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.nonDistAcctId" picsize="6" readonly="yes" label="NON DISTR ACCOUNT ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.postingAmt" picsize="12" readonly="yes" label="BASIS" properties="optional" datatype="number" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.postingAmtSign" picsize="1" readonly="yes" label="+/-" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribSplit" picsize="3" readonly="yes" label="SPLIT" properties="optional" datatype="number" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribRoundInd" picsize="1" readonly="yes" label="ROUNDING NECESSARY?" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distTableId" picsize="3" readonly="yes" label="DIST TABLE USED" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.distribAccessDte" picsize="8" readonly="yes" label="DIST TABLE ACCESS DATE" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.compElemntOrGrp" picsize="6" readonly="yes" label="COMP ELEMENT/GROUP" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.productOrGroup" picsize="8" readonly="yes" label="PRODUCT/PRODUCT GROUP" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.debitCreditInd" picsize="1" readonly="yes" label="DEBIT/CREDIT" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.paymentAccount" picsize="2" readonly="yes" label="PAYMENT ACCOUNT" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="Ahfs1Model.contraPremiumInd" picsize="1" readonly="yes" label="CONTRA IND" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="junk"/>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer/Distribution History">
+				<pgroup name="selectOptiongroup" layout="2col">
+					<blank/>
+					<pfield name="searchType" colspan="2"/>
+					<blank/>
+				</pgroup>
+				<pgroup name="searchOptiongroup" layout="2col" border="Y.Internal" label="Search Criteria" heading="Y">
+					<pfield align="left" name="searchTypeOption" row.col="1.1" vertical="Y"/>
+					<blank/>
+					<blank/>
+					<blank/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<blank/>
+					<blank/>
+					<blank/>
+					<button name="search" align="right" label="   Search   " type="other" action="search()">
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup name="agentHistoryRecord" layout="table" border="N" heading="Y" label="History Record" valign="top" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" width="5%" align="center">
+					<button name="cmdShowDetail" type="other" label="History Detail" action="showProducerHistoryDetail()">
+						<description/>
+						<custom.cond type="java" function="producerHistoryDetailButtonVisible" action="hide"/>
+					</button>
+				</pgroup>
+			</page>
+			<page title="Distribution History Detail" id="AgthistAhfs1ModelDistributionDetails">
+				<pgroup layout="3col" width="100%" vspace.after="1" name="DistributionHistoryDetails"/>
+				<pgroup layout="3col" width="100%" vspace.after="1" name="junk">
+					<blank/>
+					<blank/>
+					<button name="backToIndex2" align="center" label="Producer History" type="other" action="backToIndex()">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

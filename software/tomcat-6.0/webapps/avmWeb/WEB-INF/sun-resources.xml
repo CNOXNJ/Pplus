@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//Sun Microsystems, Inc.//DTD Application Server 9.0 Resource Definitions //EN" "http://www.sun.com/software/appserver/dtds/sun-resources_1_3.dtd">
+<resources>
+	<jdbc-connection-pool name="avmDataSource_pool"
+		res-type="javax.sql.ConnectionPoolDataSource" datasource-classname="com.ibm.db2.jcc.DB2ConnectionPoolDataSource">
+		<property name="portNumber" value="50001" />
+		<property name="databaseName" value="AVMPRDA" />
+		<property name="networkProtocol" value="db2" />
+		<property name="serverName" value="cscdbbehc004" />
+		<property name="user" value="db2admin" />
+		<property name="password" value="DB2@min5" />
+		<property name="driverType" value="4" />
+	</jdbc-connection-pool>
+	<jdbc-resource jndi-name="jdbc/avmDataSource" pool-name="avmDataSource_pool" />
+</resources>

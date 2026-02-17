@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOBCO">
+    <typeAlias alias="TOBCO" type="com.csc.fsg.life.pplus.arch.bo.TobcoModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOBCOResult" class="TOBCO">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="baseCovPlanCd" column="BASE_COV_PLAN_CD" typeHandler="HighValueStringHandler" />
+        <result property="contractType" column="CONTRACT_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="levelIndicator" column="LEVEL_INDICATOR" />
+        <result property="commOption" column="COMM_OPTION" typeHandler="HighValueStringHandler" />
+        <result property="agentRoleCode" column="AGENT_ROLE_CODE" typeHandler="HighValueStringHandler" />
+        <result property="issueState" column="ISSUE_STATE" typeHandler="HighValueStringHandler" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="commRateTbl1" column="COMM_RATE_TBL1" typeHandler="StringHandler" />
+        <result property="commRateTbl2" column="COMM_RATE_TBL2" typeHandler="StringHandler" />
+        <result property="commRateTbl3" column="COMM_RATE_TBL3" typeHandler="StringHandler" />
+    </resultMap>
+
+    <select id="selectWildcardFromTOBCO" parameterClass="TOBCO" resultMap="TOBCOResult">
+        SELECT TOBCO.COMPANY_CODE,
+               TOBCO.VARIATION_CODE_1,
+               TOBCO.VARIATION_CODE_2,
+               TOBCO.BASE_COV_PLAN_CD,
+               TOBCO.CONTRACT_TYPE,
+               TOBCO.LEVEL_INDICATOR,
+               TOBCO.COMM_OPTION,
+               TOBCO.AGENT_ROLE_CODE,
+               TOBCO.ISSUE_STATE,
+               TOBCO.EFFECTIVE_DATE,
+               TOBCO.USER_AREA,
+               TOBCO.COMM_RATE_TBL1,
+               TOBCO.COMM_RATE_TBL2,
+               TOBCO.COMM_RATE_TBL3
+
+         FROM ${schema}.TOBCO TOBCO
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOBCO.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOBCO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBCO.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOBCO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBCO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOBCO.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOBCO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="baseCovPlanCd">
+                (TOBCO.BASE_COV_PLAN_CD = #baseCovPlanCd,handler=HighValueStringHandler#
+              OR TOBCO.BASE_COV_PLAN_CD = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="contractType">
+                (TOBCO.CONTRACT_TYPE = #contractType,handler=HighValueStringHandler#
+              OR TOBCO.CONTRACT_TYPE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="levelIndicator">
+                (TOBCO.LEVEL_INDICATOR = #levelIndicator#
+              OR TOBCO.LEVEL_INDICATOR = 99)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="commOption">
+                (TOBCO.COMM_OPTION = #commOption,handler=HighValueStringHandler#
+              OR TOBCO.COMM_OPTION = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="agentRoleCode">
+                (TOBCO.AGENT_ROLE_CODE = #agentRoleCode#
+              OR TOBCO.AGENT_ROLE_CODE = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="issueState">
+                (TOBCO.ISSUE_STATE = #issueState,handler=HighValueStringHandler#
+              OR TOBCO.ISSUE_STATE = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOBCO.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOBCO.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOBCO.VARIATION_CODE_1 ASC,
+                  TOBCO.VARIATION_CODE_2 ASC,
+                  TOBCO.BASE_COV_PLAN_CD ASC,
+                  TOBCO.CONTRACT_TYPE    ASC,
+                  TOBCO.LEVEL_INDICATOR  ASC,
+                  TOBCO.COMM_OPTION      ASC,
+                  TOBCO.AGENT_ROLE_CODE  ASC,
+                  TOBCO.ISSUE_STATE      ASC,
+                  TOBCO.EFFECTIVE_DATE   DESC,
+                  TOBCO.USER_AREA        ASC
+                  
+            FETCH FIRST 1 ROWS ONLY
+    </select>
+</sqlMap>

@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menu="not.on.menus" menuitem="" name="Policy Depoist Quick Tab" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="N" generateService="N" id="PolicyDepositQT" inquiryeventtype="N" quickView="Y" updateeventtype="N">
+		<business.object name="PcrModel" package="np"/>
+		<business.object name="PolicyCommission" package="policy"/>
+	</dev.details.uc>
+	<!-- quickView="Y" -->
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="depositInformation">
+			<field controltype="text" datatype="text" label="Plan" name="PolicyCommission.coveragePlanCode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Effective Date" name="PolicyCommission.policyEffectiveDate" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Status" name="PolicyCommission.policyStatus" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="effective.date" label="Issue Date" name="PolicyCommission.policyIssueDate" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Duration" name="PolicyCommission.policyDuration" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="text" label="Application Date" name="PolicyCommission.applicationSignedDate" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Issue Age" name="PolicyCommission.issueAge" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Paid to Date" name="PolicyCommission.paidToDate" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Face Amount" name="PolicyCommission.faceAmount" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Model Deposits" name="PolicyCommission.modalPremium" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Non-Standard Deposits" name="PolicyCommission.nonStandardPremium" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="TotalPrems">		
+			<field controltype="text" datatype="currency" name="regularPremiums" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewRegPremium" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="dumpInPremiums" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewDumpinPrem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="firstYrCommTotal" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewCommTotal" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="cat1Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewCat1Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="cat2Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewCat2Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="cat3Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewCat3Prem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="catPremTotal" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renewCatPremTotal" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="nonCommPrem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="renNonCommPrem" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" name="coiBasis" picsize="9" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+		<group name="Standard">
+			<field controltype="text" datatype="currency" label="Modal Premium" name="PcrModel.modalPremium" picsize="9.2" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+		<group name="NonStandard">
+			<field controltype="text" datatype="currency" label="Special Class Premiums" name="PcrModel.specClassPrem" picsize="9.2" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Special Class Comm Code" name="PcrModel.specialClassCode" picsize="1" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Flat Extra Premiums" name="PcrModel.flatExtraPremium" picsize="9.2" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Flat Extra Codes" name="PcrModel.flatExtComCodes" picsize="6" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Non Standard Premiums" name="PcrModel.nonStandardPrem" picsize="9.2" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Non Standard Indicator" name="PcrModel.nonStandardInd" picsize="1" properties="optional" readonly="yes">
+				<default.value><fixed.default.value value=""/></default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="N" title="Policy Deposit" topOfPage="Y">
+				<pgroup heading="Y" label="Deposit Information" layout="2col" name="depositInformation" width="75%">
+					<blank row.col="5.1"/>
+					<blank row.col="6.1"/>
+					<pfield align="right" name="PolicyCommission.modalPremium" row.col="6.2"/>					
+					<blank row.col="7.1"/>
+					<pfield align="right" name="PolicyCommission.nonStandardPremium" row.col="7.2"/>					
+				</pgroup>			
+				<pgroup border="N" heading="Y" label="Deposit Allocation" layout="3col" name="TotalPrems" width="75%">
+					<blank row.col="1.1"/>
+					<blank row.col="2.1"/>
+					<label row.col="1.2" align="right">Total First Year</label>
+					<label row.col="2.2" align="right">Deposits</label>
+					<label row.col="1.3" align="right">Total Renewal</label>
+				 	<label row.col="2.3" align="right">Deposits</label>
+					<label row.col="3.1">Regular Deposits</label>
+					<pfield align="right" name="regularPremiums" row.col="3.2"/>
+					<pfield align="right" name="renewRegPremium" row.col="3.3"/>
+					<label row.col="4.1">Dump-In Deposits</label>
+					<pfield align="right" name="dumpInPremiums" row.col="4.2"/>
+					<pfield align="right" name="renewDumpinPrem" row.col="4.3"/>
+					<blank row.col="5.1"/>
+					<blank row.col="5.2"/>
+					<blank row.col="5.3"/>
+					<label row.col="6.1">Total Deposits</label>	
+					<pfield align="right" name="firstYrCommTotal" row.col="6.2"/>
+					<pfield align="right" name="renewCommTotal" row.col="6.3"/>
+					<blank row.col="7.1"/>
+					<blank row.col="7.2"/>
+					<blank row.col="7.3"/>
+					<label row.col="8.1">Category 1 Deposits</label>
+					<pfield align="right" name="cat1Prem" row.col="8.2"/>
+					<pfield align="right" name="renewCat1Prem" row.col="8.3"/>
+					<label row.col="9.1">Category 2 Deposits</label>
+					<pfield align="right" name="cat2Prem" row.col="9.2"/>
+					<pfield align="right" name="renewCat2Prem" row.col="9.3"/>
+					<label row.col="10.1">Category 3 Deposits</label>
+					<pfield align="right" name="cat3Prem" row.col="10.2"/>
+					<pfield align="right" name="renewCat3Prem" row.col="10.3"/>	
+					<blank row.col="11.1"/>
+					<blank row.col="11.2"/>
+					<blank row.col="11.3"/>
+					<label row.col="12.1">Total Deposits</label>
+					<pfield align="right" name="catPremTotal" row.col="12.2"/>
+					<pfield align="right" name="renewCatPremTotal" row.col="12.3"/>
+					<label row.col="13.1">Non Comm Deposits</label>
+					<pfield align="right" name="nonCommPrem" row.col="13.2"/>
+					<pfield align="right" name="renNonCommPrem" row.col="13.3"/>
+					<label row.col="14.1">Cost Of Insurance</label>		
+					<blank row.col="14.2"/>
+					<pfield align="right" name="coiBasis" row.col="14.3"/>
+				</pgroup>
+				<!-- <pgroup layout="3col" name="Totals" width="75%">
+					
+					<pfield row.col="1.2" align="right" name="firstYrCommTotal" />	
+					<pfield row.col="1.2" align="right" name="renewCommTotal" />				
+				</pgroup>
+				<pgroup border="N" heading="N" layout="3col" name="PremsbyCate" width="75%">
+					
+					<pfield row.col="1.2" align="right" name="PcrModel.cat1Prem" />	
+					<pfield row.col="1.3" align="right" name="PcrModel.renewCat1Prem" />	
+					<pfield row.col="2.2" align="right" name="PcrModel.cat2Prem" />	
+					<pfield row.col="2.3" align="right" name="PcrModel.renewCat2Prem" />	
+					<pfield row.col="3.2" align="right" name="PcrModel.cat3Prem" />	
+					<pfield row.col="3.3" align="right" name="PcrModel.renewCat3Prem" />	
+				</pgroup>
+				<pgroup border="N" heading="N" layout="3col" name="TotalCatComm" width="75%">
+					
+				</pgroup>
+				<pgroup border="N" heading="N" layout="3col" name="NonComm" width="75%">
+					
+				</pgroup>
+				<pgroup border="N" heading="N" layout="2col" name="COI" width="75%">
+					
+				</pgroup> -->
+				<pgroup border="N" heading="Y" label="Non Standard Premiums and Commission Codes" layout="1col" name="Standard" width="75%"/>
+				<pgroup border="N" heading="N" layout="2col" name="NonStandard" width="75%">
+				   <pfield align="right" name="PcrModel.specClassPrem" row.col="1.1"/>					
+				   <pfield align="right" name="PcrModel.flatExtraPremium" row.col="2.1"/>	
+				   <pfield align="right" name="PcrModel.nonStandardPrem" row.col="3.1"/>	
+				</pgroup>				
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

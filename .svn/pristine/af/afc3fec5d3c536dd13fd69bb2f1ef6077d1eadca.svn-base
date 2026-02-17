@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd" >
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Case Info" name="Case Info" trx="N/A"
+	functional.area="policy" business.function="case" business.event="maintenance">
+  <revision.history>
+  	<mod.comment reference="PPLUSBASE-7858" author="Ashish Garg" type="add" source="SPR" change.date="11/11/2008" comment="Added PCR used field and validation"></mod.comment>
+  </revision.history>
+  <dev.details.uc custom.init.code="initCustom()" addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="N" id="CaseInfo" inquiryeventtype="N" updateeventtype="N">
+  			<custom.include name="CaseInfo.js" type="javascript"/>
+  			<business.object package="policy" name="PlanInfo"/>
+  			<business.object package="policy" name="PlanInfoIndex"/>
+  			<business.object package="policy" name="PlanInfoIndexPlanInformation"/>
+  	</dev.details.uc>
+  <specification>
+    <business.process.overview/>
+    <pplus.specific.processing>
+      <navigation></navigation>
+      <pending.events applicable="Y"/>
+      <error.events applicable="Y"/>
+      <history/>
+      <page.errors/>
+    </pplus.specific.processing>
+    <related.documents/>
+    <special.considerations>
+      <special.user.considerations/>
+      <special.technical.considerations/>
+      <customer.responsibilities/>
+      <issues/>
+    </special.considerations>
+  </specification>
+  <data>
+  	<group name="hiddenGroup">
+		<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+			<default.value>
+				<fixed.default.value value="INQUIRY"/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<conditions>
+				<cond action="enable" value="ADD" field="changeEffDate"/>
+				<cond action="enable" value="UPDATE" field="PlanInfo.planTermDte"/>
+				<cond action="enable" value="UPDATE,ADD" field="PlanInfo.commissionOptionCode"/>
+				<cond action="enable" value="UPDATE" field="PlanInfo.termReasonCode"/>
+				<cond action="enable" value="UPDATE,ADD" field="advanceIndicator"/>
+				<cond action="enable" value="UPDATE,ADD" field="preferredProducer"/>
+				<cond action="enable" value="UPDATE,ADD" field="specialCaseIndicator"/>
+				<cond action="enable" value="UPDATE,ADD" field="billingIndicator"/>
+				<cond action="enable" value="UPDATE,ADD" field="PlanInfo.planDurDef"/>
+				<cond action="enable" value="UPDATE,ADD" field="PlanInfo.groupParticipantInd"/>
+				<cond action="enable" value="UPDATE,ADD" field="PlanInfo.planLastChangeOperator"/>
+				<cond action="enable" value="UPDATE,ADD" field="PlanInfo.planLastChangeDte"/>
+				
+				<cond action="set-value" value="ADD" target.value="" field="PlanInfo.planTermDte"/>
+				<cond action="set-value" value="ADD" target.value="" field="PlanInfo.termReasonCode"/>
+				<cond action="set-value" value="ADD" target.value="" field="advanceIndicator"/>
+				<cond action="set-value" value="ADD" target.value="" field="preferredProducer"/>
+				<cond action="set-value" value="ADD" target.value="" field="specialCaseIndicator"/>
+				<cond action="set-value" value="ADD" target.value="" field="billingIndicator"/>
+				<cond action="set-value" value="ADD" target.value="" field="PlanInfo.planDurDef"/>
+				<cond action="set-value" value="ADD" target.value="" field="PlanInfo.groupParticipantInd"/>
+				<cond action="set-value" value="INQUIRY,ADD" target.value="" field="PlanInfo.planLastChangeOperator"/>
+				<cond action="set-value" value="INQUIRY,ADD" target.value="" field="PlanInfo.planLastChangeDte"/>
+			
+			</conditions>
+		</field>
+	</group>
+  	<group name="tableGroup" occurrence="99">
+		<field controltype="date" datatype="date" label="Effective Date" name="PlanInfoIndex.PlanInfoIndexPlanInformation.planEffDte" picsize="25" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>
+		<field controltype="date" datatype="date" label="Termination Date" name="PlanInfoIndex.PlanInfoIndexPlanInformation.planTermDte" picsize="10" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions/>
+		</field>
+		<field controltype="text" datatype="text" label="Termination Reason" name="PlanInfoIndex.PlanInfoIndexPlanInformation.termReasonCode" picsize="19" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values ref="TerminationReason"/>
+			<conditions/>
+		</field>
+		<field controltype="text" datatype="text" label="Commission Option" name="PlanInfoIndex.PlanInfoIndexPlanInformation.commissionOptionCode" picsize="25" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>
+		<field controltype="text" datatype="text" label="Processing Level" name="PlanInfoIndex.PlanInfoIndexPlanInformation.groupParticipantInd" picsize="25" properties="optional" readonly="yes">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>
+		
+	</group>
+  	<group name="caseDetailGroup">
+		<field controltype="radio" readonly="no" label="" name="segment" properties="optional" datatype="text" picsize="2">
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values>
+				<code id="A">Add</code>
+				<code id="U">Update</code>
+				<!--   ref="IndividualCorporate"/>--><!--This needs to be given a valid AVM reference  -->
+			</allowable.values>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>		
+		</field> 
+		<field controltype="date" readonly="no" label="Change Effective Date" name="changeEffDate" properties="optional" datatype="effective.date" picsize="8">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="date" readonly="no" label="Effective Date" name="PlanInfo.planEffDte" properties="optional" datatype="effective.date" picsize="8">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>		
+		</field>
+		<field controltype="date" readonly="no" label="Termination Date" name="PlanInfo.planTermDte" properties="optional" datatype="effective.date" picsize="8">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="dropdown" readonly="no" label="Commission Option" name="PlanInfo.commissionOptionCode" properties="required" datatype="text" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values ref="CommOptionCode"/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="dropdown" readonly="no" label="Termination Reason" name="PlanInfo.termReasonCode" properties="optional" datatype="text" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values ref="TerminationReason"/><!--This needs to be given a valid AVM reference  -->
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="checkbox" readonly="no" label="Advance Commissions" name="advanceIndicator" properties="optional" datatype="boolean" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="checkbox" readonly="no" label="Preferred Producer" name="preferredProducer" properties="optional" datatype="boolean" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="checkbox" readonly="no" label="Restrict Account Processing" name="specialCaseIndicator" properties="optional" datatype="boolean" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>
+		<field controltype="checkbox" readonly="no" label="Bill Client for Comp" name="billingIndicator" properties="optional" datatype="boolean" picsize="1">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field>		  	
+		<field controltype="radio" readonly="no" label="1st Year Duration Definition" name="PlanInfo.planDurDef" properties="optional" datatype="text" picsize="2">
+			<dev.details.f />
+			<description/>
+			<error.codes/>
+			<allowable.values ref="DurationDefinition"/><!--This needs to be given a valid AVM reference  -->
+			<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+			</conditions>			
+		</field> 
+		<field controltype="radio" readonly="no" label="Processing Level" name="PlanInfo.groupParticipantInd" properties="optional" datatype="text" picsize="2">
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values ref="GroupParticipant"/><!--This needs to be given a valid AVM reference  -->
+			<conditions/>			
+		</field> 
+		<field readonly="yes" properties="optional" picsize="8" name="PlanInfo.planLastChangeOperator" label="Last Change By" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions/>
+		</field>
+		<field readonly="yes" properties="optional" picsize="8" name="PlanInfo.planLastChangeDte" label="Last Change Date On" datatype="date" controltype="date">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f/>
+			<description/>
+			<error.codes/>
+			<allowable.values/>
+			<conditions/>
+		</field>
+		<field controltype="text" datatype="text" label="" name="planUsedByPcr" picsize="1" properties="optional" readonly="no">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>
+  	</group>
+  </data>
+  <presentation>
+  	<pages>
+  		<page title="Case Info" delete="N" dynamic.title="N" reset="Y" submit="N" topOfPage="Y">
+  			<standard.buttons>
+					<submit action="processSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()"/>
+			</standard.buttons>
+			<pgroup layout="1col" name="hiddenGroup">
+				<pfield name="operation" hide="Y"/>
+			</pgroup>
+			<pgroup layout="composite.group">
+ 				<pgroup layout="1col" label="Case Information" align="center" width="75%" heading="Y">
+					<label align="center">Case First Deposit Date:</label>
+  				</pgroup>
+  			</pgroup>	
+  				<pgroup name="tableGroup" width="75%" label="Case Information Index" height="40%" layout="table" border="N" heading="Y" >
+  					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/> 
+  				</pgroup>
+			<pgroup layout="composite.group">
+				<pgroup layout="2col" width="65%">
+					<button label="Add Segment" name="add" row.col="1.1" type="other" action="processAdd()">
+						<description/>
+					</button>
+					<blank row.col="1.2"/>
+				</pgroup>
+				<pgroup layout="2col" label="Case Information Detail" heading="Y" align="center" name="caseDetailGroup" width="75%">
+					<pfield name="segment" hide="Y" flip="Y" align="left"/>
+					<blank/>
+					<pfield name="PlanInfo.planDurDef" vertical="Y"/>
+					<pfield name="PlanInfo.groupParticipantInd" vertical="Y"/>
+					<pfield name="planUsedByPcr" hide="Y"/>
+				</pgroup>
+			</pgroup>
+  		</page>
+  	</pages>
+  </presentation>
+</pplususecase>

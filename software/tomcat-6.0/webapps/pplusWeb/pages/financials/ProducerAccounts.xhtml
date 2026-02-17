@@ -1,0 +1,1365 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerAccounts.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          accountIdChanged();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          payoffDefinition1Changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          payoffDefinition2Changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          deferralDefinitionChanged();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("ProdfacompfaModel_SelectedRows")!=null)	
+          onLoadSelect("ProdfacompfaModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/ProducerAccounts_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.ProducerAccounts" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerAccountsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerAccountsBackingBean" value="#{ProducerAccountsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerAccountsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerAccountsBackingBean.scrollOffset}" />
+		<t:inputHidden id="selectedPanel" forceId="true" value="#{ProducerAccountsBackingBean.selectedPanel}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerAccountsBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		<tr>
+			<td>
+			<rich:panelBar  width="100%" selectedPanel="#{ProducerAccountsBackingBean.selectedPanel}"  height="100%" onclick="return leavePanelBarItem()">
+		    <rich:panelBarItem label=" #{msg.producerFinancialAccountIndexGroup} " id="producerFinancialAccountIndex" rendered="#{ProducerAccountsBackingBean.financialAccountIndex}" onenter="financialAccountIndexOnEnter()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageFields"/>
+		<table  id="pageFields"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="ProdfacompfaModelDiv" width="75%">
+		<a name="ProducerFinancialAccountsTable"/>
+        <t:inputHidden forceId="true" id="ProdfacompfaModel_SelectedRows" 
+                       value="#{ProducerAccountsBackingBean.prodfacompfaModelSelectedRows}" />
+        <t:dataTable id="ProdfacompfaModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerAccountsBackingBean.prodfacompfaModelTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'ProdfacompfaModel', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producerFinancialAccountsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="prodfacompfaModelAgentAccountIdHeaderText" value="#{msg.prodfacompfaModelAgentAccountId}" />
+					</f:facet>
+					<t:outputText id="prodfacompfaModelAgentAccountId" forceId="true" forceIdIndex="true" value="#{row.agentAccountId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="prodfacompfaModelAccountAbbrDescriptionHeaderText" value="#{msg.prodfacompfaModelAccountAbbrDescription}" />
+					</f:facet>
+					<t:outputText id="prodfacompfaModelAccountAbbrDescription" forceId="true" forceIdIndex="true" value="#{row.accountAbbrDescription}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="prodfacompfaModelTemplateIndicatorHeaderText" value="#{msg.prodfacompfaModelTemplateIndicator}" />
+					</f:facet>
+					<t:outputText id="prodfacompfaModelTemplateIndicator" forceId="true" forceIdIndex="true" value="#{row.templateIndicator}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="prodfacompfaModelStatusCodeHeaderText" value="#{msg.prodfacompfaModelStatusCode}" />
+					</f:facet>
+					<t:outputText id="prodfacompfaModelStatusCode" forceId="true" forceIdIndex="true" value="#{row.statusCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="prodfacompfaModelPendingAccountBalanceHeaderText" value="#{msg.prodfacompfaModelPendingAccountBalance}" />
+					</f:facet>
+					<t:inputText forceId="true" id="prodfacompfaModelPendingAccountBalance" value="#{row.pendingAccountBalance}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addAccountIdLabel" forceId="true" value="#{msg.addAccountId}"/><t:htmlTag id="addAccountIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="addAccountId" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.addAccountId}" 
+ onchange="setFieldChange(true);;accountIdChanged();">
+						<f:selectItems id="addAccountIdSelectItems" value="#{ProducerAccountsBackingBean.addAccountIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="addAccountId" id="addAccountIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.processAdd}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.processMaintain}" value="#{msg.maintain}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.producerFinancialAccountMaintenanceGroup} " id="producerFinancialAccountMaintenance" rendered="#{ProducerAccountsBackingBean.financialAccountMaintenance}" onenter="financialAccountMaintenanceOnEnter()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageFields"/>
+		<table  id="pageFields"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelAgtAcctIdLabel" forceId="true" value="#{msg.prodfaModelAgtAcctId}"/><t:htmlTag id="prodfaModelAgtAcctIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodfaModelAgtAcctId" forceId="true" value="#{ProducerAccountsBackingBean.prodfaModel.agtAcctId}" styleClass="text"/>
+
+					<t:message for="prodfaModelAgtAcctId" id="prodfaModelAgtAcctIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="acctAbrevDescripLabel" forceId="true" value="#{msg.acctAbrevDescrip}"/><t:htmlTag id="acctAbrevDescripReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="acctAbrevDescrip" forceId="true" value="#{ProducerAccountsBackingBean.acctAbrevDescrip}" styleClass="text"/>
+
+					<t:message for="acctAbrevDescrip" id="acctAbrevDescripMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelStatusCdLabel" forceId="true" value="#{msg.prodfaModelStatusCd}"/><t:htmlTag id="prodfaModelStatusCdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="prodfaModelStatusCd" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.prodfaModel.statusCd}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="prodfaModelStatusCdSelectItems" value="#{ProducerAccountsBackingBean.prodfaModelStatusCdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="prodfaModelStatusCd" id="prodfaModelStatusCdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodfaModelTemplateIndLabel" forceId="true" value="#{msg.prodfaModelTemplateInd}"/><t:htmlTag id="prodfaModelTemplateIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodfaModelTemplateInd" forceId="true" value="#{ProducerAccountsBackingBean.prodfaModel.templateInd}" styleClass="text"/>
+
+					<t:message for="prodfaModelTemplateInd" id="prodfaModelTemplateIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.processingDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelProcessFreqCodeLabel" forceId="true" value="#{msg.prodfaModelProcessFreqCode}"/><t:htmlTag id="prodfaModelProcessFreqCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="prodfaModelProcessFreqCode" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.prodfaModel.processFreqCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="prodfaModelProcessFreqCodeSelectItems" value="#{ProducerAccountsBackingBean.prodfaModelProcessFreqCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="prodfaModelProcessFreqCode" id="prodfaModelProcessFreqCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelLastProcessDateLabel" forceId="true" value="#{msg.prodfaModelLastProcessDate}"/><t:htmlTag id="prodfaModelLastProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="prodfaModelLastProcessDate" value="#{ProducerAccountsBackingBean.prodfaModel.lastProcessDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="prodfaModelLastProcessDate" id="prodfaModelLastProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelNextProcessDateLabel" forceId="true" value="#{msg.prodfaModelNextProcessDate}"/><t:htmlTag id="prodfaModelNextProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="prodfaModelNextProcessDate" value="#{ProducerAccountsBackingBean.prodfaModel.nextProcessDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="prodfaModelNextProcessDate" id="prodfaModelNextProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.accountBalanceDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelAcctBalPendLabel" forceId="true" value="#{msg.prodfaModelAcctBalPend}"/><t:htmlTag id="prodfaModelAcctBalPendReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodfaModelAcctBalPend" forceId="true" value="#{ProducerAccountsBackingBean.prodfaModel.acctBalPend}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="prodfaModelAcctBalPend" id="prodfaModelAcctBalPendMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.lastChangedDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelLastChgOperatorLabel" forceId="true" value="#{msg.prodfaModelLastChgOperator}"/><t:htmlTag id="prodfaModelLastChgOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodfaModelLastChgOperator" forceId="true" value="#{ProducerAccountsBackingBean.prodfaModel.lastChgOperator}" styleClass="text"/>
+
+					<t:message for="prodfaModelLastChgOperator" id="prodfaModelLastChgOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prodfaModelLastChangeDteLabel" forceId="true" value="#{msg.prodfaModelLastChangeDte}"/><t:htmlTag id="prodfaModelLastChangeDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="prodfaModelLastChangeDte" value="#{ProducerAccountsBackingBean.prodfaModel.lastChangeDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="prodfaModelLastChangeDte" id="prodfaModelLastChangeDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="60%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="back_to_index" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.processBackBtn}" value="#{msg.back_to_index}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.producerBalancesGroup} " id="producerBalances"  onenter="financialAccountBalanceOnEnter()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="changeDetails"/>
+		<table  id="changeDetails"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastChangeOperatorLabel" forceId="true" value="#{msg.agentPersonalLastChangeOperator}"/><t:htmlTag id="agentPersonalLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentPersonalLastChangeOperator" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="agentPersonalLastChangeOperator" id="agentPersonalLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastChangeDateLabel" forceId="true" value="#{msg.agentPersonalLastChangeDate}"/><t:htmlTag id="agentPersonalLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalLastChangeDate" value="#{ProducerAccountsBackingBean.agentPersonal.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalLastChangeDate" id="agentPersonalLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PrimaryAccount"/>
+		<table  id="primaryAccount"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.primaryAccountGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalPayInformationPrimaryAccountBalanceLabel" forceId="true" value="#{msg.agentPersonalPayInformationPrimaryAccountBalance}"/><t:htmlTag id="agentPersonalPayInformationPrimaryAccountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalPayInformationPrimaryAccountBalance" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonalPayInformation.primaryAccountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalPayInformationPrimaryAccountBalance" id="agentPersonalPayInformationPrimaryAccountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="protectedCommissionLimit"/>
+		<table  id="protectedCommissionLimit"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="100%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.primaryBalanceWillBeProtected}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.againstDeferralsAndPayoffOfDeficits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalProtectedCommissionLimitLabel" forceId="true" value="#{msg.agentPersonalProtectedCommissionLimit}"/><t:htmlTag id="agentPersonalProtectedCommissionLimitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+					<t:inputText id="agentPersonalProtectedCommissionLimit" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.protectedCommissionLimit}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalProtectedCommissionLimit" id="agentPersonalProtectedCommissionLimitMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.inTheAmountOf}" styleClass="textLabel"/>
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalPendPrimAcctAdjustmentsLabel" forceId="true" value="#{msg.agentPersonalPendPrimAcctAdjustments}"/><t:htmlTag id="agentPersonalPendPrimAcctAdjustmentsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalPendPrimAcctAdjustments" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.pendPrimAcctAdjustments}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalPendPrimAcctAdjustments" id="agentPersonalPendPrimAcctAdjustmentsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.deficitAccount1Group} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="DeficitAcc1"/>
+		<table  id="deficitAcc1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAccountBalance1Label" forceId="true" value="#{msg.agentPersonalAccountBalance1}"/><t:htmlTag id="agentPersonalAccountBalance1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAccountBalance1" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.accountBalance1}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalAccountBalance1" id="agentPersonalAccountBalance1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="removeTerms" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.rmveTerms}" value="#{msg.removeTerms}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalSecDebitBalEffectDate1Label" forceId="true" value="#{msg.agentPersonalSecDebitBalEffectDate1}"/><t:htmlTag id="agentPersonalSecDebitBalEffectDate1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalSecDebitBalEffectDate1" value="#{ProducerAccountsBackingBean.agentPersonal.secDebitBalEffectDate1}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalSecDebitBalEffectDate1" id="agentPersonalSecDebitBalEffectDate1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastInterestCalcDate1Label" forceId="true" value="#{msg.agentPersonalLastInterestCalcDate1}"/><t:htmlTag id="agentPersonalLastInterestCalcDate1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalLastInterestCalcDate1" value="#{ProducerAccountsBackingBean.agentPersonal.lastInterestCalcDate1}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalLastInterestCalcDate1" id="agentPersonalLastInterestCalcDate1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalNextPayoffDate1Label" forceId="true" value="#{msg.agentPersonalNextPayoffDate1}"/><t:htmlTag id="agentPersonalNextPayoffDate1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalNextPayoffDate1" value="#{ProducerAccountsBackingBean.agentPersonal.nextPayoffDate1}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalNextPayoffDate1" id="agentPersonalNextPayoffDate1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.payoffTermsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffType1Label" forceId="true" value="#{msg.payoffType1}"/><t:htmlTag id="payoffType1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="payoffType1" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.payoffType1}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="payoffType1SelectItems" value="#{ProducerAccountsBackingBean.payoffType1Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="payoffType1" id="payoffType1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="interestRateCode1Label" forceId="true" value="#{msg.interestRateCode1}"/><t:htmlTag id="interestRateCode1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="interestRateCode1" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.interestRateCode1}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="interestRateCode1SelectItems" value="#{ProducerAccountsBackingBean.interestRateCode1Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="interestRateCode1" id="interestRateCode1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="frequencyCode1Label" forceId="true" value="#{msg.frequencyCode1}"/><t:htmlTag id="frequencyCode1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="frequencyCode1" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.frequencyCode1}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="frequencyCode1SelectItems" value="#{ProducerAccountsBackingBean.frequencyCode1Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="frequencyCode1" id="frequencyCode1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.payoffByGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffDefinition1Label" forceId="true" value="#{msg.payoffDefinition1}"/><t:htmlTag id="payoffDefinition1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="payoffDefinition1" forceId="true" value="#{ProducerAccountsBackingBean.payoffDefinition1}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); payoffDefinition1Changed();clearPercentCurrency('payoffDefinition1'); "
+						>
+						<f:selectItems value="#{ProducerAccountsBackingBean.payoffDefinition1Options}"/>
+					</t:selectOneRadio>
+
+					<t:message for="payoffDefinition1" id="payoffDefinition1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalPayoffAmtPct1Label" forceId="true" value="#{msg.agentPersonalPayoffAmtPct1}"/><t:htmlTag id="agentPersonalPayoffAmtPct1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalPayoffAmtPct1" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.payoffAmtPct1}" maxlength="9" required="false" 					             onblur="blurPercentCurrencyControl(this,'payoffDefinition1', 3, 2, 5, 2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:percentcurrencyConverter scale="2"/>
+               		</t:inputText>
+					<script type="text/javascript">document.getElementById("agentPersonalPayoffAmtPct1").controller= "payoffDefinition1"
+						blurPercentCurrencyControl(document.getElementById("agentPersonalPayoffAmtPct1"),'payoffDefinition1', 3, 2, 5, 2);
+					</script>
+
+					<t:message for="agentPersonalPayoffAmtPct1" id="agentPersonalPayoffAmtPct1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.deductionRuleGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffRule1Label" forceId="true" value="#{msg.payoffRule1}"/><t:htmlTag id="payoffRule1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+  					<t:selectOneRadio id="payoffRule1" forceId="true" value="#{ProducerAccountsBackingBean.payoffRule1}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{ProducerAccountsBackingBean.payoffRule1Options}"/>
+					</t:selectOneRadio>
+
+					<t:message for="payoffRule1" id="payoffRule1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.deficitAccount2Group} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="DeficitAcc2"/>
+		<table  id="deficitAcc2"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAccountBalance2Label" forceId="true" value="#{msg.agentPersonalAccountBalance2}"/><t:htmlTag id="agentPersonalAccountBalance2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAccountBalance2" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.accountBalance2}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalAccountBalance2" id="agentPersonalAccountBalance2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="removeTerms1" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.rmveTerms1}" value="#{msg.removeTerms1}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalSecDebitBalEffectDate2Label" forceId="true" value="#{msg.agentPersonalSecDebitBalEffectDate2}"/><t:htmlTag id="agentPersonalSecDebitBalEffectDate2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalSecDebitBalEffectDate2" value="#{ProducerAccountsBackingBean.agentPersonal.secDebitBalEffectDate2}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalSecDebitBalEffectDate2" id="agentPersonalSecDebitBalEffectDate2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastInterestCalcDate2Label" forceId="true" value="#{msg.agentPersonalLastInterestCalcDate2}"/><t:htmlTag id="agentPersonalLastInterestCalcDate2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalLastInterestCalcDate2" value="#{ProducerAccountsBackingBean.agentPersonal.lastInterestCalcDate2}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalLastInterestCalcDate2" id="agentPersonalLastInterestCalcDate2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalNextPayoffDate2Label" forceId="true" value="#{msg.agentPersonalNextPayoffDate2}"/><t:htmlTag id="agentPersonalNextPayoffDate2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalNextPayoffDate2" value="#{ProducerAccountsBackingBean.agentPersonal.nextPayoffDate2}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalNextPayoffDate2" id="agentPersonalNextPayoffDate2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.payoffTermsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffType2Label" forceId="true" value="#{msg.payoffType2}"/><t:htmlTag id="payoffType2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="payoffType2" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.payoffType2}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="payoffType2SelectItems" value="#{ProducerAccountsBackingBean.payoffType2Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="payoffType2" id="payoffType2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="interestRateCode2Label" forceId="true" value="#{msg.interestRateCode2}"/><t:htmlTag id="interestRateCode2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="interestRateCode2" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.interestRateCode2}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="interestRateCode2SelectItems" value="#{ProducerAccountsBackingBean.interestRateCode2Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="interestRateCode2" id="interestRateCode2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="frequencyCode2Label" forceId="true" value="#{msg.frequencyCode2}"/><t:htmlTag id="frequencyCode2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="frequencyCode2" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.frequencyCode2}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="frequencyCode2SelectItems" value="#{ProducerAccountsBackingBean.frequencyCode2Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="frequencyCode2" id="frequencyCode2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.payoffByGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffDefinition2Label" forceId="true" value="#{msg.payoffDefinition2}"/><t:htmlTag id="payoffDefinition2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="payoffDefinition2" forceId="true" value="#{ProducerAccountsBackingBean.payoffDefinition2}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); payoffDefinition2Changed();clearPercentCurrency('payoffDefinition2'); "
+						>
+						<f:selectItems value="#{ProducerAccountsBackingBean.payoffDefinition2Options}"/>
+					</t:selectOneRadio>
+
+					<t:message for="payoffDefinition2" id="payoffDefinition2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalPayoffAmtPct2Label" forceId="true" value="#{msg.agentPersonalPayoffAmtPct2}"/><t:htmlTag id="agentPersonalPayoffAmtPct2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalPayoffAmtPct2" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.payoffAmtPct2}" maxlength="9" required="false" 					             onblur="blurPercentCurrencyControl(this,'payoffDefinition2', 3, 2, 5, 2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:percentcurrencyConverter scale="2"/>
+               		</t:inputText>
+					<script type="text/javascript">document.getElementById("agentPersonalPayoffAmtPct2").controller= "payoffDefinition2"
+						blurPercentCurrencyControl(document.getElementById("agentPersonalPayoffAmtPct2"),'payoffDefinition2', 3, 2, 5, 2);
+					</script>
+
+					<t:message for="agentPersonalPayoffAmtPct2" id="agentPersonalPayoffAmtPct2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.deductionRuleGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payoffRule2Label" forceId="true" value="#{msg.payoffRule2}"/><t:htmlTag id="payoffRule2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+  					<t:selectOneRadio id="payoffRule2" forceId="true" value="#{ProducerAccountsBackingBean.payoffRule2}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{ProducerAccountsBackingBean.payoffRule2Options}"/>
+					</t:selectOneRadio>
+
+					<t:message for="payoffRule2" id="payoffRule2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.deferredAccountGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="DeffAcc"/>
+		<table  id="deffAcc"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAgentPersonalDeferredCommissionAreaAccountBalanceLabel" forceId="true" value="#{msg.agentPersonalAgentPersonalDeferredCommissionAreaAccountBalance}"/><t:htmlTag id="agentPersonalAgentPersonalDeferredCommissionAreaAccountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAgentPersonalDeferredCommissionAreaAccountBalance" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.agentPersonalDeferredCommissionArea.accountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalAgentPersonalDeferredCommissionAreaAccountBalance" id="agentPersonalAgentPersonalDeferredCommissionAreaAccountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="removeTerms2" forceId="true" styleClass="button"  action="#{ProducerAccountsBackingBean.rmveTerms2}" value="#{msg.removeTerms2}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.deferralTermsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="deferralTypeLabel" forceId="true" value="#{msg.deferralType}"/><t:htmlTag id="deferralTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="deferralType" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.deferralType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="deferralTypeSelectItems" value="#{ProducerAccountsBackingBean.deferralTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="deferralType" id="deferralTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="interestRateCodeLabel" forceId="true" value="#{msg.interestRateCode}"/><t:htmlTag id="interestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="interestRateCode" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.interestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="interestRateCodeSelectItems" value="#{ProducerAccountsBackingBean.interestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="interestRateCode" id="interestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="frequencyCodeLabel" forceId="true" value="#{msg.frequencyCode}"/><t:htmlTag id="frequencyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="frequencyCode" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.frequencyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="frequencyCodeSelectItems" value="#{ProducerAccountsBackingBean.frequencyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="frequencyCode" id="frequencyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.deductionsByGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="deferralDefinitionLabel" forceId="true" value="#{msg.deferralDefinition}"/><t:htmlTag id="deferralDefinitionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="deferralDefinition" forceId="true" value="#{ProducerAccountsBackingBean.deferralDefinition}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); deferralDefinitionChanged();clearPercentCurrency('deferralDefinition'); "
+						>
+						<f:selectItems value="#{ProducerAccountsBackingBean.deferralDefinitionOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="deferralDefinition" id="deferralDefinitionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPctLabel" forceId="true" value="#{msg.agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPct}"/><t:htmlTag id="agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPctReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPct" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.agentPersonalDeferredCommissionArea.deferralAmtPct}" maxlength="9" required="false" 					             onblur="blurPercentCurrencyControl(this,'deferralDefinition', 3, 2, 5, 2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:percentcurrencyConverter scale="2"/>
+               		</t:inputText>
+					<script type="text/javascript">document.getElementById("agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPct").controller= "deferralDefinition"
+						blurPercentCurrencyControl(document.getElementById("agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPct"),'deferralDefinition', 3, 2, 5, 2);
+					</script>
+
+					<t:message for="agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPct" id="agentPersonalAgentPersonalDeferredCommissionAreaDeferralAmtPctMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AdvAccount"/>
+		<table  id="advAccount"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.advanceAccountGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAdvanceBalanceLabel" forceId="true" value="#{msg.agentPersonalAdvanceBalance}"/><t:htmlTag id="agentPersonalAdvanceBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAdvanceBalance" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.advanceBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalAdvanceBalance" id="agentPersonalAdvanceBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="advanceInterestRateCodeLabel" forceId="true" value="#{msg.advanceInterestRateCode}"/><t:htmlTag id="advanceInterestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="advanceInterestRateCode" forceId="true" styleClass="textInput"   value="#{ProducerAccountsBackingBean.advanceInterestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="advanceInterestRateCodeSelectItems" value="#{ProducerAccountsBackingBean.advanceInterestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="advanceInterestRateCode" id="advanceInterestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMaximumAdvanceBalanceLabel" forceId="true" value="#{msg.agentPersonalMaximumAdvanceBalance}"/><t:htmlTag id="agentPersonalMaximumAdvanceBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMaximumAdvanceBalance" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.maximumAdvanceBalance}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMaximumAdvanceBalance" id="agentPersonalMaximumAdvanceBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAdvanceInterestCalcDateLabel" forceId="true" value="#{msg.agentPersonalAdvanceInterestCalcDate}"/><t:htmlTag id="agentPersonalAdvanceInterestCalcDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalAdvanceInterestCalcDate" value="#{ProducerAccountsBackingBean.agentPersonal.advanceInterestCalcDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalAdvanceInterestCalcDate" id="agentPersonalAdvanceInterestCalcDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMaxPolAdvAmtLabel" forceId="true" value="#{msg.agentPersonalMaxPolAdvAmt}"/><t:htmlTag id="agentPersonalMaxPolAdvAmtReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMaxPolAdvAmt" forceId="true" styleClass="textInput numberText" value="#{ProducerAccountsBackingBean.agentPersonal.maxPolAdvAmt}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMaxPolAdvAmt" id="agentPersonalMaxPolAdvAmtMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="RetComm"/>
+		<table  id="retComm"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.retainedCommissionsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalRetainedCommBalanceLabel" forceId="true" value="#{msg.agentPersonalRetainedCommBalance}"/><t:htmlTag id="agentPersonalRetainedCommBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalRetainedCommBalance" forceId="true" value="#{ProducerAccountsBackingBean.agentPersonal.retainedCommBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalRetainedCommBalance" id="agentPersonalRetainedCommBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+			</rich:panelBar>
+			</td>
+		</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerAccountsBackingBean.processSubmit}" 
+           rendered="#{ProducerAccountsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerAccountsBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{ProducerAccountsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerAccountsBackingBean.processDelete}" 
+           onclick="onCancel()" 
+           rendered="#{ProducerAccountsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

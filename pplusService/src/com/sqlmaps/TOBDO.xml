@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="TOBDO">
+	
+	<typeAlias alias="TOBDO" type="com.csc.fsg.life.pplus.arch.bo.TobdoModelImpl" />
+	
+	<resultMap id="TOBDOResult" class="TOBDO">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="payNameCode" column="PAY_NAME_CODE" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="plmaInd" column="PLMA_IND" />
+		<result property="apptReqmtsInd" column="APPT_REQMTS_IND" />
+		<result property="licWindowsDays" column="LIC_WINDOWS_DAYS" />
+		<result property="valSeverity" column="VAL_SEVERITY" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromTOBDO" resultMap="TOBDOResult" parameterClass="TOBDO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			PAY_NAME_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			PLMA_IND,	
+			APPT_REQMTS_IND,	
+			LIC_WINDOWS_DAYS,	
+			VAL_SEVERITY	
+		FROM ${schema}.TOBDO WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			STATE_CODE = #stateCode# AND			
+			PAY_NAME_CODE = #payNameCode# AND			
+			EFFECTIVE_DATE = #effectiveDate# AND			
+			USER_AREA = #userArea# AND			
+			PLMA_IND = #plmaInd# AND			
+			APPT_REQMTS_IND = #apptReqmtsInd# AND			
+			LIC_WINDOWS_DAYS = #licWindowsDays# AND			
+			VAL_SEVERITY = #valSeverity#
+	</select>
+	
+	<select id="selectListFromTOBDO" resultMap="TOBDOResult" parameterClass="TOBDO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			PAY_NAME_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			PLMA_IND,	
+			APPT_REQMTS_IND,	
+			LIC_WINDOWS_DAYS,	
+			VAL_SEVERITY	
+		FROM ${schema}.TOBDO
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payNameCode">
+				PAY_NAME_CODE = #payNameCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="plmaInd">
+				PLMA_IND = #plmaInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptReqmtsInd">
+				APPT_REQMTS_IND = #apptReqmtsInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licWindowsDays">
+				LIC_WINDOWS_DAYS = #licWindowsDays#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="valSeverity">
+				VAL_SEVERITY = #valSeverity#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,426 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="License Detail" menu="producer" menuitem="Licenses"
+	functional.area="producer" business.function="maintenance" business.event="license">
+	<revision.history/>
+	<dev.details.uc generateBO="N" custom.init.code="initCustom()" axPackage="producer" id="LicenseDetail" event.condition.handler="LicenseDetailEventConditionHandler">
+		<custom.include name="LicenseDetail.js" type="javascript"/>
+		<business.object name="License" package="producer"/>
+		<business.object name="LicenseCtyStrmData" package="producer"/>
+		<business.object name="LicenseMain" package="producer"/>
+		<business.object name="LicenseMainLicenseSegData" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<cond action="enable" value="UPDATE,ADD" field="cmdCountyLicenseAdd"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" name="duplicateLicNumber" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="date" readonly="yes" name="defaultFinraLicenseDate" properties="conditional" datatype="date" picsize="10">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="ProducerLicense" occurrence="99">
+			<field name="LicenseMain.LicenseMainLicenseSegData.stateCode" label="State" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStateCode"/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.licenseType" label="Type" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseType"/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.statutoryCompanyCode" label="Stat. Company" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="StatCompanyCode"/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.licenseEffectiveDate" label="Eff. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.licenseStatus" label="Status" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStatus"/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.terminationDate" label="Term. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseMain.LicenseMainLicenseSegData.licRenewalDate" label="Ren. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="licenseGroup">
+			<field name="License.stateCode" picsize="20" label="State" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.licenseStatus" picsize="10" label="Status" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<cond action="enable" value="T" field="License.terminationDate"/>
+					<cond action="enable" value="T" field="License.terminationReason"/>
+					<cond value="A,P" action="set-value" field="License.terminationDate" target.value=" "/>
+					<cond value="A,P" action="set-value" field="License.terminationReason" target.value=" "/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.statutoryCompanyCode" picsize="31" label="Statutory Company" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="StatCompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.priorStatus" picsize="10" label="Prior Status" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.licenseType" picsize="23" label="License Type" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseType"/>
+				<conditions>
+					<custom.cond function="licenseLicenseType_changed()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.licenseEffectiveDate" picsize="8" label="Effective Date" readonly="no" properties="required" datatype="date" controltype="date">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.licenseNumber" picsize="15" label="License Number" readonly="no" properties="required" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.licRenewalDate" picsize="8" label="Renewal Date" readonly="no" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.corporateAgentId" picsize="10" label="Corporate Producer ID" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.nasdSeriesCodeRedef" picsize="2" label="FINRA Series" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="FINRASeriesCode"/>
+			</field>
+			<field name="residentInd" picsize="3" label="Resident License" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ResidentInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.continuingEducationCode" picsize="39" label="Continuing Education Req" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="ContinuingEducationCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.countryCode" picsize="13" label="Country" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.renewalCompanyCode" picsize="3" label="Renewal Company" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="License.terminationDate" picsize="8" label="Termination Date" readonly="no" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="License.terminationReason" picsize="31" label="Termination Reason" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="TerminationReason"/>
+			</field>
+			<field name="License.lastChangeOperator" picsize="8" label="Last Change Operator" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="License.lastChangeDate" picsize="8" label="Last Change Date" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="License.userArea1" picsize="60" label="Comments" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="CountyKey">
+			<field controltype="dropdown" datatype="text" label="State" name="stateCode" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStateCode"/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="License Type" name="licenseType" picsize="23" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseType"/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Statutory Company" name="statutoryCompanyCode" picsize="31" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StatCompanyCode"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="License Number" name="licenseNumber" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="countyLicense" occurrence="99">
+			<field controltype="text" datatype="text" label="County" name="License.LicenseCtyStrmData.countyCode" picsize="12" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="IssueCounty"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Status" name="License.LicenseCtyStrmData.countyLicnStatus" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="License.LicenseCtyStrmData.countyLicnEffDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="License.LicenseCtyStrmData.countyLicnTermDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Termination Reason" name="License.LicenseCtyStrmData.countyLicnTermReason" picsize="31" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="CountyDetail">
+			<dev.details.g/>
+			<field name="countyLicenseDisplayMode" picsize="1" datatype="text" readonly="no" properties="conditional" controltype="text">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<cond action="enable" value="U" field="cmdCountyLicenseUpdate"/>
+					<cond action="enable" value="U" field="cmdCountyLicenseDelete"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="County" name="countyCode" picsize="12" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="IssueCounty"/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Status" name="countyLicnStatus" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<custom.cond function="countyLicnStatus_changed()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="countyLicnEffDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="countyLicnTermDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Termination Reason" name="countyLicnTermReason" picsize="31" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="LicenseDetail" title="Producer - Licenses" topOfPage="Y" width="50%">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+					<pfield name="duplicateLicNumber" hide="Y"/>
+					<pfield name="defaultFinraLicenseDate" hide="Y"/>
+				</pgroup>
+				<pgroup name="ProducerLicense" width="75%" border="N" heading="Y" label="License Index" layout="table" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="3col" width="75%">
+						<button align="center" name="addLicenseB" label="Add License" type="other" action="processAdd()" row.col="1.2" onclick="addOnClick()">
+							<description>Add new License</description>
+						</button>
+						<!-- <button align="center" name="countryLicenseB" label="County License" type="other" row.col="1.2" action="toCounty()" onclick="clickCounty()">
+							<description>Country licenses</description>
+						</button> -->
+					</pgroup>
+				</pgroup>
+					<pgroup layout="1col" heading="Y" label="Key Information" height="100%" width="75%">
+						<pgroup layout="2col" name="licenseGroup">
+							<pfield row.col="1.1" name="License.stateCode"/>
+							<pfield row.col="2.1" name="License.statutoryCompanyCode"/>
+							<pfield row.col="3.1" name="License.licenseType"/>
+							<pfield row.col="4.1" name="License.licenseNumber"/>
+							<pfield row.col="5.1" name="License.corporateAgentId"/>
+							<pfield row.col="6.1" name="License.nasdSeriesCodeRedef"/>
+							<pfield row.col="1.2" name="License.licenseStatus"/>
+							<pfield row.col="2.2" name="License.priorStatus"/>
+							<pfield row.col="3.2" name="License.licenseEffectiveDate"/>
+							<pfield row.col="4.2" name="License.licRenewalDate"/>
+							<pfield row.col="5.2" name="License.countryCode"/>
+							<pfield row.col="6.2" name="residentInd" flip="Y"/>
+							<pfield row.col="7.1" name="License.continuingEducationCode"/>
+							<pfield row.col="9.1" name="License.userArea1" colspan="3" visible.picsize="40"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" heading="Y" label="County Index" height="100%" width="75%">
+						<pgroup border="N" heading="Y" label="County License Index" layout="table" name="countyLicense" width="100%" table.pageable="Y" table.rows="10">
+							<dev.details.pgroup selection="single" use.selection.event="N"/>
+							<pfield name="License.LicenseCtyStrmData.countyCode" width="20%"/>
+							<pfield name="License.LicenseCtyStrmData.countyLicnStatus" width="10%"/>
+							<pfield name="License.LicenseCtyStrmData.countyLicnEffDate" width="15%"/>
+							<pfield name="License.LicenseCtyStrmData.countyLicnTermDate" width="15%"/>
+							<pfield name="License.LicenseCtyStrmData.countyLicnTermReason" width="40%"/>
+						</pgroup>
+						<pgroup layout="3col" width="75%">
+							<button type="other" name="cmdCountyLicenseAdd" label="Add" action="addCountyLicense()" onclick="onAddCounty()">
+								<description/>
+							</button>
+							<button type="other" name="cmdCountyLicenseUpdate" label="Update" action="updateCountyLicense()" onclick="onUpdateCounty()">
+								<description/>
+							</button>
+							<button type="other" name="cmdCountyLicenseDelete" label="Delete" action="deleteCountyLicense()" onclick="onDeleteCounty()">
+								<description/>
+							</button>
+						</pgroup>
+					</pgroup>
+				<pgroup layout="1col" label="County License" modal.dialog="Y">
+					<pgroup border="N" heading="N" label="County License Detail" layout="2col" name="CountyDetail" vspace.before="1">
+						<pfield name="countyLicenseDisplayMode" hide="Y"/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<next.field/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

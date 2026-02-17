@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+  <description>
+  	This document contains all the Spring managed business objects.
+  </description>
+   
+  <bean id="avmApplicationConfigBean" class="com.csc.fsg.life.avm.context.AvmApplicationConfigBeanImpl">
+    <property name="importExportLocation">
+      <value>\\move\\wsphere\\pplusfiles\\avm\\export\\</value>
+    </property>
+  </bean>
+
+  <!--  Security manager Modification V-E323, T0120-->
+  <bean id="avmSecurityManager" class="com.csc.fsg.life.avm.security.AvmSecurityManager" singleton="true">
+  	<constructor-arg><value>AVM</value></constructor-arg>    
+    <property name="basePDPConfiguration" ref="pdpConfiguration" />
+  </bean>
+   
+  <!-- AVM manager -->
+  <bean id="avmManager" class="com.csc.fsg.life.avm.api.AVMManager" factory-method="getInstance">
+      <constructor-arg ref="AVMConfigBean"/>
+  </bean>
+   
+  <!-- Rules manager -->
+  <bean id="rulesManager" class="com.csc.fsg.life.avm.RulesManagerAvmImpl" factory-method="getInstance"/>
+
+  <bean id="applicationEnvironmentImportModel" class="com.csc.fsg.life.avm.arch.bo.ApplicationEnvironmentImportModelImpl" singleton="false" />
+  <bean id="applicationEnvironmentPageIndexModel" class="com.csc.fsg.life.avm.arch.bo.ApplicationEnvironmentPageIndexModelImpl" singleton="false" />
+  <bean id="applicationEnvironmentPromoteModel" class="com.csc.fsg.life.avm.arch.bo.ApplicationEnvironmentPromoteModelImpl" singleton="false" />
+  <bean id="avaepModel" class="com.csc.fsg.life.avm.arch.bo.AvaepModelImpl" singleton="false" />
+  <bean id="availablePagesModel" class="com.csc.fsg.life.avm.arch.bo.AvailablePagesModelImpl" singleton="false" />
+  <bean id="avalfldModel" class="com.csc.fsg.life.avm.arch.bo.AvalfldModelImpl" singleton="false" />
+  <bean id="avapenModel" class="com.csc.fsg.life.avm.arch.bo.AvapenModelImpl" singleton="false" />
+  <bean id="avapplModel" class="com.csc.fsg.life.avm.arch.bo.AvapplModelImpl" singleton="false" />
+  <bean id="avenvModel" class="com.csc.fsg.life.avm.arch.bo.AvenvModelImpl" singleton="false" />
+  <bean id="avFieldIndexModel" class="com.csc.fsg.life.avm.arch.bo.AvFieldIndexModelImpl" singleton="false" />
+  <bean id="avcacheModel" class="com.csc.fsg.life.avm.arch.bo.AvcacheModelImpl" singleton="false" />
+  <bean id="avfldModel" class="com.csc.fsg.life.avm.arch.bo.AvfldModelImpl" singleton="false" />
+  <bean id="avpageModel" class="com.csc.fsg.life.avm.arch.bo.AvpageModelImpl" singleton="false" />
+  <bean id="avpfldModel" class="com.csc.fsg.life.avm.arch.bo.AvpfldModelImpl" singleton="false" />
+  <bean id="avprojModel" class="com.csc.fsg.life.avm.arch.bo.AvprojModelImpl" singleton="false" />
+  <bean id="avrngModel" class="com.csc.fsg.life.avm.arch.bo.AvrngModelImpl" singleton="false" />
+  <bean id="avvalModel" class="com.csc.fsg.life.avm.arch.bo.AvvalModelImpl" singleton="false" />
+  <bean id="avvalPresentationModel" class="com.csc.fsg.life.avm.arch.bo.AvvalPresentationModelImpl" singleton="false">
+    <property name="avvalModel" ref="avvalModel" />
+  </bean>
+  <bean id="errorMessageManager" class="com.csc.fsg.life.avm.context.AvmErrorMessageManager" singleton="false" />
+  <bean id="exportOptionsModel" class="com.csc.fsg.life.avm.arch.bo.ExportOptionsModelImpl" singleton="false" />
+  <bean id="fieldImportModel" class="com.csc.fsg.life.avm.arch.bo.FieldImportModelImpl" singleton="false" />
+  <bean id="fieldPageIndexModel" class="com.csc.fsg.life.avm.arch.bo.FieldPageIndexModelImpl" singleton="false" />
+  <bean id="projectIndexModel" class="com.csc.fsg.life.avm.arch.bo.ProjectIndexModelImpl" singleton="false" />
+  <bean id="promoteAvalfldModel" class="com.csc.fsg.life.avm.arch.bo.PromoteAvalfldModelImpl" singleton="false" />
+  <bean id="avalfldValidationModel" class="com.csc.fsg.life.avm.arch.bo.AvalfldValidationModelImpl" singleton="false" />
+  <bean id ="applicationContextUtils" class="com.csc.fsg.life.common.util.ApplicationContextUtils" singleton="true" />
+
+  <bean id="userContext" class="com.csc.fsg.life.avm.context.AvmUserContext" singleton="false">
+    <property name="errorMessageManager" ref="errorMessageManager" />    
+  </bean>
+</beans>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PIF">
+	
+	<typeAlias alias="PIF" type="com.csc.fsg.life.pplus.arch.bo.PifModelImpl" />
+	
+	<resultMap id="PIFResult" class="PIF">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="planId" column="PLAN_ID" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="planEffDte" column="PLAN_EFF_DTE" />
+		<result property="lastChgDte" column="LAST_CHG_DTE" />
+		<result property="lastChgOper" column="LAST_CHG_OPER" />
+		<result property="plan1stDeposDte" column="PLAN_1ST_DEPOS_DTE" />
+		<result property="termReasonCode" column="TERM_REASON_CODE" />
+		<result property="planDurDef" column="PLAN_DUR_DEF" />
+		<result property="commOptionCode" column="COMM_OPTION_CODE" />
+		<result property="billingIndicator" column="BILLING_INDICATOR" />
+		<result property="advanceIndicator" column="ADVANCE_INDICATOR" />
+		<result property="specCaseInd" column="SPEC_CASE_IND" />
+		<result property="preferredProducer" column="PREFERRED_PRODUCER" />
+		<result property="planUsedByPcr" column="PLAN_USED_BY_PCR" />
+		<result property="planTermNextInd" column="PLAN_TERM_NEXT_IND" />
+		<result property="planDelPrevInd" column="PLAN_DEL_PREV_IND" />
+		<result property="groupPartInd" column="GROUP_PART_IND" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPIF" resultMap="PIFResult" parameterClass="PIF">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			TERMINATION_DTE,	
+			PLAN_EFF_DTE,	
+			LAST_CHG_DTE,	
+			RTRIM(LAST_CHG_OPER) as LAST_CHG_OPER,	
+			PLAN_1ST_DEPOS_DTE,	
+			RTRIM(TERM_REASON_CODE) as TERM_REASON_CODE,	
+			PLAN_DUR_DEF,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			BILLING_INDICATOR,	
+			ADVANCE_INDICATOR,	
+			SPEC_CASE_IND,	
+			PREFERRED_PRODUCER,	
+			PLAN_USED_BY_PCR,	
+			PLAN_TERM_NEXT_IND,	
+			PLAN_DEL_PREV_IND,	
+			GROUP_PART_IND,	
+			TIME_STAMP	
+		FROM ${schema}.PIF WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PLAN_ID = #planId# AND
+			TERMINATION_DTE = #terminationDte#
+	</select>
+	
+	<select id="selectListFromPIF" resultMap="PIFResult" parameterClass="PIF">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			TERMINATION_DTE,	
+			PLAN_EFF_DTE,	
+			LAST_CHG_DTE,	
+			RTRIM(LAST_CHG_OPER) as LAST_CHG_OPER,	
+			PLAN_1ST_DEPOS_DTE,	
+			RTRIM(TERM_REASON_CODE) as TERM_REASON_CODE,	
+			PLAN_DUR_DEF,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			BILLING_INDICATOR,	
+			ADVANCE_INDICATOR,	
+			SPEC_CASE_IND,	
+			PREFERRED_PRODUCER,	
+			PLAN_USED_BY_PCR,	
+			PLAN_TERM_NEXT_IND,	
+			PLAN_DEL_PREV_IND,	
+			GROUP_PART_IND,	
+			TIME_STAMP	
+		FROM ${schema}.PIF
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planId">
+				PLAN_ID = #planId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planEffDte">
+				PLAN_EFF_DTE = #planEffDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgDte">
+				LAST_CHG_DTE = #lastChgDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOper">
+				LAST_CHG_OPER = #lastChgOper#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="plan1stDeposDte">
+				PLAN_1ST_DEPOS_DTE = #plan1stDeposDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termReasonCode">
+				TERM_REASON_CODE = #termReasonCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planDurDef">
+				PLAN_DUR_DEF = #planDurDef#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commOptionCode">
+				COMM_OPTION_CODE = #commOptionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billingIndicator">
+				BILLING_INDICATOR = #billingIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceIndicator">
+				ADVANCE_INDICATOR = #advanceIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specCaseInd">
+				SPEC_CASE_IND = #specCaseInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="preferredProducer">
+				PREFERRED_PRODUCER = #preferredProducer#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planUsedByPcr">
+				PLAN_USED_BY_PCR = #planUsedByPcr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planTermNextInd">
+				PLAN_TERM_NEXT_IND = #planTermNextInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planDelPrevInd">
+				PLAN_DEL_PREV_IND = #planDelPrevInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupPartInd">
+				GROUP_PART_IND = #groupPartInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

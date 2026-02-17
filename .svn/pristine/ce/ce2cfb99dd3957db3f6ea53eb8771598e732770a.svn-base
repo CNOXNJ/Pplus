@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVAPEN">
+
+  <typeAlias alias="AVAPEN" type="com.csc.fsg.life.avm.arch.bo.AvapenModelImpl" />
+  <typeAlias alias="AVAPENIDX" type="com.csc.fsg.life.avm.arch.bo.ApplicationEnvironmentIndexModelImpl" />
+  <typeAlias alias="AVENV" type="com.csc.fsg.life.avm.arch.bo.AvenvModelImpl" />
+
+  <resultMap id="AVAPENResult" class="AVAPEN">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="description" column="DESCRIPTION" />
+    <result property="subsystem" column="SUBSYSTEM" />
+    <result property="schema" column="SCHEMA" />
+    <result property="fromPrmtEnvrm" column="FROM_PRMT_ENVRM" />
+    <result property="fromPrmtDate" column="FROM_PRMT_DATE" />
+    <result property="fromPrmtTimestamp" column="FROM_PRMT_TIMESTAMP" />
+    <result property="fromPrmtBy" column="FROM_PRMT_BY" />
+    <result property="fromPrmtOption" column="FROM_PRMT_OPTION" />
+    <result property="fromPrmtChgDate" column="FROM_PRMT_CHG_DATE" />
+    <result property="fromPrmtChgProj" column="FROM_PRMT_CHG_PROJ" />
+    <result property="fromExportFile" column="FROM_EXPORT_FILE" />
+    <result property="toPrmtEnvrm" column="TO_PRMT_ENVRM" />
+    <result property="toPrmtDate" column="TO_PRMT_DATE" />
+    <result property="toPrmtTimestamp" column="TO_PRMT_TIMESTAMP" />
+    <result property="toPrmtBy" column="TO_PRMT_BY" />
+    <result property="toPrmtOption" column="TO_PRMT_OPTION" />
+    <result property="toPrmtChgDate" column="TO_PRMT_CHG_DATE" />
+    <result property="toPrmtChgProj" column="TO_PRMT_CHG_PROJ" />
+    <result property="toExportFile" column="TO_EXPORT_FILE" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="AVAPENIDXResult" class="AVAPENIDX">
+    <result property="applId" column="APPL_ID" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="description" column="DESCRIPTION" />
+    <result property="subsystem" column="SUBSYSTEM" />
+    <result property="schema" column="SCHEMA" />
+    <result property="fromPrmtEnvrm" column="FROM_PRMT_ENVRM" />
+    <result property="fromPrmtDate" column="FROM_PRMT_DATE" />
+    <result property="fromPrmtTimestamp" column="FROM_PRMT_TIMESTAMP" />
+    <result property="fromPrmtBy" column="FROM_PRMT_BY" />
+    <result property="fromPrmtOption" column="FROM_PRMT_OPTION" />
+    <result property="fromPrmtChgDate" column="FROM_PRMT_CHG_DATE" />
+    <result property="fromPrmtChgProj" column="FROM_PRMT_CHG_PROJ" />
+    <result property="fromExportFile" column="FROM_EXPORT_FILE" />
+    <result property="toPrmtEnvrm" column="TO_PRMT_ENVRM" />
+    <result property="toPrmtDate" column="TO_PRMT_DATE" />
+    <result property="toPrmtTimestamp" column="TO_PRMT_TIMESTAMP" />
+    <result property="toPrmtBy" column="TO_PRMT_BY" />
+    <result property="toPrmtOption" column="TO_PRMT_OPTION" />
+    <result property="toPrmtChgDate" column="TO_PRMT_CHG_DATE" />
+    <result property="toPrmtChgProj" column="TO_PRMT_CHG_PROJ" />
+    <result property="toExportFile" column="TO_EXPORT_FILE" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="AVENVResult" class="AVENV">
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="envrnmntDesc" column="ENVRNMNT_DESC" />
+  </resultMap>
+
+  <select id="selectEnvironmentsForApplication" resultMap="AVENVResult" parameterClass="AVAPEN">
+      SELECT ENV.ENVRNMNT_KEY, 
+             ENV.ENVRNMNT_ID, 
+             ENV.ENVRNMNT_DESC 
+        FROM ${schema}.AVENV ENV, 
+             ${schema}.AVAPEN ENVAPP
+       WHERE ENVAPP.ENVRNMNT_KEY = ENV.ENVRNMNT_KEY
+         AND ENVAPP.APPL_KEY = #applKey# 
+    ORDER BY ENV.ENVRNMNT_ID
+  </select>
+
+  <select id="selectByPrimaryKeyFromAVAPEN" resultMap="AVAPENResult" parameterClass="AVAPEN">
+      SELECT RTRIM(APPL_KEY) as APPL_KEY, 
+             RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY,
+             RTRIM(DESCRIPTION) as DESCRIPTION, 
+             RTRIM(SUBSYSTEM) as SUBSYSTEM, 
+             RTRIM(SCHEMA) as SCHEMA, 
+             RTRIM(FROM_PRMT_ENVRM) as FROM_PRMT_ENVRM, 
+             FROM_PRMT_DATE,
+             FROM_PRMT_TIMESTAMP, 
+             RTRIM(FROM_PRMT_BY) as FROM_PRMT_BY, 
+             FROM_PRMT_OPTION,
+             FROM_PRMT_CHG_DATE, 
+             RTRIM(FROM_PRMT_CHG_PROJ) as FROM_PRMT_CHG_PROJ,
+             RTRIM(FROM_EXPORT_FILE) as FROM_EXPORT_FILE, 
+             RTRIM(TO_PRMT_ENVRM) as TO_PRMT_ENVRM, 
+             TO_PRMT_DATE, 
+             TO_PRMT_TIMESTAMP, 
+             RTRIM(TO_PRMT_BY) as TO_PRMT_BY,
+             TO_PRMT_OPTION, 
+             TO_PRMT_CHG_DATE, 
+             RTRIM(TO_PRMT_CHG_PROJ) as TO_PRMT_CHG_PROJ,
+             RTRIM(TO_EXPORT_FILE) as TO_EXPORT_FILE, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVAPEN 
+       WHERE APPL_KEY = #applKey# 
+         AND ENVRNMNT_KEY = #envrnmntKey# 
+  </select>
+
+  <select id="selectListFromAVAPEN" resultMap="AVAPENIDXResult" parameterClass="AVAPEN">
+      SELECT RTRIM(AVAPEN.APPL_KEY) as APPL_KEY, 
+             RTRIM(AVAPPL.APPL_ID) as APPL_ID,
+             RTRIM(AVAPEN.ENVRNMNT_KEY) as ENVRNMNT_KEY,
+             RTRIM(AVENV.ENVRNMNT_ID) as ENVRNMNT_ID,
+             RTRIM(AVAPEN.DESCRIPTION) as DESCRIPTION, 
+             RTRIM(AVAPEN.SUBSYSTEM) as SUBSYSTEM, 
+             RTRIM(AVAPEN.SCHEMA) as SCHEMA, 
+             RTRIM(AVAPEN.FROM_PRMT_ENVRM) as FROM_PRMT_ENVRM, 
+             AVAPEN.FROM_PRMT_DATE,
+             AVAPEN.FROM_PRMT_TIMESTAMP, 
+             RTRIM(AVAPEN.FROM_PRMT_BY) as FROM_PRMT_BY, 
+             AVAPEN.FROM_PRMT_OPTION,
+             AVAPEN.FROM_PRMT_CHG_DATE, 
+             RTRIM(AVAPEN.FROM_PRMT_CHG_PROJ) as FROM_PRMT_CHG_PROJ,
+             RTRIM(AVAPEN.FROM_EXPORT_FILE) as FROM_EXPORT_FILE, 
+             RTRIM(AVAPEN.TO_PRMT_ENVRM) as TO_PRMT_ENVRM, 
+             AVAPEN.TO_PRMT_DATE, 
+             AVAPEN.TO_PRMT_TIMESTAMP, 
+             RTRIM(AVAPEN.TO_PRMT_BY) as TO_PRMT_BY, 
+             AVAPEN.TO_PRMT_OPTION, 
+             AVAPEN.TO_PRMT_CHG_DATE, 
+             RTRIM(AVAPEN.TO_PRMT_CHG_PROJ) as TO_PRMT_CHG_PROJ,
+             RTRIM(AVAPEN.TO_EXPORT_FILE) as TO_EXPORT_FILE, 
+             RTRIM(AVAPEN.LST_CHANGED_BY) as LST_CHANGED_BY, 
+             AVAPEN.LST_CHANGE_DATE, 
+             AVAPEN.TIME_STAMP 
+        FROM ${schema}.AVAPEN AVAPEN,
+             ${schema}.AVAPPL AVAPPL,
+             ${schema}.AVENV AVENV
+       WHERE AVAPEN.APPL_KEY = AVAPPL.APPL_KEY
+         and AVAPEN.ENVRNMNT_KEY = AVENV.ENVRNMNT_KEY
+         <dynamic>
+           <isNotEmpty prepend="AND" property="applKey">
+             AVAPEN.APPL_KEY = #applKey#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="envrnmntKey">
+             AVAPEN.ENVRNMNT_KEY = #envrnmntKey#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="description">
+             AVAPEN.DESCRIPTION = #description#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="subsystem">
+             AVAPEN.SUBSYSTEM = #subsystem#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="schema">
+             AVAPEN.SCHEMA = #schema#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtEnvrm">
+             AVAPEN.FROM_PRMT_ENVRM = #fromPrmtEnvrm#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtDate">
+             AVAPEN.FROM_PRMT_DATE = #fromPrmtDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtTimestamp">
+             AVAPEN.FROM_PRMT_TIMESTAMP = #fromPrmtTimestamp#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtBy">
+             AVAPEN.FROM_PRMT_BY = #fromPrmtBy#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtOption">
+             AVAPEN.FROM_PRMT_OPTION = #fromPrmtOption#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtChgDate">
+             AVAPEN.FROM_PRMT_CHG_DATE = #fromPrmtChgDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromPrmtChgProj">
+             AVAPEN.FROM_PRMT_CHG_PROJ = #fromPrmtChgProj#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="fromExportFile">
+             AVAPEN.FROM_EXPORT_FILE = #fromExportFile#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtEnvrm">
+             AVAPEN.TO_PRMT_ENVRM = #toPrmtEnvrm#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtDate">
+             AVAPEN.TO_PRMT_DATE = #toPrmtDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtTimestamp">
+             AVAPEN.TO_PRMT_TIMESTAMP = #toPrmtTimestamp#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtBy">
+             AVAPEN.TO_PRMT_BY = #toPrmtBy#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtOption">
+             AVAPEN.TO_PRMT_OPTION = #toPrmtOption#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtChgDate">
+             AVAPEN.TO_PRMT_CHG_DATE = #toPrmtChgDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toPrmtChgProj">
+             AVAPEN.TO_PRMT_CHG_PROJ = #toPrmtChgProj#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="toExportFile">
+             AVAPEN.TO_EXPORT_FILE = #toExportFile#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangedBy">
+             AVAPEN.LST_CHANGED_BY = #lstChangedBy#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangeDate">
+             AVAPEN.LST_CHANGE_DATE = #lstChangeDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="timeStamp">
+             AVAPEN.TIME_STAMP = #timeStamp#
+           </isNotEmpty>
+         </dynamic>
+         ORDER BY AVAPPL.APPL_ID, AVENV.ENVRNMNT_ID
+  </select>
+
+  <insert id="insertAVAPEN" parameterClass="AVAPEN">
+    INSERT into ${schema}.AVAPEN (
+             APPL_KEY,
+             ENVRNMNT_KEY,
+             DESCRIPTION,
+         <isNotNull property="subsystem">
+             SUBSYSTEM,
+         </isNotNull>
+         <isNotNull property="schema">
+             SCHEMA,
+         </isNotNull>
+         <isNotNull property="fromPrmtEnvrm">
+             FROM_PRMT_ENVRM,
+         </isNotNull>
+         <isNotNull property="fromPrmtDate">
+             FROM_PRMT_DATE,
+         </isNotNull>
+         <isNotNull property="fromPrmtTimestamp">
+             FROM_PRMT_TIMESTAMP,
+         </isNotNull>
+         <isNotNull property="fromPrmtBy">
+             FROM_PRMT_BY,
+         </isNotNull>
+         <isNotNull property="fromPrmtOption">
+             FROM_PRMT_OPTION,
+         </isNotNull>
+         <isNotNull property="fromPrmtChgDate">
+             FROM_PRMT_CHG_DATE,
+         </isNotNull>
+         <isNotNull property="fromPrmtChgProj">
+             FROM_PRMT_CHG_PROJ,
+         </isNotNull>
+         <isNotNull property="fromExportFile">
+             FROM_EXPORT_FILE,
+         </isNotNull>
+         <isNotNull property="toPrmtEnvrm">
+             TO_PRMT_ENVRM,
+         </isNotNull>
+         <isNotNull property="toPrmtDate">
+             TO_PRMT_DATE,
+         </isNotNull>
+         <isNotNull property="toPrmtTimestamp">
+             TO_PRMT_TIMESTAMP,
+         </isNotNull>
+         <isNotNull property="toPrmtBy">
+             TO_PRMT_BY,
+         </isNotNull>
+         <isNotNull property="toPrmtOption">
+             TO_PRMT_OPTION,
+         </isNotNull>
+         <isNotNull property="toPrmtChgDate">
+             TO_PRMT_CHG_DATE,
+         </isNotNull>
+         <isNotNull property="toPrmtChgProj">
+             TO_PRMT_CHG_PROJ,
+         </isNotNull>
+         <isNotNull property="toExportFile">
+             TO_EXPORT_FILE,
+         </isNotNull>
+             LST_CHANGED_BY ) 
+    VALUES ( #applKey#,
+             #envrnmntKey#,
+             #description#,
+         <isNotNull property="subsystem">
+             #subsystem#,
+         </isNotNull>
+         <isNotNull property="schema">
+             #schema#,
+         </isNotNull>
+         <isNotNull property="fromPrmtEnvrm">
+             #fromPrmtEnvrm#,
+         </isNotNull>
+         <isNotNull property="fromPrmtDate">
+             #fromPrmtDate#,
+         </isNotNull>
+         <isNotNull property="fromPrmtTimestamp">
+             #fromPrmtTimestamp#,
+         </isNotNull>
+         <isNotNull property="fromPrmtBy">
+             #fromPrmtBy#,
+         </isNotNull>
+         <isNotNull property="fromPrmtOption">
+             #fromPrmtOption#,
+         </isNotNull>
+         <isNotNull property="fromPrmtChgDate">
+             #fromPrmtChgDate#,
+         </isNotNull>
+         <isNotNull property="fromPrmtChgProj">
+             #fromPrmtChgProj#,
+         </isNotNull>
+         <isNotNull property="fromExportFile">
+             #fromExportFile#,
+         </isNotNull>
+         <isNotNull property="toPrmtEnvrm">
+             #toPrmtEnvrm#,
+         </isNotNull>
+         <isNotNull property="toPrmtDate">
+             #toPrmtDate#,
+         </isNotNull>
+         <isNotNull property="toPrmtTimestamp">
+             #toPrmtTimestamp#,
+         </isNotNull>
+         <isNotNull property="toPrmtBy">
+             #toPrmtBy#,
+         </isNotNull>
+         <isNotNull property="toPrmtOption">
+             #toPrmtOption#,
+         </isNotNull>
+         <isNotNull property="toPrmtChgDate">
+             #toPrmtChgDate#,
+         </isNotNull>
+         <isNotNull property="toPrmtChgProj">
+             #toPrmtChgProj#,
+         </isNotNull>
+         <isNotNull property="toExportFile">
+             #toExportFile#, 
+         </isNotNull>
+             #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVAPEN" parameterClass="AVAPEN">
+    UPDATE ${schema}.AVAPEN 
+         SET DESCRIPTION = #description#,
+         <isNull property="subsystem">
+             SUBSYSTEM = NULL,
+         </isNull>
+         <isNotNull property="subsystem">
+             SUBSYSTEM = #subsystem#,
+         </isNotNull>
+         <isNull property="schema">
+             SCHEMA = NULL,
+         </isNull>
+         <isNotNull property="schema">
+             SCHEMA = #schema#,
+         </isNotNull>
+         <isNull property="fromPrmtEnvrm">
+             FROM_PRMT_ENVRM = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtEnvrm">
+             FROM_PRMT_ENVRM = #fromPrmtEnvrm#,
+         </isNotNull>
+         <isNull property="fromPrmtDate">
+             FROM_PRMT_DATE = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtDate">
+             FROM_PRMT_DATE = #fromPrmtDate#,
+         </isNotNull>
+         <isNull property="fromPrmtTimestamp">
+             FROM_PRMT_TIMESTAMP = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtTimestamp">
+             FROM_PRMT_TIMESTAMP = #fromPrmtTimestamp#,
+         </isNotNull>
+         <isNull property="fromPrmtBy">
+             FROM_PRMT_BY = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtBy">
+             FROM_PRMT_BY = #fromPrmtBy#,
+         </isNotNull>
+         <isNull property="fromPrmtOption">
+             FROM_PRMT_OPTION = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtOption">
+             FROM_PRMT_OPTION = #fromPrmtOption#,
+         </isNotNull>
+         <isNull property="fromPrmtChgDate">
+             FROM_PRMT_CHG_DATE = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtChgDate">
+             FROM_PRMT_CHG_DATE = #fromPrmtChgDate#,
+         </isNotNull>
+         <isNull property="fromPrmtChgProj">
+             FROM_PRMT_CHG_PROJ = NULL,
+         </isNull>
+         <isNotNull property="fromPrmtChgProj">
+             FROM_PRMT_CHG_PROJ = #fromPrmtChgProj#,
+         </isNotNull>
+         <isNull property="fromExportFile">
+             FROM_EXPORT_FILE = NULL,
+         </isNull>
+         <isNotNull property="fromExportFile">
+             FROM_EXPORT_FILE = #fromExportFile#,
+         </isNotNull>
+         <isNull property="toPrmtEnvrm">
+             TO_PRMT_ENVRM = NULL,
+         </isNull>
+         <isNotNull property="toPrmtEnvrm">
+             TO_PRMT_ENVRM = #toPrmtEnvrm#,
+         </isNotNull>
+         <isNull property="toPrmtDate">
+             TO_PRMT_DATE = NULL,
+         </isNull>
+         <isNotNull property="toPrmtDate">
+             TO_PRMT_DATE = #toPrmtDate#,
+         </isNotNull>
+         <isNull property="toPrmtTimestamp">
+             TO_PRMT_TIMESTAMP = NULL,
+         </isNull>
+         <isNotNull property="toPrmtTimestamp">
+             TO_PRMT_TIMESTAMP = #toPrmtTimestamp#,
+         </isNotNull>
+         <isNull property="toPrmtBy">
+             TO_PRMT_BY = NULL,
+         </isNull>
+         <isNotNull property="toPrmtBy">
+             TO_PRMT_BY = #toPrmtBy#,
+         </isNotNull>
+         <isNull property="toPrmtOption">
+             TO_PRMT_OPTION = NULL,
+         </isNull>
+         <isNotNull property="toPrmtOption">
+             TO_PRMT_OPTION = #toPrmtOption#,
+         </isNotNull>
+         <isNull property="toPrmtChgDate">
+             TO_PRMT_CHG_DATE = NULL,
+         </isNull>
+         <isNotNull property="toPrmtChgDate">
+             TO_PRMT_CHG_DATE = #toPrmtChgDate#,
+         </isNotNull>
+         <isNull property="toPrmtChgProj">
+             TO_PRMT_CHG_PROJ = NULL,
+         </isNull>
+         <isNotNull property="toPrmtChgProj">
+             TO_PRMT_CHG_PROJ = #toPrmtChgProj#,
+         </isNotNull>
+         <isNull property="toExportFile">
+             TO_EXPORT_FILE = NULL,
+         </isNull>
+         <isNotNull property="toExportFile">
+             TO_EXPORT_FILE = #toExportFile#,
+         </isNotNull>
+         <isNull property="lstChangedBy">
+             LST_CHANGED_BY = NULL,
+         </isNull>
+         <isNotNull property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#,
+         </isNotNull>
+             LST_CHANGE_DATE = DEFAULT,
+             TIME_STAMP = DEFAULT
+       WHERE APPL_KEY = #applKey#
+         AND ENVRNMNT_KEY = #envrnmntKey#
+  </update>
+
+  <delete id="deleteAVAPEN" parameterClass="AVAPEN">
+    DELETE FROM ${schema}.AVAPEN 
+       WHERE APPL_KEY = #applKey#
+         AND ENVRNMNT_KEY = #envrnmntKey#
+  </delete>
+
+</sqlMap>

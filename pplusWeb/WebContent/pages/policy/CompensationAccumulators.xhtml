@@ -1,0 +1,1325 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+	  if(document.getElementById("PolhierModel_SelectedRows")!=null)	
+          onLoadSelect("PolhierModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/CompensationAccumulators_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.CompensationAccumulators" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CompensationAccumulatorsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CompensationAccumulatorsBackingBean" value="#{CompensationAccumulatorsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CompensationAccumulatorsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CompensationAccumulatorsBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="backButton" forceId="true" styleClass="button"  action="#{CompensationAccumulatorsBackingBean.backToPage}" value="#{msg.backButton}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PolhierModelDiv" width="75%">
+		<a name="AccountDetailProducerTable"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolhierModel_SelectedRows" 
+                        value="#{CompensationAccumulatorsBackingBean.polhierModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{CompensationAccumulatorsBackingBean.polhierModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolhierModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{CompensationAccumulatorsBackingBean.polhierModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{CompensationAccumulatorsBackingBean.polhierModelData}"
+		   rowOnClick="selectRow(this, 'PolhierModel', false, event);"
+		   sortColumn="#{CompensationAccumulatorsBackingBean.polhierModelSorter.sort}"
+		   sortAscending="#{CompensationAccumulatorsBackingBean.polhierModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producerGroupIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelProducerGrpCodeHeader" onclick="clearSelection('PolhierModel');" columnName="producerGrpCode" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelProducerGrpCodeHeaderText" value="#{msg.polhierModelProducerGrpCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelProducerGrpCode" forceId="true" forceIdIndex="true" value="#{row.producerGrpCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelLvl1AgentRoleCdHeader" onclick="clearSelection('PolhierModel');" columnName="lvl1AgentRoleCd" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelLvl1AgentRoleCdHeaderText" value="#{msg.polhierModelLvl1AgentRoleCd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelLvl1AgentRoleCd" forceId="true" forceIdIndex="true" value="#{row.lvl1AgentRoleCd}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelTerminationDteHeader" onclick="clearSelection('PolhierModel');" columnName="terminationDte" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelTerminationDteHeaderText" value="#{msg.polhierModelTerminationDte}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.terminationDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelHierarchyLevelHeader" onclick="clearSelection('PolhierModel');" columnName="hierarchyLevel" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelHierarchyLevelHeaderText" value="#{msg.polhierModelHierarchyLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelAgentIdHeader" onclick="clearSelection('PolhierModel');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelAgentIdHeaderText" value="#{msg.polhierModelAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelAgentProfileHeader" onclick="clearSelection('PolhierModel');" columnName="agentProfile" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelAgentProfileHeaderText" value="#{msg.polhierModelAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelHierEffectDteHeader" onclick="clearSelection('PolhierModel');" columnName="hierEffectDte" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelHierEffectDteHeaderText" value="#{msg.polhierModelHierEffectDte}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.hierEffectDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelAdvanceBalanceHeader" onclick="clearSelection('PolhierModel');" columnName="advanceBalance" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelAdvanceBalanceHeaderText" value="#{msg.polhierModelAdvanceBalance}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="polhierModelAdvanceBalance" value="#{row.advanceBalance}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelSurrenderedCommHeader" onclick="clearSelection('PolhierModel');" columnName="surrenderedComm" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelSurrenderedCommHeaderText" value="#{msg.polhierModelSurrenderedComm}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="polhierModelSurrenderedComm" value="#{row.surrenderedComm}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelSurrExpAllowanceHeader" onclick="clearSelection('PolhierModel');" columnName="surrExpAllowance" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelSurrExpAllowanceHeaderText" value="#{msg.polhierModelSurrExpAllowance}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="polhierModelSurrExpAllowance" value="#{row.surrExpAllowance}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolhierModelScroll"
+							for="PolhierModel"
+							binding="#{CompensationAccumulatorsBackingBean.polhierModelDataScroller}"
+							fastStep="10"
+							pageCountVar="PolhierModelPageCount"
+							pageIndexVar="PolhierModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{CompensationAccumulatorsBackingBean.polhierModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolhierModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolhierModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolhierModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolhierModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolhierModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolhierModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SelectedProdCommAccumulators"/>
+		<table  id="selectedProdCommAccumulators"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="8"> #{msg.selectedProducerCompensationAccumulatorsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.commissionsAndFees}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalFirstYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalRenewal}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalCommissions}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.commissions}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.commissions}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.andServiceFees}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.regular}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="regCommDetailLabel" forceId="true" value="#{msg.regCommDetail}"/><t:htmlTag id="regCommDetailReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="regCommDetail" forceId="true" value="#{CompensationAccumulatorsBackingBean.regCommDetail}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="regCommDetail" id="regCommDetailMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewRegCommDetailLabel" forceId="true" value="#{msg.renewRegCommDetail}"/><t:htmlTag id="renewRegCommDetailReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewRegCommDetail" forceId="true" value="#{CompensationAccumulatorsBackingBean.renewRegCommDetail}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewRegCommDetail" id="renewRegCommDetailMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="regSfeeCommDetailLabel" forceId="true" value="#{msg.regSfeeCommDetail}"/><t:htmlTag id="regSfeeCommDetailReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="regSfeeCommDetail" forceId="true" value="#{CompensationAccumulatorsBackingBean.regSfeeCommDetail}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="regSfeeCommDetail" id="regSfeeCommDetailMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.dumpIn}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="dumpInCommLabel" forceId="true" value="#{msg.dumpInComm}"/><t:htmlTag id="dumpInCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="dumpInComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.dumpInComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="dumpInComm" id="dumpInCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewDumpinCommLabel" forceId="true" value="#{msg.renewDumpinComm}"/><t:htmlTag id="renewDumpinCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewDumpinComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.renewDumpinComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewDumpinComm" id="renewDumpinCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="sfeeDumpInCommLabel" forceId="true" value="#{msg.sfeeDumpInComm}"/><t:htmlTag id="sfeeDumpInCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="sfeeDumpInComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.sfeeDumpInComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="sfeeDumpInComm" id="sfeeDumpInCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.total}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalFirstYrLabel" forceId="true" value="#{msg.totalFirstYr}"/><t:htmlTag id="totalFirstYrReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totalFirstYr" forceId="true" value="#{CompensationAccumulatorsBackingBean.totalFirstYr}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalFirstYr" id="totalFirstYrMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totRenewalLabel" forceId="true" value="#{msg.totRenewal}"/><t:htmlTag id="totRenewalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totRenewal" forceId="true" value="#{CompensationAccumulatorsBackingBean.totRenewal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totRenewal" id="totRenewalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalCommLabel" forceId="true" value="#{msg.totalComm}"/><t:htmlTag id="totalCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totalComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.totalComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalComm" id="totalCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category1}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat1CommLabel" forceId="true" value="#{msg.cat1Comm}"/><t:htmlTag id="cat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.cat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat1Comm" id="cat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat1CommLabel" forceId="true" value="#{msg.renewCat1Comm}"/><t:htmlTag id="renewCat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.renewCat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat1Comm" id="renewCat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="sfeeCat1CommLabel" forceId="true" value="#{msg.sfeeCat1Comm}"/><t:htmlTag id="sfeeCat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="sfeeCat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.sfeeCat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="sfeeCat1Comm" id="sfeeCat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category2}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat2CommLabel" forceId="true" value="#{msg.cat2Comm}"/><t:htmlTag id="cat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.cat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat2Comm" id="cat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat2CommLabel" forceId="true" value="#{msg.renewCat2Comm}"/><t:htmlTag id="renewCat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.renewCat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat2Comm" id="renewCat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="sfeeCat2CommLabel" forceId="true" value="#{msg.sfeeCat2Comm}"/><t:htmlTag id="sfeeCat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="sfeeCat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.sfeeCat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="sfeeCat2Comm" id="sfeeCat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category3}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat3CommLabel" forceId="true" value="#{msg.cat3Comm}"/><t:htmlTag id="cat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.cat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat3Comm" id="cat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat3CommLabel" forceId="true" value="#{msg.renewCat3Comm}"/><t:htmlTag id="renewCat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.renewCat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat3Comm" id="renewCat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="sfeeCat3CommLabel" forceId="true" value="#{msg.sfeeCat3Comm}"/><t:htmlTag id="sfeeCat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="sfeeCat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.sfeeCat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="sfeeCat3Comm" id="sfeeCat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.total}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalFirstYrCatLabel" forceId="true" value="#{msg.totalFirstYrCat}"/><t:htmlTag id="totalFirstYrCatReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totalFirstYrCat" forceId="true" value="#{CompensationAccumulatorsBackingBean.totalFirstYrCat}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalFirstYrCat" id="totalFirstYrCatMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalRenewalCatLabel" forceId="true" value="#{msg.totalRenewalCat}"/><t:htmlTag id="totalRenewalCatReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totalRenewalCat" forceId="true" value="#{CompensationAccumulatorsBackingBean.totalRenewalCat}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalRenewalCat" id="totalRenewalCatMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="totalCommCatLabel" forceId="true" value="#{msg.totalCommCat}"/><t:htmlTag id="totalCommCatReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="totalCommCat" forceId="true" value="#{CompensationAccumulatorsBackingBean.totalCommCat}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="totalCommCat" id="totalCommCatMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.costOfInsurance}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="coiCommissionsLabel" forceId="true" value="#{msg.coiCommissions}"/><t:htmlTag id="coiCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="coiCommissions" forceId="true" value="#{CompensationAccumulatorsBackingBean.coiCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="coiCommissions" id="coiCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.assetBased}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="assetBasedCommLabel" forceId="true" value="#{msg.assetBasedComm}"/><t:htmlTag id="assetBasedCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="assetBasedComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.assetBasedComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="assetBasedComm" id="assetBasedCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.expenseAllowance}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="expenseAllowancesLabel" forceId="true" value="#{msg.expenseAllowances}"/><t:htmlTag id="expenseAllowancesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="expenseAllowances" forceId="true" value="#{CompensationAccumulatorsBackingBean.expenseAllowances}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="expenseAllowances" id="expenseAllowancesMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="GrandTotalCommAccumulators"/>
+		<table  id="grandTotalCommAccumulators"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="8"> #{msg.grandTotalForProducerIdGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.commissionsAndFees}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalFirstYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalRenewal}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalCommissions}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.commissions}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.commissions}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.andServiceFees}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.regular}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRegCommLabel" forceId="true" value="#{msg.gtRegComm}"/><t:htmlTag id="gtRegCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRegComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRegComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRegComm" id="gtRegCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRenewRegCommLabel" forceId="true" value="#{msg.gtRenewRegComm}"/><t:htmlTag id="gtRenewRegCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRenewRegComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRenewRegComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRenewRegComm" id="gtRenewRegCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRegSfeeCommLabel" forceId="true" value="#{msg.gtRegSfeeComm}"/><t:htmlTag id="gtRegSfeeCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRegSfeeComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRegSfeeComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRegSfeeComm" id="gtRegSfeeCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.dumpIn}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtDumpInCommLabel" forceId="true" value="#{msg.gtDumpInComm}"/><t:htmlTag id="gtDumpInCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtDumpInComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtDumpInComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtDumpInComm" id="gtDumpInCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRenewDumpInCommLabel" forceId="true" value="#{msg.gtRenewDumpInComm}"/><t:htmlTag id="gtRenewDumpInCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRenewDumpInComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRenewDumpInComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRenewDumpInComm" id="gtRenewDumpInCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtSfeeDumpInCommLabel" forceId="true" value="#{msg.gtSfeeDumpInComm}"/><t:htmlTag id="gtSfeeDumpInCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtSfeeDumpInComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtSfeeDumpInComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtSfeeDumpInComm" id="gtSfeeDumpInCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.total}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotal1CommLabel" forceId="true" value="#{msg.gtTotal1Comm}"/><t:htmlTag id="gtTotal1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotal1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotal1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotal1Comm" id="gtTotal1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotal2CommLabel" forceId="true" value="#{msg.gtTotal2Comm}"/><t:htmlTag id="gtTotal2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotal2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotal2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotal2Comm" id="gtTotal2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotal3CommLabel" forceId="true" value="#{msg.gtTotal3Comm}"/><t:htmlTag id="gtTotal3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotal3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotal3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotal3Comm" id="gtTotal3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category1}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtCat1CommLabel" forceId="true" value="#{msg.gtCat1Comm}"/><t:htmlTag id="gtCat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtCat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtCat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtCat1Comm" id="gtCat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRenewCat1CommLabel" forceId="true" value="#{msg.gtRenewCat1Comm}"/><t:htmlTag id="gtRenewCat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRenewCat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRenewCat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRenewCat1Comm" id="gtRenewCat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtSfeeCat1CommLabel" forceId="true" value="#{msg.gtSfeeCat1Comm}"/><t:htmlTag id="gtSfeeCat1CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtSfeeCat1Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtSfeeCat1Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtSfeeCat1Comm" id="gtSfeeCat1CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category2}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtCat2CommLabel" forceId="true" value="#{msg.gtCat2Comm}"/><t:htmlTag id="gtCat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtCat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtCat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtCat2Comm" id="gtCat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRenewCat2CommLabel" forceId="true" value="#{msg.gtRenewCat2Comm}"/><t:htmlTag id="gtRenewCat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRenewCat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRenewCat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRenewCat2Comm" id="gtRenewCat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtSfeeCat2CommLabel" forceId="true" value="#{msg.gtSfeeCat2Comm}"/><t:htmlTag id="gtSfeeCat2CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtSfeeCat2Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtSfeeCat2Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtSfeeCat2Comm" id="gtSfeeCat2CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category3}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtCat3CommLabel" forceId="true" value="#{msg.gtCat3Comm}"/><t:htmlTag id="gtCat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtCat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtCat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtCat3Comm" id="gtCat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtRenewCat3CommLabel" forceId="true" value="#{msg.gtRenewCat3Comm}"/><t:htmlTag id="gtRenewCat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtRenewCat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtRenewCat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtRenewCat3Comm" id="gtRenewCat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtSfeeCat3CommLabel" forceId="true" value="#{msg.gtSfeeCat3Comm}"/><t:htmlTag id="gtSfeeCat3CommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtSfeeCat3Comm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtSfeeCat3Comm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtSfeeCat3Comm" id="gtSfeeCat3CommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.total}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotalCatCommLabel" forceId="true" value="#{msg.gtTotalCatComm}"/><t:htmlTag id="gtTotalCatCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotalCatComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotalCatComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotalCatComm" id="gtTotalCatCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotalRenewCatCommLabel" forceId="true" value="#{msg.gtTotalRenewCatComm}"/><t:htmlTag id="gtTotalRenewCatCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotalRenewCatComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotalRenewCatComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotalRenewCatComm" id="gtTotalRenewCatCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtTotalSfeeCatCommLabel" forceId="true" value="#{msg.gtTotalSfeeCatComm}"/><t:htmlTag id="gtTotalSfeeCatCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtTotalSfeeCatComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtTotalSfeeCatComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtTotalSfeeCatComm" id="gtTotalSfeeCatCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.costOfInsurance}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtCoiCommissionsLabel" forceId="true" value="#{msg.gtCoiCommissions}"/><t:htmlTag id="gtCoiCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtCoiCommissions" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtCoiCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtCoiCommissions" id="gtCoiCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.assetBased}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtAssetbasedCommLabel" forceId="true" value="#{msg.gtAssetbasedComm}"/><t:htmlTag id="gtAssetbasedCommReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtAssetbasedComm" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtAssetbasedComm}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtAssetbasedComm" id="gtAssetbasedCommMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.expenseAllowance}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="gtExpenseAllowLabel" forceId="true" value="#{msg.gtExpenseAllow}"/><t:htmlTag id="gtExpenseAllowReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="gtExpenseAllow" forceId="true" value="#{CompensationAccumulatorsBackingBean.gtExpenseAllow}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="gtExpenseAllow" id="gtExpenseAllowMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CompensationAccumulatorsBackingBean.submit}" 
+           rendered="#{CompensationAccumulatorsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{CompensationAccumulatorsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CompensationAccumulatorsBackingBean.delete}" 
+           rendered="#{CompensationAccumulatorsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

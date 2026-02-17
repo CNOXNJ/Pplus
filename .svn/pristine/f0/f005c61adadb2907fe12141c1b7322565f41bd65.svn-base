@@ -1,0 +1,481 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Mass Producer/Office Change" menuitem="Mass Producer/Office Change" menu="rules"
+	functional.area="masschanges" business.function="idchanges" business.event="producerofficechange">
+	<revision.history>
+		<mod.comment reference="SPR 103" author="VA" type="add" source="SPR" change.date="7/28/2008" comment="added cancel button functionality"/>
+		<mod.comment reference="SPR 102" author="VA" type="add" source="SPR" change.date="7/28/2008" comment="linked the trx to pending events page"/>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc id="MassProducerOfficeChange" custom.init.code="initCustom()" axPackage="organization" generateBO="N" addeventtype="Y" deleteeventtype="N" inquiryeventtype="N" updateeventtype="Y" event.condition.handler="MassProducerOfficeChangeEventConditionHandler">
+		<custom.include name="MassProducerOfficeChange.js" type="javascript"/>
+		<business.object name="AgentMassChange" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="Y" updateable="N" return.navigation="Y"/>
+			<error.events applicable="Y" updateable="N" return.navigation="Y"/>
+			<history type="None" reversable="N"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="MainGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="optional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="originator" label="Originated by" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="originationDate" label="Originated On" picsize="10" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="typeOfChng" picsize="8" readonly="no" label="" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="1"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="ChangeType"/>
+				<conditions>
+					<custom.cond function="typeOfChngOnChange()" type="javascript" action="onchange"/>
+					<custom.cond function="resetFields" type="java" action="onclick"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.effectiveDate" label="Effective Date" picsize="4" readonly="no" properties="optional" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ProducerAgreementsGroup">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.oldAgentId" picsize="10" readonly="no" label="Current Producer Profile" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.oldAgentProfile" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.newAgentId" picsize="10" readonly="no" label="New Producer Profile" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.newAgentProfile" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="oldAgentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="newAgentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="replacementHierInd" picsize="2" readonly="no" label="Replace Hierarchy" properties="optional" datatype="boolean" controltype="checkbox">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ServicingProducersGroup">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.oldServicingAgentId" picsize="10" readonly="no" label="Current Servicing Producer" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="oldServicingAgentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.newServicingAgentId" picsize="10" readonly="no" label="New Servicing Producer" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref=""/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="newServicingAgentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ServicingOfficesGroup">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.oldServicingAgency" picsize="6" readonly="no" label="Current Servicing Office" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="oldServicingAgencyName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.newServicingAgency" picsize="6" readonly="no" label="New Servicing Office" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref=""/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="newServicingAgencyName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="SelectionCriteria1">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.agentId" picsize="10" readonly="no" label="Producer Profile" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.agentProfile" picsize="3" readonly="no" label="" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.policyFromNumber" picsize="15" readonly="no" label="From" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="agentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.policyThruNumber" picsize="15" readonly="no" label="To" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="SelectionCriteria2">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.policyStatus" label="Policy Status" picsize="8" readonly="no" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ActTermPolicyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.servicingAgent" picsize="10" readonly="no" label="Servicing Producer" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="servicingAgentName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.policyFromDate" picsize="6" readonly="no" label="From" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.agentRoleCode" picsize="6" readonly="no" label="Role" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="RoleCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.policyThruDate" picsize="6" readonly="no" label="To" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.servicingAgency" picsize="6" readonly="no" label="Servicing Office" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="servicingAgencyName" picsize="18" readonly="yes" label="Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.productCode" picsize="6" readonly="no" label="Product" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="ProductCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.coveragePlanCode" picsize="6" readonly="no" label="Plan" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.issueState" picsize="6" readonly="no" label="Issue State" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="GeneralGroup">
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.comment" picsize="50" readonly="no" label="Comments" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.cpmCounter" picsize="8" readonly="no" label="Mass Producer/Office Change Counter" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="reversalCode" picsize="3" readonly="no" label="Reverse" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<cond action="disable" value="N" field="AgentMassChange.AgentMassChangeTransactionInformation.processDate"/>
+					<cond action="disable" value="N" field="AgentMassChange.AgentMassChangeTransactionInformation.cpmCounter"/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentMassChange.AgentMassChangeTransactionInformation.processDate" picsize="8" readonly="no" label="Process Date" properties="optional" datatype="text" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Mass Producer/Office Change" id="MassProducerOfficeChange">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="composite.group" width="75%">
+					<pgroup layout="2col" name="MainGroup">
+						<pfield name="operation" hide="Y"/>
+						<label row.col="1.1">Type of Change</label>
+						<blank row.col="2.1"/>
+						<pfield name="typeOfChng" vertical="Y"/>
+					</pgroup>
+					<pgroup layout="composite.group" height="80%">
+						<pgroup layout="4col" name="ProducerAgreementsGroup" label="Producer Agreements" heading="Y" align="center" width="75%">
+							<pfield name="oldAgentName" colspan="2"/>
+							<pfield name="newAgentName" colspan="2"/>
+						</pgroup>
+						<pgroup layout="2col" name="ServicingProducersGroup" label="Servicing Producers" heading="Y" align="center" width="75%"/>
+						<pgroup layout="2col" name="ServicingOfficesGroup" label="Servicing Offices" heading="Y" align="center" width="75%"/>
+						<button align="right" name="verifyButton" label="Verify" type="other" action="verify_1()" onclick="onClickVerify()">
+							<description>verify inputs</description>
+						</button>
+					</pgroup>
+					<pgroup layout="1col" label="Selection Criteria(Optional)" heading="Y">
+						<pgroup layout="4col" name="SelectionCriteria1">
+							<blank row.col="1.1"/>
+							<blank row.col="1.2"/>
+							<label row.col="1.3">Policy Number Range</label>
+							<button name="verifySelectionCriteria" type="other" label="Verify" action="verify_2()" onclick="onClickVerify()">
+								<description/>
+							</button>
+							<blank row.col="2.4"/>
+							<blank row.col="3.2"/>
+						</pgroup>
+						<pgroup layout="2col" name="SelectionCriteria2">
+							<blank row.col="1.2"/>
+							<label row.col="2.2">Policy Date Range</label>
+							<blank row.col="5.2"/>
+							<blank row.col="6.2"/>
+							<blank row.col="7.2"/>
+							<blank row.col="8.2"/>
+							<blank row.col="9.2"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="2col" name="GeneralGroup">
+						<blank row.col="1.2"/>
+						<blank row.col="2.1"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

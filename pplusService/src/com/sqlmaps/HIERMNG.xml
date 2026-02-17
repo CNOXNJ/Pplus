@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="HIERMNG">
+  <typeAlias alias="HIERMNG" type="com.csc.fsg.life.pplus.arch.bo.HiermngModelImpl" />
+
+  <resultMap id="HIERMNGResult" class="HIERMNG">
+    <result property="taskKey" column="TASK_KEY" />
+    <result property="taskOrder" column="TASK_ORDER" />
+    <result property="companyCode" column="COMPANY_CODE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentId" column="AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentProfile" column="AGENT_PROFILE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="acrTermDte" column="ACR_TERM_DTE" />
+    <result property="cmpEffectiveDte" column="CMP_EFFECTIVE_DTE" />
+    <result property="fromSupAgentId" column="FROM_SUP_AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="fromSupAgntProf" column="FROM_SUP_AGNT_PROF" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="toSupAgentId" column="TO_SUP_AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="toSupAgentProf" column="TO_SUP_AGENT_PROF" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="effectiveDate" column="EFFECTIVE_DATE" />
+    <result property="acrTimeStamp" column="ACR_TIME_STAMP" />
+    <result property="hindexTimeStamp" column="HINDEX_TIME_STAMP" />
+    <result property="statusCode" column="STATUS_CODE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="userId" column="USER_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="messageArea" column="MESSAGE_AREA" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromHIERMNG" resultMap="HIERMNGResult" parameterClass="HIERMNG">
+    SELECT TASK_KEY,  
+           TASK_ORDER,  
+           RTRIM(COMPANY_CODE) as COMPANY_CODE,  
+           RTRIM(AGENT_ID) as AGENT_ID,  
+           RTRIM(AGENT_PROFILE) as AGENT_PROFILE,  
+           ACR_TERM_DTE,  
+           CMP_EFFECTIVE_DTE,  
+           RTRIM(FROM_SUP_AGENT_ID) as FROM_SUP_AGENT_ID,  
+           RTRIM(FROM_SUP_AGNT_PROF) as FROM_SUP_AGNT_PROF,  
+           RTRIM(TO_SUP_AGENT_ID) as TO_SUP_AGENT_ID,  
+           RTRIM(TO_SUP_AGENT_PROF) as TO_SUP_AGENT_PROF,  
+           EFFECTIVE_DATE,  
+           ACR_TIME_STAMP,  
+           HINDEX_TIME_STAMP,  
+           STATUS_CODE,  
+           RTRIM(USER_ID) as USER_ID,  
+           RTRIM(MESSAGE_AREA) as MESSAGE_AREA  
+     FROM ${schema}.HIERMNG 
+    WHERE TASK_KEY = #taskKey# 
+      AND TASK_ORDER = #taskOrder#
+  </select>
+  
+  <select id="selectListFromHIERMNG" resultMap="HIERMNGResult" parameterClass="HIERMNG">
+    SELECT TASK_KEY,  
+           TASK_ORDER,  
+           RTRIM(COMPANY_CODE) as COMPANY_CODE,  
+           RTRIM(AGENT_ID) as AGENT_ID,  
+           RTRIM(AGENT_PROFILE) as AGENT_PROFILE,  
+           ACR_TERM_DTE,  
+           CMP_EFFECTIVE_DTE,  
+           RTRIM(FROM_SUP_AGENT_ID) as FROM_SUP_AGENT_ID,  
+           RTRIM(FROM_SUP_AGNT_PROF) as FROM_SUP_AGNT_PROF,  
+           RTRIM(TO_SUP_AGENT_ID) as TO_SUP_AGENT_ID,  
+           RTRIM(TO_SUP_AGENT_PROF) as TO_SUP_AGENT_PROF,  
+           EFFECTIVE_DATE,  
+           ACR_TIME_STAMP,  
+           HINDEX_TIME_STAMP,  
+           STATUS_CODE,  
+           RTRIM(USER_ID) as USER_ID,  
+           RTRIM(MESSAGE_AREA) as MESSAGE_AREA  
+      FROM ${schema}.HIERMNG
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="taskKey">
+            TASK_KEY = #taskKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="taskOrder">
+            TASK_ORDER = #taskOrder#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="companyCode">
+            COMPANY_CODE = #companyCode#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="agentId">
+            AGENT_ID = #agentId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="agentProfile">
+            AGENT_PROFILE = #agentProfile#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="acrTermDte">
+            ACR_TERM_DTE = #acrTermDte#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="cmpEffectiveDte">
+            CMP_EFFECTIVE_DTE = #cmpEffectiveDte#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fromSupAgentId">
+            FROM_SUP_AGENT_ID = #fromSupAgentId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fromSupAgntProf">
+            FROM_SUP_AGNT_PROF = #fromSupAgntProf#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="toSupAgentId">
+            TO_SUP_AGENT_ID = #toSupAgentId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="toSupAgentProf">
+            TO_SUP_AGENT_PROF = #toSupAgentProf#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="effectiveDate">
+            EFFECTIVE_DATE = #effectiveDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="acrTimeStamp">
+            ACR_TIME_STAMP = #acrTimeStamp#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="hindexTimeStamp">
+            HINDEX_TIME_STAMP = #hindexTimeStamp#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="statusCode">
+            STATUS_CODE = #statusCode#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="userId">
+            USER_ID = #userId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="messageArea">
+            MESSAGE_AREA = #messageArea#
+          </isNotEmpty>
+        </dynamic>
+  </select>
+
+  <insert id="insertHIERMNG" parameterClass="HIERMNG">
+    INSERT into ${schema}.HIERMNG
+                (TASK_KEY, 
+                 TASK_ORDER, 
+                 COMPANY_CODE, 
+                 AGENT_ID, 
+                 AGENT_PROFILE, 
+                 ACR_TERM_DTE, 
+                 CMP_EFFECTIVE_DTE, 
+                 FROM_SUP_AGENT_ID, 
+                 FROM_SUP_AGNT_PROF, 
+                 TO_SUP_AGENT_ID, 
+                 TO_SUP_AGENT_PROF, 
+                 EFFECTIVE_DATE, 
+                 ACR_TIME_STAMP, 
+                 HINDEX_TIME_STAMP, 
+                 STATUS_CODE, 
+                 USER_ID, 
+                 MESSAGE_AREA) 
+         VALUES (#taskKey#,
+                 #taskOrder#,
+                 #companyCode#,
+                 #agentId#,
+                 #agentProfile#,
+                 #acrTermDte#,
+                 #cmpEffectiveDte#,
+                 #fromSupAgentId#,
+                 #fromSupAgntProf#,
+                 #toSupAgentId#,
+                 #toSupAgentProf#,
+                 #effectiveDate#,
+                 #acrTimeStamp#,
+                 #hindexTimeStamp#,
+                 #statusCode#,
+                 #userId#,
+                 #messageArea#)    
+  </insert>
+
+  <delete id="deleteFromHIERMNG" parameterClass="HIERMNG">
+    DELETE FROM ${schema}.HIERMNG 
+     WHERE TASK_KEY = #taskKey# 
+  </delete>
+</sqlMap>

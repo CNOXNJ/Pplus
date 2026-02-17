@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIER_PPR">
+	<typeAlias alias="POLHIERPPR" type="com.csc.fsg.life.pplus.arch.bo.PolhierPprModelImpl" />
+	<resultMap id="POLHIERPPRResult" class="POLHIERPPR">
+	
+		<!--  <result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" /> -->
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="lvl1AgentRoleCd" column="LVL1_AGENT_ROLE_CD" />
+		<result property="level1AgentId" column="LEVEL1_AGENT_ID" />
+		<result property="level1AgentPro" column="LEVEL1_AGENT_PRO" />
+		<result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="cat1Comm" column="CAT_1_COMM" />
+		<result property="cat2Comm" column="CAT_2_COMM" />
+		<result property="cat3Comm" column="CAT_3_COMM" />
+		<result property="dumpInComm" column="DUMP_IN_COMM" />
+		<result property="renewCat1Comm" column="RENEW_CAT_1_COMM" />
+		<result property="renewCat2Comm" column="RENEW_CAT_2_COMM" />
+		<result property="renewCat3Comm" column="RENEW_CAT_3_COMM" />
+		<result property="renewDumpinComm" column="RENEW_DUMPIN_COMM" />
+		<result property="assetBasedComm" column="ASSET_BASED_COMM" />
+		<result property="coiCommissions" column="COI_COMMISSIONS" />
+		<result property="surrenderedComm" column="SURRENDERED_COMM" />
+		<result property="sfeeCat1Comm" column="SFEE_CAT_1_COMM" />
+		<result property="sfeeCat2Comm" column="SFEE_CAT_2_COMM" />
+		<result property="sfeeCat3Comm" column="SFEE_CAT_3_COMM" />
+		<result property="sfeeDumpInComm" column="SFEE_DUMP_IN_COMM" />
+		<result property="expenseAllowances" column="EXPENSE_ALLOWANCES" />
+		<result property="surrExpAllowance" column="SURR_EXP_ALLOWANCE" />
+		<result property="commRate" column="COMM_RATE" />
+		<result property="tblEntryOride" column="TBL_ENTRY_ORIDE" />
+		<result property="commPctSplit1st" column="COMM_PCT_SPLIT_1ST" />
+		<result property="commPctSplitRnl" column="COMM_PCT_SPLIT_RNL" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+	</resultMap>
+   	<select id="selectListFromPOLHIERPPR" resultMap="POLHIERPPRResult" parameterClass="POLHIERPPR">
+		SELECT DISTINCT
+			RTRIM(T1.PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,
+			RTRIM(T1.LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,
+			RTRIM(T1.LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,
+			RTRIM(T1.LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,
+			RTRIM(T1.AGENT_ID) as AGENT_ID,
+			RTRIM(T1.AGENT_PROFILE) as AGENT_PROFILE,
+			RTRIM(T1.HIERARCHY_LEVEL) as HIERARCHY_LEVEL,
+			T1.CAT_1_COMM,
+			T1.CAT_2_COMM,
+			T1.CAT_3_COMM,
+			T1.DUMP_IN_COMM,
+			T1.RENEW_CAT_1_COMM,
+			T1.RENEW_CAT_2_COMM,
+			T1.RENEW_CAT_3_COMM,
+			T1.RENEW_DUMPIN_COMM,
+			T1.SFEE_CAT_1_COMM,
+			T1.SFEE_CAT_2_COMM,
+			T1.SFEE_CAT_3_COMM,
+			T1.SFEE_DUMP_IN_COMM,
+			T1.EXPENSE_ALLOWANCES,
+			T1.ASSET_BASED_COMM,
+			T1.COI_COMMISSIONS,
+			T1.SURRENDERED_COMM,
+			T1.SURR_EXP_ALLOWANCE,
+			T1.COMM_RATE,
+			T1.TERMINATION_DTE,
+			RTRIM(T1.TBL_ENTRY_ORIDE) as TBL_ENTRY_ORIDE,
+			T2.COMM_PCT_SPLIT_1ST,
+			T2.COMM_PCT_SPLIT_RNL
+		FROM
+			${schema}.POLHIER as T1,
+			${schema}.PPR as T2
+		WHERE
+			T1.COMPANY_CODE = #companyCode# AND
+			T1.POLICY_NUMBER = #policyNumber# AND
+			T2.COMPANY_CODE = T1.COMPANY_CODE AND
+			T2.POLICY_NUMBER = T1.POLICY_NUMBER AND
+			T2.LEVEL1_AGENT_ID = T1.LEVEL1_AGENT_ID AND
+			T2.LEVEL1_AGT_PRO = T1.LEVEL1_AGENT_PRO AND
+			T2.PRODUCER_GRP_CODE = T1.PRODUCER_GRP_CODE AND
+			T2.LVL1_AGENT_ROLE_CD = T1.LVL1_AGENT_ROLE_CD
+			ORDER BY PRODUCER_GRP_CODE, HIERARCHY_LEVEL
+	</select>
+	<!-- SHK -->
+   	<select id="selectQTListFromPOLHIERPPR" resultMap="POLHIERPPRResult" parameterClass="POLHIERPPR">
+		SELECT DISTINCT
+			RTRIM(T1.PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,
+			RTRIM(T1.LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,
+			RTRIM(T1.LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,
+			RTRIM(T1.LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,
+			RTRIM(T1.AGENT_ID) as AGENT_ID,
+			RTRIM(T1.AGENT_PROFILE) as AGENT_PROFILE,
+			RTRIM(T1.HIERARCHY_LEVEL) as HIERARCHY_LEVEL,
+			0 AS CAT_1_COMM,
+			0 AS CAT_2_COMM,
+			0 AS CAT_3_COMM,
+			0 AS DUMP_IN_COMM,
+			0 AS RENEW_CAT_1_COMM,
+			0 AS RENEW_CAT_2_COMM,
+			0 AS RENEW_CAT_3_COMM,
+			0 AS RENEW_DUMPIN_COMM,
+			0 AS SFEE_CAT_1_COMM,
+			0 AS SFEE_CAT_2_COMM,
+			0 AS SFEE_CAT_3_COMM,
+			0 AS SFEE_DUMP_IN_COMM,
+			0 AS EXPENSE_ALLOWANCES,
+			0 AS ASSET_BASED_COMM,
+			0 AS COI_COMMISSIONS,
+			0 AS SURRENDERED_COMM,
+			0 AS SURR_EXP_ALLOWANCE,
+			0 AS COMM_RATE,
+			'9999-12-31' AS TERMINATION_DTE,
+			' ' as TBL_ENTRY_ORIDE,
+			T2.COMM_PCT_SPLIT_1ST,
+			T2.COMM_PCT_SPLIT_RNL
+		FROM
+			${schema}.POLHIER as T1,
+			${schema}.PPR as T2
+		WHERE
+			T1.COMPANY_CODE = #companyCode# AND
+			T1.POLICY_NUMBER = #policyNumber# AND
+			T2.COMPANY_CODE = T1.COMPANY_CODE AND
+			T2.POLICY_NUMBER = T1.POLICY_NUMBER AND
+			T2.LEVEL1_AGENT_ID = T1.LEVEL1_AGENT_ID AND
+			T2.LEVEL1_AGT_PRO = T1.LEVEL1_AGENT_PRO AND
+			T2.PRODUCER_GRP_CODE = T1.PRODUCER_GRP_CODE AND
+			T2.LVL1_AGENT_ROLE_CD = T1.LVL1_AGENT_ROLE_CD
+			ORDER BY PRODUCER_GRP_CODE, HIERARCHY_LEVEL
+	</select>
+	<!-- SHK -->
+</sqlMap>

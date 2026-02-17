@@ -1,0 +1,103 @@
+## Modifications: ENH855, ENH868
+##
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($hasDisableAndSetValueCond = $field.hasDisableAndSetValueConditions())
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#set($isConditionalSubmit = $field.hasCustomConditionsWithConditionalSubmit())
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column#if($field.ConditionallyHidden) rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+#if($field.hasAllowableValues())
+					<t:outputText id="$id" forceId="true" forceIdIndex="true" value="#{row.$fieldLeaf}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+#elseif($field.booleanType)
+					<t:outputText id="$id" forceId="true" forceIdIndex="true" value="#{row.$fieldLeaf}">
+					   <f:converter converterId="BooleanDisplayConverter"/>
+					</t:outputText>
+#elseif($field.intType)
+					<t:outputText id="$id" forceId="true" forceIdIndex="true" value="#{row.$fieldLeaf}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+#elseif($field.timestampType)
+					<t:outputText id="$id" forceId="true" forceIdIndex="true" value="#{row.$fieldLeaf}">
+					   <f:converter converterId="TimestampConverter"/>
+					</t:outputText>
+#else
+					<t:outputText id="$id" forceId="true" forceIdIndex="true" value="#{row.$fieldLeaf}"/>
+#end				
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput" value="#{row.$fieldLeaf}"#if($size) size="$size"#end onchange="setFieldChange(true);"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end
+
+#if($field.hasAbstractFieldConditions())
+                                 onblur="${field.getScopedId()}_changed(this);"
+#end
+#if($customDisableCond)
+                                 displayValueOnly="#{row.${customDisableCond.function}}" displayValueOnlyStyleClass="text"
+#end
+					             maxlength="$field.maxLength">
+#if($field.intType)
+					   <f:converter converterId="NumberConverter"/>
+#end
+					</t:inputText>
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+#if($field.hasAllowableValues())
+					<h:outputText id="$id" value="#{${backingBean}.$value}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+#elseif($field.booleanType)
+					<h:outputText id="$id" value="#{${backingBean}.$value}" styleClass="text">
+					   <f:converter converterId="BooleanDisplayConverter"/>
+					</h:outputText>
+#elseif($field.intType)
+					<t:outputText id="$id" value="#{${backingBean}.$value}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+#elseif($field.timestampType)
+					<t:outputText id="$id" value="#{${backingBean}.$value}" styleClass="text">
+					   <f:converter converterId="TimestampConverter"/>
+					</t:outputText>
+#else
+					<t:outputText id="$id" forceId="true" value="#{${backingBean}.$value}" styleClass="text"#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end/>
+#end
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput" #if($customCond)immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}"#end value="#{${backingBean}.$value}" required="${field.isRequired()}" maxlength="$field.maxLength"#if($size) size="$size"#end #if($hasDisableAndSetValueCond) valueChangeListener="#{$backingBean.${field.valueChangeListenerName}}"#end
+#if($customDisableCond)
+ displayValueOnly="#{${backingBean}.${customDisableCond.function}}"
+ displayValueOnlyStyleClass="text"
+#end
+#if($customHideCond) 
+ rendered="#{${backingBean}.${customHideCond.function}}"
+#end
+#if($field.hasHideObjectConditions())
+ rendered="#{${backingBean}.${id}Rendered}"
+#end
+#if($field.hasDisableObjectConditions())
+ disabled="#{${backingBean}.${id}Disabled}"
+#end
+ onblur="$generator.renderAbstractFieldConditionCall($field);" 
+ onchange="setFieldChange(true);$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end"#if($field.binding) binding="#{${backingBean}.$field.FieldUIComponentName}"#end>
+#if($field.intType)
+					   <f:converter converterId="NumberConverter"/>
+#end
+					</t:inputText>
+#end
+#end

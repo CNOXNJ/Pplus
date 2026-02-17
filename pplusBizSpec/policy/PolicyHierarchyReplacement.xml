@@ -1,0 +1,312 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Hierarchy Replacement" menuitem="HierarchyReplacement" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policyhierarchyreplacement">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="PolicyHierarchyReplacement" inquiryeventtype="N" updateeventtype="N" event.condition.handler="PolicyHierarchyReplacementEventConditionHandler">
+		<custom.include name="PolicyHierarchyReplacement.js" type="javascript"/>
+		<business.object name="PolicyHierarchyRecords" package="policy"/>
+		<business.object name="PolicyHierarchyRecordsPolicyHierarchy" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" readonly="yes" name="requestedFrom" properties="conditional" datatype="text" picsize="1">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" readonly="yes" name="errorMsg" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="general">
+			<field name="producerGp" picsize="2" readonly="yes" label="Producer Group" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="effDate" label="Effective Date" picsize="15" readonly="no" properties="optional" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<conditions>
+					<custom.cond function="enableSubButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="role" label="Role" picsize="10" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RoleCode"/>
+				<conditions/>
+			</field>
+			<field name="revFileCode" label="Reversal File Code" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="displayOrigProducers" label="Display 'Original' Producers" picsize="10" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="displayOrigProducersOnChange" type="java" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="reverseEvent" label="Reverse This Event" picsize="8" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="disableFeildsForHistory()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field name="processDate" label="Process Date" picsize="15" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<conditions>
+					<custom.cond function="enableSubButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="cvBatchCode" label="CV Batch Code" picsize="2" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<conditions>
+					<custom.cond function="enableSubButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="producerHierarchyIndex" occurrence="10">
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.hierarchyLevel" label="Level" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.agentId" label="Producer ID" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.agentProfile" label="Profile" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.corporateName" label="Name" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.contractTypeCode" label="Contract" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.commissionRateOr" label="Override %Rate" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.tableEntryOr" label="Override Entry#" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsProducerHierarchy.hierarchyEffectiveDate" label="Hier Eff Date" picsize="8" readonly="yes" properties="optional" datatype="effective.date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="producerHierarchyReplaceGroup">
+			<field name="agentId" label="Producer ID" picsize="8" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="commissionRateOr" label="Override % Rate" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField(this)" type="javascript" action="onchange"/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="agentProfile" label="Profile" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="tableEntryOr" label="Override Entry #" picsize="5" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Details - Hierarchy Replacement">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete available="Y" action="processDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+					<pfield name="requestedFrom" hide="Y"/>
+					<pfield name="errorMsg" hide="Y"/>
+				</pgroup>
+				<pgroup name="general" layout="2col" width="75%">
+					<pfield name="displayOrigProducers" flip="Y"/>
+					<pfield name="reverseEvent" flip="Y"/>
+				</pgroup>
+				<pgroup name="producerHierarchyIndex" layout="table" heading="Y" height="25%" label="Hierarchy Replacement" width="75%" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="3col" name="producerHierarchyReplaceGroup" border="N">
+					<button name="addProducer" label="Add Producer" row.col="1.3" type="other" action="addProducer()">
+						<description/>
+					</button>
+					<blank row.col="2.1"/>
+					<blank row.col="2.2"/>
+					<button name="removeProducer" label="Remove Producer" row.col="2.3" type="other" action="removeProducer()">
+						<description/>
+					</button>
+					<button name="refresh" label="Refresh" row.col="3.3" type="other" action="refresh()">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

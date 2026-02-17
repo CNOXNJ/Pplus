@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/FieldMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("FieldIndex");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/field/FieldIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.field.FieldIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{FieldMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="FieldMaintenanceBackingBean" value="#{FieldMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{FieldMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{FieldMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{FieldMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{FieldMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AvFieldIndexSelectedCriteria"/>
+		<table  id="avFieldIndexSelectedCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.fieldFilterCriteriaGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="companyKeyLabel" forceId="true" value="#{msg.companyKey}"/><t:htmlTag id="companyKeyReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:selectOneMenu id="companyKey" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.companyKey}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="companyKeySelectItems" value="#{FieldMaintenanceBackingBean.companyKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="companyKey" id="companyKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="productLabel" forceId="true" value="#{msg.product}"/><t:htmlTag id="productReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="product" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.product}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="productSelectItems" value="#{FieldMaintenanceBackingBean.productOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="product" id="productMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="trxCodeLabel" forceId="true" value="#{msg.trxCode}"/><t:htmlTag id="trxCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="trxCode" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.trxCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="trxCodeSelectItems" value="#{FieldMaintenanceBackingBean.trxCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="trxCode" id="trxCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchTextLabel" forceId="true" value="#{msg.searchText}"/><t:htmlTag id="searchTextReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchText" forceId="true" styleClass="textInput"  value="#{FieldMaintenanceBackingBean.searchText}" required="false" maxlength="45" size="44"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchText" id="searchTextMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="searchOptionLabel" forceId="true" value="#{msg.searchOption}"/><t:htmlTag id="searchOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="searchOption" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.searchOption}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="searchOptionSelectItems" value="#{FieldMaintenanceBackingBean.searchOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="searchOption" id="searchOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="viewResults" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.viewResults}" value="#{msg.viewResults}" immediate="false" />
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="FieldIndexDiv">
+		<a name="AvFieldIndexTable"/>
+        <t:inputHidden forceId="true" id="FieldIndex_SelectedRows" 
+                       value="#{FieldMaintenanceBackingBean.fieldIndexSelectedRows}" />
+        <t:dataTable id="FieldIndex" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{FieldMaintenanceBackingBean.fieldIndexTableModel}"
+		   var="row"
+		   rows="11"
+		   binding="#{FieldMaintenanceBackingBean.fieldIndexData}"
+		   rowOnClick="selectRow(this, 'FieldIndex', false, event);"
+		   sortColumn="#{FieldMaintenanceBackingBean.fieldIndexSorter.sort}"
+		   sortAscending="#{FieldMaintenanceBackingBean.fieldIndexSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availableFieldsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexFieldNameHeader" onclick="clearSelection('FieldIndex');" columnName="fieldName" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexFieldNameHeaderText" value="#{msg.fieldIndexFieldName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexFieldName" forceId="true" forceIdIndex="true" value="#{row.fieldName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexApplidHeader" onclick="clearSelection('FieldIndex');" columnName="applid" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexApplidHeaderText" value="#{msg.fieldIndexApplid}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexApplid" forceId="true" forceIdIndex="true" value="#{row.applid}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexEnvrnmntidHeader" onclick="clearSelection('FieldIndex');" columnName="envrnmntid" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexEnvrnmntidHeaderText" value="#{msg.fieldIndexEnvrnmntid}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexEnvrnmntid" forceId="true" forceIdIndex="true" value="#{row.envrnmntid}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexCompanyKeyHeader" onclick="clearSelection('FieldIndex');" columnName="companyKey" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexCompanyKeyHeaderText" value="#{msg.fieldIndexCompanyKey}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexCompanyKey" forceId="true" forceIdIndex="true" value="#{row.companyKey}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexProductKeyHeader" onclick="clearSelection('FieldIndex');" columnName="productKey" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexProductKeyHeaderText" value="#{msg.fieldIndexProductKey}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexProductKey" forceId="true" forceIdIndex="true" value="#{row.productKey}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexTrxCodeKeyHeader" onclick="clearSelection('FieldIndex');" columnName="trxCodeKey" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexTrxCodeKeyHeaderText" value="#{msg.fieldIndexTrxCodeKey}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexTrxCodeKey" forceId="true" forceIdIndex="true" value="#{row.trxCodeKey}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexPageIdHeader" onclick="clearSelection('FieldIndex');" columnName="pageId" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexPageIdHeaderText" value="#{msg.fieldIndexPageId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="fieldIndexFieldStatusHeader" onclick="clearSelection('FieldIndex');" columnName="fieldStatus" arrow="true" immediate="false">
+					       <h:outputText id="fieldIndexFieldStatusHeaderText" value="#{msg.fieldIndexFieldStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="fieldIndexFieldStatus" forceId="true" forceIdIndex="true" value="#{row.fieldStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="FieldIndexScroll"
+							for="FieldIndex"
+							binding="#{FieldMaintenanceBackingBean.fieldIndexDataScroller}"
+							fastStep="11"
+							pageCountVar="FieldIndexPageCount"
+							pageIndexVar="FieldIndexPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{FieldMaintenanceBackingBean.fieldIndexClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="FieldIndexScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="FieldIndexScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="FieldIndexScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="FieldIndexScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="FieldIndexScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="FieldIndexScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="clone" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.cloneField}" value="#{msg.clone}" immediate="false"  onclick="return cloneClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.add}" value="#{msg.add}" immediate="false"  onclick="return addClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.update}" value="#{msg.maintain}" immediate="false"  onclick="return maintainClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="back" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.back}" value="#{msg.back}" immediate="false" />
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{FieldMaintenanceBackingBean.submit}" 
+           rendered="#{FieldMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{FieldMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

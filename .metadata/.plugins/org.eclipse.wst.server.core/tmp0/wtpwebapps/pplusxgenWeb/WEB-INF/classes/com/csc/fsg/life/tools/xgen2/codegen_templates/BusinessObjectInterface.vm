@@ -1,0 +1,64 @@
+package $package;
+
+import java.util.*;
+
+import com.csc.fsg.life.context.UserContextAware;
+import com.csc.fsg.life.biz.meta.MetaData;
+
+#set($packagePrefix = ${useCaseSpec.BizPackageBase})
+#set($busObj = $useCaseSpec.getBusinessObject($name))
+#set($boPkg = $busObj.Pkg)
+#if ($boPkg == "np")
+import com.csc.fsg.life.biz.bo.*;
+import ${packagePrefix}.arch.bo.*;
+#else
+import com.csc.fsg.life.biz.bo.*;
+import $packagePrefix.${boPkg}.bo.*;
+#end
+
+/* $#(c)
+ * This software contains trade secrets and confidential information,
+ * which are proprietary to Computer Sciences Corporation. The use,
+ * reproduction, distribution, or disclosure of this software, in whole
+ * or in part, without the express written permission of Computer
+ * Sciences Corporation is prohibited. This software is also an
+ * unpublished work protected under the copyright laws of the United
+ * States of America and other countries. If this software becomes
+ * published, the following notice shall apply:
+ * 
+ * Copyright (c) 1994 - 2008 Computer Sciences Corporation,
+ * all rights reserved.
+ * 
+ * This software may be modified only in accordance with the terms of the
+ * applicable license agreement.  Any modifications may result in the 
+ * voiding of applicable warranties and support services.
+ */
+public interface $name extends UserContextAware {
+	
+#foreach($field in $fields)
+#set($nameCaps = $generator.capitalizeFirstChar($field.Name))
+#set($type = $field.Type)
+#if ($field.type != "List")
+	/**
+	 *  Set the value of $field.Name
+	 */
+	public void set${nameCaps}($type value);
+	
+	/**
+	 *  Get the value of $field.Name
+	 */
+    @MetaData (size=$field.size,#if ($field.scale != -1) scale=$field.scale,#end required=${field.required}#if($field.avref && $field.avref != ""), avref="${field.avref}"#end)
+	public $type get${nameCaps}();
+#else
+	/**
+	 *  Set the value of $field.Name
+	 */
+	public void set${nameCaps}($type<$nameCaps> value);
+	
+	/**
+	 *  Get the value of $field.Name
+	 */
+	public $type<$nameCaps> get${nameCaps}();
+#end
+#end
+}

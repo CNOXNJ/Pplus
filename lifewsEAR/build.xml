@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="lifewsEAR" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifewsWeb/build-path.xml" />
+
+	<target name="build" />
+
+	<target name="clean" depends="ant.init">
+		<echo message="${lifewsEAR.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${lifewsEAR.indent}  Cleaning build output..." />
+		<delete dir="${lifewsEAR.root}/build" />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${lifewsEAR.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${lifewsEAR.indent}  Refreshing build output..." />
+		<delete dir="${lifewsEAR.root}/build" />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${lifewsEAR.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="expapp" depends="ant.init">
+		<echo message="${lifewsEAR.indent}Exporting application ${ant.project.name}..." />
+		<property name="build.version.suffix" value=""/>    
+		<property name="export.dir" location="${lifewsEAR.root}/build"/>    
+		<mkdir dir="${export.dir}" />
+		<ear earfile="${export.dir}/lifews${build.version.suffix}.ear" appxml="${lifewsEAR.ear.content}/META-INF/application.xml">
+			<fileset dir="${lifewsEAR.ear.content}" includes="META-INF/ibmconfig/" />
+			<fileset file="${lifewsWeb.war}" />
+		</ear>
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${lifewsEAR.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/lifewsEAR" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${lifewsEAR.root}">
+				<exclude name="build/" />
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+	
+	<target name="publish" />
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="lifewsEAR.indent" value="${parent.indent}  " />
+	</target>
+</project>

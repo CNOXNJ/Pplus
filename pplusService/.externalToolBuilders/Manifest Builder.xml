@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<project name="pplusService Manifest Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pplusService.manifest.file" location="${pplusService.root}/src/META-INF/MANIFEST.MF" />
+	<property name="pplusService.version" value="Base PPlus" />
+
+	<target name="build" depends="ant.init">
+		<uptodate property="pplusService.manifest.uptodate" targetfile="${pplusService.manifest.file}">
+			<srcfiles dir="${pplusService.root}/src" />
+			<srcfiles dir="${pplusService.root}/src-gen" />
+		</uptodate>
+		<antcall target="build.pplusService.manifest" />
+	</target>
+
+	<target name="build.pplusService.manifest"  unless="pplusService.manifest.uptodate" depends="uptodateMessage">
+		<echo message="${pplusService Manifest Builder.indent}Building manifest..." />
+		<tstamp />
+		<manifest file="${pplusService.manifest.file}">
+			<attribute name="Specification-Title" value="PPlus Services Framework"/>
+			<attribute name="Specification-Version" value="09.1.0"/>				
+			<attribute name="Implementation-Version" value="${pplusService.version} ${TODAY} @ ${TSTAMP}" />
+			<attribute name="Implementation-Vendor" value="CSC" />
+		</manifest>
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="uptodateMessage" if="pplusService.manifest.uptodate">
+		<echo message="${pplusService Manifest Builder.indent}pplusService manifest update not required" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${pplusService Manifest Builder.indent}Cleaning manifest..." />
+		<delete file="${pplusService.manifest.file}" />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pplusService Manifest Builder.indent}Refreshing manifest..." />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="eclipse.refresh.meta-inf" if="eclipse.running">
+		<eclipse.refreshLocal resource="pplusService/src/META-INF" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pplusService]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusService Manifest Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

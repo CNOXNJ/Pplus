@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVRNG">
+
+  <typeAlias alias="AVRNG" type="com.csc.fsg.life.avm.arch.bo.AvrngModelImpl" />
+
+  <resultMap id="AVRNGResult" class="AVRNG">
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="allrngKey" column="ALLRNG_KEY" />
+    <result property="minValue" column="MIN_VALUE" />
+    <result property="maxValue" column="MAX_VALUE" />
+    <result property="allrngProject" column="ALLRNG_PROJECT" />
+    <result property="allrngStatus" column="ALLRNG_STATUS" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+    <result property="cacheind" column="CACHEIND" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVRNG" resultMap="AVRNGResult" parameterClass="AVRNG">
+      SELECT RTRIM(FIELD_KEY) as FIELD_KEY, 
+             RTRIM(ALLRNG_KEY) as ALLRNG_KEY, 
+             MIN_VALUE, 
+             MAX_VALUE, 
+             RTRIM(ALLRNG_PROJECT) as ALLRNG_PROJECT, 
+             ALLRNG_STATUS, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP, CACHEIND 
+        FROM ${schema}.AVRNG
+       WHERE FIELD_KEY = #fieldKey# 
+         AND ALLRNG_KEY = #allrngKey# 
+         AND MIN_VALUE = #minValue# 
+         AND MAX_VALUE = #maxValue# 
+         AND ALLRNG_PROJECT = #allrngProject# 
+         AND ALLRNG_STATUS = #allrngStatus# 
+         AND LST_CHANGED_BY = #lstChangedBy# 
+         AND LST_CHANGE_DATE = #lstChangeDate# 
+         AND TIME_STAMP = #timeStamp# 
+         AND CACHEIND = #cacheind#
+  </select>
+
+  <select id="selectListFromAVRNG" resultMap="AVRNGResult" parameterClass="AVRNG">
+      SELECT RTRIM(FIELD_KEY) as FIELD_KEY, 
+             RTRIM(ALLRNG_KEY) as ALLRNG_KEY, 
+             MIN_VALUE, MAX_VALUE, 
+             RTRIM(ALLRNG_PROJECT) as ALLRNG_PROJECT, 
+             ALLRNG_STATUS, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP, 
+             CACHEIND
+        FROM ${schema}.AVRNG
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="fieldKey">
+             FIELD_KEY = #fieldKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="allrngKey">
+             ALLRNG_KEY = #allrngKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="minValue">
+             MIN_VALUE = #minValue#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="maxValue">
+             MAX_VALUE = #maxValue#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="allrngProject">
+             ALLRNG_PROJECT = #allrngProject#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="allrngStatus">
+             ALLRNG_STATUS = #allrngStatus#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="cacheind">
+             CACHEIND = #cacheind#
+          </isNotEmpty>
+        </dynamic>
+       ORDER BY MIN_VALUE ASC, MAX_VALUE ASC
+  </select>
+
+  <insert id="insertAVRNG" parameterClass="AVRNG">
+      INSERT 
+        INTO ${schema}.AVRNG ( 
+                  FIELD_KEY, 
+                  ALLRNG_KEY, 
+                  MIN_VALUE, 
+                  MAX_VALUE, 
+                  ALLRNG_PROJECT, 
+                  ALLRNG_STATUS, 
+                  LST_CHANGED_BY ) 
+      VALUES ( #fieldKey#, 
+               #allrngKey#, 
+               #minValue#, 
+               #maxValue#, 
+               #allrngProject#, 
+               #allrngStatus#, 
+               #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVRNG" parameterClass="AVRNG">
+      UPDATE ${schema}.AVRNG 
+         SET FIELD_KEY = #fieldKey#, 
+             MIN_VALUE = #minValue#, 
+             MAX_VALUE = #maxValue#, 
+             ALLRNG_PROJECT = #allrngProject#, 
+             ALLRNG_STATUS = #allrngStatus#, 
+             LST_CHANGED_BY = #lstChangedBy#, 
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT,
+             CACHEIND = #cacheind#
+       WHERE ALLRNG_KEY = #allrngKey#
+  </update>
+
+  <delete id="AVRNG.delete" parameterClass="AVRNG">
+      DELETE 
+        FROM ${schema}.AVRNG 
+       WHERE 1 = 1
+           <isNotEmpty property="fieldKey" prepend="AND">
+             FIELD_KEY = #fieldKey#
+           </isNotEmpty>
+           <isNotEmpty property="allrngKey" prepend="AND">
+             ALLVAL_KEY = #allrngKey#
+           </isNotEmpty>
+  </delete>
+
+</sqlMap>

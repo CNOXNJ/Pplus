@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="avmService.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<dirname property="avmService.root" file="${ant.file.avmService.path}" />
+
+	<!-- Java build path related -->
+	<path id="avmService.src">
+		<dirset dir="${avmService.root}">
+			<include name="src" />
+			<include name="src-gen" />
+		</dirset>
+	</path>
+	<patternset id="avmService.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="avmService.res">
+		<fileset dir="${avmService.root}/src">
+			<patternset refid="avmService.res.excludes" />
+		</fileset>
+		<fileset dir="${avmService.root}/src-gen">
+			<patternset refid="avmService.res.excludes" />
+		</fileset>
+	</path>
+	<property name="avmService.output.dir" value="bin" />
+	<property name="avmService.output" location="${avmService.root}/${avmService.output.dir}" />
+</project>

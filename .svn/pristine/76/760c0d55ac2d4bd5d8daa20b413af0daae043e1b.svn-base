@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVCACHE">
+
+  <typeAlias alias="AVCACHE" type="com.csc.fsg.life.avm.arch.bo.AvcacheModelImpl" />
+
+  <resultMap id="AVCACHEResult" class="AVCACHE">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="cacheind" column="CACHEIND" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <select id="selectByApplKeyFromAVCACHE" resultMap="AVCACHEResult" parameterClass="AVCACHE">
+      SELECT RTRIM(APPL_KEY) as APPL_KEY,
+             CACHEIND as CACHEIND, 
+             TIME_STAMP 
+        FROM ${schema}.AVCACHE 
+       WHERE APPL_KEY = #applKey#
+  </select>
+
+  <insert id="insertAVCACHE" parameterClass="AVCACHE">
+      INSERT 
+        INTO ${schema}.AVCACHE ( 
+                 APPL_KEY, 
+                 CACHEIND ) 
+      VALUES ( #applKey#, 
+               #cacheind# )
+  </insert>
+
+  <update id="updateAVCACHE" parameterClass="AVCACHE">
+      UPDATE ${schema}.AVCACHE 
+         SET CACHEIND = #cacheind#,
+             TIME_STAMP = DEFAULT
+       WHERE APPL_KEY = #applKey#
+  </update>
+
+</sqlMap>

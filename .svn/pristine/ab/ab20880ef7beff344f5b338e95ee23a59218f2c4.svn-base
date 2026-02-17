@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="pplusApp" default="build" basedir=".">
+	<import file="build-path.xml" />
+
+	<available property="lifeCommon.present" file="${workspace.root.dir}/lifeCommon/build.xml" />
+	<available property="tools.present" file="${workspace.root.dir}/tools/build.xml" />
+	<available property="lifeWeb.present" file="${workspace.root.dir}/lifeWeb/build.xml" />
+	<available property="avmBizSpec.present" file="${workspace.root.dir}/avmBizSpec/build.xml" />
+	<available property="avmTools.present" file="${workspace.root.dir}/avmTools/build.xml" />
+	<available property="avmService.present" file="${workspace.root.dir}/avmService/build.xml" />
+	<available property="avmWeb.present" file="${workspace.root.dir}/avmWeb/build.xml" />
+	<available property="avmEAR.present" file="${workspace.root.dir}/avmEAR/build.xml" />
+	<available property="avmxgenWeb.present" file="${workspace.root.dir}/avmxgenWeb/build.xml" />
+	<available property="avmxgenEAR.present" file="${workspace.root.dir}/avmxgenEAR/build.xml" />
+	<available property="pwCommon.present" file="${workspace.root.dir}/pwCommon/build.xml" />
+	<available property="pwClient.present" file="${workspace.root.dir}/pwClient/build.xml" />
+	<available property="pwData.present" file="${workspace.root.dir}/pwData/build.xml" />
+	<available property="pwWeb.present" file="${workspace.root.dir}/pwWeb/build.xml" />
+	<available property="pwEAR.present" file="${workspace.root.dir}/pwEAR/build.xml" />
+	<available property="pplusBizSpec.present" file="${workspace.root.dir}/pplusBizSpec/build.xml" />
+	<available property="pplusTools.present" file="${workspace.root.dir}/pplusTools/build.xml" />
+	<available property="pplusService.present" file="${workspace.root.dir}/pplusService/build.xml" />
+	<available property="pplusWeb.present" file="${workspace.root.dir}/pplusWeb/build.xml" />
+	<available property="pplusEAR.present" file="${workspace.root.dir}/pplusEAR/build.xml" />
+	<available property="pplusxgenWeb.present" file="${workspace.root.dir}/pplusxgenWeb/build.xml" />
+	<available property="pplusxgenEAR.present" file="${workspace.root.dir}/pplusxgenEAR/build.xml" />
+	<available property="xgCommon.present" file="${workspace.root.dir}/xgCommon/build.xml" />
+	<available property="xgSchemas.present" file="${workspace.root.dir}/xgSchemas/build.xml" />
+	<available property="xgDb.present" file="${workspace.root.dir}/xgDb/build.xml" />
+	<available property="xgRuntime.present" file="${workspace.root.dir}/xgRuntime/build.xml" />
+	<available property="wsCommon.present" file="${workspace.root.dir}/wsCommon/build.xml" />
+	<available property="pplusxgBizSpec.present" file="${workspace.root.dir}/pplusxgBizSpec/build.xml" />	
+	<available property="pplusxgData.present" file="${workspace.root.dir}/pplusxgData/build.xml" />		
+	<available property="ppluswsService.present" file="${workspace.root.dir}/ppluswsService/build.xml" />
+	<available property="lifewsWeb.present" file="${workspace.root.dir}/lifewsWeb/build.xml" />
+	<available property="lifewsEAR.present" file="${workspace.root.dir}/lifewsEAR/build.xml" />
+	<available property="xgClient.present" file="${workspace.root.dir}/xgClient/build.xml" />
+	<available property="xgWeb.present" file="${workspace.root.dir}/xgWeb/build.xml" />
+	<available property="xgEAR.present" file="${workspace.root.dir}/xgEAR/build.xml" />
+	
+	<property name="export.dir" location="${pplusApp.root}/export" />
+	<property name="publish.dir" location="${pplusApp.root}/publish" />
+	<property name="zip.file.name.in" value="pplus.zip" />
+
+	<target name="build">
+		<echo message="Building projects..." />
+		<runall target="build" />
+		<echo message="" />
+	</target>
+
+	<target name="clean">
+		<echo message="Cleaning projects..." />
+		<runall target="clean" />
+		<echo message="" />
+	</target>
+
+	<target name="refresh">
+		<echo message="Refreshing projects..." />
+		<runall target="refresh" />
+		<echo message="" />
+	</target>
+
+	<target name="cleanfull">
+		<echo message="Removing projects..." />
+		<remove project="avmBizSpec" />
+		<remove project="lifeCommon" />
+		<remove project="lifeWeb" />
+		<remove project="pwCommon" />
+		<remove project="pwClient" />
+		<remove project="pwData" />
+		<remove project="pwWeb" />
+		<remove project="pwEAR" />
+		<remove project="pplusBizSpec" />
+		<remove project="tools" />
+		<remove project="avmTools" />
+		<remove project="avmService" />
+		<remove project="avmWeb" />
+		<remove project="avmEAR" />
+		<remove project="avmxgenWeb" />
+		<remove project="avmxgenEAR" />
+		<remove project="pplusTools" />
+		<remove project="pplusService" />
+		<remove project="pplusWeb" />
+		<remove project="pplusEAR" />
+		<remove project="pplusxgenWeb" />
+		<remove project="pplusxgenEAR" />
+		<remove project="xgCommon" />
+		<remove project="xgSchemas" />
+		<remove project="xgDb" />
+		<remove project="xgRuntime" />
+		<remove project="wsCommon" />
+		<remove project="pplusxgBizSpec" />
+		<remove project="pplusxgData" />
+		<remove project="ppluswsService" />
+		<remove project="lifewsWeb" />
+		<remove project="lifewsEAR" />
+		<remove project="xgClient" />
+		<remove project="xgWeb" />
+		<remove project="xgEAR" />
+	</target>
+
+	<target name="expapp">
+		<echo message="Exporting applications..." />
+		<property name="run.from.app.project" value="true" />
+		<runall target="expapp" />
+		<antcall target="eclipse.refresh.export.dir" />
+		<echo message="" />
+	</target>
+
+	<target name="expappws">
+		<echo message="Exporting applications..." />
+		<property name="run.from.app.project" value="true" />
+		<property name="expapp.for.ws" value="true" />
+		<runall target="expapp" />
+		<antcall target="eclipse.refresh.export.dir" />
+		<echo message="" />
+	</target>
+
+	<target name="expproj">
+		<echo message="Exporting projects..." />
+		<property name="export.target.dir" location="${export.dir}/pplus" />
+		<antcall target="expproj.common" />
+		<antcall target="eclipse.refresh.export.dir" />
+		<echo message="" />
+	</target>
+
+	<target name="expprojzip">
+		<echo message="Exporting projects to zip..." />
+		<property name="export.target.dir" location="${export.dir}/pplus" />
+		<antcall target="expproj.common" />
+		<echo message="  Zipping projects..." />
+		<zip destfile="${export.dir}/${zip.file.name.in}">
+			<zipfileset dir="${export.target.dir}" prefix="pplus" defaultexcludes="false" />
+		</zip>
+		<delete dir="${export.target.dir}" failonerror="false" />
+		<antcall target="eclipse.refresh.export.dir" />
+		<echo message="" />
+	</target>
+
+	<target name="expproj.common">
+		<delete dir="${export.target.dir}" failonerror="false" />
+		<mkdir dir="${export.target.dir}" />
+		<property name="run.from.app.project" value="true" />
+		<antcall target="pplusApp.expproj" />
+		<runall target="expproj" />
+		<!-- Standalone build support -->
+		<copy file="${pplusApp.root}/cmd/build_root.bat" tofile="${export.target.dir}/build.bat" />
+		<copy file="${pplusApp.root}/cmd/expapp_root.bat" tofile="${export.target.dir}/expapp.bat" />
+	</target>
+	<target name="eclipse.refresh.export.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${export.dir}" property="export.dir.resource.path" />
+		<eclipse.refreshLocal resource="${export.dir.resource.path}" depth="infinite" />
+	</target>
+	<target name="eclipse.refresh.publish.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${publish.dir}" property="publish.dir.resource.path" />
+		<eclipse.refreshLocal resource="${publish.dir.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="pplusApp.expproj" depends="ant.init">
+		<echo message="${pplusApp.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/${ant.project.name}" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${pplusApp.root}">
+				<patternset>
+					<exclude name="${pplusApp.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish">
+		<echo message="Publishing projects..." />
+		<property name="publish.target.dir" location="${publish.dir}" />
+		<property name="run.from.app.project" value="true" />
+		<runall target="publish" />
+		<antcall target="eclipse.refresh.publish.dir" />
+		<echo message="" />
+	</target>
+
+	<macrodef name="runall">
+		<attribute name="target" default="build" />
+		<sequential>
+			<!-- Build Order -->
+			<run project="avmBizSpec" target="@{target}" />
+			<run project="lifeCommon" target="@{target}" />
+			<run project="lifeWeb" target="@{target}" />
+			<run project="pwCommon" target="@{target}" />
+			<run project="pwClient" target="@{target}" />
+			<run project="pwData" target="@{target}" />
+			<run project="pwWeb" target="@{target}" />
+			<run project="pwEAR" target="@{target}" />
+			<run project="pplusBizSpec" target="@{target}" />
+			<run project="tools" target="@{target}" />
+			<run project="avmTools" target="@{target}" />
+			<run project="avmService" target="@{target}" />
+			<run project="avmWeb" target="@{target}" />
+			<run project="avmEAR" target="@{target}" />
+			<run project="avmxgenWeb" target="@{target}" />
+			<run project="avmxgenEAR" target="@{target}" />
+			<run project="pplusTools" target="@{target}" />
+			<run project="pplusService" target="@{target}" />
+			<run project="pplusWeb" target="@{target}" />
+			<run project="pplusEAR" target="@{target}" />
+			<run project="pplusxgenWeb" target="@{target}" />
+			<run project="pplusxgenEAR" target="@{target}" />
+			<run project="xgCommon" target="@{target}" />
+			<run project="xgSchemas" target="@{target}" />
+			<run project="xgDb" target="@{target}" />
+			<run project="xgRuntime" target="@{target}" />
+			<run project="wsCommon" target="@{target}" />
+			<run project="pplusxgBizSpec" target="@{target}" />
+			<run project="pplusxgData" target="@{target}" />
+			<run project="ppluswsService" target="@{target}" />
+			<run project="lifewsWeb" target="@{target}" />
+			<run project="lifewsEAR" target="@{target}" />
+			<run project="xgClient" target="@{target}" />
+			<run project="xgWeb" target="@{target}" />
+			<run project="xgEAR" target="@{target}" />
+		</sequential>
+	</macrodef>
+
+	<macrodef name="run">
+		<attribute name="project" />
+		<attribute name="target" />
+		<sequential>
+			<antcall target="@{project}">
+				<param name="target" value="@{target}" />
+			</antcall>
+		</sequential>
+	</macrodef>
+	<target name="lifeCommon" if="lifeCommon.present">
+		<ant antfile="${workspace.root.dir}/lifeCommon/build.xml" target="${target}" />
+	</target>
+	<target name="tools" if="tools.present">
+		<ant antfile="${workspace.root.dir}/tools/build.xml" target="${target}" />
+	</target>
+	<target name="lifeWeb" if="lifeWeb.present">
+		<ant antfile="${workspace.root.dir}/lifeWeb/build.xml" target="${target}" />
+	</target>
+	<target name="avmBizSpec" if="avmBizSpec.present">
+		<ant antfile="${workspace.root.dir}/avmBizSpec/build.xml" target="${target}" />
+	</target>
+	<target name="avmTools" if="avmTools.present">
+		<ant antfile="${workspace.root.dir}/avmTools/build.xml" target="${target}" />
+	</target>
+	<target name="avmService" if="avmService.present">
+		<ant antfile="${workspace.root.dir}/avmService/build.xml" target="${target}" />
+	</target>
+	<target name="avmWeb" if="avmWeb.present">
+		<ant antfile="${workspace.root.dir}/avmWeb/build.xml" target="${target}" />
+	</target>
+	<target name="avmEAR" if="avmEAR.present">
+		<ant antfile="${workspace.root.dir}/avmEAR/build.xml" target="${target}" />
+	</target>
+	<target name="avmxgenWeb" if="avmxgenWeb.present">
+		<ant antfile="${workspace.root.dir}/avmxgenWeb/build.xml" target="${target}" />
+	</target>
+	<target name="avmxgenEAR" if="avmxgenEAR.present">
+		<ant antfile="${workspace.root.dir}/avmxgenEAR/build.xml" target="${target}" />
+	</target>
+	<target name="pwCommon" if="pwCommon.present">
+		<ant antfile="${workspace.root.dir}/pwCommon/build.xml" target="${target}" />
+	</target>
+	<target name="pwClient" if="pwClient.present">
+		<ant antfile="${workspace.root.dir}/pwClient/build.xml" target="${target}" />
+	</target>
+	<target name="pwData" if="pwData.present">
+		<ant antfile="${workspace.root.dir}/pwData/build.xml" target="${target}" />
+	</target>
+	<target name="pwWeb" if="pwWeb.present">
+		<ant antfile="${workspace.root.dir}/pwWeb/build.xml" target="${target}" />
+	</target>
+	<target name="pwEAR" if="pwEAR.present">
+		<ant antfile="${workspace.root.dir}/pwEAR/build.xml" target="${target}" />
+	</target>
+	<target name="pplusBizSpec" if="pplusBizSpec.present">
+		<ant antfile="${workspace.root.dir}/pplusBizSpec/build.xml" target="${target}" />
+	</target>
+	<target name="pplusTools" if="pplusTools.present">
+		<ant antfile="${workspace.root.dir}/pplusTools/build.xml" target="${target}" />
+	</target>
+	<target name="pplusService" if="pplusService.present">
+		<ant antfile="${workspace.root.dir}/pplusService/build.xml" target="${target}" />
+	</target>
+	<target name="pplusWeb" if="pplusWeb.present">
+		<ant antfile="${workspace.root.dir}/pplusWeb/build.xml" target="${target}" />
+	</target>
+	<target name="pplusEAR" if="pplusEAR.present">
+		<ant antfile="${workspace.root.dir}/pplusEAR/build.xml" target="${target}" />
+	</target>
+	<target name="pplusxgenWeb" if="pplusxgenWeb.present">
+		<ant antfile="${workspace.root.dir}/pplusxgenWeb/build.xml" target="${target}" />
+	</target>
+	<target name="pplusxgenEAR" if="pplusxgenEAR.present">
+		<ant antfile="${workspace.root.dir}/pplusxgenEAR/build.xml" target="${target}" />
+	</target>
+	<target name="xgCommon" if="xgCommon.present">
+		<ant antfile="${workspace.root.dir}/xgCommon/build.xml" target="${target}" />
+	</target>
+	<target name="xgSchemas" if="xgSchemas.present">
+		<ant antfile="${workspace.root.dir}/xgSchemas/build.xml" target="${target}" />
+	</target>
+	<target name="xgDb" if="xgDb.present">
+		<ant antfile="${workspace.root.dir}/xgDb/build.xml" target="${target}" />
+	</target>
+	<target name="xgRuntime" if="xgRuntime.present">
+		<ant antfile="${workspace.root.dir}/xgRuntime/build.xml" target="${target}" />
+	</target>
+	<target name="wsCommon" if="wsCommon.present">
+		<ant antfile="${workspace.root.dir}/wsCommon/build.xml" target="${target}" />
+	</target>
+	<target name="pplusxgBizSpec" if="pplusxgBizSpec.present">
+		<ant antfile="${workspace.root.dir}/pplusxgBizSpec/build.xml" target="${target}" />
+	</target>
+	<target name="pplusxgData" if="pplusxgData.present">
+		<ant antfile="${workspace.root.dir}/pplusxgData/build.xml" target="${target}" />
+	</target>
+	<target name="ppluswsService" if="ppluswsService.present">
+		<ant antfile="${workspace.root.dir}/ppluswsService/build.xml" target="${target}" />
+	</target>
+	<target name="lifewsWeb" if="lifewsWeb.present">
+		<ant antfile="${workspace.root.dir}/lifewsWeb/build.xml" target="${target}" />
+	</target>
+	<target name="lifewsEAR" if="lifewsEAR.present">
+		<ant antfile="${workspace.root.dir}/lifewsEAR/build.xml" target="${target}" />
+	</target>
+	<target name="xgClient" if="xgClient.present">
+		<ant antfile="${workspace.root.dir}/xgClient/build.xml" target="${target}" />
+	</target>
+	<target name="xgWeb" if="xgWeb.present">
+		<ant antfile="${workspace.root.dir}/xgWeb/build.xml" target="${target}" />
+	</target>
+	<target name="xgEAR" if="xgEAR.present">
+		<ant antfile="${workspace.root.dir}/xgEAR/build.xml" target="${target}" />
+	</target>
+
+	<macrodef name="remove">
+		<attribute name="project" />
+		<sequential>
+			<antcall target="remove.action">
+				<param name="project.name" value="@{project}" />
+			</antcall>
+		</sequential>
+	</macrodef>
+	<target name="remove.action">
+		<available property="project.present" file="${workspace.root.dir}/${project.name}/build.xml" value="${project.name}" />
+		<antcall target="remove.action.run" />
+	</target>
+	<target name="remove.action.run" if="project.present">
+		<echo message="  Removing ${project.present}..." />
+		<delete dir="${workspace.root.dir}/${project.present}" failonerror="false" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusApp.indent" value="${parent.indent}  " />
+	</target>
+</project>

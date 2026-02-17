@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOBAO">
+    <typeAlias alias="TOBAO" type="com.csc.fsg.life.pplus.arch.bo.TobaoModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOBAOResult" class="TOBAO">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="basePlanCode" column="BASE_PLAN_CODE" typeHandler="HighValueStringHandler" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="bandingDef" column="BANDING_DEF" typeHandler="StringHandler" />
+        <result property="bandingMethod" column="BANDING_METHOD" typeHandler="StringHandler" />
+        <result property="commRateDurDef" column="COMM_RATE_DUR_DEF" typeHandler="StringHandler" />
+        <result property="coverageInd" column="COVERAGE_IND" typeHandler="StringHandler" />
+        <result property="premiumInd" column="PREMIUM_IND" typeHandler="StringHandler" />
+        <result property="minPremEndDur" column="MIN_PREM_END_DUR" />
+        <result property="coiBegDur" column="COI_BEG_DUR" />
+        <result property="coiEndDur" column="COI_END_DUR" />
+        <result property="tableSubset" column="TABLE_SUBSET" typeHandler="StringHandler" />
+        <result property="chrbkInd" column="CHRBK_IND" typeHandler="StringHandler" />
+        <result property="chrbkMaxDur" column="CHRBK_MAX_DUR" />
+        <result property="chrbkBasis" column="CHRBK_BASIS" typeHandler="StringHandler" />
+        <result property="chrbkCntrl" column="CHRBK_CNTRL" typeHandler="StringHandler" />
+        <result property="chrbkDurDef" column="CHRBK_DUR_DEF" typeHandler="StringHandler" />
+        <result property="ageDef" column="AGE_DEF" typeHandler="StringHandler" />
+        <result property="highWaterInd" column="HIGH_WATER_IND" typeHandler="StringHandler" />
+    </resultMap>
+
+    <select id="selectWildcardFromTOBAO" parameterClass="TOBAO" resultMap="TOBAOResult">
+        SELECT TOBAO.COMPANY_CODE,
+               TOBAO.VARIATION_CODE_1,
+               TOBAO.VARIATION_CODE_2,
+               TOBAO.BASE_PLAN_CODE,
+               TOBAO.EFFECTIVE_DATE,
+               TOBAO.USER_AREA,
+               TOBAO.BANDING_DEF,
+               TOBAO.BANDING_METHOD,
+               TOBAO.COMM_RATE_DUR_DEF,
+               TOBAO.COVERAGE_IND,
+               TOBAO.PREMIUM_IND,
+               TOBAO.MIN_PREM_END_DUR,
+               TOBAO.COI_BEG_DUR,
+               TOBAO.COI_END_DUR,
+               TOBAO.TABLE_SUBSET,
+               TOBAO.CHRBK_IND,
+               TOBAO.CHRBK_MAX_DUR,
+               TOBAO.CHRBK_BASIS,
+               TOBAO.CHRBK_CNTRL,
+               TOBAO.CHRBK_DUR_DEF,
+               TOBAO.AGE_DEF,
+               TOBAO.HIGH_WATER_IND
+
+         FROM ${schema}.TOBAO TOBAO
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOBAO.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOBAO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBAO.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOBAO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBAO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOBAO.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOBAO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="basePlanCode">
+                (TOBAO.BASE_PLAN_CODE = #basePlanCode,handler=HighValueStringHandler#
+              OR TOBAO.BASE_PLAN_CODE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOBAO.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOBAO.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOBAO.VARIATION_CODE_1 ASC,
+                  TOBAO.VARIATION_CODE_2 ASC,
+                  TOBAO.BASE_PLAN_CODE   ASC,
+                  TOBAO.EFFECTIVE_DATE   DESC,
+                  TOBAO.USER_AREA        ASC
+                  
+            FETCH FIRST 1 ROWS ONLY
+    </select>
+</sqlMap>

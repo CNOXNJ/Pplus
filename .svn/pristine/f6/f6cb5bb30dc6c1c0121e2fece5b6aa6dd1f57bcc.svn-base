@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="xgWeb" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../xgClient/build-path.xml" />
+	<import file="../xgCommon/build-path.xml" />
+	<import file="../xgDb/build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="xgWeb.classpath">
+		<pathelement location="${xgWeb.output}" />
+		<pathelement location="${xgCommon.output}" />
+		<pathelement location="${xgDb.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="xgWeb.web.app.libraries" />
+		<path refid="JEE 5 Runtime" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${xgWeb.indent}Building ${ant.project.name}..." />
+		<xgWeb.externalToolBuilder file="Linked Resource Builder.xml" />
+		<antcall target="Java Builder" />
+		<xgWeb.externalToolBuilder file="Applet Library Builder.xml" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${xgWeb.indent}Cleaning ${ant.project.name}..." />
+		<xgWeb.externalToolBuilder file="Linked Resource Builder.xml" target="clean" />
+		<echo message="${xgWeb.indent}  Cleaning compiler output..." />
+		<delete dir="${xgWeb.output}" />
+		<antcall target="eclipse.refresh.output.dir" />
+		<xgWeb.externalToolBuilder file="Applet Library Builder.xml" target="clean" />
+		<echo message="${xgWeb.indent}  Cleaning build output..." />
+		<delete dir="${xgWeb.root}/build" />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${xgWeb.indent}Refreshing ${ant.project.name}..." />
+		<xgWeb.externalToolBuilder file="Linked Resource Builder.xml" target="refresh" />
+		<echo message="${xgWeb.indent}  Refreshing compiler output..." />
+		<antcall target="eclipse.refresh.output.dir" />
+		<xgWeb.externalToolBuilder file="Applet Library Builder.xml" target="refresh" />
+		<echo message="${xgWeb.indent}  Refreshing build output..." />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${xgWeb.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="expapp" depends="ant.init" if="run.from.app.project">
+		<echo message="${xgWeb.indent}Exporting application ${ant.project.name}..." />
+		<delete dir="${xgWeb.web.app.library}" failonerror="false" />
+		<mkdir dir="${xgWeb.web.app.library}" />
+		<property name="library.dir" value="${xgWeb.web.app.library}" />
+		<xgWeb.externalToolBuilder project.root="${lifeCommon.root}" file="Library Builder.xml" />
+		<xgWeb.externalToolBuilder project.root="${xgCommon.root}" file="Library Builder.xml" />
+		<xgWeb.externalToolBuilder project.root="${xgDb.root}" file="Library Builder.xml" />
+		<echo message="${xgWeb.indent}  Copying libraries..." />
+		<copy todir="${xgWeb.web.app.library}">
+			<path refid="xgWeb.web.app.libraries" />
+		</copy>
+		<jar jarfile="${xgWeb.war}">
+			<zipfileset dir="${xgWeb.web.content}" excludes="META-INF/MANIFEST.MF,META-INF/context.xml" />
+			<zipfileset dir="${xgWeb.output}" prefix="WEB-INF/classes" />
+			<zipfileset dir="${xgWeb.web.app.library}" prefix="WEB-INF/lib" />
+		</jar>
+		<delete dir="${xgWeb.web.app.library}" failonerror="false" />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+
+	<target name="expproj" depends="ant.init" if="run.from.app.project">
+		<echo message="${xgWeb.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/xgWeb" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${xgWeb.root}">
+				<exclude name="${xgWeb.output.dir}/" />
+				<exclude name="build/" />
+			</fileset>
+		</copy>
+		<!-- Exclude linked resources -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${export.project.dir}">
+				<present present="both" targetdir="${xgWeb.linked.res}" />
+			</fileset>
+		</delete>
+		<!-- Exclude applet library resources -->
+		<delete dir="${export.project.dir}/${xgWeb.applet.library.dir}" failonerror="false">
+			<patternset refid="xgWeb.applet.library.files" />
+		</delete>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" depends="ant.init" if="run.from.app.project">
+		<echo message="${xgWeb.indent}Publishing application ${ant.project.name}..." />
+		<property name="publish.application.dir" location="${publish.target.dir}/${xgWeb.web.context.root}" />
+		<mkdir dir="${publish.application.dir}" />
+		<!-- Publish WebContent -->
+		<copy todir="${publish.application.dir}" preservelastmodified="true">
+			<fileset dir="${xgWeb.web.content}" />
+		</copy>
+		<!-- Purge WebContent -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${publish.application.dir}">
+				<present present="srconly" targetdir="${xgWeb.web.content}" />
+				<exclude name="WEB-INF/classes/" />
+				<exclude name="WEB-INF/lib/" />
+			</fileset>
+		</delete>
+		<!-- Publish output -->
+		<mkdir dir="${xgWeb.output}" />
+		<copy todir="${publish.application.dir}/WEB-INF/classes" preservelastmodified="true">
+			<fileset dir="${xgWeb.output}" />
+		</copy>
+		<!-- Purge output -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${publish.application.dir}/WEB-INF/classes">
+				<present present="srconly" targetdir="${xgWeb.output}" />
+			</fileset>
+		</delete>
+		<!-- Publish libraries -->
+		<property name="library.dir" value="${publish.application.dir}/WEB-INF/lib" />
+		<mkdir dir="${library.dir}" />
+		<xgWeb.externalToolBuilder project.root="${lifeCommon.root}" file="Library Builder.xml" />
+		<xgWeb.externalToolBuilder project.root="${xgCommon.root}" file="Library Builder.xml" />
+		<xgWeb.externalToolBuilder project.root="${xgDb.root}" file="Library Builder.xml" />
+		<echo message="${xgWeb.indent}  Copying libraries..." />
+		<copy todir="${library.dir}" preservelastmodified="true">
+			<path refid="xgWeb.web.app.libraries" />
+		</copy>
+	</target>
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${xgWeb.indent}  Compiling..." />
+		<mkdir dir="${xgWeb.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${xgWeb.output}">
+			<path refid="xgWeb.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${xgWeb.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn" />
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="xgWeb.src" />
+			<classpath refid="xgWeb.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${xgWeb.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="xgWeb.externalToolBuilder">
+		<attribute name="project.root" default="${xgWeb.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${xgWeb.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgWeb.indent" value="${parent.indent}  " />
+	</target>
+</project>

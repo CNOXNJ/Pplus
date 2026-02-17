@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PCRS1">
+	
+	<typeAlias alias="PCRS1" type="com.csc.fsg.life.pplus.arch.bo.Pcrs1ModelImpl" />
+	
+	<resultMap id="PCRS1Result" class="PCRS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="sequenceNumber" column="SEQUENCE_NUMBER" />
+		<result property="seqEffectDate" column="SEQ_EFFECT_DATE" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="seqCapAmt" column="SEQ_CAP_AMT" />
+		<result property="firstYrPremPd" column="FIRST_YR_PREM_PD" />
+		<result property="renewPremPd" column="RENEW_PREM_PD" />
+		<result property="prevFrYrPrPd" column="PREV_FR_YR_PR_PD" />
+		<result property="preRenewPremPd" column="PRE_RENEW_PREM_PD" />
+		<result property="sequenceDuration" column="SEQUENCE_DURATION" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPCRS1" resultMap="PCRS1Result" parameterClass="PCRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			SEQUENCE_NUMBER,	
+			SEQ_EFFECT_DATE,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			SEQ_CAP_AMT,	
+			FIRST_YR_PREM_PD,	
+			RENEW_PREM_PD,	
+			PREV_FR_YR_PR_PD,	
+			PRE_RENEW_PREM_PD,	
+			SEQUENCE_DURATION	
+		FROM ${schema}.PCRS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			SEQUENCE_NUMBER = #sequenceNumber# AND			
+			SEQ_EFFECT_DATE = #seqEffectDate# AND			
+			PRODUCER_GRP_CODE = #producerGrpCode# AND			
+			SEQ_CAP_AMT = #seqCapAmt# AND			
+			FIRST_YR_PREM_PD = #firstYrPremPd# AND			
+			RENEW_PREM_PD = #renewPremPd# AND			
+			PREV_FR_YR_PR_PD = #prevFrYrPrPd# AND			
+			PRE_RENEW_PREM_PD = #preRenewPremPd# AND			
+			SEQUENCE_DURATION = #sequenceDuration#
+	</select>
+	
+	<select id="selectListFromPCRS1" resultMap="PCRS1Result" parameterClass="PCRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			SEQUENCE_NUMBER,	
+			SEQ_EFFECT_DATE,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			SEQ_CAP_AMT,	
+			FIRST_YR_PREM_PD,	
+			RENEW_PREM_PD,	
+			PREV_FR_YR_PR_PD,	
+			PRE_RENEW_PREM_PD,	
+			SEQUENCE_DURATION	
+		FROM ${schema}.PCRS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceNumber">
+				SEQUENCE_NUMBER = #sequenceNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="seqEffectDate">
+				SEQ_EFFECT_DATE = #seqEffectDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="seqCapAmt">
+				SEQ_CAP_AMT = #seqCapAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="firstYrPremPd">
+				FIRST_YR_PREM_PD = #firstYrPremPd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewPremPd">
+				RENEW_PREM_PD = #renewPremPd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prevFrYrPrPd">
+				PREV_FR_YR_PR_PD = #prevFrYrPrPd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="preRenewPremPd">
+				PRE_RENEW_PREM_PD = #preRenewPremPd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceDuration">
+				SEQUENCE_DURATION = #sequenceDuration#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

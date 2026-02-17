@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AHFS1_AGTHIST">
+	
+	<typeAlias alias="AHFS1AGTHIST" type="com.csc.fsg.life.pplus.arch.bo.Ahfs1agthistModelImpl" />
+	
+	<resultMap id="AHFS1AGTHISTResult" class="AHFS1AGTHIST">
+		<result property="reversalCode" column="REVERSAL_CODE" />
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="policyFileCode" column="POLICY_FILE_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentFileCode" column="AGENT_FILE_CODE" />
+		<result property="distribAgentId" column="DISTRIB_AGENT_ID" />
+		<result property="distribFileCode" column="DISTRIB_FILE_CODE" />
+		<result property="distribAcctId" column="DISTRIB_ACCT_ID" />
+		<result property="postingDte" column="POSTING_DTE" />
+		<result property="distribAmt" column="DISTRIB_AMT" />
+		<result property="postingAmt" column="POSTING_AMT" />
+		<result property="postingAmtSign" column="POSTING_AMT_SIGN" />
+		<result property="distribSplit" column="DISTRIB_SPLIT" />
+		<result property="distribRoundInd" column="DISTRIB_ROUND_IND" />
+		<result property="distTableId" column="DIST_TABLE_ID" />
+		<result property="debitCreditInd" column="DEBIT_CREDIT_IND" />
+		<result property="distMemoCode" column="DIST_MEMO_CODE" />
+		<result property="sourceSystemCode" column="SOURCE_SYSTEM_CODE" />
+		<result property="distribAccessDte" column="DISTRIB_ACCESS_DTE" />
+		<result property="compElemntOrGrp" column="COMP_ELEMNT_OR_GRP" />
+		<result property="productOrGroup" column="PRODUCT_OR_GROUP" />
+		<result property="postingId" column="POSTING_ID" />
+		<result property="nonDistAcctId" column="NON_DIST_ACCT_ID" />
+		<result property="legacyId" column="LEGACY_ID" />
+		<result property="payInd" column="PAY_IND" />
+		<result property="paymentAccount" column="PAYMENT_ACCOUNT" />
+		<result property="earningsDirInd" column="EARNINGS_DIR_IND" />
+		<result property="contraPremiumInd" column="CONTRA_PREMIUM_IND" />
+	</resultMap>
+
+
+	<select id="selectListFromAhfs1agthist" resultMap="AHFS1AGTHISTResult" parameterClass="AHFS1AGTHIST">
+		SELECT 
+			RTRIM(AH.COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AH.POLICY_NUMBER) as POLICY_NUMBER,	
+			AH.POLICY_FILE_CODE,	
+			RTRIM(AH.AGENT_ID) as AGENT_ID,	
+			AH.AGENT_FILE_CODE,	
+			RTRIM(AH.DISTRIB_AGENT_ID) as DISTRIB_AGENT_ID,	
+			AH.DISTRIB_FILE_CODE,	
+			RTRIM(AH.DISTRIB_ACCT_ID) as DISTRIB_ACCT_ID,	
+			AH.POSTING_DTE,	
+			AH.DISTRIB_AMT,	
+			AH.POSTING_AMT,	
+			AH.POSTING_AMT_SIGN,	
+			AH.DISTRIB_SPLIT,	
+			AH.DISTRIB_ROUND_IND,	
+			RTRIM(AH.DIST_TABLE_ID) as DIST_TABLE_ID,	
+			AH.DEBIT_CREDIT_IND,	
+			RTRIM(AH.DIST_MEMO_CODE) as DIST_MEMO_CODE,	
+			RTRIM(AH.SOURCE_SYSTEM_CODE) as SOURCE_SYSTEM_CODE,	
+			AH.DISTRIB_ACCESS_DTE,	
+			RTRIM(AH.COMP_ELEMNT_OR_GRP) as COMP_ELEMNT_OR_GRP,	
+			RTRIM(AH.PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			AH.POSTING_ID,	
+			RTRIM(AH.NON_DIST_ACCT_ID) as NON_DIST_ACCT_ID,	
+			RTRIM(AH.LEGACY_ID) as LEGACY_ID,	
+			AH.PAY_IND,	
+			RTRIM(AH.PAYMENT_ACCOUNT) as PAYMENT_ACCOUNT,	
+			AH.EARNINGS_DIR_IND,	
+			AH.CONTRA_PREMIUM_IND,	
+			AG.REVERSAL_CODE
+		FROM
+         ${schema}.AHFS1 as AH,
+         ${schema}.AGTHIST as AG 
+        <dynamic prepend="where"> 
+         	AH.AGENT_ID = AG.AGENT_ID and
+         	AH.AGENT_FILE_CODE = AG.AGENT_FILE_CODE and
+			AH.COMPANY_CODE = AG.COMPANY_CODE and
+			<isNotEmpty prepend="AND" property="sourceSystemCode">
+				AH.SOURCE_SYSTEM_CODE = #sourceSystemCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AH.AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAcctId">
+				AH.DISTRIB_ACCT_ID = #distribAcctId#
+			</isNotEmpty>
+		</dynamic>			
+	</select>
+	
+</sqlMap>

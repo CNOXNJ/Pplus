@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Deposits" menuitem="Deposit Adjustment" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policydeposit">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="PolicyDeposits" inquiryeventtype="N" updateeventtype="N" event.condition.handler="PolicyDepositsEventConditionHandler">
+		<custom.include name="PolicyDeposits.js" type="javascript"/>
+		<business.object name="PaymentTransaction" package="policy"/>
+		<business.object name="PolicyCommission" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="depositInformation">
+			<field name="operation" picsize="2" readonly="yes" label="" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="operation_changed()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="requestedFromHistory" picsize="2" readonly="yes" label="" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+			
+		<group name="depositAdjustment">
+			<field name="PaymentTransaction.coverageSequenceNo" label="Allocate to Coverage/Sequence" picsize="8" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref=""/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.effectiveDate" label="Effective Date" picsize="4" readonly="no" properties="optional" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="eventType" label="Event Type" picsize="4" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AccountDepositEventType"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.trxAmount" label="Deposit Amount" picsize="9.2" readonly="no" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.fundNumber" label="Fund" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.premiumCategory" label="Deposit Category" picsize="4" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CommCategoryInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.durationOverride" label="Policy Duration Override" picsize="4" readonly="no" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value="0.0"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.trxDescription" label="Adjustment Description" picsize="30" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK 08/15/2012 130083 -->
+			<field name="PaymentTransaction.processDate" label="Process Date" picsize="10" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="PaymentTransaction.coverageQualifier" label="External Coverage Qualifier" picsize="40" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<!-- SHK 08/15/2012 130083 -->
+			<!-- SHK 03/11/2013 135602 -->
+			<field name="limitOverride" label="Amount Limit Override" picsize="1" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK 03/11/2013 135602 -->
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Details - Deposit Adjustment">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col"/>
+				<pgroup name="depositInformation" layout="2col" >
+					<pfield name="operation" hide="Y"/>
+					<pfield name="requestedFromHistory" hide="Y"/>
+				</pgroup>
+				
+				<pgroup layout="1col"/>
+				<pgroup name="depositAdjustment" layout="1col" width="75%" label="Deposit Adjustment" heading="Y">
+				</pgroup>
+				
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

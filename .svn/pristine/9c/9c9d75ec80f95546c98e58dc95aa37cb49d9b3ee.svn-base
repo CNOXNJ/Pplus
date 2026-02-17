@@ -1,0 +1,586 @@
+<!-- Modifications: ENHT0085 -->
+
+<faces-config xmlns="http://java.sun.com/xml/ns/javaee"
+			  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			  xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                                  http://java.sun.com/xml/ns/javaee/web-facesconfig_1_2.xsd"
+              version="1.2">
+
+  <application>
+    <!-- Declare Facelet ViewHandler -->
+    <view-handler>com.sun.facelets.FaceletViewHandler</view-handler>
+
+    <!-- Declare Spring's variable resolver to allow access to Spring beans -->
+    <variable-resolver>org.springframework.web.jsf.DelegatingVariableResolver</variable-resolver>
+
+    <!-- Declare custom navigation handler decorator -->
+    <navigation-handler>com.csc.fsg.life.webapp.navigation.LifeNavigationHandler</navigation-handler>
+
+	<el-resolver>com.csc.fsg.life.webapp.util.CustomManagedBeanResolver</el-resolver>
+
+    <!-- Locale support -->
+    <locale-config>
+      <default-locale>en</default-locale>
+      <supported-locale>en</supported-locale>
+      <supported-locale>es</supported-locale>
+      <supported-locale>fr</supported-locale>
+    </locale-config>
+    <message-bundle>com.csc.fsg.life.webapp.common.Message</message-bundle>
+  </application>
+
+  <!-- Custom Components -->
+  <component>
+    <component-type>com.csc.fsg.life.webapp.util.LifeBeanInit</component-type>
+    <component-class>com.csc.fsg.life.webapp.util.LifeBeanInit</component-class>
+  </component>
+
+  <!-- Custom Renderers -->
+  <render-kit>
+    <renderer>
+      <component-family>javax.faces.Data</component-family>
+      <renderer-type>org.apache.myfaces.Table</renderer-type>
+      <renderer-class>com.csc.fsg.life.webapp.util.CustomHtmlTableRenderer</renderer-class>
+    </renderer>
+    <renderer>
+      <component-family>javax.faces.Messages</component-family>
+      <renderer-type>org.apache.myfaces.Messages</renderer-type>
+      <renderer-class>com.csc.fsg.life.webapp.util.CustomHtmlMessagesRenderer</renderer-class>
+    </renderer>
+    <renderer>
+      <component-family>javax.faces.Message</component-family>
+      <renderer-type>org.apache.myfaces.Message</renderer-type>
+      <renderer-class>com.csc.fsg.life.webapp.util.CustomHtmlMessageRenderer</renderer-class>
+    </renderer>
+    <renderer>
+      <component-family>javax.faces.Panel</component-family>
+      <renderer-type>org.apache.myfaces.CollapsiblePanel</renderer-type>
+      <renderer-class>com.csc.fsg.life.webapp.util.CustomHtmlCollapsiblePanelRenderer</renderer-class>
+    </renderer>
+  </render-kit>
+
+  <!-- Custom Converters -->
+  <converter>
+    <converter-id>CurrencyConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.CurrencyConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>PercentConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.PercentConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>DateConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.DateConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>UnitConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.UnitConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>DisplayConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.DisplayConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>BooleanDisplayConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.BooleanDisplayConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>DropdownNumericConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.DropdownNumericConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>DropdownDoubleConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.DropdownDoubleConverter</converter-class>
+  </converter>
+  <converter>
+    <converter-id>EmptyStringConverter</converter-id>
+    <converter-class>com.csc.fsg.life.webapp.util.EmptyStringConverter</converter-class>
+  </converter>
+
+  <!-- Custom Phase Listener -->
+  <lifecycle>
+    <phase-listener>com.csc.fsg.life.webapp.security.SecurityPhaseListener</phase-listener>
+    <phase-listener>com.csc.fsg.life.webapp.avm.login.AutoLoginPhaseListener</phase-listener>
+  </lifecycle>
+
+  <!-- Navigation Rules -->
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>INVALID_SESSION</from-outcome>
+      <to-view-id>/login.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>MAIN</from-outcome>
+      <to-view-id>/pages/field/SelectionApplicationEnvironment.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/login.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>LOGIN_SUCCESS</from-outcome>
+      <to-view-id>/pages/field/SelectionApplicationEnvironment.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>LOGIN_FAILED</from-outcome>
+      <to-view-id>/login.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+  <navigation-rule>
+    <from-view-id>/pages/field/SelectionApplicationEnvironment.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>MAINTAIN_FIELDS</from-outcome>
+      <to-view-id>/pages/field/FieldIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/field/FieldIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>ADD</from-outcome>
+      <to-view-id>/pages/field/FieldDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>UPDATE</from-outcome>
+      <to-view-id>/pages/field/FieldDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>APP_ENV_SELECTION</from-outcome>
+      <to-view-id>/pages/field/SelectionApplicationEnvironment.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>APP_ENV_PAGE_MAINT</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageFieldIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/field/FieldDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>INDEX</from-outcome>
+      <to-view-id>/pages/field/FieldIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>VIEW_PAGES</from-outcome>
+      <to-view-id>/pages/field/FieldPageIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/field/FieldPageIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>FIELD_PAGE_ATTACH</from-outcome>
+      <to-view-id>/pages/field/FieldAttachPageIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>BACK</from-outcome>
+      <to-view-id>/pages/field/FieldDetail.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/field/FieldAttachPageIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>CANCEL</from-outcome>
+      <to-view-id>/pages/field/FieldPageIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/page/PageIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>ADD</from-outcome>
+      <to-view-id>/pages/page/PageDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>UPDATE</from-outcome>
+      <to-view-id>/pages/page/PageDetail.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/page/PageDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>INDEX</from-outcome>
+      <to-view-id>/pages/page/PageIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/environment/EnvironmentIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>ADD</from-outcome>
+      <to-view-id>/pages/environment/EnvironmentDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>UPDATE</from-outcome>
+      <to-view-id>/pages/environment/EnvironmentDetail.xhtml</to-view-id>
+    </navigation-case>
+    <!-- SHK -->
+    <navigation-case>
+      <from-outcome>COMMSTMT</from-outcome>
+      <to-view-id>/pages/environment/CommissonStatements.xhtml</to-view-id>
+    </navigation-case>
+    <!-- SHK -->
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/environment/EnvironmentDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>INDEX</from-outcome>
+      <to-view-id>/pages/environment/EnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <!-- SHK -->
+  <navigation-rule>
+    <from-view-id>/pages/environment/CommissonStatements.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>INDEX</from-outcome>
+      <to-view-id>/pages/environment/EnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+  <!-- SHK -->
+
+  <navigation-rule>
+    <from-view-id>/pages/application/ApplicationIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>APPLICATION_DETAIL</from-outcome>
+      <to-view-id>/pages/application/ApplicationDetail.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/application/ApplicationDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>APPLICATION_INDEX</from-outcome>
+      <to-view-id>/pages/application/ApplicationIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/project/ProjectIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>ADD</from-outcome>
+      <to-view-id>/pages/project/ProjectDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>UPDATE</from-outcome>
+      <to-view-id>/pages/project/ProjectDetail.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/project/ProjectDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>INDEX</from-outcome>
+      <to-view-id>/pages/project/ProjectIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>VIEW_PAGES</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>APPLICATION_ENVIRONMENT_DETAIL</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentDetail.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>IMPORT_APPLICATION_ENVIRONMENT</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentImportRequest.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>PROMOTE_APPLICATION_ENVIRONMENT</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentPromotionRequest.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/environment/ApplicationEnvironmentDetail.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>APPLICATION_ENVIRONMENT_INDEX</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>VIEW_FIELDS</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageFieldIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>APPLICATION_ENVIRONMENT_PAGE_ATTACH</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentAttachPageIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>BACK</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>DELETE</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/applicationenvironment/ApplicationEnvironmentAttachPageIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>CANCEL</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageFieldIndex.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>BACK</from-outcome>
+      <to-view-id>/pages/applicationenvironment/ApplicationEnvironmentPageIndex.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>FIELD_INDEX</from-outcome>
+      <to-view-id>/pages/field/FieldIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/promotion/ApplicationEnvironmentImportRequest.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>REVIEW_IMPORT</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentImportReview.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>CANCEL</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/promotion/ApplicationEnvironmentImportReview.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>IMPORT_INFORMATION</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentImportRequest.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>IMPORT_COMPLETE</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/promotion/ApplicationEnvironmentPromotionRequest.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>REVIEW_PROMOTION</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentPromotionReview.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>CANCEL</from-outcome>
+      <to-view-id>/pages/environment/ApplicationEnvironmentIndex.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/pages/promotion/ApplicationEnvironmentPromotionReview.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>PROMOTION_INFORMATION</from-outcome>
+      <to-view-id>/pages/promotion/ApplicationEnvironmentPromotionRequest.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+  
+  <managed-bean>
+    <managed-bean-name>ErrorDisplay</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.util.ErrorDisplay</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+  </managed-bean>
+  
+  <managed-bean>
+    <managed-bean-name>SessionData</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.common.AvmSessionData</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+    <managed-property>
+      <property-name>userContext</property-name>
+      <value>#{userContext}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>SummaryBarBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.summarybar.AvmSummaryBarBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>AvmLoginBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.login.AvmLoginBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <!-- SHK -->
+  <managed-bean>
+    <managed-bean-name>CommStmtBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.login.CommStmtBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+    </managed-property>
+  </managed-bean>
+  <!-- SHK -->
+	
+  <managed-bean>
+    <managed-bean-name>SelectionApplicationEnvironmentBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.field.SelectionApplicationEnvironmentBackingBeanCustom</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ApplicationMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.application.ApplicationMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ProjectMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.project.ProjectMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>EnvironmentMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.environment.EnvironmentMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>PageMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.page.PageMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>FieldMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.field.FieldMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ApplicationEnvironmentMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>
+      com.csc.fsg.life.webapp.avm.environment.ApplicationEnvironmentMaintenanceCustomBackingBean
+    </managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ApplicationEnvironmentImportBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.promotion.ApplicationEnvironmentImportCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>avmApplicationConfigBean</property-name>
+      <value>#{avmApplicationConfigBean}</value>
+    </managed-property>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ApplicationEnvironmentPromoteBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.promotion.ApplicationEnvironmentPromoteCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>avmApplicationConfigBean</property-name>
+      <value>#{avmApplicationConfigBean}</value>
+    </managed-property>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>ApplicationEnvironmentPageMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>
+      com.csc.fsg.life.webapp.avm.applicationenvironment.ApplicationEnvironmentPageMaintenanceCustomBackingBean
+    </managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>FieldPageMaintenanceBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.field.FieldPageMaintenanceCustomBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>NavigationBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.common.AvmNavigationBackingBean</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>IconBarBackingBean</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.avm.iconbar.AvmIconBarBackingBean</managed-bean-class>
+    <managed-bean-scope>request</managed-bean-scope>
+    <managed-property>
+      <property-name>sessionData</property-name>
+      <value>#{SessionData}</value>
+    </managed-property>
+  </managed-bean>
+
+  <managed-bean>
+    <managed-bean-name>RequestTimerData</managed-bean-name>
+    <managed-bean-class>com.csc.fsg.life.webapp.util.RequestTimerData</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+  </managed-bean>
+</faces-config>

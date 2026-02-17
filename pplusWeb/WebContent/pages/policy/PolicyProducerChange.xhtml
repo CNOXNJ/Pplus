@@ -1,0 +1,1408 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyProducerChange.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButtons1();
+          enableButtons1();
+          enableButtons1();
+          enableSubButton();
+          enableSubButton();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+          enableButtons();
+          enableButtons();
+          checkField(this);
+          checkField(this);
+          checkField(this);
+          enableButtons();
+	  if(document.getElementById("ProducerGroupRecordsProducerGroupsProducerRecord_SelectedRows")!=null)	
+          onLoadSelect("ProducerGroupRecordsProducerGroupsProducerRecord");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyProducerChange_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyProducerChange" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyProducerChangeBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyProducerChangeBackingBean" value="#{PolicyProducerChangeBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyProducerChangeBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyProducerChangeBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyProducerChangeBackingBean.operation}" />
+		<t:inputHidden id="requestedFromHistory" forceId="true" value="#{PolicyProducerChangeBackingBean.requestedFromHistory}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="general"/>
+		<table  id="general"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerGpLabel" forceId="true" value="#{msg.producerGp}"/><t:htmlTag id="producerGpReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerGp" forceId="true" value="#{PolicyProducerChangeBackingBean.producerGp}" styleClass="text"/>
+
+					<t:message for="producerGp" id="producerGpMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="writingAgentChangeTransactionEffectiveDateLabel" forceId="true" value="#{msg.writingAgentChangeTransactionEffectiveDate}"/><t:htmlTag id="writingAgentChangeTransactionEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="writingAgentChangeTransactionEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyProducerChangeBackingBean.writingAgentChangeTransaction.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButtons1();"/>
+
+					<t:message for="writingAgentChangeTransactionEffectiveDate" id="writingAgentChangeTransactionEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="restrictAccount" forceId="true" value="#{PolicyProducerChangeBackingBean.restrictAccount}"  onclick="setFieldChange(true);;enableButtons1();"  />
+
+					<t:message for="restrictAccount" id="restrictAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="restrictAccountLabel" forceId="true" value="#{msg.restrictAccount}"/><t:htmlTag id="restrictAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="writingAgentChangeTransactionOrigEffectiveDateLabel" forceId="true" value="#{msg.writingAgentChangeTransactionOrigEffectiveDate}"/><t:htmlTag id="writingAgentChangeTransactionOrigEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="writingAgentChangeTransactionOrigEffectiveDate" forceId="true" value="#{PolicyProducerChangeBackingBean.writingAgentChangeTransaction.origEffectiveDate}" styleClass="text"/>
+
+					<t:message for="writingAgentChangeTransactionOrigEffectiveDate" id="writingAgentChangeTransactionOrigEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="writingAgentChangeTransactionReversalCodeLabel" forceId="true" value="#{msg.writingAgentChangeTransactionReversalCode}"/><t:htmlTag id="writingAgentChangeTransactionReversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="writingAgentChangeTransactionReversalCode" forceId="true" value="#{PolicyProducerChangeBackingBean.writingAgentChangeTransaction.reversalCode}" styleClass="text"/>
+
+					<t:message for="writingAgentChangeTransactionReversalCode" id="writingAgentChangeTransactionReversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="writingAgentChangeTransactionOriginatorCodeLabel" forceId="true" value="#{msg.writingAgentChangeTransactionOriginatorCode}"/><t:htmlTag id="writingAgentChangeTransactionOriginatorCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="writingAgentChangeTransactionOriginatorCode" forceId="true" value="#{PolicyProducerChangeBackingBean.writingAgentChangeTransaction.originatorCode}" styleClass="text"/>
+
+					<t:message for="writingAgentChangeTransactionOriginatorCode" id="writingAgentChangeTransactionOriginatorCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="reverseEvent" forceId="true" value="#{PolicyProducerChangeBackingBean.reverseEvent}"  onclick="setFieldChange(true);;enableButtons1();"  />
+
+					<t:message for="reverseEvent" id="reverseEventMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="reverseEventLabel" forceId="true" value="#{msg.reverseEvent}"/><t:htmlTag id="reverseEventReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="processDateLabel" forceId="true" value="#{msg.processDate}"/><t:htmlTag id="processDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="processDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyProducerChangeBackingBean.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableSubButton();"/>
+
+					<t:message for="processDate" id="processDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cvBatchCodeLabel" forceId="true" value="#{msg.cvBatchCode}"/><t:htmlTag id="cvBatchCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="cvBatchCode" forceId="true" value="#{PolicyProducerChangeBackingBean.cvBatchCode}"  onclick="setFieldChange(true);;enableSubButton();"  />
+
+					<t:message for="cvBatchCode" id="cvBatchCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ProducerGroupRecordsProducerGroupsProducerRecordDiv" width="75%">
+		<a name="producerGroupIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="ProducerGroupRecordsProducerGroupsProducerRecord_SelectedRows" 
+                        value="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="ProducerGroupRecordsProducerGroupsProducerRecord" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordData}"
+		   rowOnClick="selectRow(this, 'ProducerGroupRecordsProducerGroupsProducerRecord', false, event);"
+		   sortColumn="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordSorter.sort}"
+		   sortAscending="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producerGroupIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentRoleCodeHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecAgentRoleCode" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentRoleCodeHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentRoleCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentRoleCode" forceId="true" forceIdIndex="true" value="#{row.prodRecAgentRoleCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentIdHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecAgentId" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentIdHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentId" forceId="true" forceIdIndex="true" value="#{row.prodRecAgentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentProfileHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecAgentProfile" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentProfileHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentProfile" forceId="true" forceIdIndex="true" value="#{row.prodRecAgentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentNameHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecAgentName" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentNameHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecAgentName" forceId="true" forceIdIndex="true" value="#{row.prodRecAgentName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplit1stHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecCommSplit1st" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplit1stHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplit1st}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplit1st" forceId="true" forceIdIndex="true" value="#{row.prodRecCommSplit1st}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplitRenHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecCommSplitRen" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplitRenHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplitRen}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecCommSplitRen" forceId="true" forceIdIndex="true" value="#{row.prodRecCommSplitRen}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplit1stHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecProdSplit1st" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplit1stHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplit1st}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplit1st" forceId="true" forceIdIndex="true" value="#{row.prodRecProdSplit1st}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplitRenHeader" onclick="clearSelection('ProducerGroupRecordsProducerGroupsProducerRecord');" columnName="prodRecProdSplitRen" arrow="true" immediate="true">
+					       <h:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplitRenHeaderText" value="#{msg.producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplitRen}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerGroupRecordsProducerGroupsProducerGroupRecordsProducerGroupsProducerRecordProdRecProdSplitRen" forceId="true" forceIdIndex="true" value="#{row.prodRecProdSplitRen}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ProducerGroupRecordsProducerGroupsProducerRecordScroll"
+							for="ProducerGroupRecordsProducerGroupsProducerRecord"
+							binding="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordDataScroller}"
+							fastStep="10"
+							pageCountVar="ProducerGroupRecordsProducerGroupsProducerRecordPageCount"
+							pageIndexVar="ProducerGroupRecordsProducerGroupsProducerRecordPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyProducerChangeBackingBean.producerGroupRecordsProducerGroupsProducerRecordClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ProducerGroupRecordsProducerGroupsProducerRecordScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="producerChangeCriteria"/>
+		<table  id="producerChangeCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="roleLabel" forceId="true" value="#{msg.role}"/><t:htmlTag id="roleReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="role" forceId="true" styleClass="textInput"   value="#{PolicyProducerChangeBackingBean.role}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="roleSelectItems" value="#{PolicyProducerChangeBackingBean.roleOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="role" id="roleMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="displayOrigProducers_Pending" forceId="true" value="#{PolicyProducerChangeBackingBean.displayOrigProducers_Pending}"  immediate="true" valueChangeListener="#{PolicyProducerChangeBackingBean.displayOrigProducersOnChange}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="displayOrigProducers_Pending" id="displayOrigProducers_PendingMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="displayOrigProducers_PendingLabel" forceId="true" value="#{msg.displayOrigProducers_Pending}"/><t:htmlTag id="displayOrigProducers_PendingReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="producerChangeGroup"/>
+		<table  id="producerChangeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.iD}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.profile}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.name}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg._stYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.renewals}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg._stYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.renewals}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.replaceHierarchy}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId1Label" forceId="true" value="#{msg.prodRecAgentId1}"/><t:htmlTag id="prodRecAgentId1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId1" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId1}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId1" id="prodRecAgentId1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile1Label" forceId="true" value="#{msg.prodRecAgentProfile1}"/><t:htmlTag id="prodRecAgentProfile1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile1" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile1}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile1" id="prodRecAgentProfile1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName1Label" forceId="true" value="#{msg.prodRecAgentName1}"/><t:htmlTag id="prodRecAgentName1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName1" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName1}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName1" id="prodRecAgentName1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st1Label" forceId="true" value="#{msg.prodRecCommSplit1st1}"/><t:htmlTag id="prodRecCommSplit1st1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st1" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st1}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st1" id="prodRecCommSplit1st1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen1Label" forceId="true" value="#{msg.prodRecCommSplitRen1}"/><t:htmlTag id="prodRecCommSplitRen1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen1" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen1}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen1" id="prodRecCommSplitRen1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st1Label" forceId="true" value="#{msg.prodRecProdSplit1st1}"/><t:htmlTag id="prodRecProdSplit1st1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st1" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st1}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st1" id="prodRecProdSplit1st1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen1Label" forceId="true" value="#{msg.prodRecProdSplitRen1}"/><t:htmlTag id="prodRecProdSplitRen1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen1" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen1}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen1" id="prodRecProdSplitRen1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy1Label" forceId="true" value="#{msg.replaceHierarchy1}"/><t:htmlTag id="replaceHierarchy1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy1" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy1}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy1" id="replaceHierarchy1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId2Label" forceId="true" value="#{msg.prodRecAgentId2}"/><t:htmlTag id="prodRecAgentId2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId2" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId2}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId2" id="prodRecAgentId2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile2Label" forceId="true" value="#{msg.prodRecAgentProfile2}"/><t:htmlTag id="prodRecAgentProfile2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile2" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile2}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile2" id="prodRecAgentProfile2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName2Label" forceId="true" value="#{msg.prodRecAgentName2}"/><t:htmlTag id="prodRecAgentName2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName2" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName2}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName2" id="prodRecAgentName2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st2Label" forceId="true" value="#{msg.prodRecCommSplit1st2}"/><t:htmlTag id="prodRecCommSplit1st2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st2" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st2}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st2" id="prodRecCommSplit1st2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen2Label" forceId="true" value="#{msg.prodRecCommSplitRen2}"/><t:htmlTag id="prodRecCommSplitRen2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen2" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen2}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen2" id="prodRecCommSplitRen2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st2Label" forceId="true" value="#{msg.prodRecProdSplit1st2}"/><t:htmlTag id="prodRecProdSplit1st2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st2" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st2}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st2" id="prodRecProdSplit1st2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen2Label" forceId="true" value="#{msg.prodRecProdSplitRen2}"/><t:htmlTag id="prodRecProdSplitRen2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen2" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen2}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen2" id="prodRecProdSplitRen2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy2Label" forceId="true" value="#{msg.replaceHierarchy2}"/><t:htmlTag id="replaceHierarchy2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy2" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy2}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy2" id="replaceHierarchy2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId3Label" forceId="true" value="#{msg.prodRecAgentId3}"/><t:htmlTag id="prodRecAgentId3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId3" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId3}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId3" id="prodRecAgentId3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile3Label" forceId="true" value="#{msg.prodRecAgentProfile3}"/><t:htmlTag id="prodRecAgentProfile3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile3" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile3}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile3" id="prodRecAgentProfile3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName3Label" forceId="true" value="#{msg.prodRecAgentName3}"/><t:htmlTag id="prodRecAgentName3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName3" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName3}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName3" id="prodRecAgentName3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st3Label" forceId="true" value="#{msg.prodRecCommSplit1st3}"/><t:htmlTag id="prodRecCommSplit1st3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st3" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st3}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st3" id="prodRecCommSplit1st3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen3Label" forceId="true" value="#{msg.prodRecCommSplitRen3}"/><t:htmlTag id="prodRecCommSplitRen3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen3" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen3}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen3" id="prodRecCommSplitRen3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st3Label" forceId="true" value="#{msg.prodRecProdSplit1st3}"/><t:htmlTag id="prodRecProdSplit1st3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st3" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st3}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st3" id="prodRecProdSplit1st3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen3Label" forceId="true" value="#{msg.prodRecProdSplitRen3}"/><t:htmlTag id="prodRecProdSplitRen3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen3" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen3}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen3" id="prodRecProdSplitRen3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy3Label" forceId="true" value="#{msg.replaceHierarchy3}"/><t:htmlTag id="replaceHierarchy3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy3" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy3}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy3" id="replaceHierarchy3Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId4Label" forceId="true" value="#{msg.prodRecAgentId4}"/><t:htmlTag id="prodRecAgentId4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId4" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId4}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId4" id="prodRecAgentId4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile4Label" forceId="true" value="#{msg.prodRecAgentProfile4}"/><t:htmlTag id="prodRecAgentProfile4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile4" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile4}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile4" id="prodRecAgentProfile4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName4Label" forceId="true" value="#{msg.prodRecAgentName4}"/><t:htmlTag id="prodRecAgentName4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName4" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName4}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName4" id="prodRecAgentName4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st4Label" forceId="true" value="#{msg.prodRecCommSplit1st4}"/><t:htmlTag id="prodRecCommSplit1st4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st4" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st4}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st4" id="prodRecCommSplit1st4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen4Label" forceId="true" value="#{msg.prodRecCommSplitRen4}"/><t:htmlTag id="prodRecCommSplitRen4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen4" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen4}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen4" id="prodRecCommSplitRen4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st4Label" forceId="true" value="#{msg.prodRecProdSplit1st4}"/><t:htmlTag id="prodRecProdSplit1st4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st4" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st4}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st4" id="prodRecProdSplit1st4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen4Label" forceId="true" value="#{msg.prodRecProdSplitRen4}"/><t:htmlTag id="prodRecProdSplitRen4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen4" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen4}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen4" id="prodRecProdSplitRen4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy4Label" forceId="true" value="#{msg.replaceHierarchy4}"/><t:htmlTag id="replaceHierarchy4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy4" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy4}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy4" id="replaceHierarchy4Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId5Label" forceId="true" value="#{msg.prodRecAgentId5}"/><t:htmlTag id="prodRecAgentId5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId5" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId5}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId5" id="prodRecAgentId5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile5Label" forceId="true" value="#{msg.prodRecAgentProfile5}"/><t:htmlTag id="prodRecAgentProfile5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile5" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile5}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile5" id="prodRecAgentProfile5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName5Label" forceId="true" value="#{msg.prodRecAgentName5}"/><t:htmlTag id="prodRecAgentName5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName5" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName5}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName5" id="prodRecAgentName5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st5Label" forceId="true" value="#{msg.prodRecCommSplit1st5}"/><t:htmlTag id="prodRecCommSplit1st5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st5" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st5}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st5" id="prodRecCommSplit1st5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen5Label" forceId="true" value="#{msg.prodRecCommSplitRen5}"/><t:htmlTag id="prodRecCommSplitRen5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen5" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen5}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen5" id="prodRecCommSplitRen5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st5Label" forceId="true" value="#{msg.prodRecProdSplit1st5}"/><t:htmlTag id="prodRecProdSplit1st5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st5" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st5}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st5" id="prodRecProdSplit1st5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen5Label" forceId="true" value="#{msg.prodRecProdSplitRen5}"/><t:htmlTag id="prodRecProdSplitRen5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen5" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen5}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen5" id="prodRecProdSplitRen5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy5Label" forceId="true" value="#{msg.replaceHierarchy5}"/><t:htmlTag id="replaceHierarchy5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy5" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy5}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy5" id="replaceHierarchy5Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId6Label" forceId="true" value="#{msg.prodRecAgentId6}"/><t:htmlTag id="prodRecAgentId6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId6" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId6}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId6" id="prodRecAgentId6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile6Label" forceId="true" value="#{msg.prodRecAgentProfile6}"/><t:htmlTag id="prodRecAgentProfile6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile6" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile6}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile6" id="prodRecAgentProfile6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName6Label" forceId="true" value="#{msg.prodRecAgentName6}"/><t:htmlTag id="prodRecAgentName6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName6" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName6}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName6" id="prodRecAgentName6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st6Label" forceId="true" value="#{msg.prodRecCommSplit1st6}"/><t:htmlTag id="prodRecCommSplit1st6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st6" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st6}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st6" id="prodRecCommSplit1st6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen6Label" forceId="true" value="#{msg.prodRecCommSplitRen6}"/><t:htmlTag id="prodRecCommSplitRen6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen6" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen6}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen6" id="prodRecCommSplitRen6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st6Label" forceId="true" value="#{msg.prodRecProdSplit1st6}"/><t:htmlTag id="prodRecProdSplit1st6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st6" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st6}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st6" id="prodRecProdSplit1st6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen6Label" forceId="true" value="#{msg.prodRecProdSplitRen6}"/><t:htmlTag id="prodRecProdSplitRen6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen6" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen6}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen6" id="prodRecProdSplitRen6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy6Label" forceId="true" value="#{msg.replaceHierarchy6}"/><t:htmlTag id="replaceHierarchy6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy6" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy6}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy6" id="replaceHierarchy6Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId7Label" forceId="true" value="#{msg.prodRecAgentId7}"/><t:htmlTag id="prodRecAgentId7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId7" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId7}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId7" id="prodRecAgentId7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile7Label" forceId="true" value="#{msg.prodRecAgentProfile7}"/><t:htmlTag id="prodRecAgentProfile7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile7" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile7}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile7" id="prodRecAgentProfile7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName7Label" forceId="true" value="#{msg.prodRecAgentName7}"/><t:htmlTag id="prodRecAgentName7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName7" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName7}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName7" id="prodRecAgentName7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st7Label" forceId="true" value="#{msg.prodRecCommSplit1st7}"/><t:htmlTag id="prodRecCommSplit1st7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st7" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st7}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st7" id="prodRecCommSplit1st7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen7Label" forceId="true" value="#{msg.prodRecCommSplitRen7}"/><t:htmlTag id="prodRecCommSplitRen7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen7" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen7}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen7" id="prodRecCommSplitRen7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st7Label" forceId="true" value="#{msg.prodRecProdSplit1st7}"/><t:htmlTag id="prodRecProdSplit1st7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st7" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st7}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st7" id="prodRecProdSplit1st7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen7Label" forceId="true" value="#{msg.prodRecProdSplitRen7}"/><t:htmlTag id="prodRecProdSplitRen7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen7" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen7}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen7" id="prodRecProdSplitRen7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy7Label" forceId="true" value="#{msg.replaceHierarchy7}"/><t:htmlTag id="replaceHierarchy7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy7" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy7}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy7" id="replaceHierarchy7Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId8Label" forceId="true" value="#{msg.prodRecAgentId8}"/><t:htmlTag id="prodRecAgentId8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId8" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId8}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId8" id="prodRecAgentId8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile8Label" forceId="true" value="#{msg.prodRecAgentProfile8}"/><t:htmlTag id="prodRecAgentProfile8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile8" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile8}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile8" id="prodRecAgentProfile8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName8Label" forceId="true" value="#{msg.prodRecAgentName8}"/><t:htmlTag id="prodRecAgentName8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName8" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName8}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName8" id="prodRecAgentName8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st8Label" forceId="true" value="#{msg.prodRecCommSplit1st8}"/><t:htmlTag id="prodRecCommSplit1st8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st8" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st8}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st8" id="prodRecCommSplit1st8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen8Label" forceId="true" value="#{msg.prodRecCommSplitRen8}"/><t:htmlTag id="prodRecCommSplitRen8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen8" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen8}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen8" id="prodRecCommSplitRen8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st8Label" forceId="true" value="#{msg.prodRecProdSplit1st8}"/><t:htmlTag id="prodRecProdSplit1st8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st8" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st8}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st8" id="prodRecProdSplit1st8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen8Label" forceId="true" value="#{msg.prodRecProdSplitRen8}"/><t:htmlTag id="prodRecProdSplitRen8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen8" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen8}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen8" id="prodRecProdSplitRen8Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy8Label" forceId="true" value="#{msg.replaceHierarchy8}"/><t:htmlTag id="replaceHierarchy8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy8" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy8}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy8" id="replaceHierarchy8Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId9Label" forceId="true" value="#{msg.prodRecAgentId9}"/><t:htmlTag id="prodRecAgentId9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId9" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId9}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId9" id="prodRecAgentId9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile9Label" forceId="true" value="#{msg.prodRecAgentProfile9}"/><t:htmlTag id="prodRecAgentProfile9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile9" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile9}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile9" id="prodRecAgentProfile9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName9Label" forceId="true" value="#{msg.prodRecAgentName9}"/><t:htmlTag id="prodRecAgentName9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName9" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName9}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName9" id="prodRecAgentName9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st9Label" forceId="true" value="#{msg.prodRecCommSplit1st9}"/><t:htmlTag id="prodRecCommSplit1st9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st9" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st9}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st9" id="prodRecCommSplit1st9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen9Label" forceId="true" value="#{msg.prodRecCommSplitRen9}"/><t:htmlTag id="prodRecCommSplitRen9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen9" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen9}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen9" id="prodRecCommSplitRen9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st9Label" forceId="true" value="#{msg.prodRecProdSplit1st9}"/><t:htmlTag id="prodRecProdSplit1st9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st9" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st9}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st9" id="prodRecProdSplit1st9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen9Label" forceId="true" value="#{msg.prodRecProdSplitRen9}"/><t:htmlTag id="prodRecProdSplitRen9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen9" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen9}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen9" id="prodRecProdSplitRen9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy9Label" forceId="true" value="#{msg.replaceHierarchy9}"/><t:htmlTag id="replaceHierarchy9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy9" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy9}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy9" id="replaceHierarchy9Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentId10Label" forceId="true" value="#{msg.prodRecAgentId10}"/><t:htmlTag id="prodRecAgentId10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentId10" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentId10}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentId10" id="prodRecAgentId10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentProfile10Label" forceId="true" value="#{msg.prodRecAgentProfile10}"/><t:htmlTag id="prodRecAgentProfile10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecAgentProfile10" forceId="true" styleClass="textInput"  value="#{PolicyProducerChangeBackingBean.prodRecAgentProfile10}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButtons();">
+					</t:inputText>
+
+					<t:message for="prodRecAgentProfile10" id="prodRecAgentProfile10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecAgentName10Label" forceId="true" value="#{msg.prodRecAgentName10}"/><t:htmlTag id="prodRecAgentName10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prodRecAgentName10" forceId="true" value="#{PolicyProducerChangeBackingBean.prodRecAgentName10}" styleClass="text"/>
+
+					<t:message for="prodRecAgentName10" id="prodRecAgentName10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st10Label" forceId="true" value="#{msg.prodRecCommSplit1st10}"/><t:htmlTag id="prodRecCommSplit1st10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st10" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st10}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st10" id="prodRecCommSplit1st10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen10Label" forceId="true" value="#{msg.prodRecCommSplitRen10}"/><t:htmlTag id="prodRecCommSplitRen10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen10" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen10}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen10" id="prodRecCommSplitRen10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st10Label" forceId="true" value="#{msg.prodRecProdSplit1st10}"/><t:htmlTag id="prodRecProdSplit1st10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st10" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st10}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st10" id="prodRecProdSplit1st10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen10Label" forceId="true" value="#{msg.prodRecProdSplitRen10}"/><t:htmlTag id="prodRecProdSplitRen10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen10" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen10}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;checkField(this);">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen10" id="prodRecProdSplitRen10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="replaceHierarchy10Label" forceId="true" value="#{msg.replaceHierarchy10}"/><t:htmlTag id="replaceHierarchy10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replaceHierarchy10" forceId="true" value="#{PolicyProducerChangeBackingBean.replaceHierarchy10}"  onclick="setFieldChange(true);;enableButtons();"  />
+
+					<t:message for="replaceHierarchy10" id="replaceHierarchy10Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.splitsTotals}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplit1st_TotalLabel" forceId="true" value="#{msg.prodRecCommSplit1st_Total}"/><t:htmlTag id="prodRecCommSplit1st_TotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplit1st_Total" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplit1st_Total}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplit1st_Total" id="prodRecCommSplit1st_TotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecCommSplitRen_TotalLabel" forceId="true" value="#{msg.prodRecCommSplitRen_Total}"/><t:htmlTag id="prodRecCommSplitRen_TotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecCommSplitRen_Total" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecCommSplitRen_Total}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecCommSplitRen_Total" id="prodRecCommSplitRen_TotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplit1st_TotalLabel" forceId="true" value="#{msg.prodRecProdSplit1st_Total}"/><t:htmlTag id="prodRecProdSplit1st_TotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplit1st_Total" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplit1st_Total}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplit1st_Total" id="prodRecProdSplit1st_TotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="prodRecProdSplitRen_TotalLabel" forceId="true" value="#{msg.prodRecProdSplitRen_Total}"/><t:htmlTag id="prodRecProdSplitRen_TotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prodRecProdSplitRen_Total" forceId="true" styleClass="textInput numberText" value="#{PolicyProducerChangeBackingBean.prodRecProdSplitRen_Total}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;;">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="prodRecProdSplitRen_Total" id="prodRecProdSplitRen_TotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyProducerChangeBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyProducerChangeBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyProducerChangeBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyProducerChangeBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyProducerChangeBackingBean.processDelete}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyProducerChangeBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="XGREPOS_BATCH">
+  <typeAlias alias="BatchId" type="com.csc.fsg.life.biz.service.BatchId" />
+  <typeAlias alias="BatchEventStatus" type="com.csc.fsg.life.biz.bo.BatchEventStatusModelImpl" />
+
+  <resultMap id="BatchEventStatusResult" class="BatchEventStatus">
+    <result property="operation" column="OPERATION" />
+    <result property="count" column="COUNT" />
+  </resultMap>
+
+  <select id="selectBatchEventsForUserFromXGREPOS" parameterClass="java.lang.String" resultMap="XGREPOS.XGREPOSResult">
+    <![CDATA[
+        SELECT T1.SYSTEM_ID,
+               T1.EVENT_ID,
+               T1.MESSAGE_KEY,
+               T1.OPERATION,
+               T1.SEQUENCE_NO,
+               T1.SUB_SEQ_NO,
+               T1.MAP_ID,
+               T1.COPYBOOK_NAME,
+               T1.BATCH_ORIGIN,
+               T1.STATUS_CODE,
+               T1.RESPONSE_STATUS,
+               T1.TRX_CODE,
+               T1.USER_ID,
+               T1.TIME_STAMP,
+               T1.EVENT_IMAGE
+          FROM ${schema}.XGREPOS AS T1
+         WHERE USER_ID = #value#
+           AND T1.OPERATION = 'A'
+           AND T1.SEQUENCE_NO = 1
+           AND T1.SUB_SEQ_NO = 0
+           AND T1.BATCH_ORIGIN <> ''
+           AND NOT EXISTS (SELECT T2.MESSAGE_KEY,
+                                  T2.OPERATION,
+                                  T2.RESPONSE_STATUS
+                             FROM ${schema}.XGREPOS AS T2 
+                            WHERE T2.MESSAGE_KEY = T1.MESSAGE_KEY
+                              AND T2.OPERATION = 'R'
+                              AND T2.RESPONSE_STATUS = 'R')
+         ORDER BY T1.TIME_STAMP ASC
+    ]]>
+  </select>
+
+  <select id="selectBatchEventStatusFromXGREPOS" parameterClass="BatchId" resultMap="BatchEventStatusResult">
+    <![CDATA[
+        SELECT OPERATION, 
+               COUNT(*) AS COUNT
+          FROM ${schema}.XGREPOS
+         WHERE MESSAGE_KEY = #messageKey#
+           AND SUB_SEQ_NO = 0
+           AND OPERATION IN ('A', 'R')
+           AND LEFT(STATUS_CODE, 1) <> 'X'         
+         GROUP BY OPERATION
+
+         UNION ALL
+
+        SELECT 'X' AS OPERATION, 
+               COUNT(*) AS COUNT
+          FROM ${schema}.XGREPOS
+         WHERE MESSAGE_KEY = #messageKey#
+           AND SUB_SEQ_NO = 0
+           AND OPERATION = 'A'
+           AND LEFT(STATUS_CODE, 1) = 'X'         
+    ]]>
+  </select>
+
+  <select id="selectBatchEventCancelledItemsFromXGREPOS" parameterClass="BatchId" resultMap="XGREPOS.XGREPOSResult">
+    <![CDATA[
+        SELECT SYSTEM_ID,
+               EVENT_ID,
+               MESSAGE_KEY,
+               OPERATION,
+               SEQUENCE_NO,
+               SUB_SEQ_NO,
+               MAP_ID,
+               COPYBOOK_NAME,
+               BATCH_ORIGIN,
+               STATUS_CODE,
+               TRX_CODE,
+               USER_ID,
+               TIME_STAMP,
+               RESPONSE_STATUS,
+               EVENT_IMAGE
+          FROM ${schema}.XGREPOS 
+         WHERE MESSAGE_KEY = #messageKey# 
+           AND OPERATION = 'A' 
+           AND SUB_SEQ_NO = 0
+           AND LEFT(STATUS_CODE, 1) = 'X'
+    ]]>
+  </select>
+
+  <update id="cancelRemainingBatchEvent" parameterClass="BatchId">
+    <![CDATA[
+        UPDATE ${schema}.XGREPOS T1
+           SET STATUS_CODE = REPLACE(REPLACE(STATUS_CODE, ' W', 'XW'), '  ', 'X ') 
+         WHERE T1.MESSAGE_KEY = #messageKey#
+           AND T1.STATUS_CODE IN (' W', '  ')
+           AND NOT EXISTS (SELECT T2.MESSAGE_KEY,
+                                  T2.SEQUENCE_NO,
+                                  T2.OPERATION
+                             FROM ${schema}.XGREPOS T2
+                            WHERE T2.MESSAGE_KEY = T1.MESSAGE_KEY
+                              AND T2.SEQUENCE_NO = T1.SEQUENCE_NO
+                              AND T2.OPERATION = 'R')
+    ]]>
+  </update>
+
+  <update id="indicateBatchEventResponseReceived" parameterClass="BatchId">
+    <![CDATA[
+        UPDATE ${schema}.XGREPOS
+         SET RESPONSE_STATUS = 'R'
+       WHERE MESSAGE_KEY = #messageKey#
+         AND OPERATION = 'R'
+    ]]>
+  </update>
+
+  <delete id="deleteBatchEventFromXGREPOS" parameterClass="BatchId">
+    <![CDATA[
+        DELETE FROM ${schema}.XGREPOS 
+         WHERE MESSAGE_KEY = #messageKey#
+    ]]>
+  </delete>
+</sqlMap>

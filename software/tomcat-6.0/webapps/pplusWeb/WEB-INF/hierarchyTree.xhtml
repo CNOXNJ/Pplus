@@ -1,0 +1,461 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+
+<ui:composition id="#{id}Component">
+  <script type="text/javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/hierarchyTree.js" />
+  <script type="text/javascript">
+  <!--
+      
+    /**
+     * Show the Locate modal panel. 
+     */
+    function show#{id}LocatePanel()
+    {
+	    #{showLocatePanel};
+	    onAjaxComplete();
+    }
+
+    /**
+     * Show Hierarchy Print Preview window.
+     */
+    function show#{id}PrintPreview()
+    {
+        var top = window.screenTop + 40;
+        var left = window.screenLeft + 50;
+
+        var height = document.body.clientHeight * 0.75; 
+        var width = document.body.clientWidth * 0.75;
+        width = Math.max(width, 500);
+         
+        //window.open("#{facesContext.externalContext.requestContextPath}/HierarchyPrintPreview.jsf", 
+        //            "PPLUS", 
+        //            "left=" + left + ",top=" + top + ",width=" + width + ",height=" + height + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no",
+        //            true);
+
+        window.showModalDialog("#{facesContext.externalContext.requestContextPath}/HierarchyPrintPreview.jsf", null,
+                               "dialogWidth:" + width + "px; dialogHeight:" + height + "px; edge:sunken; resizable:yes; status: no; help:no; scroll:no");
+        
+        onAjaxComplete();
+    }
+
+    /**
+     * Show the Print Entire Hierarchy window.
+     */
+    function show#{id}PrintEntireHierarchy()
+    {
+        var top = window.screenTop + 40;
+        var left = window.screenLeft + 50;
+
+        var height = document.body.clientHeight * 0.75; 
+        var width = document.body.clientWidth * 0.75;
+         
+        window.open("#{facesContext.externalContext.requestContextPath}/HierarchyEntireReport.jsf", 
+                    "PPLUS", 
+                    "left=" + left + ",top=" + top + ",width=" + width + ",height=" + height + ",menubar=yes,toolbar=yes,location=no,status=no,resizable=yes,scrollbars=yes",
+                    true);
+
+        onAjaxComplete();
+    }
+    
+    /**
+     * Show the Move History modal panel. 
+     */
+    function show#{id}MoveHistoryPanel()
+    {
+        Richfaces.showModalPanel("#{id}MoveHistoryPanel");
+        onAjaxComplete();
+    }
+        
+    /**
+     * Hide the Move History modal panel. 
+     */
+    function hide#{id}MoveHistoryPanel()
+    {
+        Richfaces.hideModalPanel("#{id}MoveHistoryPanel");
+    }
+
+    /**
+     * Show the Properties modal panel. 
+     */
+    function show#{id}PropertiesPanel()
+    {
+        Richfaces.showModalPanel("#{id}PropertiesPanel");
+        onAjaxComplete();
+    }
+        
+    /**
+     * Hide the Properties modal panel. 
+     */
+    function hide#{id}PropertiesPanel()
+    {
+        Richfaces.hideModalPanel("#{id}PropertiesPanel");
+    }
+
+  -->
+  </script>
+
+  <rich:dragIndicator id="#{id}DragIndicatorId">
+    <f:facet name="single">
+      <f:verbatim>
+        <div class="dr-pnl-h rich-panel-header plainText">
+            {marker} {nodeParam}
+        </div>
+      </f:verbatim>
+    </f:facet>
+  </rich:dragIndicator>
+
+  <rich:tree id="#{id}Tree"
+             rendered="#{view.treeRendered}" 
+             switchType="client"
+             ajaxSingle="false" 
+             ajaxKeys="#{view.ajaxKeySet}"
+             adviseNodeSelected="#{view.adviseNodeSelected}"
+             adviseNodeOpened="#{view.adviseNodeOpened}"
+             changeExpandListener="#{view.onNodeExpand}"
+             binding="#{view.tree}"
+             value="#{view.treeModel}" 
+             var="nodeData"
+             nodeFace="#{nodeData.nodeFace}"
+             dragIndicator="#{id}DragIndicatorId"
+             dropListener="#{view.onNodeDrop}">
+             
+    <rich:treeNode type="COMPANY" 
+                   icon="/images/blue-folder-open.gif" 
+                   iconLeaf="/images/blue-folder-open.gif"
+                   nodeClass="textTreeClickableNode">
+		<b><h:outputText value="#{nodeData.nodeLabel}" /></b>
+      	<rich:contextMenu attached="true" submitMode="ajax" style="width: 30%; padding: 0px;">
+	             <b><rich:menuItem value="#{nodeData.nodeLabel}" styleClass="popupTextTableTitle" style="white-space: nowrap"/></b>
+	             <rich:menuItem    value="#{msg.context_menu_locate}" actionListener="#{view.clearLocationHighlights}"
+                                 reRender="#{containerComponentsToRerender}" onclick="onAjaxSubmit()" style="white-space: nowrap"
+                                 oncomplete="setTimeout(show#{containerId}LocatePanel, 50)" styleClass="popupTextTable" immediate="false" />
+		</rich:contextMenu>
+    </rich:treeNode>
+
+    <rich:treeNode type="AGENT" 
+                   icon="/images/hierarchy/#{nodeData.movedOrDescendantOfMoved ? 'dropped' : (nodeData.terminated ? (isSourceHierarchy ? 'sourceterminatedagent' : 'targetterminatedagent') : 'producer')}.gif" 
+                   iconLeaf="/images/hierarchy/#{nodeData.movedOrDescendantOfMoved ? 'dropped' : (nodeData.terminated ? (isSourceHierarchy ? 'sourceterminatedagent' : 'targetterminatedagent') : 'producer')}.gif" 
+                   nodeClass="textTreeClickableNode #{nodeData.located ? 'richBackgroundHighlight' : ''}"
+                   selectedClass="richSelectedHighlight"
+                   dragType="#{isSourceHierarchy and nodeData.checkboxRendered ? 'AGENT' : ''}"
+                   acceptedTypes="#{isSourceHierarchy or nodeData.terminated ? '' : 'AGENT'}">
+
+      <rich:dndParam name="nodeParam" value="#{nodeData.nodeAgentName}" type="drag" />
+      <table cellspacing="0" cellpadding="0">
+        <tr valign="middle">
+          <td><h:graphicImage value="/images/hierarchy/uparrow.gif" rendered="#{nodeData.moved}" /></td>
+          <td><t:selectBooleanCheckbox rendered="#{isSourceHierarchy and nodeData.checkboxRendered}"
+                                       value="#{nodeData.checked}"
+                                       onclick="onSelectorClick(); setFieldChange(true)" />
+          </td>
+          <td><h:outputText value="#{nodeData.nodeLabel}" style="font: 7pt 'Verdana';"/>
+          </td>
+        </tr>
+      </table>
+      	<rich:contextMenu attached="true" id="agentMenu" submitMode="ajax" style="width: 35%; padding: 0px">
+	             <b><rich:menuItem value="#{nodeData.nodeAgentName}" styleClass="popupTextTableTitle" style="white-space: nowrap"/></b>
+                  
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_locate}" actionListener="#{view.clearLocationHighlights}"
+                                   reRender="#{containerComponentsToRerender}" onclick="onAjaxSubmit()"
+                                   oncomplete="setTimeout(show#{containerId}LocatePanel, 50)" />
+                  
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_show_subordinates}" actionListener="#{view.showAllSubordinates}"
+                                   reRender="#{containerComponentsToRerender}" onclick="onAjaxSubmit()" oncomplete="onAjaxComplete()"
+                                   rendered="#{nodeData.model.hierarchyLevel gt 1}">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+                  
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_print_tree}" actionListener="#{view.printHierarchyTree}"
+                                   onclick="onAjaxSubmit()" oncomplete="setTimeout(show#{containerId}PrintPreview, 50)"
+                                   rendered="#{nodeData.model.hierarchyLevel gt 1}">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_print_entire}" actionListener="#{view.printEntireHierarchy}"
+                                   onclick="onAjaxSubmit()" oncomplete="setTimeout(show#{containerId}PrintEntireHierarchy, 50)"
+                                   rendered="#{nodeData.model.hierarchyLevel gt 1}">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+                                   
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_paste}" actionListener="#{view.pasteCheckedSourceNodes}"
+                                   reRender="#{containerComponentsToRerender}"
+                                   rendered="#{!isSourceHierarchy and view.atLeastOneSourceTreeCheckboxChecked and !nodeData.terminated}">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+                                   
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_move_history}" actionListener="#{view.showMoveHistory}"
+                                   reRender="#{containerComponentsToRerender}" 
+                                   rendered="#{!isSourceHierarchy and nodeData.moved}"
+                                   oncomplete="setTimeout(show#{containerId}MoveHistoryPanel, 50)">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+                                   
+                  <rich:menuItem immediate="false" styleClass="popupTextTable" style="white-space: nowrap" 
+                                   value="#{msg.context_menu_properties}" actionListener="#{view.showNodeProperties}"
+                                   reRender="#{containerComponentsToRerender}" onclick="onAjaxSubmit()" 
+                                   oncomplete="setTimeout(show#{containerId}PropertiesPanel, 50)">
+                      <f:attribute name="nodeId" value="#{nodeData.nodeId}" />
+                      <f:attribute name="nodeProducerId" value="#{nodeData.model.agentId}" />
+                      <f:attribute name="nodeProducerProfile" value="#{nodeData.model.agentProfile}" />
+                  </rich:menuItem>
+		</rich:contextMenu>
+    </rich:treeNode>
+  </rich:tree>
+  
+  <rich:modalPanel id="#{id}MoveHistoryPanel" autosized="true">
+    <f:facet name="header">
+      <h:outputText value="#{msg.moveHistoryPanelHeader}" />
+    </f:facet>
+  
+    <f:facet name="controls">
+      <h:panelGroup>
+        <h:graphicImage value="/images/close.png" 
+                        style="cursor: pointer" 
+                        onclick="hide#{id}MoveHistoryPanel()" />
+      </h:panelGroup>
+    </f:facet>
+    
+    <table cellpadding="3" cellspacing="0" style="border: solid 1px">
+      <tr>
+        <td class="dr-pnl-h rich-panel-header">
+          <t:outputText value="&#160;" styleClass="plainText" />
+        </td>
+        <td class="dr-pnl-h rich-panel-header" style="text-align: center">
+          <t:outputText value="#{msg.moveHistoryFrom}" styleClass="plainText" />
+        </td>
+        <td class="dr-pnl-h rich-panel-header" style="text-align: center">
+          <t:outputText value="#{msg.moveHistoryTo}" styleClass="plainText" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{msg.propertiesLastName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.from.lastName}" styleClass="text" />
+        </td>
+        <td style="border-bottom: solid 1px">
+          <t:outputText value="#{view.moveHistory.to.lastName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{msg.moveHistoryFirstName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.from.firstName}" styleClass="text" />
+        </td>
+        <td style="border-bottom: solid 1px">
+          <t:outputText value="#{view.moveHistory.to.firstName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{msg.moveHistoryCorporateName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.from.corporateName}" styleClass="text" />
+        </td>
+        <td style="border-bottom: solid 1px">
+          <t:outputText value="#{view.moveHistory.to.corporateName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{msg.moveHistoryProducerId}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.from.agentId}" styleClass="text" />
+        </td>
+        <td style="border-bottom: solid 1px">
+          <t:outputText value="#{view.moveHistory.to.agentId}" styleClass="text" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{msg.moveHistoryProfile}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-bottom: solid 1px; border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.from.agentProfile}" styleClass="text" />
+        </td>
+        <td style="border-bottom: solid 1px">
+          <t:outputText value="#{view.moveHistory.to.agentProfile}" styleClass="text" />
+        </td>
+      </tr>
+      <tr onmouseover="this.style.backgroundColor='#F1F1F1'" onmouseout="this.style.backgroundColor='white'">
+        <td class="textLabel" style="border-right: solid 1px">
+          <t:outputText value="#{msg.moveHistoryHierarchyLevel}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td style="border-right: solid 1px">
+          <t:outputText value="#{view.moveHistory.fromLevel}" styleClass="text" />
+        </td>
+        <td>
+          <t:outputText value="#{view.moveHistory.toLevel}" styleClass="text" />
+        </td>
+      </tr>
+    </table>
+    
+    <t:div style="width: 100%; text-align: center">
+      <rich:spacer height="10" />
+      <br />
+      <a4j:commandButton styleClass="button" value="#{msg.propertiesOk}" 
+                         onclick="hide#{id}MoveHistoryPanel(); return false" />
+    </t:div>
+  </rich:modalPanel>  
+      
+  <rich:modalPanel id="#{id}PropertiesPanel" autosized="true">
+    <f:facet name="header">
+      <h:outputText value="#{msg.propertiesPanelHeader}" />
+    </f:facet>
+  
+    <f:facet name="controls">
+      <h:panelGroup>
+        <h:graphicImage value="/images/close.png" 
+                        style="cursor:pointer" 
+                        onclick="hide#{id}PropertiesPanel()" />
+      </h:panelGroup>
+    </f:facet>
+    
+    <table cellpadding="0" cellspacing="0">
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesFirstName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.firstName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesLastName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.lastName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesProducerId}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.agentId}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesProducerProfile}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.agentProfile}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesHierarchyLevel}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.hierarchyLevel}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesSuperiorProducerId}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.superiorAgentId}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesSuperiorProducerProfile}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.superiorAgtPro}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesAcrTermDate}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.nodeFormattedAcrTermDte}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesCorporateName}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.corporateName}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesCompanyCode}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.companyCode}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td class="textLabel">
+          <t:outputText value="#{msg.propertiesContractType}" />
+          <t:htmlTag value="span" styleClass="textLabelRequired" />
+        </td>
+        <td>
+          <t:outputText value="#{view.lastLocatedNodeData.model.contractType}" styleClass="text" />
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center">
+          <rich:spacer height="10" />
+          <br />
+          <a4j:commandButton styleClass="button" value="#{msg.propertiesOk}" 
+                             onclick="hide#{id}PropertiesPanel(); return false" />
+        </td>
+      </tr>
+    </table>
+  </rich:modalPanel>      
+</ui:composition>
+</html>

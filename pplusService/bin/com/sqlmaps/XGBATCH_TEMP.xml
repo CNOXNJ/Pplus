@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="XGBATCH_TEMP">
+  <typeAlias alias="XGBATCH_TEMP" type="com.csc.fsg.life.pplus.arch.bo.XgbatchTempModelImpl" />
+  <typeAlias alias="BATCH_ID" type="com.csc.fsg.life.biz.service.BatchId" />
+
+  <resultMap id="XGBATCH_TEMPResult" class="XGBATCH_TEMP">
+    <result property="messageKey" column="MESSAGE_KEY" />
+    <result property="sequenceNo" column="SEQUENCE_NO" />
+    <result property="dataArea" column="DATA_AREA" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromXGBATCHTEMP" parameterClass="XGBATCH_TEMP" resultMap="XGBATCH_TEMPResult">
+    SELECT RTRIM(MESSAGE_KEY) as MESSAGE_KEY,	
+           SEQUENCE_NO,	
+           DATA_AREA	
+      FROM ${schema}.XGBATCH_TEMP 
+     WHERE MESSAGE_KEY = #messageKey# 
+       AND SEQUENCE_NO = #sequenceNo#			
+  </select>
+
+  <select id="selectListFromXGBATCHTEMP" parameterClass="XGBATCH_TEMP" resultMap="XGBATCH_TEMPResult">
+    SELECT RTRIM(MESSAGE_KEY) as MESSAGE_KEY,	
+           SEQUENCE_NO,
+           DATA_AREA
+      FROM ${schema}.XGBATCH_TEMP
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="messageKey">
+            MESSAGE_KEY = #messageKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="sequenceNo">
+            SEQUENCE_NO = #sequenceNo#
+          </isNotEmpty>
+        </dynamic>
+     ORDER BY SEQUENCE_NO ASC
+  </select>
+
+  <insert id="insertXGBATCHTEMP" parameterClass="XGBATCH_TEMP">
+    INSERT into ${schema}.XGBATCH_TEMP
+           (MESSAGE_KEY,  
+            SEQUENCE_NO,  
+            DATA_AREA) 
+    VALUES (#messageKey#, 
+            #sequenceNo#, 
+            #dataArea#)
+  </insert>
+
+  <delete id="deleteBatchEventFromXGBATCHTEMP" parameterClass="BATCH_ID">
+    DELETE FROM ${schema}.XGBATCH_TEMP
+     WHERE MESSAGE_KEY = #messageKey#
+  </delete>
+</sqlMap>

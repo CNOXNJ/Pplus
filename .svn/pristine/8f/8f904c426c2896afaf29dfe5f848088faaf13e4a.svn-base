@@ -1,0 +1,19 @@
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($isConditionalSubmit = $field.hasCustomConditionsWithConditionalSubmit())
+  					<t:selectOneRadio id="$id" forceId="true" value="#{${backingBean}.$value}" styleClass="radioLabel"
+#if( $field.vertical )
+                        layout="pageDirection" 
+#end
+						onchange="setFieldChange(true);"
+#set($customOnClickCond = $field.customOnClickJavaCondition)
+						#if($customOnClickCond)immediate="true" valueChangeListener="#{$backingBean.${customOnClickCond.function}}"#end
+#if($field.hasAbstractFieldConditions() || $field.hasCustomConditions())
+						onclick="#if($field.hasAbstractFieldConditions())${field.getScopedId()}_changed(this);#end$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customOnClickCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end"
+#end
+#if($customDisableCond)
+ 						displayValueOnly="#{${backingBean}.${customDisableCond.function}}"
+ 						displayValueOnlyStyleClass="text"
+#end
+						>
+						<f:selectItems value="#{${backingBean}.${id}Options}"/>
+					</t:selectOneRadio>

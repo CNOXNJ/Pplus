@@ -1,0 +1,19 @@
+    function $generator.renderAbstractFieldConditionCall($field)
+    {
+        var baseid = "${field.getScopedId()}";
+        var id = control.id;
+        var suffix = getIdSuffix(id, baseid);
+####
+#### if checkbox field.
+####
+#if($field.controlType == 6)
+		var fieldValue = (getById(id).checked ? "Y" : "N");
+#else
+	    var fieldValue = getById(id).value;
+#end
+
+#set($conds = $field.AbstractFieldConditions)
+#foreach($cond in $conds)
+$generator.renderAbstractCondition($field,$cond)
+#end
+    }

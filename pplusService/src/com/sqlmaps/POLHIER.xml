@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIER">
+	
+	<typeAlias alias="POLHIER" type="com.csc.fsg.life.pplus.arch.bo.PolhierModelImpl" />
+	
+	<resultMap id="POLHIERResult" class="POLHIER">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="lvl1AgentRoleCd" column="LVL1_AGENT_ROLE_CD" />
+		<result property="level1AgentId" column="LEVEL1_AGENT_ID" />
+		<result property="level1AgentPro" column="LEVEL1_AGENT_PRO" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="policyEffectDte" column="POLICY_EFFECT_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="hierEffectDte" column="HIER_EFFECT_DTE" />
+		<result property="advanceBalance" column="ADVANCE_BALANCE" />
+		<result property="contractTypeCode" column="CONTRACT_TYPE_CODE" />
+		<result property="cat1Comm" column="CAT_1_COMM" />
+		<result property="cat2Comm" column="CAT_2_COMM" />
+		<result property="cat3Comm" column="CAT_3_COMM" />
+		<result property="dumpInComm" column="DUMP_IN_COMM" />
+		<result property="renewCat1Comm" column="RENEW_CAT_1_COMM" />
+		<result property="renewCat2Comm" column="RENEW_CAT_2_COMM" />
+		<result property="renewCat3Comm" column="RENEW_CAT_3_COMM" />
+		<result property="renewDumpinComm" column="RENEW_DUMPIN_COMM" />
+		<result property="assetBasedComm" column="ASSET_BASED_COMM" />
+		<result property="coiCommissions" column="COI_COMMISSIONS" />
+		<result property="surrenderedComm" column="SURRENDERED_COMM" />
+		<result property="nextSchRecDte" column="NEXT_SCH_REC_DTE" />
+		<result property="sfeeCat1Comm" column="SFEE_CAT_1_COMM" />
+		<result property="sfeeCat2Comm" column="SFEE_CAT_2_COMM" />
+		<result property="sfeeCat3Comm" column="SFEE_CAT_3_COMM" />
+		<result property="sfeeDumpInComm" column="SFEE_DUMP_IN_COMM" />
+		<result property="expenseAllowances" column="EXPENSE_ALLOWANCES" />
+		<result property="surrExpAllowance" column="SURR_EXP_ALLOWANCE" />
+		<result property="cpmCounter" column="CPM_COUNTER" />
+		<result property="retainedCommBal" column="RETAINED_COMM_BAL" />
+		<result property="commRate" column="COMM_RATE" />
+		<result property="tblEntryOride" column="TBL_ENTRY_ORIDE" />
+		<result property="overrideIndicator" column="OVERRIDE_INDICATOR" />
+		<result property="waccIndicator" column="WACC_INDICATOR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="positionTypeInd" column="POSITION_TYPE_IND" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIER" resultMap="POLHIERResult" parameterClass="POLHIER">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			TERMINATION_DTE,	
+			RTRIM(HIERARCHY_LEVEL) as HIERARCHY_LEVEL,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			POLICY_EFFECT_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			HIER_EFFECT_DTE,	
+			ADVANCE_BALANCE,	
+			RTRIM(CONTRACT_TYPE_CODE) as CONTRACT_TYPE_CODE,	
+			CAT_1_COMM,	
+			CAT_2_COMM,	
+			CAT_3_COMM,	
+			DUMP_IN_COMM,	
+			RENEW_CAT_1_COMM,	
+			RENEW_CAT_2_COMM,	
+			RENEW_CAT_3_COMM,	
+			RENEW_DUMPIN_COMM,	
+			ASSET_BASED_COMM,	
+			COI_COMMISSIONS,	
+			SURRENDERED_COMM,	
+			NEXT_SCH_REC_DTE,	
+			SFEE_CAT_1_COMM,	
+			SFEE_CAT_2_COMM,	
+			SFEE_CAT_3_COMM,	
+			SFEE_DUMP_IN_COMM,	
+			EXPENSE_ALLOWANCES,	
+			SURR_EXP_ALLOWANCE,	
+			CPM_COUNTER,	
+			RETAINED_COMM_BAL,	
+			COMM_RATE,	
+			RTRIM(TBL_ENTRY_ORIDE) as TBL_ENTRY_ORIDE,	
+			OVERRIDE_INDICATOR,	
+			WACC_INDICATOR,	
+			TIME_STAMP,	
+			RTRIM(POSITION_TYPE_IND) as POSITION_TYPE_IND	
+		FROM ${schema}.POLHIER WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			PRODUCER_GRP_CODE = #producerGrpCode# AND			
+			LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd# AND			
+			LEVEL1_AGENT_ID = #level1AgentId# AND			
+			LEVEL1_AGENT_PRO = #level1AgentPro# AND			
+			TERMINATION_DTE = #terminationDte# AND			
+			HIERARCHY_LEVEL = #hierarchyLevel# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND					
+			POLICY_EFFECT_DTE = #policyEffectDte# AND			
+			LAST_CHG_OPERATOR = #lastChgOperator# AND			
+			LAST_CHANGE_DTE = #lastChangeDte# AND			
+			HIER_EFFECT_DTE = #hierEffectDte# AND			
+			ADVANCE_BALANCE = #advanceBalance# AND			
+			CONTRACT_TYPE_CODE = #contractTypeCode# AND			
+			CAT_1_COMM = #cat1Comm# AND			
+			CAT_2_COMM = #cat2Comm# AND			
+			CAT_3_COMM = #cat3Comm# AND			
+			DUMP_IN_COMM = #dumpInComm# AND			
+			RENEW_CAT_1_COMM = #renewCat1Comm# AND			
+			RENEW_CAT_2_COMM = #renewCat2Comm# AND			
+			RENEW_CAT_3_COMM = #renewCat3Comm# AND			
+			RENEW_DUMPIN_COMM = #renewDumpinComm# AND			
+			ASSET_BASED_COMM = #assetBasedComm# AND			
+			COI_COMMISSIONS = #coiCommissions# AND			
+			SURRENDERED_COMM = #surrenderedComm# AND			
+			NEXT_SCH_REC_DTE = #nextSchRecDte# AND			
+			SFEE_CAT_1_COMM = #sfeeCat1Comm# AND			
+			SFEE_CAT_2_COMM = #sfeeCat2Comm# AND			
+			SFEE_CAT_3_COMM = #sfeeCat3Comm# AND			
+			SFEE_DUMP_IN_COMM = #sfeeDumpInComm# AND			
+			EXPENSE_ALLOWANCES = #expenseAllowances# AND			
+			SURR_EXP_ALLOWANCE = #surrExpAllowance# AND			
+			CPM_COUNTER = #cpmCounter# AND			
+			RETAINED_COMM_BAL = #retainedCommBal# AND			
+			COMM_RATE = #commRate# AND			
+			TBL_ENTRY_ORIDE = #tblEntryOride# AND			
+			OVERRIDE_INDICATOR = #overrideIndicator# AND			
+			WACC_INDICATOR = #waccIndicator# AND				
+			TIME_STAMP = #timeStamp# AND			
+			POSITION_TYPE_IND = #positionTypeInd#			
+	</select>
+	
+	<select id="selectListFromPOLHIER" resultMap="POLHIERResult" parameterClass="POLHIER">
+		SELECT 
+			RTRIM(a.COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(a.POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			TERMINATION_DTE,	
+			RTRIM(HIERARCHY_LEVEL) as HIERARCHY_LEVEL,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			a.POLICY_EFFECT_DTE,	
+			RTRIM(a.LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			a.LAST_CHANGE_DTE,	
+			HIER_EFFECT_DTE,	
+			ADVANCE_BALANCE,	
+			RTRIM(CONTRACT_TYPE_CODE) as CONTRACT_TYPE_CODE,	
+			CAT_1_COMM,	
+			CAT_2_COMM,	
+			CAT_3_COMM,	
+			DUMP_IN_COMM,	
+			RENEW_CAT_1_COMM,	
+			RENEW_CAT_2_COMM,	
+			RENEW_CAT_3_COMM,	
+			RENEW_DUMPIN_COMM,	
+			ASSET_BASED_COMM,	
+			COI_COMMISSIONS,	
+			SURRENDERED_COMM,	
+			NEXT_SCH_REC_DTE,	
+			SFEE_CAT_1_COMM,	
+			SFEE_CAT_2_COMM,	
+			SFEE_CAT_3_COMM,	
+			SFEE_DUMP_IN_COMM,	
+			EXPENSE_ALLOWANCES,	
+			SURR_EXP_ALLOWANCE,	
+			CPM_COUNTER,	
+			RETAINED_COMM_BAL,	
+			COMM_RATE,	
+			RTRIM(TBL_ENTRY_ORIDE) as TBL_ENTRY_ORIDE,	
+			OVERRIDE_INDICATOR,	
+			WACC_INDICATOR,	
+			a.TIME_STAMP,	
+			RTRIM(POSITION_TYPE_IND) as POSITION_TYPE_IND	
+		FROM ${schema}.POLHIER a join ${schema}.PCR b
+		ON a.COMPANY_CODE = b.COMPANY_CODE
+		AND a.POLICY_NUMBER = b.POLICY_NUMBER
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				a.COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				a.POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lvl1AgentRoleCd">
+				LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentId">
+				LEVEL1_AGENT_ID = #level1AgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentPro">
+				LEVEL1_AGENT_PRO = #level1AgentPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="hierarchyLevel">
+				HIERARCHY_LEVEL = #hierarchyLevel#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyEffectDte">
+				a.POLICY_EFFECT_DTE = #policyEffectDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="hierEffectDte">
+				HIER_EFFECT_DTE = #hierEffectDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceBalance">
+				ADVANCE_BALANCE = #advanceBalance#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="contractTypeCode">
+				CONTRACT_TYPE_CODE = #contractTypeCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat1Comm">
+				CAT_1_COMM = #cat1Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat2Comm">
+				CAT_2_COMM = #cat2Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat3Comm">
+				CAT_3_COMM = #cat3Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dumpInComm">
+				DUMP_IN_COMM = #dumpInComm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat1Comm">
+				RENEW_CAT_1_COMM = #renewCat1Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat2Comm">
+				RENEW_CAT_2_COMM = #renewCat2Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat3Comm">
+				RENEW_CAT_3_COMM = #renewCat3Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewDumpinComm">
+				RENEW_DUMPIN_COMM = #renewDumpinComm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assetBasedComm">
+				ASSET_BASED_COMM = #assetBasedComm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coiCommissions">
+				COI_COMMISSIONS = #coiCommissions#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrenderedComm">
+				SURRENDERED_COMM = #surrenderedComm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextSchRecDte">
+				NEXT_SCH_REC_DTE = #nextSchRecDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sfeeCat1Comm">
+				SFEE_CAT_1_COMM = #sfeeCat1Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sfeeCat2Comm">
+				SFEE_CAT_2_COMM = #sfeeCat2Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sfeeCat3Comm">
+				SFEE_CAT_3_COMM = #sfeeCat3Comm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sfeeDumpInComm">
+				SFEE_DUMP_IN_COMM = #sfeeDumpInComm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="expenseAllowances">
+				EXPENSE_ALLOWANCES = #expenseAllowances#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrExpAllowance">
+				SURR_EXP_ALLOWANCE = #surrExpAllowance#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cpmCounter">
+				CPM_COUNTER = #cpmCounter#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="retainedCommBal">
+				RETAINED_COMM_BAL = #retainedCommBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commRate">
+				COMM_RATE = #commRate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tblEntryOride">
+				TBL_ENTRY_ORIDE = #tblEntryOride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="overrideIndicator">
+				OVERRIDE_INDICATOR = #overrideIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="waccIndicator">
+				WACC_INDICATOR = #waccIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="positionTypeInd">
+				POSITION_TYPE_IND = #positionTypeInd#
+			</isNotEmpty>
+			<!-- SHK -->
+			<isNotEmpty prepend="AND" property="issueState">
+				ISSUE_STATE = #issueState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyStatus">
+				POLICY_STATUS = #policyStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="applicationSignedStartDate">
+				APP_SIGNED_DTE between #applicationSignedStartDate# and #applicationSignedEndDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveStartDate">
+				b.POLICY_EFFECT_DTE between #effectiveStartDate# and #effectiveEndDate#
+			</isNotEmpty>
+			<!-- SHK -->
+		</dynamic>
+		FETCH FIRST 1000 ROWS ONLY 
+	</select>
+</sqlMap>

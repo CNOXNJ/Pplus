@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="pplusTools Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pplusTools.library.filename" value="${library.dir}/pplusTools.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${pplusTools.output}"/>
+		<uptodate property="pplusTools.library.uptodate" targetfile="${pplusTools.library.filename}">
+			<srcfiles dir="${pplusTools.output}" />
+		</uptodate>
+		<antcall target="build.pplusTools.library" />
+	</target>
+
+	<target name="build.pplusTools.library" unless="pplusTools.library.uptodate" depends="uptodateMessage">
+		<echo message="${pplusTools Library Builder.indent}Building pplusTools library..." />
+		<mkdir dir="${pplusTools.output}" />
+		<jar jarfile="${pplusTools.library.filename}">
+			<fileset dir="${pplusTools.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="pplusTools.library.uptodate">
+		<echo message="${pplusTools Library Builder.indent}pplusTools library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pplusTools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusTools Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

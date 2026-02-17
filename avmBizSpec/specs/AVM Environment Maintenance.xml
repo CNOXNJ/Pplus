@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Environment Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="EnvironmentMaintenance" axPackage="environment" inquiryeventtype="N" addeventtype="N" updateeventtype="N" deleteeventtype="N" jboType="DB2BO" custom.init.code="init()">
+		<custom.include name="EnvironmentMaintenance.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="EnvironmentIndexTable" occurrence="100">
+			<dev.details.g existingJbo="AvenvModel"/>
+			<field controltype="text" datatype="text" label="Environment" name="EnvironmentIndex.envrnmntId" picsize="33" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="EnvironmentIndex.envrnmntDesc" picsize="60" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="EnvironmentIndex.lstChangedBy" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="EnvironmentIndex.lstChangeDate" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="EnvironmentMaintenanceDetail">
+			<field controltype="text" datatype="text" label="Environment" name="AvenvModel.envrnmntId" picsize="33" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AvenvModel.envrnmntDesc" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AvenvModel.lstChangedBy" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="AvenvModel.lstChangeDate" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<!-- SHK -->
+		<group name="cleanupFiles">
+			<field label="running.txt file" name="runningTxtFile" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="FileNet directory" name="fileNetDirectory" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="ITPrint directory" name="itPrintDirectory" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Bizlink directory" name="bizlinkDirectory" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="output directory" name="outputDirectory" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input directory" name="inputDirectory" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input AML file(s)" name="inputAML" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input P+ done" name="inputPPSDone" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input DSS C done" name="inputDSSCDone" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input DSS S done" name="inputDSSSDone" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input P+ files" name="inputPPS" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input DSS C files" name="inputDSSC" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="input DSS S files" name="inputDSSS" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Rename AML file(s)" name="renameAMLFiles" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Running AML" name="runningAML" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Delete files" name="deleteFlag" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="List files" name="listFlag" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Count files" name="countFlag" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Timer set" name="timerFlag" controltype="checkbox" datatype="boolean" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field label="Files List" name="filesList" controltype="textarea" datatype="text" picsize="16.78" properties="conditional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<!-- SHK -->
+	</data>
+	<presentation>
+		<pages>
+			<page id="EnvironmentIndex" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Environment Index">
+				<pgroup heading="Y" height="325" label="Available Environments" layout="table" name="EnvironmentIndexTable" table.pageable="Y" table.rows="18">
+					<dev.details.pgroup selection="single" sort="Y"/>
+				</pgroup>
+				<!-- SHK -->
+				<pgroup layout="3col">
+				<!-- SHK -->
+					<button label="Add" name="add" type="other" action="addEnvironment()">
+						<description>Redirects user to the Environment Maintenance Page in Add Mode</description>
+					</button>
+					<button label="Maintain" name="maintain" type="other" action="updateEnvironment()" onclick="maintainClicked()">
+						<description>Redirects user to the Environment Maintenance Page for the row selected</description>
+					</button>
+					<!-- SHK -->
+					<button label="CommStmtUtilities" name="CommStmtUtilities" type="other" action="commStmtUtilities()">
+						<description>Redirects user to the Commission Statement Utilities Page</description>
+					</button>
+					<!-- SHK -->
+				</pgroup>
+			</page>
+			<page id="EnvironmentDetail" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Environment Maintenance">
+				<pgroup heading="Y" label="Environment Information" layout="1col" name="EnvironmentMaintenanceDetail" vspace.after="1" vspace.before="1">
+					<pfield name="AvenvModel.envrnmntDesc" visible.picsize="40"/>
+				</pgroup>
+				<pgroup layout="4col">
+					<button label="Process" name="process" type="other" action="process()">
+						<description>Processes Insert/Update</description>
+					</button>
+					<button label="Cancel" name="cancel" type="cancel" action="cancel()">
+						<description>Cancels any chages and redirects user back to Index Page</description>
+					</button>
+					<button label="Delete" name="delete" type="other" action="delete()" onclick="confirmDelete()">
+						<description>Removes the environment from the AVENV Table</description>
+						<custom.cond type="java" function="addMode" action="disable"/>
+					</button>
+				</pgroup>
+			</page>
+			<!-- SHK -->
+			<page id="CommissonStatements" dynamic.title="N" override="N" pend="N" realtime="Y" reset="Y" submit="Y" title="Commisson Statements Utilities">
+				<pgroup name="cleanupFiles" label="Clean up Files:" heading="Y" layout="1col">
+					<button label="Process Cleanup" name="processCleanup" type="other" action="processCleanup()">
+						<description>Processes File Clean-up</description>
+					</button>
+				</pgroup>
+			</page>
+			<!-- SHK -->
+		</pages>
+	</presentation>
+</avmusecase>

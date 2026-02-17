@@ -1,0 +1,265 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSpy v2006 sp2 U (http://www.altova.com) by Chris Colebourn (CSC FINANCIAL SERVICES GROUP)  -->
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Anil Goli (CSC Financial Services Group)  -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase trx="N/A" name="Pending Pay" menuitem="" menu="producer.financials"
+	functional.area="producer" business.function="financial" business.event="pendingpay" business.event.type="INQUIRY">
+	<revision.history/>
+	<dev.details.uc id="PendingPayDetail" generateBO="N" axPackage="financials" inquiryeventtype="Y" event.condition.handler="PendingPayEventConditionHandler"> 
+		<business.object name="ProducerPaymentRecords" package="producer"/>
+		<business.object name="ProducerPaymentRecordsApayOccursData" package="producer"/>		
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history type="None" reversable="N"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data> 
+		<group name="PayDetailHead">
+			<field name="transId" picsize="4" readonly="yes" label="Event" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="TransID"/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.policyNumber" picsize="11" readonly="yes" label="Policy" properties="optional" datatype="text" controltype="text">
+				<dev.details.f />
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.effectiveDate" picsize="8" readonly="yes" label="Effective Date" properties="optional" datatype="date" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.processDate" picsize="8" readonly="yes" label="Process Date" properties="optional" datatype="date" controltype="text">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="PayDetailHide">
+			<field name="eventId" picsize="4" readonly="yes" label="Event" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<cond action="hide" value="OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.paymentSource"/>
+					<cond action="hide" value="OA,OR,PI,PD,PK,PE,PJ,PP,AR,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.reversalCode"/>
+					<cond action="hide" value="CSA,CSM,CKCD" field="ProducerPaymentRecordsApayOccursData.amountPaid"/>
+				    <cond action="hide" value="PI,PD,PK,PE,PJ,PP,CSA,99,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.policyNumber"/>
+					<cond action="hide" value="OA,OR,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD" field="ProducerPaymentRecordsApayOccursData.paymentAccount"/>
+					<cond action="hide" value="OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.checkDate"/>
+					<cond action="hide" value="OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.checkNumber"/>
+					<cond action="hide" value="OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,RO,RC,CKCD" field="ProducerPaymentRecordsApayOccursData.DebitCreditCode"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,CSA,99,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.covPlanCode"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,AR,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.duration"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.coverageSeqNo"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.payDescription"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.paidAgentNumber"/>
+					<cond action="hide" value="AJ,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.paidAgentLevel"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AR,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.premiumAmount"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AR,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.commPercentSpl"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AR,AB,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.origTrxCode"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AR,AB,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.commRate"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.tradePartIdNum"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.clearinghouseName"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.tradePrtCtlNum"/>   
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.clearCtlNum"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.applCtlNum"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,CSA,99,AU,AX,CSM,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.admnPostNumber"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.issueState"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.basisAmount"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.vestingPercent"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.entryDefCode"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.numberOfLives"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="basisPoints"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="surrenderedPremium"/>	
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="chargebackRate"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="surrenderedCommission"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.pctPaid"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.advancePlanCode"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="prevSupId"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="newSupId"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.paidAgentId"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.regionNumber"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.writingAgentId"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.writingAgentProf"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,AT" field="prevInfo"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="newInfo"/>
+					<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,AT" field="ProducerPaymentRecordsApayOccursData.paySubordAgent"/>
+	 				<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.advanceBasis"/>
+	 				<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.contractType"/>
+<!-- 				<cond action="hide" value="AJ,OA,OR,PI,PD,PK,PE,PJ,PP,AO,AR,AE,CI,DU,EX,SF,AB,DE,DA,SV,FA,IA,SA,CSA,99,AU,AX,CSM,RO,RC,CKCD,AT" field="ProducerPaymentRecordsApayOccursData.contractType"/>-->
+				</conditions>
+			</field>
+		</group>
+		<group name="PayDetail">
+			<field name="ProducerPaymentRecordsApayOccursData.paymentSource" picsize="11" readonly="yes" label="Earnings Affected" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.writingAgentId" picsize="11" readonly="yes" label="Writing Producer" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.amountPaid" picsize="6" readonly="yes" label="Amount" properties="optional" datatype="currency" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.writingAgentProf" picsize="10" readonly="yes" label="Writing Producer Profile" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.paymentAccount" picsize="10" readonly="yes" label="Payment Account Affected" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.DebitCreditCode" picsize="1" readonly="yes" label="Increase / Decrease" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.coverageSeqNo" picsize="10" readonly="yes" label="Coverage / Sequence" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.paidAgentId" picsize="10" readonly="yes" label="Producer ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.paidAgentLevel" picsize="10" readonly="yes" label="Level" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+<!-- 		<field name="ProducerPaymentRecordsApayOccursData.writAgtRoleCd" picsize="10" readonly="yes" label="Role" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+	-->		<field name="ProducerPaymentRecordsApayOccursData.origTrxCode" picsize="11" readonly="yes" label="Original Transaction" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.payDescription" picsize="11" readonly="yes" label="Add'l Description" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+<!-- 		<field name="ProducerPaymentRecordsApayOccursData.statCompanyCode" picsize="10" readonly="yes" label="Statutory Company" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+	-->		<field name="ProducerPaymentRecordsApayOccursData.advancePlanCode" picsize="11" readonly="yes" label="Office" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+	 		<field name="ProducerPaymentRecordsApayOccursData.reversalCode" picsize="1" readonly="yes" label="Reversal" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.commPercentSpl" picsize="6" readonly="yes" label="Comm % Split" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.covPlanCode" picsize="11" readonly="yes" label="Plan Code" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.pctPaid" picsize="10" readonly="yes" label="Advance Rate" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.premiumAmount" picsize="11" readonly="yes" label="Premium" properties="optional" datatype="currency" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.basisAmount" picsize="6" readonly="yes" label="Basis Amount" properties="optional" datatype="currency" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.commRate" picsize="10" readonly="yes" label="Commission Rate" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.entryDefCode" picsize="10" readonly="yes" label="Calculation Basis" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.advanceBasis" picsize="1" readonly="yes" label="Advance Basis" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.duration" picsize="10" readonly="yes" label="Duration" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.issueState" picsize="11" readonly="yes" label="Issue State" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.paidAgentNumber" picsize="6" readonly="yes" label="Profile" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.paySubordAgent" picsize="10" readonly="yes" label="Tax ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.checkDate" picsize="1" readonly="yes" label="Check Date" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.checkNumber" picsize="11" readonly="yes" label="Check Number" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.tradePartIdNum" picsize="11" readonly="yes" label="Trading Partner ID" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.clearinghouseName" picsize="6" readonly="yes" label="Clearing house Name" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.tradePrtCtlNum" picsize="10" readonly="yes" label="Trading Partner Control Number" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.clearCtlNum" picsize="10" readonly="yes" label="Clearinghouse Control Number" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.applCtlNum" picsize="11" readonly="yes" label="Application Control Number" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.admnPostNumber" picsize="10" readonly="yes" label="Admin Post Number" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.regionNumber" picsize="10" readonly="yes" label="Region" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.contractType" picsize="11" readonly="yes" label="Contract" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.vestingPercent" picsize="10" readonly="yes" label="Vesting %" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerPaymentRecordsApayOccursData.numberOfLives" picsize="1" readonly="yes" label="Number Of Lives" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="PayDetailPresent">
+			<field name="basisPoints" picsize="10" readonly="yes" label="Basis Points" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="surrenderedPremium" picsize="1" readonly="yes" label="Surrendered Premium" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="chargebackRate" picsize="10" readonly="yes" label="Chargeback Rate" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="surrenderedCommission" picsize="1" readonly="yes" label="Surrendered Commission" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="prevSupId" picsize="10" readonly="yes" label="Previous Superior Producer" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="newSupId" picsize="1" readonly="yes" label="New Superior Producer" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="prevInfo" picsize="10" readonly="yes" label="Previous Information" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="newInfo" picsize="1" readonly="yes" label="New Information" properties="optional" datatype="text" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>	
+				
+		<page title="Producer Financials - Pending Pay Detail" >
+				<pgroup layout="1col" name="PayDetailHide">
+					<pfield hide="Y" name="eventId"/>
+				</pgroup>
+				<pgroup layout="2col" name="PayDetailHead" border="Y" width="50%">
+				</pgroup>
+				<pgroup layout="2col" name="PayDetail" border="Y" width="60%">
+				</pgroup>
+				<pgroup layout="1col">
+					<button name="back" label="Back" type="other" action="backToPPay()">
+						<description>Back to Pending Pay</description>
+					</button>
+				</pgroup>
+			</page>  
+		</pages>
+	</presentation>
+</pplususecase>
+

@@ -1,0 +1,387 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/QuickTab.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+	  if(document.getElementById("PolicyProducerDetails_SelectedRows")!=null)	
+          onLoadSelect("PolicyProducerDetails");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyProducerQT_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyProducerQT" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyProducerQTBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyProducerQTBackingBean" value="#{PolicyProducerQTBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyProducerQTBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyProducerQTBackingBean.scrollOffset}" />
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+		<div style="margin-top:7px;" id="PolicyProducerDetailsDiv" width="100%">
+		<a name="PolProdGrp"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolicyProducerDetails_SelectedRows" 
+                        value="#{PolicyProducerQTBackingBean.policyProducerDetailsSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyProducerQTBackingBean.policyProducerDetailsSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolicyProducerDetails" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-right, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyProducerQTBackingBean.policyProducerDetailsTableModel}"
+		   var="row"
+		   rows="5"
+		   binding="#{PolicyProducerQTBackingBean.policyProducerDetailsData}"
+		   rowOnClick="selectRow(this, 'PolicyProducerDetails', false, event);"
+		   sortColumn="#{PolicyProducerQTBackingBean.policyProducerDetailsSorter.sort}"
+		   sortAscending="#{PolicyProducerQTBackingBean.policyProducerDetailsSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producersGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsProducerGroupHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="producerGroup" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsProducerGroupHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsProducerGroup}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsProducerGroup" forceId="true" forceIdIndex="true" value="#{row.producerGroup}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsRoleHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="role" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsRoleHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsRole}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsRole" forceId="true" forceIdIndex="true" value="#{row.role}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsWaProducerIDHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="waProducerID" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsWaProducerIDHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsWaProducerID}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsWaProducerID" forceId="true" forceIdIndex="true" value="#{row.waProducerID}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsWaProfileHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="waProfile" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsWaProfileHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsWaProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsWaProfile" forceId="true" forceIdIndex="true" value="#{row.waProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsFySplitHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="fySplit" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsFySplitHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsFySplit}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsFySplit" forceId="true" forceIdIndex="true" value="#{row.fySplit}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsRenSplitHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="renSplit" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsRenSplitHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsRenSplit}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsRenSplit" forceId="true" forceIdIndex="true" value="#{row.renSplit}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsProducerIDHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="producerID" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsProducerIDHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsProducerID}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsProducerID" forceId="true" forceIdIndex="true" value="#{row.producerID}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsProfileHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="profile" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsProfileHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsProfile" forceId="true" forceIdIndex="true" value="#{row.profile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policyProducerOverviewPolicyProducerDetailsLevelHeader" onclick="clearSelection('PolicyProducerDetails');" columnName="level" arrow="true" immediate="true">
+					       <h:outputText id="policyProducerOverviewPolicyProducerDetailsLevelHeaderText" value="#{msg.policyProducerOverviewPolicyProducerDetailsLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policyProducerOverviewPolicyProducerDetailsLevel" forceId="true" forceIdIndex="true" value="#{row.level}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolicyProducerDetailsScroll"
+							for="PolicyProducerDetails"
+							binding="#{PolicyProducerQTBackingBean.policyProducerDetailsDataScroller}"
+							fastStep="5"
+							pageCountVar="PolicyProducerDetailsPageCount"
+							pageIndexVar="PolicyProducerDetailsPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyProducerQTBackingBean.policyProducerDetailsClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolicyProducerDetailsScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolicyProducerDetailsScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolicyProducerDetailsScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolicyProducerDetailsScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolicyProducerDetailsScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolicyProducerDetailsScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PolProdDetail"/>
+		<table  id="polProdDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.compensationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsFyCommissionsLabel" forceId="true" value="#{msg.policyProducerDetailsFyCommissions}"/><t:htmlTag id="policyProducerDetailsFyCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsFyCommissions" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.fyCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsFyCommissions" id="policyProducerDetailsFyCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsRenCommissionsLabel" forceId="true" value="#{msg.policyProducerDetailsRenCommissions}"/><t:htmlTag id="policyProducerDetailsRenCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsRenCommissions" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.renCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsRenCommissions" id="policyProducerDetailsRenCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsExpenseAllowanceLabel" forceId="true" value="#{msg.policyProducerDetailsExpenseAllowance}"/><t:htmlTag id="policyProducerDetailsExpenseAllowanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsExpenseAllowance" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.expenseAllowance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsExpenseAllowance" id="policyProducerDetailsExpenseAllowanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsServiceFeesLabel" forceId="true" value="#{msg.policyProducerDetailsServiceFees}"/><t:htmlTag id="policyProducerDetailsServiceFeesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsServiceFees" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.serviceFees}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsServiceFees" id="policyProducerDetailsServiceFeesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsAbcCommisionsLabel" forceId="true" value="#{msg.policyProducerDetailsAbcCommisions}"/><t:htmlTag id="policyProducerDetailsAbcCommisionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsAbcCommisions" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.abcCommisions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsAbcCommisions" id="policyProducerDetailsAbcCommisionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsCoiCommissionsLabel" forceId="true" value="#{msg.policyProducerDetailsCoiCommissions}"/><t:htmlTag id="policyProducerDetailsCoiCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsCoiCommissions" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.coiCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsCoiCommissions" id="policyProducerDetailsCoiCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsSurrenderedCommissionsLabel" forceId="true" value="#{msg.policyProducerDetailsSurrenderedCommissions}"/><t:htmlTag id="policyProducerDetailsSurrenderedCommissionsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsSurrenderedCommissions" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.surrenderedCommissions}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsSurrenderedCommissions" id="policyProducerDetailsSurrenderedCommissionsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsSurrenderedExpAllowanceLabel" forceId="true" value="#{msg.policyProducerDetailsSurrenderedExpAllowance}"/><t:htmlTag id="policyProducerDetailsSurrenderedExpAllowanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyProducerDetailsSurrenderedExpAllowance" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.surrenderedExpAllowance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyProducerDetailsSurrenderedExpAllowance" id="policyProducerDetailsSurrenderedExpAllowanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsCommRateOverrideLabel" forceId="true" value="#{msg.policyProducerDetailsCommRateOverride}"/><t:htmlTag id="policyProducerDetailsCommRateOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyProducerDetailsCommRateOverride" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.commRateOverride}" styleClass="text"/>
+
+					<t:message for="policyProducerDetailsCommRateOverride" id="policyProducerDetailsCommRateOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyProducerDetailsTableEntryOverrideLabel" forceId="true" value="#{msg.policyProducerDetailsTableEntryOverride}"/><t:htmlTag id="policyProducerDetailsTableEntryOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyProducerDetailsTableEntryOverride" forceId="true" value="#{PolicyProducerQTBackingBean.policyProducerDetails.tableEntryOverride}" styleClass="text"/>
+
+					<t:message for="policyProducerDetailsTableEntryOverride" id="policyProducerDetailsTableEntryOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyProducerQTBackingBean.submit}" 
+           rendered="#{PolicyProducerQTBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PolicyProducerQTBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyProducerQTBackingBean.delete}" 
+           rendered="#{PolicyProducerQTBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

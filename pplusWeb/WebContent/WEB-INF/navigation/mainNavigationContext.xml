@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="mainNavigationHierarchy" class="com.csc.fsg.life.webapp.navigation.NavigationHierarchy" singleton="false">
+		<property name="navigationItems">
+			<list>
+				<ref bean="searchTab" />
+				<ref bean="addTab" />
+				<ref bean="mainTemplateTab" />
+				<ref bean="mainMassTab" />
+				<ref bean="reportsTab" />
+				<ref bean="rulesTab" />
+			</list>
+		</property>
+	</bean>
+	<!--  Search Tab -->
+	<bean id="searchTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="search" />
+		<property name="label" value="Search" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navDetailedSearch" />
+				<ref bean="navIndividualAlphaSearch" />
+				<ref bean="navCorporateAlphaSearch" />
+				<ref bean="navOfficeAlphaSearch" />
+				<ref bean="navAllAlphaSearch" />
+			</list>
+		</property>
+	</bean>
+	<bean id="navIndividualAlphaSearch" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="IndividualAlphaSearch_ID" />
+		<property name="label" value="Individual" />
+		<property name="url" value="/NameSearch.jsf" />
+		<property name="fromOutcome" value="" />
+		<property name="functionalIdentifier" value="search.alpha.namesearch" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="productCode" value="" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.search.IndividualAlphaSearchEventConditionHandler" />
+		</property>
+	</bean>
+	<bean id="navCorporateAlphaSearch" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="CorporateAlphaSearch_ID" />
+		<property name="label" value="Corporate" />
+		<property name="url" value="/NameSearch.jsf" />
+		<property name="fromOutcome" value="" />
+		<property name="functionalIdentifier" value="search.alpha.namesearch" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="productCode" value="" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.search.CorporateAlphaSearchEventConditionHandler" />
+		</property>
+	</bean>
+	<bean id="navOfficeAlphaSearch" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="OfficeAlphaSearch_ID" />
+		<property name="label" value="Office" />
+		<property name="url" value="/NameSearch.jsf" />
+		<property name="fromOutcome" value="" />
+		<property name="functionalIdentifier" value="search.alpha.namesearch" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="productCode" value="" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.search.OfficeAlphaSearchEventConditionHandler" />
+		</property>
+	</bean>
+	<bean id="navAllAlphaSearch" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="AllAlphaSearch_ID" />
+		<property name="label" value="All" />
+		<property name="url" value="/NameSearch.jsf" />
+		<property name="fromOutcome" value="" />
+		<property name="functionalIdentifier" value="search.alpha.namesearch" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="productCode" value="" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.search.AllAlphaSearchEventConditionHandler" />
+		</property>
+	</bean>
+	
+	<!--  Add Tab -->
+	<bean id="addTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="addTab" />
+		<property name="label" value="Add" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerInitial" />
+				<ref bean="navOfficeAddInit" />
+				<ref bean="navCaseAddInit" />
+			</list>
+		</property>
+	</bean>
+	
+	<!--  MainTemplates Tab -->
+	<bean id="mainTemplateTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="main_template" />
+		<property name="label" value="Templates" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerTemplateAddInit" />
+				<ref bean="navProducerTemplateMaintenanceInit" />
+			</list>
+		</property>
+	</bean>
+	
+	<!--  Mass Tab -->
+	<bean id="mainMassTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="main_mass" />
+		<property name="label" value="Mass Relationship Management" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navHierarchyManagement" />
+				<ref bean="navMassProducerOfficeChange" />
+				<ref bean="navMassSuperiorProducerChange" />
+			</list>
+		</property>
+	</bean>
+	<bean id="HierarchyManagement" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="HierarchyManagement_ID" />
+		<property name="label" value="Hierarchy Management" />
+		<property name="url" value="/HierarchyManagement.jsf" />
+		<property name="functionalIdentifier" value="masschanges.hierarchy.hierarchymanagement" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.hierarchy.HierarchyManagementEventConditionHandler" />
+		</property>
+	</bean>
+	
+	<!-- Reports Tab -->
+	<bean id="reportsTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="reports_tab" />
+		<property name="label" value="Reports" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navPendingEvents" />
+				<ref bean="navErrorEvents" />
+				<ref bean="navMailingLabels" />
+				<ref bean="navCsvImport" />
+				<ref bean="navBatchEventsIndex"/>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- Rules Tab -->
+	<bean id="rulesTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="rules_tab" />
+		<property name="label" value="Rules" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="children">
+			<list>
+				<ref bean="navCompanyRulesMaintenance" />
+				<ref bean="navCompanyPayRule" />
+				<ref bean="navCompanyFinancialAccountIndex" />
+				<ref bean="navProductGroupIndex" />
+				<ref bean="navCompensationElementTableIndex" />
+				<ref bean="navProductHierarchyIndex" />
+			</list>
+		</property>
+	</bean>
+</beans>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
+    "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<bean id="dataModelSqlMapGeneratorProp"
+		class="com.csc.fsg.life.tools.database.DataModelSqlMapGeneratorProp">
+		<property name="sqlToJavaDataType">
+			<map>
+				<entry key="DECimal" value="Double"></entry>
+				<entry key="DECIMAL" value="Double"></entry>
+				<entry key="LONG" value="Long"></entry>
+				<entry key="INTeger" value="Integer"></entry>
+				<entry key="INTEGER" value="Integer"></entry>
+				<entry key="SMALLINT" value="Integer"></entry>
+				<entry key="CHAR" value="String"></entry>
+				<entry key="Double" value="Double"></entry>
+				<entry key="DATE" value="Date"></entry>
+				<entry key="TIMESTAMP" value="Timestamp"></entry>
+				<entry key="VARCHAR" value="String"></entry>
+				<entry key="VARCHAR2" value="String"></entry>
+				<entry key="LONG VARCHAR FOR BIT DATA" value="String"></entry>
+				<entry key="VARCHAR FOR BIT DATA" value="byte[]"></entry>
+				<entry key="TIME" value="Time"></entry>
+			</map>
+		</property>
+<!--		<property name="dataModelPackageName" value="com.csc.fsg.life.pplus.bo" />
+		<property name="dataAccessObjectPackageName" value="com.csc.fsg.life.pplus.dao" />
+-->
+		<property name="basePackage" value="com.csc.fsg.life.pplus" />
+		<property name="checkedInSourceLocation" value="pplusService\src" />
+		<property name="sourceLocation" value="pplusService\src-gen" />
+		<property name="checkedInSqlMapDir" value="pplusService\src\com\sqlmaps" />
+		<property name="sqlMapLocation" value="pplusService\src-gen\com\sqlmaps" />
+		<property name="dataSectionLocation" value="pplusBizSpec\arch" />
+		<property name="velocityTemplateLocation" value="tools\src\com\csc\fsg\life\tools\database\templates" />
+		<property name="jndiDataSource" ref="dataSource" />
+		<property name="databaseSchema" value="VCSTSTNT" />
+		<property name="generator" ref="genImpl" />
+	</bean>
+
+	<bean id="genImpl" class="com.csc.fsg.life.tools.database.DataModelSqlMapGenerator" />
+
+<!--  
+
+  *** DB2 using db2java.zip ***
+
+	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="COM.ibm.db2.jdbc.app.DB2Driver" />
+		<property name="url" value="jdbc:db2:PPLTSTA" />
+		<property name="username" value="db2admin" />
+		<property name="password" value="DB2@min5" />
+	</bean>	
+-->
+
+	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="com.ibm.db2.jcc.DB2Driver" />
+		<property name="url" value="jdbc:db2://cscdbbehc001:50000/PPLDEVA" />
+		<property name="username" value="db2admin" />
+		<property name="password" value="DB2@min5" />
+	</bean>	
+</beans>
+
+

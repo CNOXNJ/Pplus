@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!--SPR#378 - 08/04/2003 - skumar37 - Rel 2.0 - Start --><!-- <pplususecase business.event.type="INQUIRY" trx="CAB1" pagetrx="CAB1" name="Producer Template Add -  Initial Page" menu="producer.template" menuitem="Add " bannerType="template" resetSearch="N" searchType="Producer" noOfTabRow="1"> --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.template" menuitem="Add" name="Producer Template Add -  Initial Page" trx="N/A"
+	functional.area="templates" business.function="add" business.event="templateadd">
+	<revision.history>
+	<mod.comment reference="SPR 97" author="VA" type="add" source="SPR" change.date="7/25/2008" comment="added cancel button functionality"></mod.comment>
+	</revision.history>
+	<dev.details.uc generateBO="N" axPackage="template" id="ProducerTemplateAddInit" inquiryeventtype="Y" custom.init.code="initCustom()" event.condition.handler="ProducerTemplateAddInitEventConditionHandler">
+		<custom.include name="ProducerTemplateAddInit.js" type="javascript"/>
+		<business.object package="producer" name="AgentTemplate"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Add Template Producer Information</BOLD>
+			<P>Individual Producers/Financial Advisors, Brokers or Firms enter into relationships with Financial Service providers in order to offer various products to their clients. The Producer or entity applies for a particular type of contract or other legal documants that are signed by the appropriate individuals. Once all necessary paperwork is completed, a Customer Service Representative has all the information they need to assign the Producer an ID number and add the Producer to PerformancePlus. </P>
+			<P>In some situations the Producer may be a part of an organization that requires a large number of Producers, with similar characteristics, to be added. In these situations a 'Template' of the common data may first be built and may be referred to in the Producer Add process. The Template could include one Producer template and one or more Contract and Agreement templates. </P>
+			<P>Adding a Producer Template is a 2 step process similar to the process to add a Producer. The first page is used to set up the Template identification information. This Use Case defines this initial page. See Use Case 100A - Producer Template Add for details of adding the template data.</P>
+			<BOLD>Scenario 1 - Add a Producer Template</BOLD>
+			<OL>
+				<LI>User selects Producer Template Add from the Menu Bar and the initial Producer Template Add page is displayed.</LI>
+				<LI>The User enters the critical information<OL>
+						<LI>Company that the Template is assigned to</LI>
+						<LI>The Template ID</LI>
+						<LI>The Template Name</LI>
+					</OL>
+				</LI>
+				<LI>The user presses 'Enter'</LI>
+			</OL>
+			<BOLD>Scenario 1 Post Conditions</BOLD>
+			<OL>
+				<LI>Editing is invoked. Refer to field errors on the Template ID field</LI>
+				<LI>The Template Producer ID information is added to the data base.</LI>
+				<LI>The Template Producer Add page is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Error condition process</BOLD>
+			<OL>
+				<LI>The User enters a Template ID that already exists</LI>
+				<LI>The User presses 'Enter'</LI>
+			</OL>
+			<BOLD>Scenario 2 Post Conditions</BOLD>
+			<OL>
+				<LI>An error message is returned 'The Template ID already exists on the data base.'</LI>
+				<LI>The Template Producer page is not displayed.</LI>
+				<LI>The intial page is re-displayed with the data the user entered.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<OL>
+				<LI>100A - Producer Template Add</LI>
+				<LI>101 - Contract Template Add</LI>
+				<LI>102 - Agreement Template Add</LI>
+				<LI>103A - Producer Template MaintenanceInit</LI>
+				<LI>103A - Producer Template Maintenance</LI>
+				<LI>104 - Contract Template Maintenance </LI>
+				<LI>105 - Agreement Template Maintenance</LI>
+			</OL>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>Errors should be returned to the page without the error code. Refer to the field level errors for the Template ID field.</LI>
+					<LI>The banner area should contain<OL>
+							<LI>Company Code</LI>
+							<LI>Template ID</LI>
+							<LI>Template Name</LI>
+						</OL>
+					</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="dropdown" datatype="text" label="Company" name="AgentTemplate.companyCode" picsize="3" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="CompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Template ID" name="AgentTemplate.agentId" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Name" name="AgentTemplate.corporateName" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		
+		<pages>
+			<page delete="N" dynamic.title="N" reset="Y" submit="N" title="Producer Template Add Identification" topOfPage="N">
+				<standard.buttons>
+					<submit />
+					<cancel  action="processCancel()"/>
+				</standard.buttons>
+				<pgroup align="center" layout="2col" name="mainGroup" vspace.before="3">						
+						<next.field/>
+						<blank/>
+						<blank/>
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<blank/>
+						<blank/>
+						<blank/>
+						<button label="Enter" name="enter" type="other" action="checkTemplate()">
+							<description/>
+						</button>
+						<pfield colspan="2" name="AgentTemplate.companyCode"/>
+						<pfield name="AgentTemplate.corporateName" visible.picsize="25"/>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

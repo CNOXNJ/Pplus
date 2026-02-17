@@ -1,0 +1,993 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Producer" menuitem="Producer" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policyproducer">
+	<revision.history />
+	<dev.details.uc axPackage="policy" custom.init.code="initCustom()" generateBO="N" id="PolicyProducer" generateService="N" event.condition.handler="PolicyProducerEventConditionHandler">
+		<custom.include name="PolicyProducer.js" type="javascript"/>
+		<business.object name="ProducerGroupRecordsProducerGroups" package="policy"/>
+		<business.object name="ProducerGroupRecordsProducerGroupsProducerRecord" package="policy"/>
+		<business.object name="PolicyHierarchyRecords" package="policy"/>
+		<business.object name="PolicyHierarchyRecordsPolicyHierarchy" package="policy"/>
+		<business.object name="PolicyHierarchyRecord" package="policy"/>
+		<business.object name="ValidationIndex" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<!-- C55964 START -->
+			<field controltype="text" readonly="no" name="savingCompanyCode" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<!-- C55964 END -->
+		</group>
+		<group name="general">
+			<!-- <field controltype="text" readonly="yes" name="refreshOverrideInd" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>  -->
+			<field name="searchRadio" picsize="2" readonly="no" label="" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ProducerGroupSearchOption"/>
+				<conditions>
+					<cond action="disable" value="A" field="general_Gp"></cond>
+					<cond action="disable" value="A" field="general_Role"></cond>
+					<cond action="disable" value="A" field="general_Producer"></cond>
+					<cond action="disable" value="A" field="general_Profile"></cond>
+					<cond action="disable" value="A" field="Search"></cond>
+					<custom.cond function="searchTypeOnChange" type="java" action="onclick"></custom.cond>
+				<!-- 	<custom.cond function="searchTypeForRadio()" type="javascript" action="onclick"></custom.cond> -->
+					
+				</conditions>
+			</field>
+			<field name="general_Gp" label="Group" picsize="8" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="general_Role" label="Role" picsize="8" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RoleCode"/>
+				<conditions/>
+			</field>
+			<field name="general_Producer" label="Producer" picsize="8" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="general_Profile" label="Profile" picsize="4" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			
+			<field name="modalOperation" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		<group name="producerGroupIndex" occurrence="99">
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecProdGroupCode" label="Producer Group" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecAgentRoleCode" label="Role" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecAgentId" label="Producer ID" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecAgentProfile" label="Profile" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecAgentName" label="Name" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecCommSplit1st" label="Comm. Split 1st yr" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecCommSplitRen" label="Comm. Split Ren" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecProdSplit1st" label="Prod Split 1st yr" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="ProducerGroupRecordsProducerGroups.ProducerGroupRecordsProducerGroupsProducerRecord.prodRecProdSplitRen" label="Prod Split Ren" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		<group name="ProducerHierarchyIndex" occurrence="10">
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.hierarchyLevel" label="Level" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.agentId" label="Producer ID" picsize="6" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.agentProfile" label="Profile" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.corporateName" label="Name" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.contractTypeCode" label="Contract" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.commissionRateOr" label="Override %Rate" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.tableEntryOr" label="Override Entry#" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.hierarchyEffectiveDate" label="Hier Eff Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecords.PolicyHierarchyRecordsPolicyHierarchy.licenseErrorCode" label="Unl Ind" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f  />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		
+		<group name="producerOverrideArea">
+			<field name="agentName" label="Producer Name" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.producerGroupCode" label="Producer Group" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.level1AgentId" label="Producer ID" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.agentProfile" label="Profile" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.hierarchyLevel" label="Level" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.level1AgentRoleCode" label="Role" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<!-- C55964 START -->
+			<field name="PolicyHierarchyRecord.cafOtoCode" label="CAF OTO Code" picsize="6" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="overrideSectionChanged()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- C55964 END -->
+			<field name="PolicyHierarchyRecord.commissionRateOverride" label="Override Rate" picsize="4" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="overrideSectionChanged()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyHierarchyRecord.tableEntryOverride" label="Override Entry " picsize="4" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="overrideSectionChanged()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyHierarchyRecord.hierarchyEffectiveDate" label="Hierarchy Effective Date" picsize="4" readonly="no" properties="optional" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="overrideSectionChanged()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="producerCompensationAccumulators">
+			<field name="firstYearCommissions_Regular" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.dumpInCommissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="firstYearCommission_SubTotal1" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category1Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category2Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category3Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="firstYearCommission_SubTotal2" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+
+			<field name="renewalCommissions_Regular" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.dumpInCommissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="renewalCommission_SubTotal1" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category1Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category2Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category3Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="renewalCommission_SubTotal2" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			
+			<field name="commissionsServiceFee_Regular" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.dumpInCommissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="commissionsServiceFee_SubTotal1" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category1Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category2Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category3Commissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="commissionsServiceFee_SubTotal2" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+	</group>
+	<group name="producerCompensationAccumulators1">
+			
+			<field name="cost_Of_Insurance" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.assetBasedCommissions" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.expenseAllowances" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="commissionFee" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyHierarchyRecord.surrenderedExpAllowances" label="" picsize="9.2" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>	
+	</group>
+	<group name="validationInfo" occurrence="20">
+	
+		<field name="ValidationIndex.producerGrp" label="Producer Group" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.covSeq" label="Coverage/Sequence" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.planCode" label="Plan Code" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.waProducerID" label="W/A Producer ID" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.profile" label="Profile" picsize="3" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.level" label="Level" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.producerID" label="Producer" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.producerProfile" label="Profile" picsize="3" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values />
+			<conditions/>
+		</field>	
+		<field name="ValidationIndex.validationInd" label="Validation Indicator" picsize="60" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<default.value>
+				<fixed.default.value value=""/>
+			</default.value>
+			<dev.details.f presentation.only="Y"/>
+			<description/>
+			<error.codes/>
+			<allowable.values ref="ValidationIndicator"/>
+			<conditions/>
+		</field>	
+	</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Details - Producer">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y"/>
+					<cancel onclick="onCancel()" action="processCancel()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<!-- C55964 START -->
+					<pfield name="savingCompanyCode" hide="Y"/>
+					<!-- C55964 END -->
+				</pgroup>
+				<pgroup layout="1col" width="100%">
+					<pgroup  name="general" layout="4col" width="75%">
+							<pfield name="modalOperation" hide="Y" />  
+							<pfield name="searchRadio" row.col="1.1" vertical="Y"/>
+							<blank row.col="1.2"/>
+							<blank row.col="1.3"/>
+							<blank row.col="1.4"/>
+							<blank row.col="2.1"/>
+							<blank row.col="2.2"/>
+							<blank row.col="2.3"/>
+							<blank row.col="2.4"/>
+							<pfield name="general_Gp" row.col="3.2"/>
+							<pfield name="general_Role" row.col="3.3"/>
+							<blank row.col="3.4"/>
+							<blank row.col="4.1"/>
+							<pfield name="general_Producer" row.col="4.2"/>
+							<pfield name="general_Profile" row.col="4.3"/>
+							<button name="Search" label="Search" type="other" row.col="4.4" action="searchButton()" ><description/></button>
+							</pgroup>
+							<pgroup layout="4col" width="75%" align="right">
+								<blank row.col="1.1"/>
+								<blank row.col="1.2"/>
+								<blank row.col="1.3"/>
+								<button name="showProducers" label="Show Active/Inactive PROD" type="other" row.col="1.4" action="showProducers()" >
+										<description/>
+								</button>
+								
+							</pgroup>
+					
+				</pgroup>
+				
+				<pgroup name="producerGroupIndex" layout="table" heading="Y" height="25%" label="Producer Group Index" width="75%" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				
+				<pgroup  layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Prod Group Index" name="prodGpArea" target="producerGroupIndex" row.col="1.1"></bookmark>
+					<bookmark label="Hierarchy Details" name="prodHierarchyArea" target="ProducerHierarchyIndex" row.col="1.2"></bookmark>
+					<bookmark label="Producer Override" name="ProdOverrideArea" target="producerOverrideArea" row.col="1.3"></bookmark>
+					<bookmark label="Accumulators" name="accumulatorArea" target="producerCompensationAccumulators" row.col="1.4"></bookmark>
+					<blank/>
+					<blank/>
+				</pgroup>
+				
+					<pgroup name="ProducerHierarchyIndex" layout="table" heading="Y" height="25%" label="Producer Hierarchy Detail" width="75%" table.pageable="Y" table.rows="10">
+						<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+					</pgroup>
+					<pgroup layout="5col" >
+						<button name="modifyProducer" action="modifyProducer()" type="other" row.col="1.1" label="PROD GRP CHG"><description/></button>
+						<button name="modifyHierarchy" action="modifyHierarchy()"  type="other" row.col="1.2" label="HIERARCHY CHG"><description/></button>
+						<button name="replaceProducer" action="replaceProducer()"  type="other" row.col="1.3" label="REPLACE PROD"><description/></button>
+						<button name="viewAdvanceInfo" action="viewAdvanceInfo()"  type="other" row.col="1.4" label="VIEW ADV INFO"><description/></button>
+						<button name="viewValidationInfo" action="viewValidationInfo()"  type="other" row.col="1.5" label="VIEW VAL INFO"><description/></button>
+					</pgroup>
+				
+				<pgroup  layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Prod Group Index" name="prodGpArea_1" target="producerGroupIndex" row.col="1.1"></bookmark>
+					<bookmark label="Hierarchy Details" name="prodHierarchyArea_1" target="ProducerHierarchyIndex" row.col="1.2"></bookmark>
+					<bookmark label="Producer Override" name="ProdOverrideArea_1" target="producerOverrideArea" row.col="1.3"></bookmark>
+					<bookmark label="Accumulators" name="accumulatorArea_1" target="producerCompensationAccumulators" row.col="1.4"></bookmark>
+					<blank/>
+					<blank/>
+				</pgroup>
+				
+				<pgroup  name="producerOverrideArea" layout="2col" width="75%" label="Producer Override Accumulator" heading="Y">
+					<pfield name="agentName" row.col="1.1"/>
+					<pfield name="PolicyHierarchyRecord.producerGroupCode" row.col="1.2"/>
+					<pfield name="PolicyHierarchyRecord.level1AgentId" row.col="2.1"/>
+					<pfield name="PolicyHierarchyRecord.agentProfile" row.col="2.2"/>
+					<pfield name="PolicyHierarchyRecord.hierarchyLevel" row.col="3.1"/>
+					<pfield name="PolicyHierarchyRecord.level1AgentRoleCode" row.col="3.2"/>
+					<pfield name="PolicyHierarchyRecord.cafOtoCode" row.col="4.1"/>
+					<pfield name="PolicyHierarchyRecord.commissionRateOverride" row.col="4.2"/>							
+					<blank row.col="5.1"/>
+					<pfield name="PolicyHierarchyRecord.tableEntryOverride" row.col="5.2"/>							
+					<blank row.col="6.1"/>
+					<pfield name="PolicyHierarchyRecord.hierarchyEffectiveDate" row.col="6.2"/>
+					<label row.col="7.1"> Generate Downstream Extracts</label>
+					<!-- <button name="refreshOverrides" label="Refresh Overrides" type="other" row.col="7.2" ><description/></button>  -->
+				</pgroup>
+				
+				<pgroup  layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Prod Group Index" name="prodGpArea_2" target="producerGroupIndex" row.col="1.1"></bookmark>
+					<bookmark label="Hierarchy Details" name="prodHierarchyArea_2" target="ProducerHierarchyIndex" row.col="1.2"></bookmark>
+					<bookmark label="Producer Override" name="ProdOverrideArea_2" target="producerOverrideArea" row.col="1.3"></bookmark>
+					<bookmark label="Accumulators" name="accumulatorArea_2" target="producerCompensationAccumulators" row.col="1.4"></bookmark>
+					<blank/>
+					<blank/>
+				</pgroup>
+				
+				
+				<pgroup  name="producerCompensationAccumulators" layout="4col" width="75%" label="Producer Compensation Accumulator" align="center" heading="Y">
+				 		
+				 		<blank row.col="1.1"/>
+				 		<label row.col="2.1">Commissions and Fees</label>
+						<label row.col="3.1">Regular :</label>
+						<label row.col="4.1">Dump-In :</label>
+						<label row.col="5.1">Total :</label>
+						<blank row.col="6.1"/>
+						<blank row.col="7.1"/>
+						<label row.col="8.1">Category 1:</label>
+						<label row.col="9.1">Category 2:</label>
+						<label row.col="10.1">Category 3:</label>
+						<label row.col="11.1">Total</label>
+						<blank row.col="12.1"/>
+						<blank row.col="13.1"/>
+						
+				 		
+				 		<label row.col="1.2" align="right">Total First Year</label>
+				 		<label row.col="2.2" align="right">Commissions</label>
+						<pfield name="firstYearCommissions_Regular" row.col="3.2" align="right"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.dumpInCommissions" row.col="4.2" align="right" />
+						<pfield name="firstYearCommission_SubTotal1" row.col="5.2" align="right" />
+						<blank row.col="6.2"/>
+						<blank row.col="7.2"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category1Commissions" row.col="8.2" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category2Commissions" row.col="9.2" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordFirstYearCommissions.category3Commissions" row.col="10.2" align="right" />
+						<pfield name="firstYearCommission_SubTotal2" row.col="11.2" align="right" />
+						<blank row.col="12.2"/>
+						<blank row.col="13.2"/>
+						
+						
+						<label row.col="1.3" align="right">Total Renewal</label>
+				 		<label row.col="2.3" align="right">Commissions</label>
+						<pfield name="renewalCommissions_Regular" row.col="3.3" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.dumpInCommissions" row.col="4.3" align="right" />
+						<pfield name="renewalCommission_SubTotal1" row.col="5.3" align="right" />
+						<blank row.col="6.3"/>
+						<blank row.col="7.3"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category1Commissions" row.col="8.3" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category2Commissions" row.col="9.3" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordRenewalCommissions.category3Commissions" row.col="10.3" align="right" />
+						<pfield name="renewalCommission_SubTotal2" row.col="11.3" align="right" />
+						<blank row.col="12.3"/>
+						<blank row.col="13.3"/>
+						
+
+						<label row.col="1.4" align="right">Total Commissions</label>
+				 		<label row.col="2.4" align="right">and Service Fees</label>
+						<pfield name="commissionsServiceFee_Regular" row.col="3.4" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.dumpInCommissions" row.col="4.4" align="right" />
+						<pfield name="commissionsServiceFee_SubTotal1" row.col="5.4" align="right" />
+						<blank row.col="6.4"/>
+						<blank row.col="7.4"/>
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category1Commissions" row.col="8.4" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category2Commissions" row.col="9.4" align="right" />
+						<pfield name="PolicyHierarchyRecord.PolicyHierarchyRecordServiceFees.category3Commissions" row.col="10.4" align="right" />
+						<pfield name="commissionsServiceFee_SubTotal2" row.col="11.4" align="right" />
+						<blank row.col="12.4"/>
+						<blank row.col="13.4"/>
+						
+				</pgroup>
+				
+				<pgroup name="producerCompensationAccumulators1" layout="4col" width="75%" align="center" >
+						<label row.col="1.1">Cost Of Insurance</label>
+						<blank row.col="1.2"/>
+						<pfield name="cost_Of_Insurance" row.col="1.3" align="right" />
+						<blank row.col="1.4"/>
+						<label row.col="2.1">Asset Based</label>
+						<blank row.col="2.2"/>
+						<pfield name="PolicyHierarchyRecord.assetBasedCommissions" row.col="2.3" align="right" />
+						<blank row.col="2.4"/>
+						<label row.col="3.1">Expense Allowance</label>
+						<blank row.col="3.2"/>
+						<pfield name="PolicyHierarchyRecord.expenseAllowances" row.col="3.3" align="right" />
+						<blank row.col="3.4"/>
+						<label row.col="4.1">Partial Surrenders</label>
+						<blank row.col="4.2"/>
+						<blank row.col="4.3"/>
+						<blank row.col="4.4"/>
+						<label row.col="5.1">Commissions and Fees</label>
+						<blank row.col="5.2"/>
+						<pfield name="commissionFee" row.col="5.3" align="right" />
+						<blank row.col="5.4"/>
+						<label row.col="6.1">Expense Allowance</label>
+						<blank row.col="6.2"/>
+						<pfield name="PolicyHierarchyRecord.surrenderedExpAllowances" row.col="6.3" align="right" />
+						<blank row.col="6.4"/>
+									
+				</pgroup>
+				<pgroup  layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Prod Group Index" name="prodGpArea_3" target="producerGroupIndex" row.col="1.1"></bookmark>
+					<bookmark label="Hierarchy Details" name="prodHierarchyArea_3" target="ProducerHierarchyIndex" row.col="1.2"></bookmark>
+					<bookmark label="Producer Override" name="ProdOverrideArea_3" target="producerOverrideArea" row.col="1.3"></bookmark>
+					<bookmark label="Accumulators" name="accumulatorArea_3" target="producerCompensationAccumulators" row.col="1.4"></bookmark>
+					<blank/>
+					<blank/>
+				</pgroup>
+				
+				<pgroup layout="table" modal.dialog="Y" name="validationInfo" width="75%" align="center" heading="Y" label="Validation Information" >
+					<dev.details.pgroup sort="Y" selection="single" />
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

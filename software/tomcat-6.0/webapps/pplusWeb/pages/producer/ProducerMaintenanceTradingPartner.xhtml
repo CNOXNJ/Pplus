@@ -1,0 +1,264 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerMaintenanceTradingPartner.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AgentPersonalBrokerDealerData_SelectedRows")!=null)	
+          onLoadSelect("AgentPersonalBrokerDealerData");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerMaintenanceTradingPartner_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerMaintenanceTradingPartner" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerMaintenanceTradingPartnerBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerMaintenanceTradingPartnerBackingBean" value="#{ProducerMaintenanceTradingPartnerBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerMaintenanceTradingPartnerBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerMaintenanceTradingPartnerBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerMaintenanceTradingPartnerBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="mainGroup"/>
+		<table  id="mainGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgentPersonalBrokerDealerDataDiv" width="75%">
+		<a name="ECommerce"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgentPersonalBrokerDealerData_SelectedRows" 
+                        value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerDataSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerDataSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgentPersonalBrokerDealerData" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerDataTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'AgentPersonalBrokerDealerData', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.tradingPartnerIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalBrokerDealerDataClearinghouseNameHeaderText" value="#{msg.agentPersonalAgentPersonalBrokerDealerDataClearinghouseName}" />
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalBrokerDealerDataClearinghouseName" forceId="true" forceIdIndex="true" value="#{row.clearinghouseName}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalBrokerDealerDataTradePartnerIdNumHeaderText" value="#{msg.agentPersonalAgentPersonalBrokerDealerDataTradePartnerIdNum}" />
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalBrokerDealerDataTradePartnerIdNum" forceId="true" forceIdIndex="true" value="#{row.tradePartnerIdNum}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalBrokerDealerDataStartDateHeaderText" value="#{msg.agentPersonalAgentPersonalBrokerDealerDataStartDate}" />
+					</f:facet>
+					<h:outputText value="#{row.startDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="agentPersonalAgentPersonalBrokerDealerDataEendDateHeaderText" value="#{msg.agentPersonalAgentPersonalBrokerDealerDataEendDate}" />
+					</f:facet>
+					<h:outputText value="#{row.eendDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerMaintenanceTradingPartnerBackingBean.processAdd}" value="#{msg.add}" immediate="false"  onclick="return tradingPartner_OnAdd()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalBrokerDealerDataClearinghouseNameLabel" forceId="true" value="#{msg.agentPersonalBrokerDealerDataClearinghouseName}"/><t:htmlTag id="agentPersonalBrokerDealerDataClearinghouseNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalBrokerDealerDataClearinghouseName" forceId="true" styleClass="textInput"   value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerData.clearinghouseName}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalBrokerDealerDataClearinghouseNameSelectItems" value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerDataClearinghouseNameOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalBrokerDealerDataClearinghouseName" id="agentPersonalBrokerDealerDataClearinghouseNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalBrokerDealerDataTradePartnerIdNumLabel" forceId="true" value="#{msg.agentPersonalBrokerDealerDataTradePartnerIdNum}"/><t:htmlTag id="agentPersonalBrokerDealerDataTradePartnerIdNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalBrokerDealerDataTradePartnerIdNum" forceId="true" styleClass="textInput"  value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerData.tradePartnerIdNum}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalBrokerDealerDataTradePartnerIdNum" id="agentPersonalBrokerDealerDataTradePartnerIdNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalBrokerDealerDataStartDateLabel" forceId="true" value="#{msg.agentPersonalBrokerDealerDataStartDate}"/><t:htmlTag id="agentPersonalBrokerDealerDataStartDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalBrokerDealerDataStartDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerData.startDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalBrokerDealerDataStartDate" id="agentPersonalBrokerDealerDataStartDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalBrokerDealerDataEendDateLabel" forceId="true" value="#{msg.agentPersonalBrokerDealerDataEendDate}"/><t:htmlTag id="agentPersonalBrokerDealerDataEendDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalBrokerDealerDataEendDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerMaintenanceTradingPartnerBackingBean.agentPersonalBrokerDealerData.eendDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalBrokerDealerDataEendDate" id="agentPersonalBrokerDealerDataEendDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerMaintenanceTradingPartnerBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerMaintenanceTradingPartnerBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerMaintenanceTradingPartnerBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerMaintenanceTradingPartnerBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerMaintenanceTradingPartnerBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProducerMaintenanceTradingPartnerBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

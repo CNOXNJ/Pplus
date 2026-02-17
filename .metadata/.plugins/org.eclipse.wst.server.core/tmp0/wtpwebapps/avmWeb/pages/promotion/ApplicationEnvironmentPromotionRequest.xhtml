@@ -1,0 +1,347 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+          promotionOption_changed();
+          onLoadSelect("ApplicationEnvironmentIndexModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/promotion/ApplicationEnvironmentPromotionRequest_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+    function promotionOption_changed()
+    {
+        if (getById("promotionOption") == null)
+            return;
+        var fieldValue = getById("promotionOption").value
+        if (fieldValue != "D")
+        {
+            if (getById("promotionChgDate") != null) {
+                getById("promotionChgDate").value = '';
+            }
+            var obj = getById("promotionChgDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("promotionChgDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("promotionChgDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("promotionChgDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue != "P")
+        {
+            if (getById("promotionProject") != null) {
+                getById("promotionProject").value = '';
+            }
+            var obj = getById("promotionProject");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("promotionProject");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.promotion.ApplicationEnvironmentPromotionRequest" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentPromoteBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentPromoteBackingBean" value="#{ApplicationEnvironmentPromoteBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentPromoteBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentPromoteBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="promoteOptions"/>
+		<table  id="promoteOptions"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.promotionExportInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="promotionOptionLabel" forceId="true" value="#{msg.promotionOption}"/><t:htmlTag id="promotionOptionReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="promotionOption" forceId="true" styleClass="textInput"  valueChangeListener="#{ApplicationEnvironmentPromoteBackingBean.processChangeOfPromotionOption}"   value="#{ApplicationEnvironmentPromoteBackingBean.promotionOption}" 
+ onchange="setFieldChange(true);promotionOption_changed();;">
+						<f:selectItems id="promotionOptionSelectItems" value="#{ApplicationEnvironmentPromoteBackingBean.promotionOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="promotionOption" id="promotionOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="promotionDescLabel" forceId="true" value="#{msg.promotionDesc}"/><t:htmlTag id="promotionDescReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="promotionDesc" forceId="true" styleClass="textInput"  value="#{ApplicationEnvironmentPromoteBackingBean.promotionDesc}" required="true" maxlength="45" size="53"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="promotionDesc" id="promotionDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="promotionChgDateLabel" forceId="true" value="#{msg.promotionChgDate}"/><t:htmlTag id="promotionChgDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="promotionChgDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ApplicationEnvironmentPromoteBackingBean.promotionChgDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="promotionChgDate" id="promotionChgDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="promotionProjectLabel" forceId="true" value="#{msg.promotionProject}"/><t:htmlTag id="promotionProjectReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="promotionProject" forceId="true" styleClass="textInput"   value="#{ApplicationEnvironmentPromoteBackingBean.promotionProject}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="promotionProjectSelectItems" value="#{ApplicationEnvironmentPromoteBackingBean.promotionProjectOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="promotionProject" id="promotionProjectMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ApplicationEnvironmentIndexModelDiv">
+		<a name="promoteApplicationEnvironmentTable"/>
+        <t:inputHidden forceId="true" id="ApplicationEnvironmentIndexModel_SelectedRows" 
+                       value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentIndexModelSelectedRows}" />
+        <t:dataTable id="ApplicationEnvironmentIndexModel" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentIndexModelTableModel}"
+		   var="row"
+		   rows="15"
+		   binding="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentIndexModelData}"
+		   rowOnClick="selectRow(this, 'ApplicationEnvironmentIndexModel', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availablePromoteToEnvironmentsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelEnvrnmntIdHeaderText" value="#{msg.applicationEnvironmentIndexModelEnvrnmntId}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentIndexModelEnvrnmntId" forceId="true" forceIdIndex="true" value="#{row.envrnmntId}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelFromPrmtDateHeaderText" value="#{msg.applicationEnvironmentIndexModelFromPrmtDate}" />
+					</f:facet>
+					<h:outputText value="#{row.fromPrmtDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelFromPrmtEnvrmHeaderText" value="#{msg.applicationEnvironmentIndexModelFromPrmtEnvrm}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentIndexModelFromPrmtEnvrm" forceId="true" forceIdIndex="true" value="#{row.fromPrmtEnvrm}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelFromPrmtOptionHeaderText" value="#{msg.applicationEnvironmentIndexModelFromPrmtOption}" />
+					</f:facet>
+					<h:outputText value="#{row.fromPrmtOption}">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelFromPrmtChgDateHeaderText" value="#{msg.applicationEnvironmentIndexModelFromPrmtChgDate}" />
+					</f:facet>
+					<h:outputText value="#{row.fromPrmtChgDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentIndexModelFromPrmtChgProjHeaderText" value="#{msg.applicationEnvironmentIndexModelFromPrmtChgProj}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentIndexModelFromPrmtChgProj" forceId="true" forceIdIndex="true" value="#{row.fromPrmtChgProj}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ApplicationEnvironmentIndexModelScroll"
+							for="ApplicationEnvironmentIndexModel"
+							binding="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentIndexModelDataScroller}"
+							fastStep="15"
+							pageCountVar="ApplicationEnvironmentIndexModelPageCount"
+							pageIndexVar="ApplicationEnvironmentIndexModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentIndexModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ApplicationEnvironmentIndexModelScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ApplicationEnvironmentIndexModelScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ApplicationEnvironmentIndexModelScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ApplicationEnvironmentIndexModelScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ApplicationEnvironmentIndexModelScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ApplicationEnvironmentIndexModelScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdReviewPromotion" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPromoteBackingBean.reviewPromotion}" value="#{msg.cmdReviewPromotion}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdReviewExport" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPromoteBackingBean.reviewExport}" value="#{msg.cmdReviewExport}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCancel" forceId="true" styleClass="button"  action="CANCEL" value="#{msg.cmdCancel}" immediate="true" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentPromoteBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentPromoteBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentPromoteBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

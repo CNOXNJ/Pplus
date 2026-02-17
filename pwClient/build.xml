@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="pwClient" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../pwCommon/build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="pwClient.classpath">
+		<pathelement location="${pwClient.output}" />
+		<pathelement location="${pwCommon.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="JCalendar 1.3.2" />
+		<path refid="Forms 1.2.1" />
+		<path refid="Looks 2.2.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="J2SE JRE Plugin 1.6.0" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${pwClient.indent}Building ${ant.project.name}..." />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${pwClient.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${pwClient.indent}  Cleaning compiler output..." />
+		<delete dir="${pwClient.output}" />
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pwClient.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${pwClient.indent}  Refreshing compiler output..." />
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${pwClient.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/pwClient" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${pwClient.root}">
+				<patternset>
+					<exclude name="${pwClient.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${pwClient.indent}  Compiling..." />
+		<mkdir dir="${pwClient.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${pwClient.output}">
+			<path refid="pwClient.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${pwClient.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="pwClient.src" />
+			<classpath refid="pwClient.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+        <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${pwClient.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pwClient.indent" value="${parent.indent}  " />
+	</target>
+</project>

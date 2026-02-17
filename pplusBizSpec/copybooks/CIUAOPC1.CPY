@@ -1,0 +1,331 @@
+000100*& DOS 01
+000200*01  POLICY-COMMISSION-RECORD.
+000300*================================================================*
+000400*                  COPYBOOK MODIFICATIONS                        *
+000500*================================================================*
+000600*  ENH #   NAME  YEAR          ENHANCEMENT DESCRIPTION           *
+000700* -------- ----- ----  ------------------------------------------*
+000800*  ENH1.5  KLP  10/02  DATA INTEGRITY                            *
+000900* ENH669 CT04962 2/07  ADD TEMPLATE FUNCTIONALITY; PAY FREQUENCY *
+001000* ESM062 Z000955 11/04 COMMISSION VARIABLES ENHANCEMENT          *
+001010* MOD2 CT04961 02/11/2005 MODIFIED PRODUCER VERIFICATION         *MOD2
+001100* ENH905   2135  2008  ENHANCED LICENSE AND APPOINTMENT          * ENH905
+      * 78593     02/28/2008    SHK    ADD ADMIN-COMPANY-CODE         *    78593
+      * 80431     07/17/2008    SHK    ADD BUSINESS DISTRIBUTION CODE *    80431
+001200*================================================================*
+001210
+001300     05  PCR-KEY.
+001500         10  COMPANY-CODE                  PIC X(03).
+001600         10  POLICY-NUMBER                 PIC X(15).
+001800     05  LAST-CHANGE-OPERATOR              PIC X(08).
+001900     05  LAST-CHANGE-DATE.
+002000         10  LAST-CHANGE-YYYY              PIC 9(04).
+002100         10  LAST-CHANGE-MM                PIC 9(02).
+002200         10  LAST-CHANGE-DD                PIC 9(02).
+002210     05  LAST-CHANGE-DATE-R                REDEFINES
+002220         LAST-CHANGE-DATE                  PIC 9(08).
+002300     05  POLICY-EFFECTIVE-DATE.
+002400         10  POLICY-EFFECTIVE-YYYY         PIC 9(04).
+002500         10  POLICY-EFFECTIVE-MM           PIC 9(02).
+002600         10  POLICY-EFFECTIVE-DD           PIC 9(02).
+002610     05  POLICY-EFFECTIVE-DATE-R           REDEFINES
+002620         POLICY-EFFECTIVE-DATE             PIC 9(08).
+002700     05  PCR-STATUS                        PIC X(01).
+002800         88  PCR-ACTIVE                        VALUE 'A'.
+002900         88  PCR-PENDING                       VALUE 'P'.
+003000         88  PCR-LICENSE-PENDING               VALUE 'L'.
+003100         88  PCR-SUBMIT-ADVANCE                VALUE 'S'.
+003200         88  PCR-TERMINATED                    VALUE 'T' 'Z'.
+003202         88  PCR-LAPSED                        VALUE 'Z'.
+003300     05  PCR-STATUS-DATE.
+003400         10  PCR-STATUS-YYYY               PIC 9(04).
+003500         10  PCR-STATUS-MM                 PIC 9(02).
+003600         10  PCR-STATUS-DD                 PIC 9(02).
+003610     05  PCR-STATUS-DATE-R                 REDEFINES
+003620         PCR-STATUS-DATE                   PIC 9(08).
+003700     05  POLICY-ISSUE-DATE.
+003800         10  POLICY-ISSUE-YYYY             PIC 9(04).
+003900         10  POLICY-ISSUE-MM               PIC 9(02).
+004000         10  POLICY-ISSUE-DD               PIC 9(02).
+004010     05  POLICY-ISSUE-DATE-R               REDEFINES
+004020         POLICY-ISSUE-DATE                 PIC 9(08).
+004100     05  INITIAL-PREM-EFF-DATE.
+004200         10  INITIAL-PREM-EFF-YYYY         PIC 9(04).
+004300         10  INITIAL-PREM-EFF-MM           PIC 9(02).
+004400         10  INITIAL-PREM-EFF-DD           PIC 9(02).
+004410     05  INITIAL-PREM-EFF-DATE-R           REDEFINES
+004420         INITIAL-PREM-EFF-DATE             PIC 9(08).
+004500     05  LAST-FIN-ACTIVITY-DATE.
+004600         10  LAST-FIN-ACTIVITY-YYYY        PIC 9(04).
+004700         10  LAST-FIN-ACTIVITY-MM          PIC 9(02).
+004800         10  LAST-FIN-ACTIVITY-DD          PIC 9(02).
+004810     05  LAST-FIN-ACTIVITY-DATE-R          REDEFINES
+004820         LAST-FIN-ACTIVITY-DATE            PIC 9(08).
+004900     05  LAST-NON-FIN-ACTIVITY-DATE.
+005000         10  LAST-NON-FIN-ACTIVITY-YYYY    PIC 9(04).
+005100         10  LAST-NON-FIN-ACTIVITY-MM      PIC 9(02).
+005200         10  LAST-NON-FIN-ACTIVITY-DD      PIC 9(02).
+005210     05  LAST-NON-FIN-ACTIVITY-DATE-R      REDEFINES
+005220         LAST-NON-FIN-ACTIVITY-DATE        PIC 9(08).
+005300     05  SYSTEM-SOURCE-CODE                PIC X(02).
+005400         88  VANTAGE-ONE-SYSTEM                VALUE 'V1'.
+005500         88  VANTAGE-ULA-SYSTEM                VALUE 'UL'.
+005600     05  STATUTORY-COMPANY-CODE            PIC X(03).
+005700     05  PRODUCT-CODE.
+005710         10  PRODUCT-PREFIX                PIC X.
+005711             88  LIFE-PRODUCT    VALUES 'I' 'T' 'U'.
+005712             88  UNIVERSAL-LIFE  VALUE  'U'.
+005713             88  ANNUITY-PRODUCT VALUE  'A'.
+005720         10  PRODUCT-SUFFIX                PIC X.
+005800     05  POLICY-DURATION                   PIC 9(02).
+005900     05  POLICY-STATUS                     PIC X(01).
+006000     05  BILLING-CLIENT-NUMBER             PIC X(15).
+006100     05  BILL-OPTION-CODE                  PIC X(01).
+006200     05  BILLING-FREQUENCY                 PIC X(02).
+006300***********    BILLING SKIP INFORMATION FOR FUTURE USE    ********
+006400     05  BILLING-SKIP-INFORMATION       OCCURS 2 TIMES.
+006500         10  BEGIN-SKIP-DATE               PIC 9(04).
+006600         10  NUMBER-OF-SKIPS               PIC 9(02).
+006700         10  RESTART-BILLING-DATE          PIC 9(04).
+006800     05  COVERAGE-PLAN-CODE                PIC X(06).
+006810     05  A-PLAN-CODE                       REDEFINES
+006820         COVERAGE-PLAN-CODE.
+006830         10  A-PRODUCT-CODE                PIC X(02).
+006840         10  A-SERIES-CODE                 PIC X(02).
+006850         10  A-CLASS-CODE                  PIC X(02).
+006900     05  ADVANCE-INDICATOR                 PIC X(01).
+007000         88  POLICY-IS-ADVANCEABLE          VALUE 'Y'.
+007100     05  RESTRICTION-CODE                  PIC X(01).
+007200     05  ABC-INDICATOR                     PIC X(01).
+007300         88  ASSET-BASED-COMMISSIONS           VALUE 'Y'.
+007400     05  ISSUE-AGE                         PIC 9(03).
+007500     05  ISSUE-STATE                       PIC X(03).
+007600     05  INSURED-LAST-NAME                 PIC X(35).
+007700     05  MAXIMUM-ADVANCE-AMOUNT            PIC S9(09)V99 COMP-3.
+007800     05  ADVANCE-BALANCE-AMOUNT            PIC S9(09)V99 COMP-3.
+007810     05  PRODUCT-TYPE                      PIC X(10).             ENH669
+007820     05  NUMBER-OF-LIVES                   PIC S9(7) COMP-3.      ESM062
+007830     05  ACMIC-LICENSE-VERIFY-SW           PIC X(1).              MOD2
+      *** SHK *** 02/28/2008 ************************ START ***********    78593
+           05  ADMIN-COMPANY-CODE                PIC X(3).                 78593
+007831*    05  FILLER                            PIC X(3).                 78593
+      *** SHK *** 02/28/2008 ************************ END   ***********    78593
+007832*    05  FILLER                            PIC X(4).              MOD2
+007840*    05  FILLER                            PIC X(8).              ESM062
+007900*    05  FILLER                            PIC X(18).             ENH669
+008200     05  ANTICIPATED-ANNUAL-PREM           PIC S9(09)V99 COMP-3.
+008300     05  MODAL-PREMIUM                     PIC S9(09)V99 COMP-3.
+008400     05  FIRST-YEAR-PREMIUMS COMP-3.
+008500         10  REGULAR-PREMIUMS              PIC S9(09)V99.
+008600         10  DUMP-IN-PREMIUMS              PIC S9(09)V99.
+008900         10  CATEGORY-1-PREMIUMS           PIC S9(09)V99.
+008910         10  CATEGORY-2-PREMIUMS           PIC S9(09)V99.
+008920         10  CATEGORY-3-PREMIUMS           PIC S9(09)V99.
+008930         10  SURRENDERED-REGULAR-PREMIUMS  PIC S9(09)V99.
+008940         10  SURRENDERED-DUMP-IN-PREMIUMS  PIC S9(09)V99.
+008941         10  NON-COMMISSIONABLE-PREMIUMS   PIC S9(09)V99.
+008950     05  RENEWAL-PREMIUMS COMP-3.
+008960         10  REGULAR-PREMIUMS              PIC S9(09)V99.
+008970         10  DUMP-IN-PREMIUMS              PIC S9(09)V99.
+008980         10  CATEGORY-1-PREMIUMS           PIC S9(09)V99.
+008990         10  CATEGORY-2-PREMIUMS           PIC S9(09)V99.
+009000         10  CATEGORY-3-PREMIUMS           PIC S9(09)V99.
+009010         10  SURRENDERED-REGULAR-PREMIUMS  PIC S9(09)V99.
+009020         10  SURRENDERED-DUMP-IN-PREMIUMS  PIC S9(09)V99.
+009021         10  NON-COMMISSIONABLE-PREMIUMS   PIC S9(09)V99.
+009030     05  COI-BASIS                         PIC S9(09)V99 COMP-3.
+009100     05  CURRENT-YEAR-ADVANCE-BALANCE      PIC S9(09)V99 COMP-3.
+009300     05  MAX-ADVANCE-BASIS-TO-DATE         PIC S9(09)V99 COMP-3.
+009400     05  USER-AREA-1                       PIC X(60).
+009500     05  USER-AREA-2                       PIC X(60).
+009600     05  MAXIMUM-SEQUENCE-NUMBER           PIC S9(3)    COMP-3.
+009610     05  SEQUENCE-CAP-LIMITS.
+009700         10  SEQUENCE-CAP-LIMITS-INFO-AREA OCCURS 40 TIMES.
+009710             15  SEQUENCE-EFFECTIVE-DATE       PIC X(08).
+009720             15  PRODUCER-GROUP-CODE           PIC XX.
+009800             15  SEQUENCE-CAP-AMOUNT          PIC S9(9)V99 COMP-3.
+009900             15  CURRENT-YEAR-PREMIUMS COMP-3.
+009910                 20  FIRST-YEAR-PREMIUMS-PAID  PIC S9(09)V99.
+009911                 20  RENEWAL-PREMIUMS-PAID     PIC S9(09)V99.
+009912             15  PREVIOUS-YEAR-PREMIUMS COMP-3.
+009913                 20  FIRST-YEAR-PREMIUMS-PAID  PIC S9(09)V99.
+009914                 20  RENEWAL-PREMIUMS-PAID     PIC S9(09)V99.
+010000             15  SEQUENCE-DURATION             PIC S9(03) COMP-3.
+010100             15  FILLER                        PIC X(10).
+010300     05  BUSINESS-CODE                     PIC 9(02).
+010500     05  RESTRICTION-EFFECTIVE-DATE.
+010600         10  RESTRICTION-EFFECTIVE-YYYY    PIC 9(04).
+010700         10  RESTRICTION-EFFECTIVE-MM      PIC 9(02).
+010800         10  RESTRICTION-EFFECTIVE-DD      PIC 9(02).
+010810     05  RESTRICTION-EFFECTIVE-DATE-R      REDEFINES
+010820         RESTRICTION-EFFECTIVE-DATE        PIC 9(08).
+010900     05  LINE-OF-BUSINESS-CODE             PIC X(03).
+011000     05  SERVICING-AGENCY-CODE             PIC X(6).
+011100     05  SERVICING-AGENT-NUMBER.
+011200         10  SERVICING-AGENT               PIC X(10).
+011300         10  SERVICING-AGENT-PROFILE       PIC X(03).
+011400     05  APPLICATION-SIGNED-DATE.
+011500         10  APPLICATION-SIGNED-YYYY       PIC 9(04).
+011600         10  APPLICATION-SIGNED-MM         PIC 9(02).
+011700         10  APPLICATION-SIGNED-DD         PIC 9(02).
+011710     05  APPLICATION-SIGNED-DATE-R         REDEFINES
+011720         APPLICATION-SIGNED-DATE           PIC 9(08).
+011800     05  ABC-EFFECTIVE-DATE.
+011900         10  ABC-EFFECTIVE-YYYY            PIC 9(04).
+012000         10  ABC-EFFECTIVE-MM              PIC 9(02).
+012100         10  ABC-EFFECTIVE-DD              PIC 9(02).
+012110     05  ABC-EFFECTIVE-DATE-R              REDEFINES
+012120         ABC-EFFECTIVE-DATE                PIC 9(08).
+012200     05  ORIGINAL-LEVEL1-AREA.
+012300         10  ORIGINAL-LEVEL1-INFO OCCURS 10 TIMES.
+012400             15  ORIGINAL-LEVEL1-AGENT-ID      PIC X(10).
+012500             15  ORIGINAL-LEVEL1-AGENT-PROFILE PIC X(03).
+012600     05  NET-COMMISSION-IND                PIC X.
+012700         88  ELIGIBLE-TO-RETAIN                VALUE 'Y'.
+012800     05  NET-COMM-ELIGIBILITY-DATE.
+012900         10  NET-COMM-ELIG-YYYY            PIC 9(04).
+013000         10  NET-COMM-ELIG-MM              PIC 9(02).
+013100         10  NET-COMM-ELIG-DD              PIC 9(02).
+013110     05  NET-COMM-ELIGIBILITY-DATE-R       REDEFINES
+013120         NET-COMM-ELIGIBILITY-DATE         PIC 9(08).
+013200     05  RETAINED-COMM-BALANCE             PIC S9(9)V99 COMP-3.
+013300     05  MARKET-GROUP-CODE                 PIC X(04).
+013310     05  BILLING-INDICATOR                 PIC X(1).
+013320         88  BILLED                        VALUE 'Y'.
+013330         88  NOT-BILLED                    VALUE 'N'.
+013400     05  COMMISSION-METHOD                 PIC X.
+013500         88  METHOD-C                      VALUE 'C'.
+013600         88  METHOD-E                      VALUE 'E'.
+013700         88  METHOD-F                      VALUE 'F'.
+013800     05  FILE-CODE                         PIC S9(5) COMP-3.
+013810     05  EARLIEST-RECOUPMENT-DATE.
+013820         10 EARLIEST-RECOUP-YYYY           PIC 9999.
+013830         10 EARLIEST-RECOUP-MM             PIC 99.
+013840         10 EARLIEST-RECOUP-DD             PIC 99.
+013841     05  EARLIEST-RECOUPMENT-DATE-R        REDEFINES
+013842         EARLIEST-RECOUPMENT-DATE          PIC 9(8).
+013850     05  POLICY-ANNIVERSARY-DATE.
+013860         10 POL-ANNIV-YYYY                 PIC 9999.
+013870         10 POL-ANNIV-MM                   PIC 99.
+013880         10 POL-ANNIV-DD                   PIC 99.
+013881     05  POLICY-ANNIVERSARY-DATE-R         REDEFINES
+013882         POLICY-ANNIVERSARY-DATE           PIC 9(8).
+013890     05  HISTORY-CONTROL-DATE.
+013891         10  HISTORY-CONTROL-YYYY          PIC 9(04).
+013892         10  HISTORY-CONTROL-MM            PIC 9(02).
+013893         10  HISTORY-CONTROL-DD            PIC 9(02).
+013894     05  HISTORY-CONTROL-DATE-R            REDEFINES
+013895         HISTORY-CONTROL-DATE              PIC 9(08).
+013896     05  PREMIUM-CLASS-CODE                PIC X.
+013897     05  INSURED-SEX                       PIC X.
+013898     05  TARGET-INDICATOR                  PIC X.
+013899         88  TARGET-POLICY                 VALUE 'T'.
+013900     05  COVERAGE-COUNTER                  PIC S9(3)    COMP-3.
+013901     05  JOINT-IND                         PIC X.
+013902         88  JOINT-POLICY                  VALUE 'Y'.
+013903     05  FILLER                            PIC X.
+013904     05  FACE-AMOUNT                       PIC S9(9)V99 COMP-3.
+013910     05  PENSION-CODE                      PIC X.
+013920     05  PARTICIPATION-CODE                PIC X.
+013930     05  QUALIFICATION-CODE                PIC X.
+013940     05  GROUP-IND-CODE                    PIC X.
+013941         88  CLIENT-LEVEL                  VALUE 'C' 'G'.
+013942         88  POLICY-LEVEL                  VALUE 'P'.
+013943         88  GROUP-PLAN-LEVEL              VALUE 'G'.
+013950     05  SPECIAL-CASE-INDICATOR            PIC X.
+013951         88  SPECIAL-CASE-SITUATION        VALUE 'Y'.
+013960     05  PREMIUM-INDICATOR                 PIC X.
+013970         88  ALLOCATE-TO-COVERAGE          VALUE 'C'.
+013980         88  ALLOCATE-TO-POLICY            VALUE 'P'.
+013990     05  SPECIAL-CLASS-CODE                PIC XX.
+013991     05  REPLACEMENT-TYPE                  PIC X.
+013992         88  INTERNAL-REPLACEMENT          VALUE 'I'.
+013993         88  EXTERNAL-REPLACEMENT          VALUE 'E'.
+013994     05  COMMISSION-END-DATE.
+013995         10  COMMISSION-END-YYYY           PIC 9(04).
+013996         10  COMMISSION-END-MM             PIC 9(02).
+013997         10  COMMISSION-END-DD             PIC 9(02).
+013998     05  COMMISSION-END-DATE-R             REDEFINES
+013999         COMMISSION-END-DATE               PIC 9(08).
+014000     05  NON-STANDARD-IND                  PIC X.
+014001     05  NON-STANDARD-PREMIUM              PIC S9(9)V99 COMP-3.
+014002     05  SPECIAL-CLASS-COMMISSION-CODE     PIC X.
+014010     05  SPECIAL-CLASS-PREMIUM             PIC S9(9)V99 COMP-3.
+014020     05  RATING-FACTOR-COMMISSION-CODE     PIC X.
+014030     05  RATING-FACTOR-PREMIUM             PIC S9(9)V99 COMP-3.
+020992     05  FLAT-EXTRA-COMMISSION-CDES.
+021000         10  FLAT-EXTRA-COMMISSION-CODE    PIC X OCCURS 6.
+021100     05  FLAT-EXTRA-PREMIUM                PIC S9(9)V99 COMP-3.
+021200     05  PAID-TO-DATE.
+021300         10  PAID-TO-YYYY                  PIC 9(04).
+021400         10  PAID-TO-MM                    PIC 9(02).
+021500         10  PAID-TO-DD                    PIC 9(02).
+021600     05  PAID-TO-DATE-R                    REDEFINES
+021700         PAID-TO-DATE                      PIC 9(08).
+021800     05  UNDERWRITING-STATUS-CODE          PIC XX.
+021900     05  ABC-VALUATION-METHOD              PIC X(01).
+022000     05  LAST-ABC-VALUATION-DATE.
+022100         10  LAST-ABC-VALUATION-YYYY       PIC 9(04).
+022200         10  LAST-ABC-VALUATION-MM         PIC 9(02).
+022300         10  LAST-ABC-VALUATION-DD         PIC 9(02).
+022400     05  LAST-ABC-VALUATION-DATE-R         REDEFINES
+022500         LAST-ABC-VALUATION-DATE           PIC 9(08).
+022600     05  NEXT-ABC-VALUATION-DATE.
+022700         10  NEXT-ABC-VALUATION-YYYY       PIC 9(04).
+022800         10  NEXT-ABC-VALUATION-MM         PIC 9(02).
+022900         10  NEXT-ABC-VALUATION-DD         PIC 9(02).
+023000     05  NEXT-ABC-VALUATION-DATE-R         REDEFINES
+023100         NEXT-ABC-VALUATION-DATE           PIC 9(08).
+023200     05  RESIDENT-STATE                    PIC X(3).
+023300     05  ISSUE-COUNTY                      PIC X(06).
+023400     05  ARCHIVE-DATE                      PIC X(08).
+023500     05  ARCHIVE-DATE-N REDEFINES
+023600         ARCHIVE-DATE                      PIC 9(08).
+023700     05  GROUP-FIRST-POL-NUM               PIC X(15).
+023701     05  NEXT-PRODUCER-GROUP-CTR           PIC 9(3).
+023710     05  BROKER-DEALER-INFO.
+023720         10  TRADE-PARTNER-ID-NUM          PIC X(20).
+023730         10  CLEARINGHOUSE-NAME            PIC X(30).
+023800     05  PLAN-EFFECTIVE-DATE.
+023810         10  PLAN-EFFECTIVE-YYYY           PIC X(04).
+023820         10  PLAN-EFFECTIVE-MM             PIC X(02).
+023830         10  PLAN-EFFECTIVE-DD             PIC X(02).
+023840     05  PLAN-EFFECTIVE-DATE-R REDEFINES
+023850         PLAN-EFFECTIVE-DATE               PIC 9(08).
+023860     05  UNDERWRITING-ACCEPT-DATE.
+023870         10  UNDERWRITING-ACCEPT-YYYY      PIC X(04).
+023880         10  UNDERWRITING-ACCEPT-MM        PIC X(02).
+023890         10  UNDERWRITING-ACCEPT-DD        PIC X(02).
+023891     05  UNDERWRITING-ACCEPT-DATE-R REDEFINES
+023892         UNDERWRITING-ACCEPT-DATE          PIC 9(08).
+023893     05  PLAN-NAME                         PIC X(80).
+023894     05  COMMISSION-OPTION-CODE            PIC X(04).
+023895     05  ADMN-CLASS-CODE                   PIC X(02).
+023896     05  INSURED-DOB.
+023897         10  INSURED-DOB-YYYY              PIC X(04).
+023898         10  INSURED-DOB-MM                PIC X(02).
+023899         10  INSURED-DOB-DD                PIC X(02).
+023900     05  INSURED-DOB-R REDEFINES
+023901         INSURED-DOB                       PIC 9(08).
+023902     05  PLAN-ID                        PIC X(15).
+023903     05  HIGH-WATER-MARK                   PIC X.
+023904         88  PROCESS-HIGH-WATER-MARK       VALUE 'Y'.
+023905     05  ORIGINAL-SIGNING-AGENT            PIC X(10).
+023906         88  SIGNING-AGENT-NOT-USED        VALUE SPACES.
+023907     05  HIGH-WATER-PREM-AMOUNT            PIC S9(9)V99 COMP-3.
+023908     05  ANNUAL-ACCUM-PREM                 PIC S9(9)V99 COMP-3.
+024000     05  CONCURRENCY-CODE                  PIC X(02).
+024100*    05  FILLER                            PIC X(01).             ENH1.5
+024200     05  TIME-STAMP                        PIC X(26).             ENH1.5
+           05  PCR-HO-RECVD-DATE.                                        ENH905
+               10 PCR-HO-RECVD-YYYY              PIC X(04).              ENH905
+               10 PCR-HO-RECVD-MM                PIC X(02).              ENH905
+               10 PCR-HO-RECVD-DD                PIC X(02).              ENH905
+           05  PCR-HO-RECVD-DATE-R REDEFINES                             ENH905
+               PCR-HO-RECVD-DATE                 PIC 9(08).              ENH905
+           05  PCR-APPLN-STATE                   PIC X(03).              ENH905
+           05  PCR-DELIVERY-STATE                PIC X(03).              ENH905
+      *** SHK *** 07/17/2008 ************************ START ***********    80431
+           05  ORIGINAL-BDC                      PIC X(10).                80431
+           05  CURRENT-BDC                       PIC X(10).                80431
+      *** SHK *** 07/17/2008 ************************ END   ***********    80431

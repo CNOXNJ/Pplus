@@ -1,0 +1,451 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/OfficeMaintenanceMultiAddress.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          physicalRefInd_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AddressMainAgentAddress_SelectedRows")!=null)	
+          onLoadSelect("AddressMainAgentAddress");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/organization/OfficeMaintenanceMultiAddress_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.organization.OfficeMaintenanceMultiAddress" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{OfficeMaintenanceMultiAddressBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="OfficeMaintenanceMultiAddressBackingBean" value="#{OfficeMaintenanceMultiAddressBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{OfficeMaintenanceMultiAddressBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{OfficeMaintenanceMultiAddressBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{OfficeMaintenanceMultiAddressBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="HiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AddressMainAgentAddressDiv" width="75%">
+		<a name="address"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AddressMainAgentAddress_SelectedRows" 
+                        value="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AddressMainAgentAddress" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressData}"
+		   rowOnClick="selectRow(this, 'AddressMainAgentAddress', false, event);"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressAddressTypeRHeaderText" value="#{msg.addressMainAddressMainAgentAddressAddressTypeR}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressAddressTypeR" forceId="true" forceIdIndex="true" value="#{row.addressTypeR}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressReferRecordTypeRHeaderText" value="#{msg.addressMainAddressMainAgentAddressReferRecordTypeR}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressReferRecordTypeR" forceId="true" forceIdIndex="true" value="#{row.referRecordTypeR}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressReferAddressIdHeaderText" value="#{msg.addressMainAddressMainAgentAddressReferAddressId}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressReferAddressId" forceId="true" forceIdIndex="true" value="#{row.referAddressId}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AddressMainAgentAddressScroll"
+							for="AddressMainAgentAddress"
+							binding="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressDataScroller}"
+							fastStep="10"
+							pageCountVar="AddressMainAgentAddressPageCount"
+							pageIndexVar="AddressMainAgentAddressPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{OfficeMaintenanceMultiAddressBackingBean.addressMainAgentAddressClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AddressMainAgentAddressScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AddressMainAgentAddressScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AddressMainAgentAddressScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AddressMainAgentAddressScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AddressMainAgentAddressScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AddressMainAgentAddressScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="cmdAdd" forceId="true" styleClass="button"  action="#{OfficeMaintenanceMultiAddressBackingBean.processAdd}" value="#{msg.cmdAdd}" immediate="false" />
+
+
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addressTypeLabel" forceId="true" value="#{msg.addressType}"/><t:htmlTag id="addressTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="addressType" forceId="true" styleClass="textInput"   value="#{OfficeMaintenanceMultiAddressBackingBean.addressType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="addressTypeSelectItems" value="#{OfficeMaintenanceMultiAddressBackingBean.addressTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="addressType" id="addressTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="physicalReferLabel" forceId="true" value="#{msg.physicalRefer}"/><t:htmlTag id="physicalReferReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="physicalRefer" forceId="true" value="#{OfficeMaintenanceMultiAddressBackingBean.physicalRefer}" styleClass="radioLabel"
+												onclick="setFieldChange(true); physicalRefInd_changed(); "
+						>
+						<f:selectItems value="#{OfficeMaintenanceMultiAddressBackingBean.physicalReferOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="physicalRefer" id="physicalReferMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="referRecordTypeLabel" forceId="true" value="#{msg.referRecordType}"/><t:htmlTag id="referRecordTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="referRecordType" forceId="true" styleClass="textInput"   value="#{OfficeMaintenanceMultiAddressBackingBean.referRecordType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="referRecordTypeSelectItems" value="#{OfficeMaintenanceMultiAddressBackingBean.referRecordTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="referRecordType" id="referRecordTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="referAddressIdLabel" forceId="true" value="#{msg.referAddressId}"/><t:htmlTag id="referAddressIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="referAddressId" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.referAddressId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="referAddressId" id="referAddressIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="cmdGetAddress" forceId="true" styleClass="button"  action="#{OfficeMaintenanceMultiAddressBackingBean.referAddress}" value="#{msg.cmdGetAddress}" immediate="false"  onclick="return referAddressOnClick()"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.addressGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine1Label" forceId="true" value="#{msg.addressLine1}"/><t:htmlTag id="addressLine1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine1" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.addressLine1}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine1" id="addressLine1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine2Label" forceId="true" value="#{msg.addressLine2}"/><t:htmlTag id="addressLine2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine2" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.addressLine2}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine2" id="addressLine2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine3Label" forceId="true" value="#{msg.addressLine3}"/><t:htmlTag id="addressLine3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine3" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.addressLine3}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine3" id="addressLine3Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine4Label" forceId="true" value="#{msg.addressLine4}"/><t:htmlTag id="addressLine4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine4" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.addressLine4}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine4" id="addressLine4Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="cityCodeLabel" forceId="true" value="#{msg.cityCode}"/><t:htmlTag id="cityCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="cityCode" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.cityCode}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="cityCode" id="cityCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="stateCodeLabel" forceId="true" value="#{msg.stateCode}"/><t:htmlTag id="stateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="stateCode" forceId="true" styleClass="textInput"   value="#{OfficeMaintenanceMultiAddressBackingBean.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="stateCodeSelectItems" value="#{OfficeMaintenanceMultiAddressBackingBean.stateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="stateCode" id="stateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="zipCodeGroup"/>
+		<table  id="zipCodeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="300" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="zipPrefixLabel" forceId="true" value="#{msg.zipPrefix}"/><t:htmlTag id="zipPrefixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="zipPrefix" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.zipPrefix}" required="false" maxlength="5" size="7"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="zipPrefix" id="zipPrefixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="zipSuffix" forceId="true" styleClass="textInput"  value="#{OfficeMaintenanceMultiAddressBackingBean.zipSuffix}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="zipSuffix" id="zipSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="zipSuffixLabel" forceId="true" value="#{msg.zipSuffix}"/><t:htmlTag id="zipSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="countryCodeLabel" forceId="true" value="#{msg.countryCode}"/><t:htmlTag id="countryCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="countryCode" forceId="true" styleClass="textInput"   value="#{OfficeMaintenanceMultiAddressBackingBean.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="countryCodeSelectItems" value="#{OfficeMaintenanceMultiAddressBackingBean.countryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="countryCode" id="countryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{OfficeMaintenanceMultiAddressBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{OfficeMaintenanceMultiAddressBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{OfficeMaintenanceMultiAddressBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{OfficeMaintenanceMultiAddressBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{OfficeMaintenanceMultiAddressBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{OfficeMaintenanceMultiAddressBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

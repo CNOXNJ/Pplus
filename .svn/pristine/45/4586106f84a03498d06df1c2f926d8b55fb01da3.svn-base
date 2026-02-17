@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!--
+  This document contains all environment configurations for wma.
+-->
+<beans>
+  <!-- Import details on each environment -->
+  <import resource="environment/envContext.xml" />
+
+  <!-- Master bean containing a map of all environments. -->
+  <bean id="AppConfigContext" class="com.csc.fsg.life.common.config.CommonApplicationConfigBean">
+    <property name="environments">
+      <map>
+        <entry key="AVM" value-ref="AVM"/>
+      </map>
+    </property>
+  </bean>
+
+</beans>

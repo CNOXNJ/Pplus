@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APRPF">
+	
+	<typeAlias alias="APRPF" type="com.csc.fsg.life.pplus.arch.bo.AprpfModelImpl" />
+	
+	<resultMap id="APRPFResult" class="APRPF">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="productType" column="PRODUCT_TYPE" />
+		<result property="frequencyCode" column="FREQUENCY_CODE" />
+		<result property="nextPayDate" column="NEXT_PAY_DATE" />
+		<result property="paymentMethod" column="PAYMENT_METHOD" />
+		<result property="statementMethod" column="STATEMENT_METHOD" />
+		<result property="lastPaymentDate" column="LAST_PAYMENT_DATE" />
+		<result property="primAcctBal" column="PRIM_ACCT_BAL" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAPRPF" resultMap="APRPFResult" parameterClass="APRPF">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(PRODUCT_TYPE) as PRODUCT_TYPE,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			NEXT_PAY_DATE,	
+			PAYMENT_METHOD,	
+			STATEMENT_METHOD,	
+			LAST_PAYMENT_DATE,	
+			PRIM_ACCT_BAL	
+		FROM ${schema}.APRPF WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			PRODUCT_TYPE = #productType#
+	</select>
+	
+	<select id="selectListFromAPRPF" resultMap="APRPFResult" parameterClass="APRPF">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(PRODUCT_TYPE) as PRODUCT_TYPE,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			NEXT_PAY_DATE,	
+			PAYMENT_METHOD,	
+			STATEMENT_METHOD,	
+			LAST_PAYMENT_DATE,	
+			PRIM_ACCT_BAL	
+		FROM ${schema}.APRPF
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productType">
+				PRODUCT_TYPE = #productType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="frequencyCode">
+				FREQUENCY_CODE = #frequencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextPayDate">
+				NEXT_PAY_DATE = #nextPayDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="paymentMethod">
+				PAYMENT_METHOD = #paymentMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statementMethod">
+				STATEMENT_METHOD = #statementMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastPaymentDate">
+				LAST_PAYMENT_DATE = #lastPaymentDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="primAcctBal">
+				PRIM_ACCT_BAL = #primAcctBal#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

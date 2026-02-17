@@ -1,0 +1,37 @@
+package ${useCaseSpec.bizServicePackage};
+
+$generator.renderProjectImports()
+
+
+public interface $generator.ServiceName extends Service
+{
+#set($objects = $generator.BusinessObjects)
+#if($useCaseSpec.InquiryEvent)
+#set($objectSeparator = "")
+    
+	// Inquire
+    public Object inquire(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException;
+#end
+#if($useCaseSpec.AddEvent)
+#set($objectSeparator = "")
+    
+    // Add
+    public void add(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException;
+#end
+#if($useCaseSpec.UpdateEvent)
+#set($objectSeparator = "")
+    
+    // Update
+    public void update(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException;
+#end
+#if($useCaseSpec.DeleteEvent)
+#set($objectSeparator = "")
+    
+    // Delete
+    public void delete(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException;
+#end
+}

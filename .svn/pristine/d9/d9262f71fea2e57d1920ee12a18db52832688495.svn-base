@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CompensationElementTableIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("CgrpModel_SelectedRows")!=null)	
+          onLoadSelect("CgrpModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/CompensationElementTableIndex_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.CompensationElementTableIndex" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CompensationElementTableIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CompensationElementTableIndexBackingBean" value="#{CompensationElementTableIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CompensationElementTableIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CompensationElementTableIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{CompensationElementTableIndexBackingBean.page}" />
+		<t:inputHidden id="processMessage" forceId="true" value="#{CompensationElementTableIndexBackingBean.processMessage}" />
+		<t:inputHidden id="companyCode" forceId="true" value="#{CompensationElementTableIndexBackingBean.companyCode}" />
+		<t:inputHidden id="compElement" forceId="true" value="#{CompensationElementTableIndexBackingBean.compElement}" />
+		<t:inputHidden id="detailMode" forceId="true" value="#{CompensationElementTableIndexBackingBean.detailMode}" />
+		<t:inputHidden id="tableModelEmpty" forceId="true" value="#{CompensationElementTableIndexBackingBean.tableModelEmpty}" />
+		<t:inputHidden id="compCode" forceId="true" value="#{CompensationElementTableIndexBackingBean.compCode}" />
+		<t:inputHidden id="mainDetailMode" forceId="true" value="#{CompensationElementTableIndexBackingBean.mainDetailMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageNavigation"/>
+		<table  id="pageNavigation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="CompanyCompensationEventKeys"/>
+		<table  id="companyCompensationEventKeys"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="CgrpModelDiv">
+		<a name="CompanyCompensationElementEventTable"/>
+        <t:inputHidden forceId="true" id="CgrpModel_SelectedRows" 
+                       value="#{CompensationElementTableIndexBackingBean.cgrpModelSelectedRows}" />
+        <t:dataTable id="CgrpModel" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{CompensationElementTableIndexBackingBean.cgrpModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{CompensationElementTableIndexBackingBean.cgrpModelData}"
+		   rowOnClick="selectRow(this, 'CgrpModel', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.detailCompensationElementIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="cgrpModelCompElementHeaderText" value="#{msg.cgrpModelCompElement}" />
+					</f:facet>
+					<t:outputText id="cgrpModelCompElement" forceId="true" forceIdIndex="true" value="#{row.compElement}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="cgrpModelCompElementDescHeaderText" value="#{msg.cgrpModelCompElementDesc}" />
+					</f:facet>
+					<t:outputText id="cgrpModelCompElementDesc" forceId="true" forceIdIndex="true" value="#{row.compElementDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="cgrpModelCompEleShrtDescHeaderText" value="#{msg.cgrpModelCompEleShrtDesc}" />
+					</f:facet>
+					<t:outputText id="cgrpModelCompEleShrtDesc" forceId="true" forceIdIndex="true" value="#{row.compEleShrtDesc}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="CgrpModelScroll"
+							for="CgrpModel"
+							binding="#{CompensationElementTableIndexBackingBean.cgrpModelDataScroller}"
+							fastStep="10"
+							pageCountVar="CgrpModelPageCount"
+							pageIndexVar="CgrpModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{CompensationElementTableIndexBackingBean.cgrpModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="CgrpModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="CgrpModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="CgrpModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="CgrpModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="CgrpModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="CgrpModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="500" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{CompensationElementTableIndexBackingBean.processAdd}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{CompensationElementTableIndexBackingBean.processMaintain}" value="#{msg.maintain}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CompensationElementTableIndexBackingBean.submit}" 
+           rendered="#{CompensationElementTableIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{CompensationElementTableIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CompensationElementTableIndexBackingBean.processDelete}" 
+           rendered="#{CompensationElementTableIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

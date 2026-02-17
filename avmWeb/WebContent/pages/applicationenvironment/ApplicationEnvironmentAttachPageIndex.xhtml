@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationEnvironmentPageMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("AttachAppEnvPageList");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/applicationenvironment/ApplicationEnvironmentAttachPageIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.applicationenvironment.ApplicationEnvironmentAttachPageIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentPageMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentPageMaintenanceBackingBean" value="#{ApplicationEnvironmentPageMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentPageMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AttachApplicationEnvironmentPageIndexSelectedCriteria"/>
+		<table  id="attachApplicationEnvironmentPageIndexSelectedCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.pageFilterCriteriaGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="attachSearchTextLabel" forceId="true" value="#{msg.attachSearchText}"/><t:htmlTag id="attachSearchTextReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="attachSearchText" forceId="true" styleClass="textInput"  value="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachSearchText}" required="false" maxlength="35" size="62"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="attachSearchText" id="attachSearchTextMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="attachSearchOptionLabel" forceId="true" value="#{msg.attachSearchOption}"/><t:htmlTag id="attachSearchOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="attachSearchOption" forceId="true" styleClass="textInput"   value="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachSearchOption}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="attachSearchOptionSelectItems" value="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachSearchOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="attachSearchOption" id="attachSearchOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="attachViewResults" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachViewResults}" value="#{msg.attachViewResults}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AttachAppEnvPageListDiv">
+		<a name="AttachApplicationEnvironmentPageIndexTable"/>
+        <t:inputHidden forceId="true" id="AttachAppEnvPageList_SelectedRows" 
+                       value="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListSelectedRows}" />
+        <t:dataTable id="AttachAppEnvPageList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListTableModel}"
+		   var="row"
+		   rows="14"
+		   binding="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListData}"
+		   rowOnClick="selectRow(this, 'AttachAppEnvPageList', false, event);"
+		   sortColumn="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListSorter.sort}"
+		   sortAscending="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availablePagesGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="attachAppEnvPageListPageDescHeader" onclick="clearSelection('AttachAppEnvPageList');" columnName="pageDesc" arrow="true" immediate="false">
+					       <h:outputText id="attachAppEnvPageListPageDescHeaderText" value="#{msg.attachAppEnvPageListPageDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="attachAppEnvPageListPageDesc" forceId="true" forceIdIndex="true" value="#{row.pageDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="attachAppEnvPageListPageIdHeader" onclick="clearSelection('AttachAppEnvPageList');" columnName="pageId" arrow="true" immediate="false">
+					       <h:outputText id="attachAppEnvPageListPageIdHeaderText" value="#{msg.attachAppEnvPageListPageId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="attachAppEnvPageListPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AttachAppEnvPageListScroll"
+							for="AttachAppEnvPageList"
+							binding="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListDataScroller}"
+							fastStep="14"
+							pageCountVar="AttachAppEnvPageListPageCount"
+							pageIndexVar="AttachAppEnvPageListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ApplicationEnvironmentPageMaintenanceBackingBean.attachAppEnvPageListClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AttachAppEnvPageListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AttachAppEnvPageListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AttachAppEnvPageListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AttachAppEnvPageListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AttachAppEnvPageListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AttachAppEnvPageListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="attach" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.attach}" value="#{msg.attach}" immediate="false"  onclick="return attachValidation()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPageMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentPageMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentPageMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APR_MPR">
+	
+	<typeAlias alias="APRMPR" type="com.csc.fsg.life.pplus.arch.bo.AprMprModelImpl" />
+	
+	<resultMap id="APRMPRResult" class="APRMPR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentType" column="AGENT_TYPE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="taxNumber" column="TAX_NUMBER" />
+		<result property="taxSuffix" column="TAX_SUFFIX" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="middleName" column="MIDDLE_NAME" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="namePrefix" column="NAME_PREFIX" />
+		<result property="nameSuffix" column="NAME_SUFFIX" />
+		<result property="sexCode" column="SEX_CODE" />
+		<result property="birthDte" column="BIRTH_DTE" />
+		<result property="corporateName" column="CORPORATE_NAME" />
+		<result property="agentStatus" column="AGENT_STATUS" />
+		<result property="taxNumber" column="TAX_NUMBER" />
+		<result property="taxSuffix" column="TAX_SUFFIX" />
+		<result property="nationalProdNo" column="NATIONAL_PROD_NO" />
+		<result property="corpTaxNumber" column="CORP_TAX_NUMBER" />
+		<result property="corpTaxSuffix" column="CORP_TAX_SUFFIX" />
+		<result property="trxPendingInd" column="SYS_SOURCE_CD" />
+		<result property="payNameCode" column="PAY_NAME_CODE" />
+		<!-- SHK -->
+		<result property="nationalProducerNumber" column="NATIONAL_PRDCR_NUM" />
+		<result property="entityId" column="ENTITY_ID" />
+		<!-- SHK -->
+	</resultMap>
+
+	<select id="selectAgentFromAprMpr" resultMap="APRMPRResult" parameterClass="APRMPR">
+		Select DISTINCT	
+				A.COMPANY_CODE, A.AGENT_ID,
+			 	M.FIRST_NAME, M.MIDDLE_NAME, 
+			 	M.LAST_NAME, M.NAME_SUFFIX, 
+			 	M.NAME_PREFIX, M.CORPORATE_NAME,
+			 	M.BIRTH_DTE, A.AGENCY_NUMBER, 
+			 	A.AGENT_TYPE, A.AGENT_STATUS, 
+			 	M.SEX_CODE,	M.CORP_TAX_NUMBER, 
+			 	M.CORP_TAX_SUFFIX, 
+			 	M.TAX_NUMBER, M.TAX_SUFFIX,
+			 	M.NATIONAL_PROD_NO, A.MSTR_AGENT_ID, D.SYS_SOURCE_CD, M.PAY_NAME_CODE
+				,M.NATIONAL_PRDCR_NUM,M.ENTITY_ID
+		FROM ${schema}.APR A
+		INNER JOIN
+		${schema}.MPR M
+			ON      A.MSTR_COMPANY_CODE = M.MSTR_COMPANY_CODE 
+			AND 	A.MSTR_AGENT_ID = M.MSTR_AGENT_ID
+		LEFT OUTER JOIN
+		${schema}.DTRX D
+			ON A.COMPANY_CODE = D.COMPANY_CD
+    		AND A.AGENT_ID = D.AGENT_ID
+		WHERE 
+				A.COMPANY_CODE = #companyCode#
+	    AND 	A.AGENT_ID = #agentId#
+
+	</select>
+</sqlMap>

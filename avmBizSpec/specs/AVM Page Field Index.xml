@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Page Field Index" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="page" custom.init.code="initCustom();" deleteeventtype="Y" id="PageFieldIndex" inquiryeventtype="Y" jboType="DB2BO" updateeventtype="N">
+		<custom.include name="PageFieldIndex_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageFieldIndexSelectedCriteria">
+			<field controltype="text" datatype="text" label="Return Option" name="returnOption" picsize="10" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Application" name="applicationKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="environmentKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page Key" name="pageKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page Id" name="pageId" picsize="100" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="pageDesc" picsize="60" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Field Name" name="fieldName" picsize="20" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="PageFieldIndexTable" occurrence="100">
+			<dev.details.g viewTable="PageFieldIndex"/>
+			<field controltype="text" datatype="text" label="Field Name" name="AVFLD.FIELD_NAME" picsize="80" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AVFLD.FIELD_DESC" picsize="60" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="AVENV.ENVRNMNT_ID" picsize="33" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment Key" name="AVPFLD.ENVRNMNT_KEY" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Page Field Index">
+				<pgroup border="Y" heading="Y" label="Page Information" layout="2col" name="PageFieldIndexSelectedCriteria">
+						<pfield hide="Y" name="returnOption"/>
+						<pfield hide="Y" name="applicationKey"/>
+						<pfield hide="Y" name="environmentKey"/>
+						<pfield hide="Y" name="pageKey"/>
+						<pfield hide="Y" name="fieldName"/>
+						<pfield name="pageId" visible.picsize="50"/>
+						<pfield hide="Y" name="pageDesc" visible.picsize="50"/>
+					</pgroup><pgroup heading="Y" height="258" label="Attached Fields" layout="table" name="PageFieldIndexTable">
+						<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" table.dblclick="Y"/>
+						<pfield name="AVFLD.FIELD_NAME" width="350"/>
+						<pfield name="AVFLD.FIELD_DESC" width="325"/>
+						<pfield name="AVENV.ENVRNMNT_ID" width="150"/>
+						<pfield hide="Y" name="AVPFLD.ENVRNMNT_KEY"/>
+					</pgroup><pgroup layout="4col">
+						<button label="Add" name="add" type="other">
+							<description>Brings user to Application Environment Field Maintenace in Add mode for the Application/Environment of the Page</description>
+						</button>
+						<button label="Maintain" name="maintain" type="other">
+							<description>Brings user to Application Environment Field Maintenace in Update mode for the Application/Environment of the Page</description>
+						</button>
+						<button label="Back" name="back" type="other">
+							<description>Return to Application Environment Page Index</description>
+						</button>
+						<button label="Delete" name="deletefield" type="other">
+							<description>Removes the field from being attached to page</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

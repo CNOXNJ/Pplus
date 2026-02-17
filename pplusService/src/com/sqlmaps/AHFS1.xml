@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AHFS1">
+	
+	<typeAlias alias="AHFS1" type="com.csc.fsg.life.pplus.arch.bo.Ahfs1ModelImpl" />
+	
+	<resultMap id="AHFS1Result" class="AHFS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="policyFileCode" column="POLICY_FILE_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentFileCode" column="AGENT_FILE_CODE" />
+		<result property="distribAgentId" column="DISTRIB_AGENT_ID" />
+		<result property="distribFileCode" column="DISTRIB_FILE_CODE" />
+		<result property="distribAcctId" column="DISTRIB_ACCT_ID" />
+		<result property="postingDte" column="POSTING_DTE" />
+		<result property="distribAmt" column="DISTRIB_AMT" />
+		<result property="postingAmt" column="POSTING_AMT" />
+		<result property="postingAmtSign" column="POSTING_AMT_SIGN" />
+		<result property="distribSplit" column="DISTRIB_SPLIT" />
+		<result property="distribRoundInd" column="DISTRIB_ROUND_IND" />
+		<result property="distTableId" column="DIST_TABLE_ID" />
+		<result property="debitCreditInd" column="DEBIT_CREDIT_IND" />
+		<result property="distMemoCode" column="DIST_MEMO_CODE" />
+		<result property="sourceSystemCode" column="SOURCE_SYSTEM_CODE" />
+		<result property="distribAccessDte" column="DISTRIB_ACCESS_DTE" />
+		<result property="compElemntOrGrp" column="COMP_ELEMNT_OR_GRP" />
+		<result property="productOrGroup" column="PRODUCT_OR_GROUP" />
+		<result property="postingId" column="POSTING_ID" />
+		<result property="nonDistAcctId" column="NON_DIST_ACCT_ID" />
+		<result property="legacyId" column="LEGACY_ID" />
+		<result property="payInd" column="PAY_IND" />
+		<result property="paymentAccount" column="PAYMENT_ACCOUNT" />
+		<result property="earningsDirInd" column="EARNINGS_DIR_IND" />
+		<result property="contraPremiumInd" column="CONTRA_PREMIUM_IND" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAHFS1" resultMap="AHFS1Result" parameterClass="AHFS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			POLICY_FILE_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			AGENT_FILE_CODE,	
+			RTRIM(DISTRIB_AGENT_ID) as DISTRIB_AGENT_ID,	
+			DISTRIB_FILE_CODE,	
+			RTRIM(DISTRIB_ACCT_ID) as DISTRIB_ACCT_ID,	
+			POSTING_DTE,	
+			DISTRIB_AMT,	
+			POSTING_AMT,	
+			POSTING_AMT_SIGN,	
+			DISTRIB_SPLIT,	
+			DISTRIB_ROUND_IND,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			DEBIT_CREDIT_IND,	
+			RTRIM(DIST_MEMO_CODE) as DIST_MEMO_CODE,	
+			RTRIM(SOURCE_SYSTEM_CODE) as SOURCE_SYSTEM_CODE,	
+			DISTRIB_ACCESS_DTE,	
+			RTRIM(COMP_ELEMNT_OR_GRP) as COMP_ELEMNT_OR_GRP,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			POSTING_ID,	
+			RTRIM(NON_DIST_ACCT_ID) as NON_DIST_ACCT_ID,	
+			RTRIM(LEGACY_ID) as LEGACY_ID,	
+			PAY_IND,	
+			RTRIM(PAYMENT_ACCOUNT) as PAYMENT_ACCOUNT,	
+			EARNINGS_DIR_IND,	
+			CONTRA_PREMIUM_IND	
+		FROM ${schema}.AHFS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			POLICY_FILE_CODE = #policyFileCode# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_FILE_CODE = #agentFileCode# AND			
+			DISTRIB_AGENT_ID = #distribAgentId# AND			
+			DISTRIB_FILE_CODE = #distribFileCode# AND			
+			DISTRIB_ACCT_ID = #distribAcctId#
+	</select>
+	
+	<select id="selectListFromAHFS1" resultMap="AHFS1Result" parameterClass="AHFS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			POLICY_FILE_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			AGENT_FILE_CODE,	
+			RTRIM(DISTRIB_AGENT_ID) as DISTRIB_AGENT_ID,	
+			DISTRIB_FILE_CODE,	
+			RTRIM(DISTRIB_ACCT_ID) as DISTRIB_ACCT_ID,	
+			POSTING_DTE,	
+			DISTRIB_AMT,	
+			POSTING_AMT,	
+			POSTING_AMT_SIGN,	
+			DISTRIB_SPLIT,	
+			DISTRIB_ROUND_IND,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			DEBIT_CREDIT_IND,	
+			RTRIM(DIST_MEMO_CODE) as DIST_MEMO_CODE,	
+			RTRIM(SOURCE_SYSTEM_CODE) as SOURCE_SYSTEM_CODE,	
+			DISTRIB_ACCESS_DTE,	
+			RTRIM(COMP_ELEMNT_OR_GRP) as COMP_ELEMNT_OR_GRP,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			POSTING_ID,	
+			RTRIM(NON_DIST_ACCT_ID) as NON_DIST_ACCT_ID,	
+			RTRIM(LEGACY_ID) as LEGACY_ID,	
+			PAY_IND,	
+			RTRIM(PAYMENT_ACCOUNT) as PAYMENT_ACCOUNT,	
+			EARNINGS_DIR_IND,	
+			CONTRA_PREMIUM_IND	
+		FROM ${schema}.AHFS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyFileCode">
+				POLICY_FILE_CODE = #policyFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentFileCode">
+				AGENT_FILE_CODE = #agentFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAgentId">
+				DISTRIB_AGENT_ID = #distribAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribFileCode">
+				DISTRIB_FILE_CODE = #distribFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAcctId">
+				DISTRIB_ACCT_ID = #distribAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="postingDte">
+				POSTING_DTE = #postingDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAmt">
+				DISTRIB_AMT = #distribAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="postingAmt">
+				POSTING_AMT = #postingAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="postingAmtSign">
+				POSTING_AMT_SIGN = #postingAmtSign#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribSplit">
+				DISTRIB_SPLIT = #distribSplit#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribRoundInd">
+				DISTRIB_ROUND_IND = #distribRoundInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distTableId">
+				DIST_TABLE_ID = #distTableId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitCreditInd">
+				DEBIT_CREDIT_IND = #debitCreditInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distMemoCode">
+				DIST_MEMO_CODE = #distMemoCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sourceSystemCode">
+				SOURCE_SYSTEM_CODE = #sourceSystemCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribAccessDte">
+				DISTRIB_ACCESS_DTE = #distribAccessDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compElemntOrGrp">
+				COMP_ELEMNT_OR_GRP = #compElemntOrGrp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productOrGroup">
+				PRODUCT_OR_GROUP = #productOrGroup#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="postingId">
+				POSTING_ID = #postingId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonDistAcctId">
+				NON_DIST_ACCT_ID = #nonDistAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="legacyId">
+				LEGACY_ID = #legacyId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payInd">
+				PAY_IND = #payInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="paymentAccount">
+				PAYMENT_ACCOUNT = #paymentAccount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="earningsDirInd">
+				EARNINGS_DIR_IND = #earningsDirInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="contraPremiumInd">
+				CONTRA_PREMIUM_IND = #contraPremiumInd#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,1044 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy General" menuitem="Policy Summary" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policysummary">
+	<revision.history>
+	<mod.comment reference="SPR 163" author="VA" type="add" source="SPR" change.date="8/4/2008" comment="added the cancel button functionality"></mod.comment>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="N" id="PolicyGeneral" inquiryeventtype="N" updateeventtype="N" custom.init.code="initCustom()" event.condition.handler="PolicyGeneralEventConditionHandler">
+		<custom.include name="PolicyGeneral.js" type="javascript"/>
+		<business.object package="policy" name="PolicyCommission"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<!-- CNODSS2PPS-126  START -->
+			<field controltype="text" readonly="no" name="savingCompanyCodeForSummaryScreen" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<!-- CNODSS2PPS-126  END -->
+		</group>
+	   <group name="GeneralInformation">
+			<field name="pageState" controltype="text" readonly="yes"  properties="conditional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field> 			
+			<field name="productSuffix" label="Product" picsize="16" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.issueState" label="Issue State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.coveragePlanCode" label="Plan Code" picsize="6" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+						
+			<field name="PolicyCommission.residentState" label="Resident State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<!-- SHK 10/29/2014 146057 -->
+			<field name="PolicyCommission.lineOfBusinessCode" label="Line Of Business" picsize="25" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+			<!-- SHK 10/29/2014 146057 -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK 10/29/2014 146057 -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+				<!-- SHK 10/29/2014 146057 -->
+			</field>
+			
+			<field name="PolicyCommission.pcrApplnState" label="Application Signed State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.policyDuration" label="Policy Duration" picsize="2" readonly="yes" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+			<field name="PolicyCommission.PcrDeliveryState" label="Policy Delivery State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.premiumIndicator" label="Allocate Deposits at" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PremiumIndicator"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.issueCounty" label="Issue County" picsize="12" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- <allowable.values ref="IssueCounty"/> -->
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.numberOfLives" label="Number Of Lives" picsize="30" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.issueAge" label="Issue Age" picsize="3" readonly="yes" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.servicingAgencyCode" label="Servicing Office ID" picsize="6" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>			
+			<field name="PolicyCommission.insuredSex" label="Gender" picsize="6" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="SexCode"/>
+				<conditions/>
+			</field>
+			
+			<field name="servicingProducerOff" picsize="18" readonly="yes" label="Servicing Office Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="ownerName" label="Owner Name" picsize="30" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>							
+			<field name="PolicyCommission.servicingAgent" label="Servicing Producer" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field name="replacementType" label="Replacement Type" picsize="16" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ReplacementType"/>
+				<!-- SHK -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+				<!-- SHK -->
+			</field>		
+			
+			<field name="servicingProducerName" picsize="18" readonly="yes" label="Servicing Producer Name" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>								
+						
+			<field name="PolicyCommission.tradePartnerIdNum" label="Trading Partner Id" picsize="5" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+			<field name="PolicyCommission.clearinghouseName" label="Clearinghouse Name" picsize="30" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="PolicyCommission.originalBdc" label="Original Business Distribution code" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.currentBdc" label="Current Business Distribution code" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.adminCompanyCode" label="Admin System Company" picsize="30" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AdminCompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<!-- SHK 03/11/2013 135607 -->
+			<field name="PolicyCommission.historyControlDate" label="History Control Date" picsize="10" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK 03/11/2013 135607 -->
+		</group>
+		<group name="hiddenData">
+			<field name="PolicyCommission.policyNumber" label="" picsize="30" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="PolicyCommission.companyCode" label="" picsize="30" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="DatesStatusGroup"/>
+		<group name="DatesStatus">
+			<field name="PolicyCommission.policyEffectiveDate" label="Policy Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="insuredDob" label="Insured Date of Birth" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<!-- SHK -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+				<!-- SHK -->
+			</field>
+			<field name="PolicyCommission.pcrStatusDate" label="Record Status Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.policyStatus" label="Policy Status" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PolicyStatus"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.policyIssueDate" label="Policy Issue Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.pcrStatus" label="Record Status" picsize="15" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PcrStatus"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.applicationSignedDate" label="Application Signed Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.pcrHoRecvdDate" label="H.O. Received Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.underwritingStatusCode" label="Underwriting Status" picsize="179" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="UnderwritingStatusCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.InitialPremEffDate" label="Initial Deposit Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.restrictionCode" label="Restriction Type" picsize="27" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RestrictionCode"/>
+				<conditions>
+					<custom.cond function="onRestrictionCodeChange" type="java" action="onchange"></custom.cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.commissionEndDate" label="Commission End Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.restrictionEffectiveDate" label="Restriction Effective Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.paidToDate" label="Deposits Paid To Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.underwritingAcceptDate" label="Underwriting Acceptance Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="specialCaseIndicator" label="Special Case Indicator" picsize="27" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="SpecialCaseIndicator"/>
+				<conditions>
+					<custom.cond function="onSpecialCaseIndicatorChange" type="java" action="onchange"></custom.cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="ActivityDates">
+			<field name="PolicyCommission.lastNonFinActivityDate" label="Last Non-Financial Activity Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.lastChangeDate" label="Last Changed On" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.lastFinActivityDate" label="Last Financial Activity Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.lastChangeOperator" label="Last Change By" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="ProcessingRules">
+			<field name="PolicyCommission.abcValuationMethod" label="Asset Based Comp. Method" picsize="1" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="netCommissionInd" label="Net Commission Qualified" picsize="1" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="NetCommissionInd"/>
+				<conditions>
+					<cond action="disable" value="N" field="PolicyCommission.netCommEligibilityDate"></cond>
+					<cond action="set-value" value="N" field="PolicyCommission.netCommEligibilityDate" target.value=""></cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.abcEffectiveDate" label="Asset Based Comp. Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.retainedCommBalance" label="Net Commission Amount" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.nextAbcValuationDate" label="Next ABC Valuation Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.netCommEligibilityDate" label="Net Commission Eligibility Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.lastAbcValuationDate" label="Last ABC Valuation Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="advanceIndicator" label="Advance Eligible" picsize="1" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AdvanceIndicator"/>
+				<conditions>
+					<cond action="disable" value="N" field="PolicyCommission.maximumAdvanceAmount"></cond>
+					<cond action="set-value" value="N" field="PolicyCommission.maximumAdvanceAmount" target.value=""></cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.HighWaterPremAmount" label="High Water Mark Premium Amount" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.maximumAdvanceAmount" label="Maximum Advance Amount" picsize="9.2" readonly="no" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.annualAccumPrem" label="Annual Accumulated Premium" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.advanceBalanceAmount" label="Total Advance Balance" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.commissionOptionCode" label="Commission Option Code" picsize="20" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CommOptionCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="BillingInformation">
+			<field name="PolicyCommission.billingFrequency" label="Billing Frequency" picsize="14" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="BillingFrequency"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.anticipatedAnnualPrem" label="Anticipated Annual Deposit" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="PolicyCommission.billingClientNumber" label="Billing Client Number" picsize="15" readonly="no" properties="optional" datatype="text" controltype="text">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<!-- SHK -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+				<!-- SHK -->
+			</field>
+			<field name="PolicyCommission.billOptionCode" label="Billing Option" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- 	<allowable.values ref="BillOptionCode"/> -->
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="MiscellaneousGroup"/>
+		<group name="Miscellaneous">
+			<field name="PolicyCommission.faceAmount" label="Face Amount" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.nonStandardInd" label="Standard/Non-Standard" picsize="14" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="NonStandardIndicator"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.marketGroupCode" label="Marketing Group" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- CNODSS2PPS-126 START-->
+			<field name="PolicyCommission.participationCode" label="Participating/Non-Participating" picsize="16" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ParticipationCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- CNODSS2PPS-126 END-->
+			<field name="PolicyCommission.pensionCode" label="Pension/Non-Pension" picsize="14" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PensionCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.targetIndicator" label="Target Deposits Indicator" picsize="13" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- <allowable.values ref="TargetIndicator"/> -->
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.commissionMethod" label="Commission Method" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CommissionMethod"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.qualificationCode" label="Qualified/Non-Qualified" picsize="27" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="QualificationCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.groupIndCode" label="Individual/Group Indicator" picsize="12" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="GroupIndividualCode"/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="CaseInformation">
+			<field name="PolicyCommission.planName" label="Case Name" picsize="70" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.planId" label="Case Identifier" picsize="40" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.aproductCode" label="Admin Product Code" picsize="3" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.planEffectiveDate" label="Case Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.aseriesCode" label="Admin Series Code" picsize="3" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.billingIndicator" label="Case is Billed" picsize="12" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="Not Billed"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="BillingIndicator"/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="PolicyCommission.aclassCode" label="Admin Class Code" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.groupFirstPolNum" label="1st Group Policy Entered" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCommission.originalSigningAgent" label="Original Signing Agent" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="originalWritingAgents" label="Original Writing Agents" picsize="80" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="MemoAreas">
+			<field name="PolicyCommission.userArea1" label=" " picsize="60" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="PolicyCommission.userArea2" label=" " picsize="60" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Summary" topOfPage="Y" >
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<!-- CNODSS2PPS-126 START -->
+					<pfield name="savingCompanyCodeForSummaryScreen" hide="Y"/>
+					<!-- CNODSS2PPS-126 END -->
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup name="GeneralInformation" vspace.before="1" layout="2col" border="Y" heading="Y" label="General Information" width="65%">
+						<pfield name="pageState" hide="Y"/>
+						<pfield name="PolicyCommission.clearinghouseName" visible.picsize="25"/>									
+						<button name="VerifyOfficeProducer" row.col="11.1" label="Verify Office/Producer" type="other" action="verifyProdOff()">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup  name="DatesStatusGroup" vspace.before="1" layout="1col" border="Y" heading="Y" label="Dates and Status" width="65%">
+						<pgroup name="DatesStatus" layout="2col">
+							<pfield name="PolicyCommission.underwritingStatusCode" visible.picsize="25"/>
+						</pgroup>
+						<pgroup name="ActivityDates" width="80%" vspace.before="1" layout="2col" border="Y" heading="Y" label="Activity Dates"/>
+					</pgroup>
+					<pgroup name="ProcessingRules" vspace.before="1" layout="2col" border="Y" heading="Y" label="Processing Rules" width="65%">
+						<pfield name="netCommissionInd" flip="Y"/>
+						<pfield name="advanceIndicator" flip="Y"/>
+						<blank row.col="4.2"/>
+					</pgroup>
+					<pgroup name="BillingInformation" vspace.before="1" layout="2col" border="Y" heading="Y" label="Billing Information" width="65%" />
+					<pgroup name="MiscellaneousGroup" vspace.before="1" layout="1col" border="Y" heading="Y" label="Miscellaneous" width="65%">
+						<pgroup name="Miscellaneous" layout="2col">
+							<blank row.col="5.1"/>
+						</pgroup>
+						<pgroup name="CaseInformation" vspace.before="1" layout="2col" border="Y" heading="Y" label="Case Information" width="80%">
+							<pfield name="PolicyCommission.planName" visible.picsize="45" colspan="3"/>
+							<pfield name="PolicyCommission.planId" visible.picsize="20"/>
+						</pgroup>
+						<pgroup name="MemoAreas"  layout="1col" border="Y" heading="Y" label="Memo Areas" width="80%">
+							<pfield name="PolicyCommission.userArea1" visible.picsize="60" />
+							<pfield name="PolicyCommission.userArea2" visible.picsize="60" />
+						</pgroup>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

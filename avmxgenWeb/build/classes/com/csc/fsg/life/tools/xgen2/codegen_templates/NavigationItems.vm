@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+#foreach( $key in $navBeanInfo.keySet() )
+	<bean id="$navBeanInfo.get($key).NavigationBeanId" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="$navBeanInfo.get($key).NavigationId"/>
+		<property name="label" value="$navBeanInfo.get($key).NavigationLabel"/>
+		<property name="url" value="$navBeanInfo.get($key).NavigationUrl"/>
+		<property name="fromOutcome" value="$navBeanInfo.get($key).NavigationFromOutcome"/>
+		<property name="functionalIdentifier" value="$navBeanInfo.get($key).FunctionalIdentifier"/>
+		<property name="businessEventType" value="$navBeanInfo.get($key).BusinessEventType"/>
+		<property name="productCode" value="$navBeanInfo.get($key).ProductCode"/>
+#if($navBeanInfo.get($key).hasEventConditionHandler())
+		<property name="eventConditionHandler">
+			<bean class="$navBeanInfo.get($key).EventConditionHandler"/>
+		</property>
+#end
+	</bean>
+#end
+</beans>

@@ -1,0 +1,39 @@
+## Modifications: ENH855
+##
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($hasDisableAndSetValueCond = $field.hasDisableAndSetValueConditions())
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column#if($field.ConditionallyHidden) rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<t:outputText id="${id}" forceId="true" forceIdIndex="true" value="#{row.${fieldLeaf}5}"/> -
+					<t:outputText id="${id}4" forceId="true" forceIdIndex="true" value="#{row.${fieldLeaf}4}"/>			
+#else
+					<t:inputText id="${id}" forceId="true" styleClass="textInput" value="#{row.${fieldLeaf}5}" size="5" onchange="setFieldChange(true);"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end maxlength="5"/> - 
+					<t:inputText id="${id}4" forceId="true" styleClass="textInput" value="#{row.${fieldLeaf}4}" size="4" onchange="setFieldChange(true);"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end maxlength="4"/>
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+					<t:outputText id="${id}" forceId="true" value="#{${backingBean}.${value}5}" styleClass="text"/> - 
+					<t:outputText id="${id}4" forceId="true" value="#{${backingBean}.${value}4}" styleClass="text"/>
+#else
+					<t:inputText id="${id}" forceId="true" styleClass="textInput" value="#{${backingBean}.${value}5}" required="${field.isRequired()}" maxlength="5" size="5" onchange="setFieldChange(true);"#if($customDisableCond) displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"#end/> - 
+					<t:inputText id="${id}4" forceId="true" styleClass="textInput" value="#{${backingBean}.${value}4}" required="${field.isRequired()}" maxlength="4" size="4" onchange="setFieldChange(true);"#if($customDisableCond) displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"#end/>
+#end
+#end

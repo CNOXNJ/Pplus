@@ -1,0 +1,37 @@
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:t="http://myfaces.apache.org/tomahawk"
+                xmlns:a="http://www.csc-fsg.com/accelerator">
+<!--  iconbar.xhtml   START -->
+    <script type="text/javascript" language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/icon.js"> </script>    
+    <table cellborder="0" cellpadding="0" border="0" width="100%" style="border-bottom: 2 solid #000000;">
+        <tr>        
+            <td align="left" style='padding-left:50px'><span class="appname">PerformancePlus</span></td>
+            <td align="left" style='padding-left:2px'><span class="pagetitle"><ui:insert name="title">Default Title</ui:insert></span></td>
+            <td align="left" style='padding-left:50px'><span class="appname">Database:   #{SessionData.userContext.applicationEnvironmentName}</span></td>
+            <td align="right" style="margin-left: 15px">               
+                <h:form style="margin: 0" onsubmit="if (confirmCancel()) { wait(); return true; } else { return false; }">
+                    <a:InitBean bean="#{IconBarBackingBean}"/>
+
+	    			<t:inputHidden id="iconRequestStartTime" forceId="true" value="#{RequestTimerData.requestStartTime}" />
+	    			<t:inputHidden id="IconLastRequestId" forceId="true" value="#{RequestTimerData.lastRequestId}"/>
+	    			<t:inputHidden id="iconLastRequestTime" forceId="true" value="#{RequestTimerData.lastRequestTime}"/>
+                    <t:commandButton style="margin-right: 10px" forceId="true" id="IconBar_SimpleSearch" image="/images/common/iconbar/icon_search.gif" title="Search" onclick="return nameSearch()"/>
+                    <t:commandButton id="mainIcon" forceId="true" style="margin-right: 10px" image="/images/common/iconbar/icon_main.gif" title="Main" action="#{IconBarBackingBean.gotoHome}"/>
+                    <t:commandButton style="margin-right: 12px" image="/images/iconbar/icon_e-mail.gif" title="Email" onclick="window.open('mailto:');return false" />
+                    <t:commandButton style="margin-right: 12px" image="/images/iconbar/icon_print.gif" title="Print" onclick="window.print();return false" />
+					<t:commandButton style="margin-right: 12px" image="/images/iconbar/icon_datacollect.gif" title="Pending Events" action="#{IconBarBackingBean.gotoDataCollect}" binding="#{IconBarBackingBean.dataCollectComponent}" />
+                    <t:commandButton style="margin-right: 3px" image="/images/iconbar/icon_revolvingerror.gif" title="Error Events" action="#{IconBarBackingBean.gotoRevolvingError}" binding="#{IconBarBackingBean.revolvingErrorComponent}" />                    
+                    <!--  <t:commandButton style="margin-right: 10px" image="/images/iconbar/icon_portfolio.gif" title="Portfolio" action="#" />
+                    <t:commandButton style="margin-right: 10px" image="/images/iconbar/icon_suspense.gif" title="Suspense" action="#" />
+                    <t:commandButton style="margin-right: 10px" image="/images/iconbar/icon_notepad.gif" title="Notes" action="#" />-->
+                    <t:commandButton style="margin-right: 5px" forceId="true" id="IconBar_Tools" image="/images/iconbar/icon_utilities.gif" title="Tools" onclick="return showTools();"/>
+                	<t:commandButton id="logoutIcon" forceId="true" style="margin-right: 10px" image="/images/common/iconbar/icon_exit.gif" title="Logout" action="#{IconBarBackingBean.logout}"/>
+                </h:form>
+            </td>
+        </tr>
+    </table>
+        
+<!--  iconbar.xhtml   END -->    
+</ui:composition>

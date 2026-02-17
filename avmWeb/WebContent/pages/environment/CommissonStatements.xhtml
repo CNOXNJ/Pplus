@@ -1,0 +1,302 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/EnvironmentMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/environment/CommissonStatements_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.environment.CommissonStatements" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{EnvironmentMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="EnvironmentMaintenanceBackingBean" value="#{EnvironmentMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{EnvironmentMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{EnvironmentMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{EnvironmentMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{EnvironmentMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="cleanupFiles"/>
+		<table  id="cleanupFiles"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.cleanUpFilesGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="processCleanup" forceId="true" styleClass="button"  action="#{EnvironmentMaintenanceBackingBean.processCleanup}" value="#{msg.processCleanup}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="runningTxtFileLabel" forceId="true" value="#{msg.runningTxtFile}"/><t:htmlTag id="runningTxtFileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="runningTxtFile" forceId="true" value="#{EnvironmentMaintenanceBackingBean.runningTxtFile}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="runningTxtFile" id="runningTxtFileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="fileNetDirectoryLabel" forceId="true" value="#{msg.fileNetDirectory}"/><t:htmlTag id="fileNetDirectoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="fileNetDirectory" forceId="true" value="#{EnvironmentMaintenanceBackingBean.fileNetDirectory}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="fileNetDirectory" id="fileNetDirectoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="itPrintDirectoryLabel" forceId="true" value="#{msg.itPrintDirectory}"/><t:htmlTag id="itPrintDirectoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="itPrintDirectory" forceId="true" value="#{EnvironmentMaintenanceBackingBean.itPrintDirectory}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="itPrintDirectory" id="itPrintDirectoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="bizlinkDirectoryLabel" forceId="true" value="#{msg.bizlinkDirectory}"/><t:htmlTag id="bizlinkDirectoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="bizlinkDirectory" forceId="true" value="#{EnvironmentMaintenanceBackingBean.bizlinkDirectory}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="bizlinkDirectory" id="bizlinkDirectoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="outputDirectoryLabel" forceId="true" value="#{msg.outputDirectory}"/><t:htmlTag id="outputDirectoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="outputDirectory" forceId="true" value="#{EnvironmentMaintenanceBackingBean.outputDirectory}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="outputDirectory" id="outputDirectoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputDirectoryLabel" forceId="true" value="#{msg.inputDirectory}"/><t:htmlTag id="inputDirectoryReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputDirectory" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputDirectory}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputDirectory" id="inputDirectoryMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputAMLLabel" forceId="true" value="#{msg.inputAML}"/><t:htmlTag id="inputAMLReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputAML" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputAML}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputAML" id="inputAMLMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputPPSDoneLabel" forceId="true" value="#{msg.inputPPSDone}"/><t:htmlTag id="inputPPSDoneReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputPPSDone" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputPPSDone}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputPPSDone" id="inputPPSDoneMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputDSSCDoneLabel" forceId="true" value="#{msg.inputDSSCDone}"/><t:htmlTag id="inputDSSCDoneReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputDSSCDone" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputDSSCDone}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputDSSCDone" id="inputDSSCDoneMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputDSSSDoneLabel" forceId="true" value="#{msg.inputDSSSDone}"/><t:htmlTag id="inputDSSSDoneReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputDSSSDone" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputDSSSDone}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputDSSSDone" id="inputDSSSDoneMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputPPSLabel" forceId="true" value="#{msg.inputPPS}"/><t:htmlTag id="inputPPSReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputPPS" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputPPS}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputPPS" id="inputPPSMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputDSSCLabel" forceId="true" value="#{msg.inputDSSC}"/><t:htmlTag id="inputDSSCReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputDSSC" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputDSSC}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputDSSC" id="inputDSSCMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="inputDSSSLabel" forceId="true" value="#{msg.inputDSSS}"/><t:htmlTag id="inputDSSSReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="inputDSSS" forceId="true" value="#{EnvironmentMaintenanceBackingBean.inputDSSS}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="inputDSSS" id="inputDSSSMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="renameAMLFilesLabel" forceId="true" value="#{msg.renameAMLFiles}"/><t:htmlTag id="renameAMLFilesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="renameAMLFiles" forceId="true" value="#{EnvironmentMaintenanceBackingBean.renameAMLFiles}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="renameAMLFiles" id="renameAMLFilesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="runningAMLLabel" forceId="true" value="#{msg.runningAML}"/><t:htmlTag id="runningAMLReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="runningAML" forceId="true" value="#{EnvironmentMaintenanceBackingBean.runningAML}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="runningAML" id="runningAMLMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="deleteFlagLabel" forceId="true" value="#{msg.deleteFlag}"/><t:htmlTag id="deleteFlagReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="deleteFlag" forceId="true" value="#{EnvironmentMaintenanceBackingBean.deleteFlag}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="deleteFlag" id="deleteFlagMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="listFlagLabel" forceId="true" value="#{msg.listFlag}"/><t:htmlTag id="listFlagReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="listFlag" forceId="true" value="#{EnvironmentMaintenanceBackingBean.listFlag}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="listFlag" id="listFlagMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="countFlagLabel" forceId="true" value="#{msg.countFlag}"/><t:htmlTag id="countFlagReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="countFlag" forceId="true" value="#{EnvironmentMaintenanceBackingBean.countFlag}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="countFlag" id="countFlagMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="timerFlagLabel" forceId="true" value="#{msg.timerFlag}"/><t:htmlTag id="timerFlagReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="timerFlag" forceId="true" value="#{EnvironmentMaintenanceBackingBean.timerFlag}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="timerFlag" id="timerFlagMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="filesListLabel" forceId="true" value="#{msg.filesList}"/><t:htmlTag id="filesListReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputTextarea id="filesList" forceId="true" rows="16" cols="78" value="#{EnvironmentMaintenanceBackingBean.filesList}" required="false" styleClass="textInput" displayValueOnly="true" displayValueOnlyStyleClass="text" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="filesList" id="filesListMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{EnvironmentMaintenanceBackingBean.submit}" 
+           rendered="#{EnvironmentMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{EnvironmentMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

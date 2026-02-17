@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/AgreementInquiryMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/DisplayHierarchy_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.DisplayHierarchy" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AgreementInquiryMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AgreementInquiryMaintenanceBackingBean" value="#{AgreementInquiryMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.operation}" />
+		<t:inputHidden id="supAgtInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.supAgtInd}" />
+		<t:inputHidden id="overrideC763" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.overrideC763}" />
+		<t:inputHidden id="moreIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.moreIndicator}" />
+		<t:inputHidden id="previousIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.previousIndicator}" />
+		<t:inputHidden id="statusMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.statusMessage}" />
+		<t:inputHidden id="idChangeDisplay" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.idChangeDisplay}" />
+		<t:inputHidden id="rateOverrideDisplayMode" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.rateOverrideDisplayMode}" />
+		<t:inputHidden id="isRulesLookupInputDialogVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupInputDialogVisible}" />
+		<t:inputHidden id="isRulesLookupPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupPageVisible}" />
+		<t:inputHidden id="isDisplayHierarchyPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isDisplayHierarchyPageVisible}" />
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.isDisplayHierarchyPageVisible}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{AgreementInquiryMaintenanceBackingBean.isDisplayHierarchyPageVisible}" >
+
+		<a name="displayHierarchyGroupFlag"/>
+		<table  id="displayHierarchyGroupFlag"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="displayHierarchyEffectiveDateLabel" forceId="true" value="#{msg.displayHierarchyEffectiveDate}"/><t:htmlTag id="displayHierarchyEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="displayHierarchyEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AgreementInquiryMaintenanceBackingBean.displayHierarchyEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="displayHierarchyEffectiveDate" id="displayHierarchyEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="12"> #{msg.displayHierarchyGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="DisplayHierarchyDiv" width="100%">
+		<a name="displayHierarchyGroup"/>
+        <t:dataTable id="DisplayHierarchy" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AgreementInquiryMaintenanceBackingBean.displayHierarchyTableModel}"
+		   var="row"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyHierarchyLevelHeaderText" value="#{msg.displayHierarchyHierarchyLevel}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyAgentIdHeaderText" value="#{msg.displayHierarchyAgentId}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyAgentProfileHeaderText" value="#{msg.displayHierarchyAgentProfile}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyAgentNameHeaderText" value="#{msg.displayHierarchyAgentName}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyAgentName" forceId="true" forceIdIndex="true" value="#{row.agentName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyEffectiveDteHeaderText" value="#{msg.displayHierarchyEffectiveDte}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyEffectiveDte" forceId="true" forceIdIndex="true" value="#{row.effectiveDte}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="displayHierarchyContractTypeCodeHeaderText" value="#{msg.displayHierarchyContractTypeCode}" />
+					</f:facet>
+					<t:outputText id="displayHierarchyContractTypeCode" forceId="true" forceIdIndex="true" value="#{row.contractTypeCode}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+				<td colspan="6">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.submit}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.returnFromDisplayHierarchy}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.delete}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

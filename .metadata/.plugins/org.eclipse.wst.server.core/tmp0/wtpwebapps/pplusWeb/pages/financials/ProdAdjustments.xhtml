@@ -1,0 +1,1320 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProdAdjustments.js"> </script>
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PreCalcAdjustments.js"> </script>
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerFinancialMaintenance.js"> </script>
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/FinBalAdj.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          balanceAdjustmentEarningsSourceR_changed();
+          preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR_changed();
+          enableMainButton();
+          financialMaintenancePrimDbCrCode_changed();
+          financialMaintenanceSec1DbCrCode_changed();
+          financialMaintenanceSec2DbCrCode_changed();
+          financialMaintenanceDeffDbCrCode_changed();
+          enableMainButton();
+          enableBalAdjButton();
+          enableChkDate();
+          processAccountAffectedChange();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          showLedgerAccount();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          enableBalAdjButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          showAccountNo();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          statementIndicatorChange();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+          enablePreCalcButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/ProdAdjustments_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function balanceAdjustmentEarningsSourceR_changed()
+    {
+        if (getById("balanceAdjustmentEarningsSourceR") == null)
+            return;
+        var fieldValue = getById("balanceAdjustmentEarningsSourceR").value
+        if (fieldValue == " " || 
+             fieldValue == "01" || 
+             fieldValue == "02" || 
+             fieldValue == "03" || 
+             fieldValue == "05" || 
+             fieldValue == "06" || 
+             fieldValue == "07" || 
+             fieldValue == "08" || 
+             fieldValue == "09")
+        {
+            var obj = getById("balanceAdjustmentBusinessCodeR");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("balanceAdjustmentBusinessCodeR");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "  " || 
+             fieldValue == "01" || 
+             fieldValue == "02" || 
+             fieldValue == "03" || 
+             fieldValue == "05" || 
+             fieldValue == "06" || 
+             fieldValue == "07" || 
+             fieldValue == "08" || 
+             fieldValue == "09")
+        {
+            if (getById("balanceAdjustmentBusinessCodeR") != null) {
+                getById("balanceAdjustmentBusinessCodeR").value = ' ';
+            }
+        }
+
+    }
+
+    
+    function preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR_changed()
+    {
+        if (getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR") == null)
+            return;
+        var fieldValue = getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR").value
+        if (fieldValue == " " || 
+             fieldValue == "01" || 
+             fieldValue == "02" || 
+             fieldValue == "03" || 
+             fieldValue == "05" || 
+             fieldValue == "06" || 
+             fieldValue == "07" || 
+             fieldValue == "08" || 
+             fieldValue == "09" || 
+             fieldValue == "10")
+        {
+            if (getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR") != null) {
+                getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR").value = ' ';
+            }
+        }
+
+        if (fieldValue == " " || 
+             fieldValue == "01" || 
+             fieldValue == "02" || 
+             fieldValue == "03" || 
+             fieldValue == "05" || 
+             fieldValue == "06" || 
+             fieldValue == "07" || 
+             fieldValue == "08" || 
+             fieldValue == "09" || 
+             fieldValue == "10")
+        {
+            var obj = getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.ProdAdjustments" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProdAdjustmentsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProdAdjustmentsBackingBean" value="#{ProdAdjustmentsBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProdAdjustmentsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProdAdjustmentsBackingBean.scrollOffset}" />
+		<t:inputHidden id="selectedPanel" forceId="true" value="#{ProdAdjustmentsBackingBean.selectedPanel}" />
+
+		<t:inputHidden id="operationPreCalc" forceId="true" value="#{ProdAdjustmentsBackingBean.operationPreCalc}" />
+		<t:inputHidden id="operationMain" forceId="true" value="#{ProdAdjustmentsBackingBean.operationMain}" />
+		<t:inputHidden id="operationBalAdj" forceId="true" value="#{ProdAdjustmentsBackingBean.operationBalAdj}" />
+		<t:inputHidden id="zeroField" forceId="true" value="#{ProdAdjustmentsBackingBean.zeroField}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		<tr>
+			<td>
+			<rich:panelBar  width="100%" selectedPanel="#{ProdAdjustmentsBackingBean.selectedPanel}"  height="100%" onclick="return leavePanelBarItem()">
+		    <rich:panelBarItem label=" #{msg.financialMaintenanceGroup} " id="financialMaintenance" rendered="#{ProdAdjustmentsBackingBean.financialMaintenanceRendered}" onenter="showFinancialMaintenancePanelBarItem()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="First"/>
+		<table  id="first"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenanceEffectiveDateLabel" forceId="true" value="#{msg.financialMaintenanceEffectiveDate}"/><t:htmlTag id="financialMaintenanceEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="financialMaintenanceEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProdAdjustmentsBackingBean.financialMaintenance.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableMainButton();"/>
+
+					<t:message for="financialMaintenanceEffectiveDate" id="financialMaintenanceEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Second"/>
+		<table  id="second"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.increase}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.decrease}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.amount}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="primaryAccountBalanceLabel" forceId="true" value="#{msg.primaryAccountBalance}"/><t:htmlTag id="primaryAccountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="primaryAccountBalance" forceId="true" value="#{ProdAdjustmentsBackingBean.primaryAccountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="primaryAccountBalance" id="primaryAccountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="financialMaintenancePrimDbCrCodeLabel" forceId="true" value="#{msg.financialMaintenancePrimDbCrCode}"/><t:htmlTag id="financialMaintenancePrimDbCrCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="financialMaintenancePrimDbCrCode" forceId="true" value="#{ProdAdjustmentsBackingBean.financialMaintenance.primDbCrCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); financialMaintenancePrimDbCrCode_changed(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.financialMaintenancePrimDbCrCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="financialMaintenancePrimDbCrCode" id="financialMaintenancePrimDbCrCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenancePrimaryAccountLabel" forceId="true" value="#{msg.financialMaintenancePrimaryAccount}"/><t:htmlTag id="financialMaintenancePrimaryAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="financialMaintenancePrimaryAccount" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.financialMaintenance.primaryAccount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;;">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="financialMaintenancePrimaryAccount" id="financialMaintenancePrimaryAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalance1Label" forceId="true" value="#{msg.accountBalance1}"/><t:htmlTag id="accountBalance1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance1" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance1}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance1" id="accountBalance1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="financialMaintenanceSec1DbCrCodeLabel" forceId="true" value="#{msg.financialMaintenanceSec1DbCrCode}"/><t:htmlTag id="financialMaintenanceSec1DbCrCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="financialMaintenanceSec1DbCrCode" forceId="true" value="#{ProdAdjustmentsBackingBean.financialMaintenance.sec1DbCrCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); financialMaintenanceSec1DbCrCode_changed(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.financialMaintenanceSec1DbCrCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="financialMaintenanceSec1DbCrCode" id="financialMaintenanceSec1DbCrCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenanceSecondary1AccountLabel" forceId="true" value="#{msg.financialMaintenanceSecondary1Account}"/><t:htmlTag id="financialMaintenanceSecondary1AccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="financialMaintenanceSecondary1Account" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.financialMaintenance.secondary1Account}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;;">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="financialMaintenanceSecondary1Account" id="financialMaintenanceSecondary1AccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalance2Label" forceId="true" value="#{msg.accountBalance2}"/><t:htmlTag id="accountBalance2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance2" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance2}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance2" id="accountBalance2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="financialMaintenanceSec2DbCrCodeLabel" forceId="true" value="#{msg.financialMaintenanceSec2DbCrCode}"/><t:htmlTag id="financialMaintenanceSec2DbCrCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="financialMaintenanceSec2DbCrCode" forceId="true" value="#{ProdAdjustmentsBackingBean.financialMaintenance.sec2DbCrCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); financialMaintenanceSec2DbCrCode_changed(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.financialMaintenanceSec2DbCrCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="financialMaintenanceSec2DbCrCode" id="financialMaintenanceSec2DbCrCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenanceSecondary2AccountLabel" forceId="true" value="#{msg.financialMaintenanceSecondary2Account}"/><t:htmlTag id="financialMaintenanceSecondary2AccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="financialMaintenanceSecondary2Account" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.financialMaintenance.secondary2Account}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;;">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="financialMaintenanceSecondary2Account" id="financialMaintenanceSecondary2AccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalanceLabel" forceId="true" value="#{msg.accountBalance}"/><t:htmlTag id="accountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance" id="accountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="financialMaintenanceDeffDbCrCodeLabel" forceId="true" value="#{msg.financialMaintenanceDeffDbCrCode}"/><t:htmlTag id="financialMaintenanceDeffDbCrCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="financialMaintenanceDeffDbCrCode" forceId="true" value="#{ProdAdjustmentsBackingBean.financialMaintenance.deffDbCrCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); financialMaintenanceDeffDbCrCode_changed(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.financialMaintenanceDeffDbCrCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="financialMaintenanceDeffDbCrCode" id="financialMaintenanceDeffDbCrCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenanceDeferredAccountLabel" forceId="true" value="#{msg.financialMaintenanceDeferredAccount}"/><t:htmlTag id="financialMaintenanceDeferredAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="financialMaintenanceDeferredAccount" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.financialMaintenance.deferredAccount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;;">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="financialMaintenanceDeferredAccount" id="financialMaintenanceDeferredAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Third"/>
+		<table  id="third"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="financialMaintenanceDescriptionLabel" forceId="true" value="#{msg.financialMaintenanceDescription}"/><t:htmlTag id="financialMaintenanceDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="financialMaintenanceDescription" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.financialMaintenance.description}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableMainButton();">
+					</t:inputText>
+
+					<t:message for="financialMaintenanceDescription" id="financialMaintenanceDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.balanceAdjustmentsGroup} " id="balanceAdjustments" rendered="#{ProdAdjustmentsBackingBean.balanceAdjustmentsRendered}" onenter="showBalanceAdjustmentsPanelBarItem()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="main"/>
+		<table  id="main"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="primaryAccountBalance0Label" forceId="true" value="#{msg.primaryAccountBalance0}"/><t:htmlTag id="primaryAccountBalance0Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="primaryAccountBalance0" forceId="true" value="#{ProdAdjustmentsBackingBean.primaryAccountBalance0}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="primaryAccountBalance0" id="primaryAccountBalance0Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalance10Label" forceId="true" value="#{msg.accountBalance10}"/><t:htmlTag id="accountBalance10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance10" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance10}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance10" id="accountBalance10Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalance20Label" forceId="true" value="#{msg.accountBalance20}"/><t:htmlTag id="accountBalance20Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance20" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance20}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance20" id="accountBalance20Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountBalance0Label" forceId="true" value="#{msg.accountBalance0}"/><t:htmlTag id="accountBalance0Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="accountBalance0" forceId="true" value="#{ProdAdjustmentsBackingBean.accountBalance0}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="accountBalance0" id="accountBalance0Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentEffectiveDateLabel" forceId="true" value="#{msg.balanceAdjustmentEffectiveDate}"/><t:htmlTag id="balanceAdjustmentEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="balanceAdjustmentEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProdAdjustmentsBackingBean.balanceAdjustment.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableBalAdjButton();"/>
+
+					<t:message for="balanceAdjustmentEffectiveDate" id="balanceAdjustmentEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentCheckNumberLabel" forceId="true" value="#{msg.balanceAdjustmentCheckNumber}"/><t:htmlTag id="balanceAdjustmentCheckNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="balanceAdjustmentCheckNumber" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.balanceAdjustment.checkNumber}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableChkDate();">
+					</t:inputText>
+
+					<t:message for="balanceAdjustmentCheckNumber" id="balanceAdjustmentCheckNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentCheckDateLabel" forceId="true" value="#{msg.balanceAdjustmentCheckDate}"/><t:htmlTag id="balanceAdjustmentCheckDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="balanceAdjustmentCheckDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProdAdjustmentsBackingBean.balanceAdjustment.checkDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="balanceAdjustmentCheckDate" id="balanceAdjustmentCheckDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="first"/>
+		<table  id="first"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="balanceAdjustmentAccountAffectedLabel" forceId="true" value="#{msg.balanceAdjustmentAccountAffected}"/><t:htmlTag id="balanceAdjustmentAccountAffectedReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="balanceAdjustmentAccountAffected" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.balanceAdjustment.accountAffected}" 
+ onchange="setFieldChange(true);;processAccountAffectedChange();">
+						<f:selectItems id="balanceAdjustmentAccountAffectedSelectItems" value="#{ProdAdjustmentsBackingBean.balanceAdjustmentAccountAffectedOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="balanceAdjustmentAccountAffected" id="balanceAdjustmentAccountAffectedMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="balanceAdjustmentDebitCreditCodeLabel" forceId="true" value="#{msg.balanceAdjustmentDebitCreditCode}"/><t:htmlTag id="balanceAdjustmentDebitCreditCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="balanceAdjustmentDebitCreditCode" forceId="true" value="#{ProdAdjustmentsBackingBean.balanceAdjustment.debitCreditCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); enableBalAdjButton(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.balanceAdjustmentDebitCreditCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="balanceAdjustmentDebitCreditCode" id="balanceAdjustmentDebitCreditCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="second"/>
+		<table  id="second"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentAdjustmentAmountLabel" forceId="true" value="#{msg.balanceAdjustmentAdjustmentAmount}"/><t:htmlTag id="balanceAdjustmentAdjustmentAmountReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="balanceAdjustmentAdjustmentAmount" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.balanceAdjustment.adjustmentAmount}" maxlength="15" size="16" required="true"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableBalAdjButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="balanceAdjustmentAdjustmentAmount" id="balanceAdjustmentAdjustmentAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="balanceAdjustmentEarningsSourceRLabel" forceId="true" value="#{msg.balanceAdjustmentEarningsSourceR}"/><t:htmlTag id="balanceAdjustmentEarningsSourceRReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="balanceAdjustmentEarningsSourceR" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.balanceAdjustment.earningsSourceR}" 
+ onchange="setFieldChange(true);balanceAdjustmentEarningsSourceR_changed();enableBalAdjButton();">
+						<f:selectItems id="balanceAdjustmentEarningsSourceRSelectItems" value="#{ProdAdjustmentsBackingBean.balanceAdjustmentEarningsSourceROptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="balanceAdjustmentEarningsSourceR" id="balanceAdjustmentEarningsSourceRMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="balanceAdjustmentBusinessCodeRLabel" forceId="true" value="#{msg.balanceAdjustmentBusinessCodeR}"/><t:htmlTag id="balanceAdjustmentBusinessCodeRReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="balanceAdjustmentBusinessCodeR" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.balanceAdjustment.businessCodeR}" 
+ onchange="setFieldChange(true);;enableBalAdjButton();">
+						<f:selectItems id="balanceAdjustmentBusinessCodeRSelectItems" value="#{ProdAdjustmentsBackingBean.balanceAdjustmentBusinessCodeROptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="balanceAdjustmentBusinessCodeR" id="balanceAdjustmentBusinessCodeRMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentDescriptionLabel" forceId="true" value="#{msg.balanceAdjustmentDescription}"/><t:htmlTag id="balanceAdjustmentDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="balanceAdjustmentDescription" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.balanceAdjustment.description}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableBalAdjButton();">
+					</t:inputText>
+
+					<t:message for="balanceAdjustmentDescription" id="balanceAdjustmentDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="third"/>
+		<table  id="third"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="acctgGenerationIndLabel" forceId="true" value="#{msg.acctgGenerationInd}"/><t:htmlTag id="acctgGenerationIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="acctgGenerationInd" forceId="true" value="#{ProdAdjustmentsBackingBean.acctgGenerationInd}"  onclick="setFieldChange(true);;showLedgerAccount();"  />
+
+					<t:message for="acctgGenerationInd" id="acctgGenerationIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentOffsetAccountNumberLabel" forceId="true" value="#{msg.balanceAdjustmentOffsetAccountNumber}"/><t:htmlTag id="balanceAdjustmentOffsetAccountNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="balanceAdjustmentOffsetAccountNumber" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.balanceAdjustment.offsetAccountNumber}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableBalAdjButton();">
+					</t:inputText>
+
+					<t:message for="balanceAdjustmentOffsetAccountNumber" id="balanceAdjustmentOffsetAccountNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="fourth"/>
+		<table  id="fourth"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="taxStateLabel" forceId="true" value="#{msg.taxState}"/><t:htmlTag id="taxStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="taxState" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.taxState}" 
+ onchange="setFieldChange(true);;enableBalAdjButton();">
+						<f:selectItems id="taxStateSelectItems" value="#{ProdAdjustmentsBackingBean.taxStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="taxState" id="taxStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="balanceAdjustmentAssigneeTaxNumberLabel" forceId="true" value="#{msg.balanceAdjustmentAssigneeTaxNumber}"/><t:htmlTag id="balanceAdjustmentAssigneeTaxNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="balanceAdjustmentAssigneeTaxNumber" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.balanceAdjustment.assigneeTaxNumber}" 
+ onchange="setFieldChange(true);;enableBalAdjButton();">
+						<f:selectItems id="balanceAdjustmentAssigneeTaxNumberSelectItems" value="#{ProdAdjustmentsBackingBean.balanceAdjustmentAssigneeTaxNumberOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="balanceAdjustmentAssigneeTaxNumber" id="balanceAdjustmentAssigneeTaxNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.preCalcAdjustmentsGroup} " id="preCalcAdjustments" rendered="#{ProdAdjustmentsBackingBean.preCalcRendered}" onenter="showPreCalcAdjustmentsPanelBarItem()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="general"/>
+		<table  id="general"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDateLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDate}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTrxCommonAreaKey.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDate" id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceRLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceRReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.earningsSourceR}" 
+ onchange="setFieldChange(true);preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR_changed();enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceRSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceROptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceR" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataEarningsSourceRMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeRLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeRReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.businessCodeR}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeRSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeROptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeR" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBusinessCodeRMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionTypeLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionType}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionType" forceId="true" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.commissionType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enablePreCalcButton(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionType" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDurationLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDuration}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDurationReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDuration" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.policyDuration}" required="true" maxlength="2" size="3"  onblur=";blurUnitControl(this,2,-1);" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDuration" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCodeLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCode}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCode" forceId="true" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.debitCreditCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); enablePreCalcButton(); "
+						>
+						<f:selectItems value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCode" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDebitCreditCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="updateContitionsSettingGroup"/>
+		<table  id="updateContitionsSettingGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="paymentIndicatorLabel" forceId="true" value="#{msg.paymentIndicator}"/><t:htmlTag id="paymentIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="paymentIndicator" forceId="true" value="#{ProdAdjustmentsBackingBean.paymentIndicator}"  onclick="setFieldChange(true);;enablePreCalcButton();"  />
+
+					<t:message for="paymentIndicator" id="paymentIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="statementIndicatorLabel" forceId="true" value="#{msg.statementIndicator}"/><t:htmlTag id="statementIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="statementIndicator" forceId="true" value="#{ProdAdjustmentsBackingBean.statementIndicator}"  onclick="setFieldChange(true);;statementIndicatorChange();"  />
+
+					<t:message for="statementIndicator" id="statementIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="updateCheckAmtIndLabel" forceId="true" value="#{msg.updateCheckAmtInd}"/><t:htmlTag id="updateCheckAmtIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="updateCheckAmtInd" forceId="true" value="#{ProdAdjustmentsBackingBean.updateCheckAmtInd}"  onclick="setFieldChange(true);;enablePreCalcButton();"  />
+
+					<t:message for="updateCheckAmtInd" id="updateCheckAmtIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmountLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmount}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmountReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmount" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.preCalculatedAmount}" maxlength="15" size="16" required="true"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enablePreCalcButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmount" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPreCalculatedAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountIdLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountId}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountId" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.agentAccountId}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountIdSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountId" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAgentAccountIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfileLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfile}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfile" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTrxCommonAreaKey.agentProfile}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfileSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfileOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfile" id="preCalculatedAdjustmentPreCalculatedAdjustmentTrxCommonAreaKeyAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroupLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroup}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroupReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroup" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.productGroup}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroupSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroupOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroup" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataProductGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroupLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroup}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroupReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroup" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.compElementOrGroup}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroupSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroupOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroup" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCompElementOrGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumberLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumber}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumber" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.batchControlNumber}" required="false" maxlength="6" size="8"  onblur=";blurUnitControl(this,6,-1);" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumber" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataBatchControlNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCodeLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCode}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCode" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.distMemoCode}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCodeSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCode" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDistMemoCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="accountGenerationIndLabel" forceId="true" value="#{msg.accountGenerationInd}"/><t:htmlTag id="accountGenerationIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="accountGenerationInd" forceId="true" value="#{ProdAdjustmentsBackingBean.accountGenerationInd}"  onclick="setFieldChange(true);;showAccountNo();"  />
+
+					<t:message for="accountGenerationInd" id="accountGenerationIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumberLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumber}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumber" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.accountNumber}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumber" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataAccountNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalcTaxStateLabel" forceId="true" value="#{msg.preCalcTaxState}"/><t:htmlTag id="preCalcTaxStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalcTaxState" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalcTaxState}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalcTaxStateSelectItems" value="#{ProdAdjustmentsBackingBean.preCalcTaxStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalcTaxState" id="preCalcTaxStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescriptionLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescription}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescription" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.description}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescription" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="accountGroup"/>
+     	<table  id="accountGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.policyGroupGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumberLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumber}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumber" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.policyNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumber" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredNameLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredName}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredName" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.insuredName}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredName" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataInsuredNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCodeLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCode}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCode" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.planCode}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCode" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmountLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmount}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmount" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.premiumAmount}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enablePreCalcButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmount" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPremiumAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCodeLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCode}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCode" forceId="true" styleClass="textInput"   value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.statutoryCompanyCode}" 
+ onchange="setFieldChange(true);;enablePreCalcButton();">
+						<f:selectItems id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCodeSelectItems" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCode" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataStatutoryCompanyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="producerGroup"/>
+     	<table  id="producerGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.producerGroupGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentIdLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentId}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentId" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.writingAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentId" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfileLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfile}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfile" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.writingAgentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfile" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataWritingAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplitLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplit}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplit" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.commPercentSplit}" maxlength="7" required="false" 					             onblur="blurPercentControl(this,3,2);" onchange="setFieldChange(true); ;enablePreCalcButton();">
+                         <a:percentConverter scale="2" displayZeroes="false"/>
+               		</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplit" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommPercentSplitMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRateLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRate}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRate" forceId="true" styleClass="textInput numberText" value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.commissionRate}" required="false" maxlength="8"								 onblur="blurUnitControl(this,3,3);"
+						         onchange="setFieldChange(true);;enablePreCalcButton();">
+						<a:unitConverter scale="3"/>
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRate" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataCommissionRateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelRLabel" forceId="true" value="#{msg.preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelR}"/><t:htmlTag id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelRReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelR" forceId="true" styleClass="textInput"  value="#{ProdAdjustmentsBackingBean.preCalculatedAdjustment.preCalculatedAdjustmentTransactionData.paidAgentLevelR}" required="false" maxlength="2" size="3"  onblur=";" 
+ onchange="setFieldChange(true);enablePreCalcButton();">
+					</t:inputText>
+
+					<t:message for="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelR" id="preCalculatedAdjustmentPreCalculatedAdjustmentTransactionDataPaidAgentLevelRMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+			</rich:panelBar>
+			</td>
+		</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProdAdjustmentsBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProdAdjustmentsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProdAdjustmentsBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{ProdAdjustmentsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProdAdjustmentsBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProdAdjustmentsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVPROJ">
+
+  <typeAlias alias="AVPROJ" type="com.csc.fsg.life.avm.arch.bo.AvprojModelImpl" />
+
+  <typeAlias alias="AVPROJIDX" type="com.csc.fsg.life.avm.arch.bo.ProjectIndexModelImpl" />
+
+  <resultMap id="AVPROJResult" class="AVPROJ">
+    <result property="projectId" column="PROJECT_ID" />
+    <result property="projectDesc" column="PROJECT_DESC" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="statusInd" column="STATUS_IND" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="AVPROJIDXResult" class="AVPROJIDX">
+    <result property="applId" column="APPL_ID" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="projectId" column="PROJECT_ID" />
+    <result property="projectDesc" column="PROJECT_DESC" />
+    <result property="statusInd" column="STATUS_IND" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVPROJ" resultMap="AVPROJResult" parameterClass="AVPROJ">
+      SELECT RTRIM(PROJECT_ID) as PROJECT_ID, 
+             RTRIM(PROJECT_DESC) as PROJECT_DESC, 
+             RTRIM(APPL_KEY) as APPL_KEY, STATUS_IND,
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVPROJ
+       WHERE PROJECT_ID = #projectId# 
+         AND PROJECT_DESC = #projectDesc# 
+         AND APPL_KEY = #applKey# 
+         AND STATUS_IND = #statusInd# 
+         AND LST_CHANGED_BY = #lstChangedBy# 
+         AND LST_CHANGE_DATE = #lstChangeDate# 
+         AND TIME_STAMP = #timeStamp#
+  </select>
+
+  <select id="selectListFromAVPROJ" resultMap="AVPROJResult" parameterClass="AVPROJ">
+      SELECT RTRIM(PROJ.PROJECT_ID) as PROJECT_ID, 
+             RTRIM(PROJ.PROJECT_DESC) as PROJECT_DESC, 
+             RTRIM(PROJ.APPL_KEY) as APPL_KEY,
+             PROJ.STATUS_IND, 
+             RTRIM(PROJ.LST_CHANGED_BY) as LST_CHANGED_BY, 
+             PROJ.LST_CHANGE_DATE, 
+             PROJ.TIME_STAMP 
+        FROM ${schema}.AVPROJ PROJ,
+             ${schema}.AVAPPL APPL 
+       WHERE PROJ.APPL_KEY = APPL.APPL_KEY
+        <dynamic>
+          <isNotEmpty prepend="AND" property="applKey">
+             PROJ.APPL_KEY = #applKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="projectId">
+            PROJ.PROJECT_ID like '%$projectId$%'
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="projectDesc">
+            PROJ.PROJECT_DESC like '%$projectDesc$%'
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="statusInd">
+            PROJ.STATUS_IND = #statusInd#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+            PROJ.LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+            PROJ.LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+            PROJ.TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+      ORDER BY PROJ.PROJECT_ID
+  </select>
+
+  <select id="selectListFrom_AV_PROJ_APPL" resultMap="AVPROJIDXResult" parameterClass="AVPROJIDX">
+      SELECT RTRIM(APPL.APPL_ID) as APPL_ID, 
+             RTRIM(PROJ.PROJECT_ID) as PROJECT_ID, 
+             RTRIM(PROJ.PROJECT_DESC) as PROJECT_DESC,
+             PROJ.STATUS_IND as STATUS_IND, 
+             RTRIM(PROJ.LST_CHANGED_BY) as LST_CHANGED_BY, 
+             PROJ.LST_CHANGE_DATE, 
+             RTRIM(PROJ.APPL_KEY) as APPL_KEY 
+        FROM ${schema}.AVPROJ PROJ, 
+             ${schema}.AVAPPL APPL
+       WHERE PROJ.APPL_KEY = APPL.APPL_KEY
+         <dynamic>
+           <isNotEmpty prepend="AND" property="applId">
+             APPL.APPL_ID = #applId#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="applKey">
+             PROJ.APPL_KEY = #applKey#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="projectId">
+             PROJ.PROJECT_ID like '%$projectId$%'
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="projectDesc">
+             UPPER(PROJ.PROJECT_DESC) like '%$projectDesc$%'
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="statusInd">
+             PROJ.STATUS_IND = #statusInd#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangedBy">
+             PROJ.LST_CHANGED_BY = #lstChangedBy#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangeDate">
+             PROJ.LST_CHANGE_DATE = #lstChangeDate#
+           </isNotEmpty>
+         </dynamic>
+    ORDER BY APPL.APPL_ID, PROJ.PROJECT_ID
+  </select>
+
+  <insert id="insertAVPROJ" parameterClass="AVPROJ">
+      INSERT 
+        INTO ${schema}.AVPROJ ( 
+                  PROJECT_ID, 
+                  PROJECT_DESC, 
+                  APPL_KEY, 
+                  STATUS_IND, 
+                  LST_CHANGED_BY ) 
+      VALUES ( #projectId#,
+               #projectDesc#, 
+               #applKey#, 
+               #statusInd#, 
+               #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVPROJ" parameterClass="AVPROJ">
+      UPDATE ${schema}.AVPROJ 
+         SET PROJECT_DESC = #projectDesc#, 
+             STATUS_IND = #statusInd#, 
+             LST_CHANGED_BY = #lstChangedBy#,
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT 
+       WHERE APPL_KEY = #applKey# 
+         AND PROJECT_ID = #projectId#
+  </update>
+
+  <delete id="deleteAVPROJ" parameterClass="AVPROJ">
+      DELETE 
+        FROM ${schema}.AVPROJ 
+       WHERE APPL_KEY = #applKey# 
+         AND PROJECT_ID = #projectId#
+  </delete>
+
+</sqlMap>

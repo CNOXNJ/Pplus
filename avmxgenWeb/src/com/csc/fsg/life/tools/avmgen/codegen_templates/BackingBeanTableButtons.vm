@@ -1,0 +1,92 @@
+#set($tableClass = ${generator.lowerCaseFirstChar(${group.DataGroup.TableClass})})
+#if($group.TableAdd)
+	/**
+	 * Add a row to the $tableName data table.
+	 * @return The JSF navigation ID to forward to.  Returns null to 
+	 * stay on the same page.
+	 */
+	public String add${group.tableName}()
+	{
+		List list = $generator.getTableGetter($group);
+		${group.DataGroup.TableClass} $tableClass = (${group.DataGroup.TableClass})getBean("$tableClass");	
+		list.add($tableClass);
+#if($group.tablePageable)
+
+		// set the scroller to last page so the new row is visible
+		set${group.tableName}DataScrollerToLastPage();
+#end
+		
+		// reload page
+		return null;
+	}
+	
+#end
+#if($group.TableAddMultiple)
+	protected int add${group.tableName}Count = 0;
+
+	public void setAdd${group.tableName}Count(int i)
+	{
+		add${group.tableName}Count = i;
+	}
+	
+	public int getAdd${group.tableName}Count()
+	{
+		return add${group.tableName}Count;
+	}
+
+	public List getAdd${group.tableName}Options()
+	{
+		List options = new ArrayList();
+		options.add(new SelectItem(new Integer(1), "1"));
+		options.add(new SelectItem(new Integer(5), "5"));
+		options.add(new SelectItem(new Integer(10), "10"));
+// SHK
+		options.add(new SelectItem(new Integer(25), "25"));
+		options.add(new SelectItem(new Integer(50), "50"));
+		options.add(new SelectItem(new Integer(100), "100"));
+// SHK
+		return options;
+	}
+
+	/**
+	 * Add rows to the $tableName data table.
+	 * @return The JSF navigation ID to forward to.  Returns null to stay on the same page.
+	 */
+	public String add${group.tableName}()
+	{
+		List list = $generator.getTableGetter($group);
+		for (int i = 0; i < add${group.tableName}Count; i++) {
+			${group.DataGroup.TableClass} $tableClass = (${group.DataGroup.TableClass})getBean("$tableClass");	
+			list.add($tableClass);
+		}
+		
+		add${group.tableName}Count = 0;	
+#if($group.tablePageable)
+
+		// set the scroller to last page so the new row is visible
+		set${group.tableName}DataScrollerToLastPage();
+#end
+		
+		// reload page
+		return null;
+	}
+	
+#end
+#if($group.TableDelete)
+	/**
+	 * Remove a row from the $tableName data table.
+	 * @return The JSF navigation ID to forward to.  Returns null to stay on the same page.
+	 */
+	public String remove${group.tableName}()
+	{
+		List list = $generator.getTableGetter($group);
+		list.remove(get${group.tableName}SelectedObject());
+		
+		// clear selected rows
+		${tableName}SelectedRows = "";
+		
+		// reload page
+		return null;
+	}
+	
+#end

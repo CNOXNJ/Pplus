@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyProducerReplacement.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AgentCommissionsAcrArea_SelectedRows")!=null)	
+          onLoadSelect("AgentCommissionsAcrArea");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyProducerReplacement_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyProducerReplacement" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyProducerReplacementBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyProducerReplacementBackingBean" value="#{PolicyProducerReplacementBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyProducerReplacementBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyProducerReplacementBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyProducerReplacementBackingBean.operation}" />
+		<t:inputHidden id="requestedFromHistory" forceId="true" value="#{PolicyProducerReplacementBackingBean.requestedFromHistory}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCodeLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCode}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCode" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.producerGroupCode}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCode" id="agentChangeTransactionAgentChangeTransactionTransactionInformationProducerGroupCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionEffectiveDateLabel" forceId="true" value="#{msg.agentChangeTransactionEffectiveDate}"/><t:htmlTag id="agentChangeTransactionEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentChangeTransactionEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentChangeTransactionEffectiveDate" id="agentChangeTransactionEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="level1AgentRoleCodeLabel" forceId="true" value="#{msg.level1AgentRoleCode}"/><t:htmlTag id="level1AgentRoleCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="level1AgentRoleCode" forceId="true" value="#{PolicyProducerReplacementBackingBean.level1AgentRoleCode}" styleClass="text"/>
+
+					<t:message for="level1AgentRoleCode" id="level1AgentRoleCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionOriginatorCodeLabel" forceId="true" value="#{msg.agentChangeTransactionOriginatorCode}"/><t:htmlTag id="agentChangeTransactionOriginatorCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionOriginatorCode" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.originatorCode}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionOriginatorCode" id="agentChangeTransactionOriginatorCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionReversalFileCodeLabel" forceId="true" value="#{msg.agentChangeTransactionReversalFileCode}"/><t:htmlTag id="agentChangeTransactionReversalFileCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionReversalFileCode" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.reversalFileCode}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionReversalFileCode" id="agentChangeTransactionReversalFileCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="originationDateLabel" forceId="true" value="#{msg.originationDate}"/><t:htmlTag id="originationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="originationDate" value="#{PolicyProducerReplacementBackingBean.originationDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="originationDate" id="originationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="reversalCode" forceId="true" value="#{PolicyProducerReplacementBackingBean.reversalCode}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="reversalCode" id="reversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="reversalCodeLabel" forceId="true" value="#{msg.reversalCode}"/><t:htmlTag id="reversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.currentProducerGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="oldAgentNameLabel" forceId="true" value="#{msg.oldAgentName}"/><t:htmlTag id="oldAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="oldAgentName" forceId="true" value="#{PolicyProducerReplacementBackingBean.oldAgentName}" styleClass="text"/>
+
+					<t:message for="oldAgentName" id="oldAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentIdLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentId}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentId" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.oldAgentId}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentId" id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfileLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfile}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfile" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.oldAgentProfile}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfile" id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevelLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevel}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevel" forceId="true" value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.oldAgentHierarchyLevel}" styleClass="text"/>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevel" id="agentChangeTransactionAgentChangeTransactionTransactionInformationOldAgentHierarchyLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.replacementProducerGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentIdLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentId}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentId" forceId="true" styleClass="textInput"  value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.newAgentId}" required="false" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentId" id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="getProfileBtn" forceId="true" styleClass="button"  action="#{PolicyProducerReplacementBackingBean.getProfile}" value="#{msg.getProfileBtn}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="newAgentNameLabel" forceId="true" value="#{msg.newAgentName}"/><t:htmlTag id="newAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="newAgentName" forceId="true" value="#{PolicyProducerReplacementBackingBean.newAgentName}" styleClass="text"/>
+
+					<t:message for="newAgentName" id="newAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfileLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfile}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfile" forceId="true" styleClass="textInput"  value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.newAgentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfile" id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevelLabel" forceId="true" value="#{msg.agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevel}"/><t:htmlTag id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevel" forceId="true" styleClass="textInput"  value="#{PolicyProducerReplacementBackingBean.agentChangeTransaction.agentChangeTransactionTransactionInformation.newAgentHierarchyLevel}" required="false" maxlength="5" size="7"  onblur=";blurUnitControl(this,5,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevel" id="agentChangeTransactionAgentChangeTransactionTransactionInformationNewAgentHierarchyLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgentCommissionsAcrAreaDiv" width="75%">
+		<a name="producerIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgentCommissionsAcrArea_SelectedRows" 
+                        value="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgentCommissionsAcrArea" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaData}"
+		   rowOnClick="selectRow(this, 'AgentCommissionsAcrArea', false, event);"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentCommissionsAgentCommissionsAcrAreaAgentProfileHeaderText" value="#{msg.agentCommissionsAgentCommissionsAcrAreaAgentProfile}" />
+					</f:facet>
+					<t:outputText id="agentCommissionsAgentCommissionsAcrAreaAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentCommissionsAgentCommissionsAcrAreaHierarchyLevelHeaderText" value="#{msg.agentCommissionsAgentCommissionsAcrAreaHierarchyLevel}" />
+					</f:facet>
+					<t:outputText id="agentCommissionsAgentCommissionsAcrAreaHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentCommissionsAgentCommissionsAcrAreaContractTypeCodeHeaderText" value="#{msg.agentCommissionsAgentCommissionsAcrAreaContractTypeCode}" />
+					</f:facet>
+					<t:outputText id="agentCommissionsAgentCommissionsAcrAreaContractTypeCode" forceId="true" forceIdIndex="true" value="#{row.contractTypeCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentCommissionsAgentCommissionsAcrAreaEffectiveDateHeaderText" value="#{msg.agentCommissionsAgentCommissionsAcrAreaEffectiveDate}" />
+					</f:facet>
+					<t:outputText id="agentCommissionsAgentCommissionsAcrAreaEffectiveDate" forceId="true" forceIdIndex="true" value="#{row.effectiveDate}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="agentCommissionsAgentCommissionsAcrAreaTerminationDateHeaderText" value="#{msg.agentCommissionsAgentCommissionsAcrAreaTerminationDate}" />
+					</f:facet>
+					<t:outputText id="agentCommissionsAgentCommissionsAcrAreaTerminationDate" forceId="true" forceIdIndex="true" value="#{row.terminationDate}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgentCommissionsAcrAreaScroll"
+							for="AgentCommissionsAcrArea"
+							binding="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaDataScroller}"
+							fastStep="10"
+							pageCountVar="AgentCommissionsAcrAreaPageCount"
+							pageIndexVar="AgentCommissionsAcrAreaPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicyProducerReplacementBackingBean.agentCommissionsAcrAreaClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgentCommissionsAcrAreaScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgentCommissionsAcrAreaScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgentCommissionsAcrAreaScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgentCommissionsAcrAreaScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgentCommissionsAcrAreaScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgentCommissionsAcrAreaScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyProducerReplacementBackingBean.processSubmit}" 
+           rendered="#{PolicyProducerReplacementBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyProducerReplacementBackingBean.processCancel}" 
+           rendered="#{PolicyProducerReplacementBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyProducerReplacementBackingBean.processDelete}" 
+           rendered="#{PolicyProducerReplacementBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

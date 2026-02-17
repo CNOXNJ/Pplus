@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="NPAD">
+	
+	<typeAlias alias="NPAD" type="com.csc.fsg.life.pplus.arch.bo.NpadModelImpl" />
+	
+	<resultMap id="NPADResult" class="NPAD">
+		<result property="companyCd" column="COMPANY_CD" />
+		<result property="agencyNum" column="AGENCY_NUM" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="noteType" column="NOTE_TYPE" />
+		<result property="pageNum" column="PAGE_NUM" />
+		<result property="originalOperid" column="ORIGINAL_OPERID" />
+		<result property="originalDtR" column="ORIGINAL_DT_R" />
+		<result property="changedOperid" column="CHANGED_OPERID" />
+		<result property="changedDtR" column="CHANGED_DT_R" />
+		<result property="notepadData" column="NOTEPAD_DATA" />
+		<result property="notepadLastPage" column="NOTEPAD_LAST_PAGE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromNPAD" resultMap="NPADResult" parameterClass="NPAD">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(AGENCY_NUM) as AGENCY_NUM,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(NOTE_TYPE) as NOTE_TYPE,	
+			PAGE_NUM,	
+			RTRIM(ORIGINAL_OPERID) as ORIGINAL_OPERID,	
+			ORIGINAL_DT_R,	
+			RTRIM(CHANGED_OPERID) as CHANGED_OPERID,	
+			CHANGED_DT_R,	
+			RTRIM(NOTEPAD_DATA) as NOTEPAD_DATA,	
+			NOTEPAD_LAST_PAGE,	
+			TIME_STAMP	
+		FROM ${schema}.NPAD WHERE 
+			COMPANY_CD = #companyCd# AND			
+			AGENCY_NUM = #agencyNum#
+	</select>
+	
+	<select id="selectListFromNPAD" resultMap="NPADResult" parameterClass="NPAD">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(AGENCY_NUM) as AGENCY_NUM,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(NOTE_TYPE) as NOTE_TYPE,	
+			PAGE_NUM,	
+			RTRIM(ORIGINAL_OPERID) as ORIGINAL_OPERID,	
+			ORIGINAL_DT_R,	
+			RTRIM(CHANGED_OPERID) as CHANGED_OPERID,	
+			CHANGED_DT_R,	
+			RTRIM(NOTEPAD_DATA) as NOTEPAD_DATA,	
+			NOTEPAD_LAST_PAGE,	
+			TIME_STAMP	
+		FROM ${schema}.NPAD
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCd">
+				COMPANY_CD = #companyCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyNum">
+				AGENCY_NUM = #agencyNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="noteType">
+				NOTE_TYPE = #noteType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pageNum">
+				PAGE_NUM = #pageNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="originalOperid">
+				ORIGINAL_OPERID = #originalOperid#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="originalDtR">
+				ORIGINAL_DT_R = #originalDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="changedOperid">
+				CHANGED_OPERID = #changedOperid#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="changedDtR">
+				CHANGED_DT_R = #changedDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="notepadData">
+				NOTEPAD_DATA = #notepadData#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="notepadLastPage">
+				NOTEPAD_LAST_PAGE = #notepadLastPage#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

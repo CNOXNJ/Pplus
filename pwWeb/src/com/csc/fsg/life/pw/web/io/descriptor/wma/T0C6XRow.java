@@ -1,0 +1,34 @@
+/*
+* THIS PROGRAM IS THE PROPERTY OF CSC FINANCIAL
+* SERVICES GROUP. IT MAY NOT BE COPIED IN WHOLE OR
+* IN PART WITHOUT THE EXPRESS WRITTEN CONSENT OF
+* CSC FINANCIAL SERVICES GROUP.
+*/
+/*------------Starting  T0C6X*/
+package com.csc.fsg.life.pw.web.io.descriptor.wma;
+import com.csc.fsg.life.pw.web.io.Row;
+
+public class T0C6XRow extends Row {
+public  	String	companyCode;
+public 	String	 getCompanyCode() {	return companyCode;}
+public void setCompanyCode(	String	newCompanyCode) {companyCode = newCompanyCode;}
+public  	String	productPrefix;
+public 	String	 getProductPrefix() {	return productPrefix;}
+public void setProductPrefix(	String	newProductPrefix) {productPrefix = newProductPrefix;}
+public  	String	tableSubset;
+public 	String	 getTableSubset() {	return tableSubset;}
+public void setTableSubset(	String	newTableSubset) {tableSubset = newTableSubset;}
+public  	String	stateCode;
+public 	String	 getStateCode() {	return stateCode;}
+public void setStateCode(	String	newStateCode) {stateCode = newStateCode;}
+public  	String	parRcptPrdStDt;
+public 	String	 getParRcptPrdStDt() {	return parRcptPrdStDt;}
+public void setParRcptPrdStDt(	String	newParRcptPrdStDt) {parRcptPrdStDt = newParRcptPrdStDt;}
+public  	String	parRateEffDt;
+public 	String	 getParRateEffDt() {	return parRateEffDt;}
+public void setParRateEffDt(	String	newParRateEffDt) {parRateEffDt = newParRateEffDt;}
+public  	String	participRate;
+public 	String	 getParticipRate() {	return participRate;}
+public void setParticipRate(	String	newParticipRate) {participRate = newParticipRate;}
+}
+/*------------End  T0C6XTableRowDescp.java-----------*/

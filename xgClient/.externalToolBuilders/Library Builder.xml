@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="xgClient Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgClient.library.filename" value="${library.dir}/xgClient.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${xgClient.output}"/>
+		<uptodate property="xgClient.library.uptodate" targetfile="${xgClient.library.filename}">
+			<srcfiles dir="${xgClient.output}" />
+		</uptodate>
+		<antcall target="build.xgClient.library" />
+	</target>
+
+	<target name="build.xgClient.library" unless="xgClient.library.uptodate" depends="uptodateMessage">
+		<echo message="${xgClient Library Builder.indent}Building xgClient library..." />
+		<mkdir dir="${xgClient.output}" />
+		<jar jarfile="${xgClient.library.filename}">
+			<fileset dir="${xgClient.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="xgClient.library.uptodate">
+		<echo message="${xgClient Library Builder.indent}xgClient library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgClient]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgClient Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,368 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+	  if(document.getElementById("PolhierModel_SelectedRows")!=null)	
+          onLoadSelect("PolhierModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerAccountList_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerAccountList" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerAccountListBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerAccountListBackingBean" value="#{ProducerAccountListBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerAccountListBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerAccountListBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="mainGroup"/>
+		<table  id="mainGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="displayaActivePolicyLabel" forceId="true" value="#{msg.displayaActivePolicy}"/><t:htmlTag id="displayaActivePolicyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="displayaActivePolicy" forceId="true" value="#{ProducerAccountListBackingBean.displayaActivePolicy}"  immediate="true" valueChangeListener="#{ProducerAccountListBackingBean.displayActiveAccountOnly}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="displayaActivePolicy" id="displayaActivePolicyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="searchGroup"/>
+		<table  id="searchGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationSignedStartDateLabel" forceId="true" value="#{msg.applicationSignedStartDate}"/><t:htmlTag id="applicationSignedStartDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="applicationSignedStartDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAccountListBackingBean.applicationSignedStartDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="applicationSignedStartDate" id="applicationSignedStartDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationSignedEndDateLabel" forceId="true" value="#{msg.applicationSignedEndDate}"/><t:htmlTag id="applicationSignedEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="applicationSignedEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAccountListBackingBean.applicationSignedEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="applicationSignedEndDate" id="applicationSignedEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="effectiveStartDateLabel" forceId="true" value="#{msg.effectiveStartDate}"/><t:htmlTag id="effectiveStartDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="effectiveStartDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAccountListBackingBean.effectiveStartDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="effectiveStartDate" id="effectiveStartDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="effectiveEndDateLabel" forceId="true" value="#{msg.effectiveEndDate}"/><t:htmlTag id="effectiveEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="effectiveEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAccountListBackingBean.effectiveEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="effectiveEndDate" id="effectiveEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="issueStateLabel" forceId="true" value="#{msg.issueState}"/><t:htmlTag id="issueStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="issueState" forceId="true" styleClass="textInput"   value="#{ProducerAccountListBackingBean.issueState}" 
+ onchange="setFieldChange(true);;setFieldChange(false);">
+						<f:selectItems id="issueStateSelectItems" value="#{ProducerAccountListBackingBean.issueStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="issueState" id="issueStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="profileCodeLabel" forceId="true" value="#{msg.profileCode}"/><t:htmlTag id="profileCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="profileCode" forceId="true" styleClass="textInput"  value="#{ProducerAccountListBackingBean.profileCode}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="profileCode" id="profileCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="policyStatusLabel" forceId="true" value="#{msg.policyStatus}"/><t:htmlTag id="policyStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="policyStatus" forceId="true" styleClass="textInput"   value="#{ProducerAccountListBackingBean.policyStatus}" 
+ onchange="setFieldChange(true);;setFieldChange(false);">
+						<f:selectItems id="policyStatusSelectItems" value="#{ProducerAccountListBackingBean.policyStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="policyStatus" id="policyStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="search" forceId="true" styleClass="button"  action="#{ProducerAccountListBackingBean.processSearch}" value="#{msg.search}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PolhierModelDiv" width="75%">
+		<a name="AccountIndexTableGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolhierModel_SelectedRows" 
+                        value="#{ProducerAccountListBackingBean.polhierModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerAccountListBackingBean.polhierModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolhierModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerAccountListBackingBean.polhierModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerAccountListBackingBean.polhierModelData}"
+		   rowOnClick="selectRow(this, 'PolhierModel', false, event);"
+		   sortColumn="#{ProducerAccountListBackingBean.polhierModelSorter.sort}"
+		   sortAscending="#{ProducerAccountListBackingBean.polhierModelSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelPolicyNumberHeader" onclick="clearSelection('PolhierModel');" columnName="policyNumber" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelPolicyNumberHeaderText" value="#{msg.polhierModelPolicyNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelPolicyNumber" forceId="true" forceIdIndex="true" value="#{row.policyNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelProducerGrpCodeHeader" onclick="clearSelection('PolhierModel');" columnName="producerGrpCode" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelProducerGrpCodeHeaderText" value="#{msg.polhierModelProducerGrpCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelProducerGrpCode" forceId="true" forceIdIndex="true" value="#{row.producerGrpCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelAgentIdHeader" onclick="clearSelection('PolhierModel');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelAgentIdHeaderText" value="#{msg.polhierModelAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelAgentProfileHeader" onclick="clearSelection('PolhierModel');" columnName="agentProfile" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelAgentProfileHeaderText" value="#{msg.polhierModelAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelHierarchyLevelHeader" onclick="clearSelection('PolhierModel');" columnName="hierarchyLevel" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelHierarchyLevelHeaderText" value="#{msg.polhierModelHierarchyLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelLevel1AgentIdHeader" onclick="clearSelection('PolhierModel');" columnName="level1AgentId" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelLevel1AgentIdHeaderText" value="#{msg.polhierModelLevel1AgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelLevel1AgentId" forceId="true" forceIdIndex="true" value="#{row.level1AgentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelLevel1AgentProHeader" onclick="clearSelection('PolhierModel');" columnName="level1AgentPro" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelLevel1AgentProHeaderText" value="#{msg.polhierModelLevel1AgentPro}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelLevel1AgentPro" forceId="true" forceIdIndex="true" value="#{row.level1AgentPro}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelLvl1AgentRoleCdHeader" onclick="clearSelection('PolhierModel');" columnName="lvl1AgentRoleCd" arrow="true" immediate="true">
+					       <h:outputText id="polhierModelLvl1AgentRoleCdHeaderText" value="#{msg.polhierModelLvl1AgentRoleCd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="polhierModelLvl1AgentRoleCd" forceId="true" forceIdIndex="true" value="#{row.lvl1AgentRoleCd}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="polhierModelPolicyEffectDteHeader" onclick="clearSelection('PolhierModel');" columnName="policyEffectDte" arrow="true" immediate="false">
+					       <h:outputText id="polhierModelPolicyEffectDteHeaderText" value="#{msg.polhierModelPolicyEffectDte}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.policyEffectDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolhierModelScroll"
+							for="PolhierModel"
+							binding="#{ProducerAccountListBackingBean.polhierModelDataScroller}"
+							fastStep="10"
+							pageCountVar="PolhierModelPageCount"
+							pageIndexVar="PolhierModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerAccountListBackingBean.polhierModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolhierModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolhierModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolhierModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolhierModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolhierModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolhierModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerAccountListBackingBean.submit}" 
+           rendered="#{ProducerAccountListBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerAccountListBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerAccountListBackingBean.delete}" 
+           rendered="#{ProducerAccountListBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

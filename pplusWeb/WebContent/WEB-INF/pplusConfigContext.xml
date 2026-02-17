@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!--
+  This document contains all configuration properties
+-->
+<beans>
+  <!-- subProject variable replacement-->
+  <bean id="placeholderConfig"
+    class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="properties">
+      <value>
+        avmConfigBean.applicationId=PPLUS 
+        avmConfigBean.environmentId=CNO
+        avmConfigBean.avmServerlink=http://ut-pplus.cnoinc.com/avm/login.jsf        
+        authorization.rolePolicySets=file:///C:/Abhishek_CNO/tomcatconfigs/pplusfiles/PPLUS/
+        authorization.permissionPolicySets=file:///C:/Abhishek_CNO/tomcatconfigs/pplusfiles/PPLUS/
+        pplus.defaultCompanyCode=001
+        pplus.cdLink=http://ut-pplus.cnoinc.com/pw
+        pplus.boInfoViewLink=http://ut-pplus.cnoinc.com/InfoViewApp/logon.jsp
+        hierarchyManagement.ui.debugMode=false
+        hierarchyManagement.sm.debugMode=false
+        batchEventsIndex.debugMode=false
+      </value>
+    </property>  
+  </bean>
+  
+    <bean id="groupToRolesManager"
+  		class="com.csc.fsg.life.security.authentication.GroupToRoleManager">
+	  	<constructor-arg>
+	  		<map>
+	  			<entry key="PPLUS">
+	  				<props>
+	  					<prop key="pplusmanager">manager</prop>
+	  					<prop key="pplustrainee">trainee</prop>
+	  				</props>
+	  			</entry>
+	  		</map>
+	  	</constructor-arg>
+  	</bean>
+  
+ 
+</beans>

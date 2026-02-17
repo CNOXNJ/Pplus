@@ -1,0 +1,40 @@
+   CREATE TABLESPACE TAVALFLD
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVALFLD')
+  ;
+   CREATE TABLE AVM.AVALFLD
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         COMPANY_KEY              CHAR(25)  NOT NULL WITH DEFAULT,
+         PRODUCT                  CHAR(25)  NOT NULL WITH DEFAULT,
+         TRX_CODE                 CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_STATUS             CHAR(01)  NOT NULL WITH DEFAULT,
+         FIELD_PROJECT            CHAR(15)  ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         CACHEIND                 BIGINT    NOT NULL WITH DEFAULT -1,
+         PRIMARY KEY (APPL_KEY,
+                      ENVRNMNT_KEY,
+                      FIELD_KEY),
+         FOREIGN KEY RCVLFLD1
+                     (APPL_KEY,
+                      ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVAPEN
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCVLFLD2
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCVLFLD3
+                     (PAGE_KEY
+                     ) REFERENCES AVM.AVPAGE
+                     ON DELETE RESTRICT
+       )
+       IN TAVALFLD
+  ;
+   COMMIT
+  ;

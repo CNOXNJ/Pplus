@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("avApplList");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/application/ApplicationIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.application.ApplicationIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationMaintenanceBackingBean" value="#{ApplicationMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationMaintenanceBackingBean.scrollOffset}" />
+
+		<div style="margin-top:7px;" id="avApplListDiv">
+		<a name="ApplicationIndexTable"/>
+        <t:inputHidden forceId="true" id="avApplList_SelectedRows" 
+                       value="#{ApplicationMaintenanceBackingBean.avApplListSelectedRows}" />
+        <t:dataTable id="avApplList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationMaintenanceBackingBean.avApplListTableModel}"
+		   var="row"
+		   rows="18"
+		   binding="#{ApplicationMaintenanceBackingBean.avApplListData}"
+		   rowOnClick="selectRow(this, 'avApplList', false, event);"
+		   sortColumn="#{ApplicationMaintenanceBackingBean.avApplListSorter.sort}"
+		   sortAscending="#{ApplicationMaintenanceBackingBean.avApplListSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availableApplicationsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avApplListApplIdHeader" onclick="clearSelection('avApplList');" columnName="applId" arrow="true" immediate="false">
+					       <h:outputText id="avApplListApplIdHeaderText" value="#{msg.avApplListApplId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avApplListApplId" forceId="true" forceIdIndex="true" value="#{row.applId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avApplListApplDescHeader" onclick="clearSelection('avApplList');" columnName="applDesc" arrow="true" immediate="false">
+					       <h:outputText id="avApplListApplDescHeaderText" value="#{msg.avApplListApplDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avApplListApplDesc" forceId="true" forceIdIndex="true" value="#{row.applDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avApplListLstChangedByHeader" onclick="clearSelection('avApplList');" columnName="lstChangedBy" arrow="true" immediate="false">
+					       <h:outputText id="avApplListLstChangedByHeaderText" value="#{msg.avApplListLstChangedBy}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avApplListLstChangedBy" forceId="true" forceIdIndex="true" value="#{row.lstChangedBy}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avApplListLstChangeDateHeader" onclick="clearSelection('avApplList');" columnName="lstChangeDate" arrow="true" immediate="false">
+					       <h:outputText id="avApplListLstChangeDateHeaderText" value="#{msg.avApplListLstChangeDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.lstChangeDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="avApplListScroll"
+							for="avApplList"
+							binding="#{ApplicationMaintenanceBackingBean.avApplListDataScroller}"
+							fastStep="18"
+							pageCountVar="avApplListPageCount"
+							pageIndexVar="avApplListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ApplicationMaintenanceBackingBean.avApplListClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="avApplListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="avApplListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="avApplListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="avApplListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="avApplListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="avApplListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdAdd" forceId="true" styleClass="button"  action="#{ApplicationMaintenanceBackingBean.addApplication}" value="#{msg.cmdAdd}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdMaintain" forceId="true" styleClass="button"  action="#{ApplicationMaintenanceBackingBean.maintainApplication}" value="#{msg.cmdMaintain}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

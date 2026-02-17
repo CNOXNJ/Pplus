@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!-- 
+	Configuration Data for Authentication API (JAAS)
+-->
+
+<beans>
+	<bean name="jaasConfiguration"
+		class="com.csc.fsg.life.security.authentication.JaasConfiguration">
+		<constructor-arg>
+			<map>
+				<entry key="OTA">								
+				<list> <ref bean="configEntries"/></list>				
+				</entry>
+			</map>
+		</constructor-arg>		
+	</bean>
+	<bean name="configEntries"
+		class="javax.security.auth.login.AppConfigurationEntry">
+		<constructor-arg>
+			<value>com.csc.fsg.life.security.authentication.module.BaseLdapLoginModule</value>
+		</constructor-arg>
+		<constructor-arg>
+			<bean id="myField" class="org.springframework.beans.factory.config.FieldRetrievingFactoryBean">
+				<property name="staticField">
+					<value>
+						javax.security.auth.login.AppConfigurationEntry$LoginModuleControlFlag.REQUIRED
+					</value>
+				</property>
+			</bean>
+			<!-- <bean name="javax.security.auth.login.AppConfigurationEntry.LoginModuleControlFlag.REQUIRED" class="javax.security.auth.login.AppConfigurationEntry.LoginModuleControlFlag"></bean>-->
+		</constructor-arg>
+		<constructor-arg>
+			<map>
+				<entry key="PROVIDER_URL" value="ldap://CSCLDPEHC001:389" />
+				<entry key="USER_BASE_DN" value="ou=FSG,o=CSC,c=US" />
+				<entry key="GROUP_BASE_DN" value="ou=FSG,o=CSC,c=US" />
+				<entry key="SECURITY_AUTHENTICATION" value="simple" />
+				<entry key="GROUP_TO_ROLE_PROPS" value="com/csc/fsg/life/security/authentication/groupToRolesMap.properties" />
+			</map>
+		</constructor-arg>	
+		</bean>
+</beans>

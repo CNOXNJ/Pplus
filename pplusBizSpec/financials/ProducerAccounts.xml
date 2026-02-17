@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Nancy (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.financials" menuitem="Producer Accounts" name="Producer Financial Account Add_Maintenance Index" trx="N/A"
+	functional.area="producer" business.function="financial" business.event="accounts">
+	<revision.history>
+	</revision.history>
+	<dev.details.uc axPackage="financials" custom.init.code="initCustom()" generateService="N" id="ProducerAccounts" jboType="DB2BO" event.condition.handler="ProducerAccountsEventConditionHandler">
+		<custom.include name="ProducerAccounts.js" type="javascript"/>
+		<business.object name="ProdfaModel" package="np"/>
+		<business.object name="ProdfacompfaModel" package="np"/>
+		<business.object name="AgentPersonal" package="producer"/> 
+		<business.object name="AgentPersonalPayInformation" package="producer"/> 
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>Once a financial account has been defined at the Company level, that financial account can be defined at the Producer level. Multiple accounts can, and usually will, exist for a single Producer. New data tables and user interface pages will support this function.</P>
+			<P>The processing rules defined for the account at the Company level will be associated with that financial account type when defined at the Producer level. The user will have the ability to override selected financial account parameters.</P>
+			<P>Producer Financial Account records can be added during the Producer Add Process and the Inquiry/Maintenance Process.</P>
+			<BOLD>Scenario 1 - Initiate adding a Producer Level Financial Account</BOLD>
+			<OL>
+				<LI>The user selcts an Account ID from the drop down list box</LI>
+				<LI>The user clicks the Add button</LI>
+			</OL>
+			<BOLD>Scenario 1 - Post Conditions</BOLD>
+			<OL>
+				<LI>The Producer Financial Account Add Maintenance Page is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Initiate adding a Producer Level Financial Account from a template OR maintaining an existing account</BOLD>
+			<OL>
+				<LI>The user clicks on a row in the index.</LI>
+				<LI>The user clicks the Maintain button.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Post Conditions</BOLD>
+			<OL>
+				<LI>The Producer Financial Account Add Maintenance Page is displayed.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1050A-Mod11a-Company Financial Account Add_Maintenance Index" src="1050A-Mod11a-Company Financial Account Add_Maintenance Index.html"/>
+			<LINK name="1050B-Mod11a-Company Financial Account Add_Maintenance Detail" src="1050B-Mod11a-Company Financial Account Add_Maintenance Detail.html"/>
+			<LINK name="1052B-Mod11a-Producer Financial Account Add_Maintenance Detail" src="1052B-Mod11a-Producer Financial Account Add_Maintenance Detail.html"/>
+			<LINK name="1054A-Mod11a-Financial Account Template Index" src="1054A-Mod11a-Financial Account Template Index.html"/>
+			<LINK name="1054B-Mod11a-Financial Account Template Detail" src="1054B-Mod11a-Financial Account Template Detail.html"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>When this page is displayed during the Producer add Process, the Process, Reset, Top of Page and Delete buttons will be disabled.  When this page is displayed during the Inquiry/Maintenance Process, only the Delete button will be enabled.</P>
+				<P>A warning edit will display when the User attempts to delete a row in the Index.  This edit will be a warning popup message requiring the User to select either "Yes" or "Cancel".  Selecting "Yes" will finalize the delete and close the popup message,  "Cancel" will cancel the delete and close the popup message.</P>
+				<P>When adding a new account ID, the following fields will be retrieved from the Company Account Record and populate on the Detail page   </P>
+				<OL>
+					<LI>Pay Processing Frequency</LI>
+					<LI>Minimum Account balance</LI>
+					<LI>Maximum Account balance</LI>
+					<LI>Interest Rate</LI>
+					<LI>Interest Calculation Frequency</LI>
+				</OL>
+				<P>The tabs illustrated in this document are applicable when the page is displayed during Producer Inquiry/Maintenance.  The tabs that will be displayed during the Producer Add process are:</P>
+				<OL>
+					<LI>Producer</LI>
+					<LI>Comm Numbers</LI>
+					<LI>Trading Partner ID's</LI>
+					<LI>Deductions</LI>
+					<LI>Achievements</LI>
+					<LI>Addresses</LI>
+					<LI>Contracts</LI>
+					<LI>Agreements</LI>
+					<LI>Financial Accounts</LI>
+				</OL>
+			</special.technical.considerations>
+<!-- 	<business.process.overview>
+			<P>Once a financial account has been defined at the Company level, that financial account can be defined at the Producer level. Multiple accounts can, and usually will, exist for a single Producer. New data tables and user interface pages have been developed to support this function.</P>
+			<P>The processing rules defined for the account at the Company level will be associated with that financial account type when defined at the Producer level. The User will have the ability to override selected financial account parameters.</P>
+			<P>Producer Financial Account Detail page is accessed directly from the Producer Financial Account Index page (Use Case 1052A).</P>
+			<BOLD>Scenario 1 - Adding  a Producer Level Financial Account</BOLD>
+			<OL>
+				<LI>The user enters all required/optional data.</LI>
+				<LI>The user clicks Process</LI>
+			</OL>
+			<BOLD>Scenario 1 - Post Conditions</BOLD>
+			<OL>
+				<LI>The Producer Financial account is added to the database</LI>
+				<LI>The Producer Financial Account Index page is displayed.</LI>
+				<LI>A confirmation message is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Maintaining an existing Producer Level Financial Account</BOLD>
+			<OL>
+				<LI>The user changes any of the enterable fields</LI>
+				<LI>The user clicks Process</LI>
+			</OL>
+			<BOLD>Scenario 2 - Post Conditions</BOLD>
+			<OL>
+				<LI>The financial account is updated.</LI>
+				<LI>The Producer Financial Account Index page is displayed.</LI>
+				<LI>A confirmation message is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 3 - Abort data changes</BOLD>
+			<P>The user may abort any data changed in the following manner:</P>
+			<OL>
+				<LI>The user clicks Reset</LI>
+				<LI>The user clicks Back to Index</LI>
+			</OL>
+			<BOLD>Scenario 3 - Post Conditions</BOLD>
+			<OL>
+				<LI>Reset re-displays the page with any changes removed.</LI>
+				<LI>Back to Index re-displays the Producer Financial Account Index page.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation>This page is accessed directly from the Producer Financial Account Add/Maintenance Index page.</navigation>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1050A-Mod11a-Company Financial Account Add_Maintenance Index" src="1050A-Mod11a-Company Financial Account Add_Maintenance Index.html"/>
+			<LINK name="1050B-Mod11a-Company Financial Account Add_Maintenance Detail" src="1050B-Mod11a-Company Financial Account Add_Maintenance Detail.html"/>
+			<LINK name="1052A-Mod11a-Producer Financial Account Add_Maintenance Index" src="1052A-Mod11a-Producer Financial Account Add_Maintenance Index.html"/>
+			<LINK name="1054A-Mod11a-Financial Account Template Index" src="1054A-Mod11a-Financial Account Template Index.html"/>
+			<LINK name="1054B-Mod11a-Financial Account Template Detail" src="1054B-Mod11a-Financial Account Template Detail.html"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>When adding a new Account ID, the following fields will be displayed from the Company Account Record</P>
+				<OL>
+					<LI>Abbreviated Description</LI>
+					<LI>Pay Processing Frequency Code</LI>
+					<LI>Minimum Account Balance</LI>
+					<LI>Maximum Account Balance</LI>
+					<LI>Interest Rate</LI>
+					<LI>Interest Calculation Frequency Code</LI>
+				</OL>
+				<P>The tabs illustrated in this document are applicable when the page is displayed during Producer Inquiry/Maintenance.  The tabs that will be displayed during the Producer add process are:</P>
+				<OL>
+					<LI>Producer</LI>
+					<LI>Comm Numbers</LI>
+					<LI>Trading Partner ID's</LI>
+					<LI>Deductions</LI>
+					<LI>Achievements</LI>
+					<LI>Addresses</LI>
+					<LI>contracts</LI>
+					<LI>Agreements</LI>
+					<LI>Financial Accounts</LI>
+				</OL>
+				<P/>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>-->
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageFields">
+			<field controltype="text" datatype="text" name="operation" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	<!-- ProducerFinancialAccountIndex -->
+		<group name="ProducerFinancialAccountsTable" occurrence="99">
+			<field controltype="text" datatype="text" label="Account ID" name="ProdfacompfaModel.agentAccountId" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Values available are those defined in the Company Financial Account Table. </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Abbreviated Description" name="ProdfacompfaModel.accountAbbrDescription" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Literal used to define the account.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>Display the Abbreviated Description associated with the Account ID as defined on the Company Financial Plan Table.</tech.notes>
+			</field>
+			<field controltype="text" datatype="text" label="Template Indicator" name="ProdfacompfaModel.templateIndicator" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Values are Template (T) or blank.  Accounts defined as templates may be used to pre-populate page data when creating Financial Account records for a Producer.</description>
+				<error.codes/>
+				<allowable.values>
+					<code id="T">Template</code>
+				</allowable.values>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Status Code" name="ProdfacompfaModel.statusCode" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="StatusCde"/>
+				</default.value>
+				<dev.details.f/>
+				<description>There are two statuses: Active (A) and Inactive (I).  The account must have an “active” status in order to be used to build Producer Accounts.</description>
+				<error.codes/>
+				<allowable.values>
+					<code id="A">Active</code>
+					<code id="I">Inactive</code>
+					<code id="H">Held</code>
+				</allowable.values>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Pending Balance" name="ProdfacompfaModel.pendingAccountBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Account balance with adjustments posted since the ‘Last Process Date’</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>Need to be able to display negative balances differently.  (within parenthesis?)</tech.notes>
+			</field>			
+		</group>
+		<group name="AddMaintainInfo">
+			<field controltype="dropdown" datatype="text" label="Add Account ID" name="addAccountId" picsize="6" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Values available are those defined in the Company Financial Account Table. </description>
+				<error.codes>
+					<!-- <code id="CE67" type="Regular">Account ID Not Found</code>
+					<code id="CE68" type="Regular">Account Not Active</code>
+					<code id="CEXX/Redline" type="Regular">Account already exists</code> -->
+				</error.codes>
+				<allowable.values ref=""/>
+				<conditions>
+					<custom.cond action="onchange" function="accountIdChanged()" type="javascript"/>
+				</conditions>
+				<tech.notes>Values available are those defined in the Company Financial Account Table. </tech.notes>
+			</field>
+		</group>
+
+<!--  ProducerFinancialAccountMaintenanceDetail-->
+		<group name="Statusfields">
+			<field controltype="text" datatype="text" label="Account ID" name="ProdfaModel.agtAcctId" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Values available are those defined in the Company Financial Account Table. </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes>Values available are those defined in the Company Financial Account Table. </tech.notes>
+			</field>
+			<field controltype="text" datatype="text" label="Abbreviated Description" name="acctAbrevDescrip" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Literal used to define the account.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Status" name="ProdfaModel.statusCd" picsize="1" properties="required" readonly="no">
+				<dev.details.f/>
+				<description>There are two statuses: Active (A) and Inactive (I).  The account must have an “active” status in order to be used to build Producer Accounts.</description>
+				<error.codes/>
+				<allowable.values ref="StatusCde"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Template Ind" name="ProdfaModel.templateInd" picsize="1" properties="optional" readonly="yes">
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="Newfields">
+			<field controltype="dropdown" datatype="text" label="Account Distribution Frequency" name="ProdfaModel.processFreqCode" picsize="1" properties="required" readonly="no">
+				<dev.details.f/>
+				<description>Values are Weekly (W), Bi-weekly (B), Semi-monthly (S), Monthly (M), Quarterly (Q), Semi-annually (2) and Annually (A). Value is moved from a similar field on the Company level.</description>
+				<error.codes/>
+				<allowable.values ref="ProcessFreqCode">
+				</allowable.values>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Last Process Date" name="ProdfaModel.lastProcessDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Date on which this account was last processed in Pay, as updated by the Pay process.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+			<field controltype="date" datatype="date" label="Next Process Date" name="ProdfaModel.nextProcessDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Date on which this account should next be processed in Pay, as updated by the Pay process.  Set equal to the Producer’s Next Pay Date (on the Producer record/ APR) when the account is initially established for the Producer.  Subsequently set maintained by the by Ohio National Pay process.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="Balancefields">
+			<field controltype="text" datatype="currency" label="Pending Account Balance" name="ProdfaModel.acctBalPend" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>Account balance with adjustments posted since the ‘Last Process Date’</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="LastChangedData">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="ProdfaModel.lastChgOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This is the operator id of the User responsible for the last change to this entry in the table.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="ProdfaModel.lastChangeDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This is the last date on which this entry in the table was changed.  </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+		<!-- Producer Financial Account Balance Group -->
+		
+		<group name="changeDetails">
+		<field controltype="text" datatype="text" label="Last Changed By" name="AgentPersonal.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		<field controltype="date" datatype="date" label="Last Changed Date" name="AgentPersonal.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="PrimaryAccount">	
+			<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonalPayInformation.primaryAccountBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>				
+				<conditions/>								
+			</field>
+			<field controltype="text" datatype="currency" label="Pending Adjustment" name="AgentPersonal.pendPrimAcctAdjustments" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+		</group>
+		<group name="protectedCommissionLimit">
+			<field controltype="text" datatype="currency" label="" name="AgentPersonal.protectedCommissionLimit" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="DeficitAcc1">
+			<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonal.accountBalance1" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="date" datatype="date" label="Deficit Balance Started on" name="AgentPersonal.secDebitBalEffectDate1" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Interest was last calculated on" name="AgentPersonal.lastInterestCalcDate1" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Next Payoff Date" name="AgentPersonal.nextPayoffDate1" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="payoffTerms1">	
+			<field controltype="dropdown" datatype="text" label="Method" name="payoffType1" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffType"/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Interest Charged At" name="interestRateCode1" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Frequency" name="frequencyCode1" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FrequencyCode"/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="payoffBy1">
+			<field controltype="radio" datatype="text" label="" name="payoffDefinition1" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffDefinition"/>
+				<conditions>
+					<custom.cond action="onclick" function="payoffDefinition1Changed()" type="javascript"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="percent.currency" controller="payoffDefinition1" label="" name="AgentPersonal.payoffAmtPct1" picsize="5.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f amount.picsize="5.2" percent.picsize="3.2"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="DeductionRule1">
+		<field controltype="radio" datatype="text" label="" name="payoffRule1" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DeductionRule"/>
+				<conditions>
+				<custom.cond action="onclick" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+   	<group name="DeficitAcc2">
+		<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonal.accountBalance2" picsize="5.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<!-- SHK -->
+			<field controltype="date" datatype="date" label="Deficit Balance Started on" name="AgentPersonal.secDebitBalEffectDate2" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Interest was last calculated on" name="AgentPersonal.lastInterestCalcDate2" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Next Payoff Date" name="AgentPersonal.nextPayoffDate2" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="payoffTerms2">	
+			<field controltype="dropdown" datatype="text" label="Method" name="payoffType2" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffType"/> 
+	 			<conditions>
+	 			<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Interest Charged At" name="interestRateCode2" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="InterestRateCode"/> 
+			<conditions>
+			<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Frequency" name="frequencyCode2" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FrequencyCode"/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		
+		<group name="payoffBy2">
+		<field controltype="radio" datatype="text" label="" name="payoffDefinition2" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffDefinition"/>
+				<conditions>
+					<custom.cond action="onclick" function="payoffDefinition2Changed()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="text" datatype="percent.currency" label="" controller="payoffDefinition2" name="AgentPersonal.payoffAmtPct2" picsize="5.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f amount.picsize="5.2" percent.picsize="3.2"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="DeductionRule2">
+		<field controltype="radio" datatype="text" label="" name="payoffRule2" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DeductionRule"/>
+ 				<conditions>
+ 				<custom.cond action="onclick" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>  
+		<group name="DeffAcc">
+		<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonal.AgentPersonalDeferredCommissionArea.accountBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="payoffTerms3">
+		<field controltype="dropdown" datatype="text" label="Method" name="deferralType" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffType"/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="dropdown" datatype="text" label="Interest Credited At" name="interestRateCode" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="dropdown" datatype="text" label="Frequency" name="frequencyCode" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FrequencyCode"/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="payoffBy3">
+		<field controltype="radio" datatype="text" label="" name="deferralDefinition" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayoffDefinition"/>
+				<conditions>
+					<custom.cond action="onclick" function="deferralDefinitionChanged()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="text" datatype="percent.currency" controller="deferralDefinition" label="" name="AgentPersonal.AgentPersonalDeferredCommissionArea.deferralAmtPct" picsize="5.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f amount.picsize="5.2" percent.picsize="3.2"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/> 
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="AdvAccount">
+		<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonal.advanceBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="dropdown" datatype="text" label="Interest Charged At" name="advanceInterestRateCode" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		<field controltype="text" datatype="currency" label="Maximum Advance Balance" name="AgentPersonal.maximumAdvanceBalance" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<!-- SHK -->
+			<field controltype="date" datatype="date" label="Interest Last calculated on" name="AgentPersonal.advanceInterestCalcDate" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Maximum Policy Advance Amount" name="AgentPersonal.maxPolAdvAmt" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="RetComm">
+			<field controltype="text" datatype="currency" label="Account Balance" name="AgentPersonal.retainedCommBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>	
+			</field>
+		</group>
+		
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Accounts" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" available="Y"/>
+				</standard.buttons>
+				<pgroup height="100%" layout="panel.bar" onclick="leavePanelBarItem()" width="100%">
+					<pgroup heading="Y" label="Producer Financial Account Index" layout="1col" onenter="financialAccountIndexOnEnter()" rendered="financialAccountIndex">
+						<pgroup layout="2col" name="PageFields">
+							<pfield hide="Y" name="operation"/>
+						</pgroup>
+						<pgroup border="N" heading="Y" height="150" label="Producer Financial Accounts" layout="table" name="ProducerFinancialAccountsTable" width="75%">
+							<pfield name="ProdfacompfaModel.agentAccountId" width="35%"/>
+							<pfield name="ProdfacompfaModel.templateIndicator" width="20%"/>
+							<pfield name="ProdfacompfaModel.statusCode" width="15%"/>
+							<pfield name="ProdfacompfaModel.pendingAccountBalance" width="25%"/>
+							<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N"/>
+						</pgroup>
+						<pgroup layout="composite.group">
+							<pgroup layout="3col" name="AddMaintainInfo" width="60%">
+								<button action="processAdd()" align="center" label="Add" name="add" row.col="1.2" type="other">
+									<description>Selecting this button will display the Producer Financial Account Detail page so the User can attach a New Producer Financial Account.</description>
+								</button>
+								<button action="processMaintain()" align="center" label="Maintain" name="maintain" row.col="1.3" type="other">
+									<description>Selecting this button will display the Producer Financial Account Detail page so that the User may view and/or maintain a highlighted record from the index.</description>
+								</button>
+							</pgroup>
+						</pgroup>
+					</pgroup>
+					
+					<pgroup heading="Y" label="Producer Financial Account Maintenance" layout="1col" onenter="financialAccountMaintenanceOnEnter()" rendered="financialAccountMaintenance">
+						<pgroup layout="2col" name="PageFields">
+							<pfield hide="Y" name="operation"/>
+						</pgroup>
+						<pgroup layout="composite.group">
+							<pgroup border="Y" heading="Y" label="Producer Financial Account Details" layout="2col" name="Statusfields"/>
+							<pgroup border="Y" heading="Y" label="Processing Details" layout="2col" name="Newfields">
+								<next.field/>
+								<blank/>
+							</pgroup>
+							<pgroup border="Y" heading="Y" label="Account Balance Details" layout="2col" name="Balancefields"/>
+							<pgroup border="Y" heading="Y" label="Last Changed Details" layout="2col" name="LastChangedData" width="65%"/>
+						</pgroup>
+						<pgroup layout="1col">
+							<blank/>
+						</pgroup>
+						<pgroup layout="1col" width="60%">
+							<button action="processBackBtn()" align="center" label="Back to Index" name="back_to_index" type="other">
+								<description>Clicking this button will bring the User back to the Company Finance Plan Index Page without saving changes.</description>
+							</button>
+						</pgroup>
+					</pgroup>
+				
+					<pgroup heading="Y" label="Producer Balances" layout="composite.group" onenter="financialAccountBalanceOnEnter()">
+						<pgroup heading="N" label="" layout="2col" name="changeDetails" width="75%"/>
+						<pgroup align="center" heading="Y" label="Primary Account" layout="2col" name="PrimaryAccount" width="75%">
+							<pfield name="AgentPersonalPayInformation.primaryAccountBalance" row.col="1.1"/>
+							<blank row.col="1.2"/>
+							<blank row.col="2.1"/>
+							<pgroup align="left" heading="N" layout="2col" name="protectedCommissionLimit" width="100%">
+								<label row.col="1.1">Primary Balance will be protected</label>
+								<blank row.col="1.2"/>
+								<label row.col="2.1">against deferrals and payoff of deficits</label>
+								<pfield align="left" name="AgentPersonal.protectedCommissionLimit" row.col="2.2" visible.picsize="11"/>
+								<label row.col="3.1">in the amount of:</label>
+							</pgroup>
+							<pfield name="AgentPersonal.pendPrimAcctAdjustments" row.col="3.1"/>
+							<blank row.col="3.2"/>
+						</pgroup>
+						<pgroup heading="Y" label="Deficit Account #1" layout="1col" width="75%">
+							<pgroup layout="2col" name="DeficitAcc1" width="75%">
+								<pfield name="AgentPersonal.accountBalance1" row.col="1.1"/>
+								<button action="rmveTerms()" align="right" label="Remove Terms" name="removeTerms" row.col="1.2" type="other">
+									<description>Removes Term</description>
+								</button>
+								<!-- SHK -->
+								<pfield name="AgentPersonal.secDebitBalEffectDate1" row.col="2.1"/>
+								<pfield name="AgentPersonal.lastInterestCalcDate1" row.col="2.2"/>
+								<pfield name="AgentPersonal.nextPayoffDate1" row.col="3.1"/>
+								<!-- SHK -->
+							</pgroup>
+							<pgroup layout="composite.group" width="75%">
+								<blank/>
+								<pgroup align="left" heading="Y" label="Payoff Terms" layout="2col" name="payoffTerms1" width="100%">
+									<blank row.col="1.1"/>
+									<pfield name="payoffType1" row.col="1.2"/>
+									<pfield name="interestRateCode1" row.col="2.1"/>
+									<pfield name="frequencyCode1" row.col="2.2"/>
+								</pgroup>
+								<pgroup align="left" heading="Y" label="Payoff By" layout="2col" name="payoffBy1" width="100%">
+									<pfield name="payoffDefinition1" row.col="1.1" vertical="Y"/>
+									<pfield name="AgentPersonal.payoffAmtPct1" row.col="1.2"/>
+								</pgroup>
+								<pgroup align="left" heading="Y" label="Deduction Rule" layout="1col" name="DeductionRule1" width="100%">
+									<pfield align="left" name="payoffRule1" vertical="Y"/>
+								</pgroup>
+							</pgroup>
+						</pgroup>
+						<pgroup heading="Y" label="Deficit Account #2" layout="1col" width="75%">
+							<pgroup layout="2col" name="DeficitAcc2" width="75%">
+								<pfield name="AgentPersonal.accountBalance2" row.col="1.1"/>
+								<button action="rmveTerms1()" align="right" label="Remove Terms" name="removeTerms1" row.col="1.2" type="other">
+									<description>Removes Term</description>
+								</button>
+								<!-- SHK -->
+								<pfield name="AgentPersonal.secDebitBalEffectDate2" row.col="2.1"/>
+								<pfield name="AgentPersonal.lastInterestCalcDate2" row.col="2.2"/>
+								<pfield name="AgentPersonal.nextPayoffDate2" row.col="3.1"/>
+								<!-- SHK -->
+							</pgroup>
+							<pgroup layout="composite.group" width="75%">
+								<blank/>
+								<pgroup align="left" heading="Y" label="Payoff Terms" layout="2col" name="payoffTerms2" width="100%">
+									<blank row.col="1.1"/>
+									<pfield name="payoffType2" row.col="1.2"/>
+									<pfield name="interestRateCode2" row.col="2.1"/>
+									<pfield name="frequencyCode2" row.col="2.2"/>
+								</pgroup>
+								<pgroup align="left" heading="Y" label="Payoff By" layout="2col" name="payoffBy2" width="100%">
+									<pfield name="payoffDefinition2" row.col="1.1" vertical="Y"/>
+									<pfield name="AgentPersonal.payoffAmtPct2" row.col="1.2"/>
+								</pgroup>
+								<pgroup align="left" heading="Y" label="Deduction Rule" layout="1col" name="DeductionRule2" width="100%">
+									<pfield align="left" name="payoffRule2" vertical="Y"/>
+								</pgroup>
+							</pgroup>
+						</pgroup>
+						<pgroup heading="Y" label="Deferred Account" layout="1col" width="75%">
+							<pgroup layout="2col" name="DeffAcc" width="75%">
+								<pfield name="AgentPersonal.AgentPersonalDeferredCommissionArea.accountBalance" row.col="1.1"/>
+								<button action="rmveTerms2()" align="right" label="Remove Terms" name="removeTerms2" row.col="1.2" type="other">
+									<description>Removes Term</description>
+								</button>
+							</pgroup>
+							<pgroup layout="composite.group" width="75%">
+								<blank/>
+								<pgroup align="left" heading="Y" label="Deferral Terms" layout="2col" name="payoffTerms3" width="100%">
+									<blank row.col="1.1"/>
+									<pfield name="deferralType" row.col="1.2"/>
+									<pfield name="interestRateCode" row.col="2.1"/>
+									<pfield name="frequencyCode" row.col="2.2"/>
+								</pgroup>
+								<pgroup align="left" heading="Y" label="Deductions By" layout="2col" name="payoffBy3" width="100%">
+									<pfield name="deferralDefinition" row.col="1.1" vertical="Y"/>
+									<pfield name="AgentPersonal.AgentPersonalDeferredCommissionArea.deferralAmtPct" row.col="1.2"/>
+								</pgroup>
+							</pgroup>
+						</pgroup>
+						<pgroup heading="Y" label="Advance Account" layout="1col" name="AdvAccount" width="75%">
+							<next.field/>
+							<next.field/>
+							<blank/>
+							<next.field/>
+							<!-- SHK -->
+							<next.field/>
+							<next.field/>
+							<!-- SHK -->
+						</pgroup>
+						<pgroup heading="Y" label="Retained Commissions" layout="1col" name="RetComm" width="75%"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

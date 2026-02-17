@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp2 U (http://www.altova.com) by Chris Colebourn (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem=" " name="Simple Search" menu="not.on.menus" trx="N/A"
+	functional.area="search" business.function="simple" business.event="simplesearch" business.event.type="INQUIRY">
+	<revision.history/>
+	<dev.details.uc quickView="Y" axPackage="search" generateBO="Y" id="SimpleSearch" custom.init.code="init()" generateService="N">
+		<custom.include name="SimpleSearch.js" type="javascript"/>
+		<business.object name="SimpleSearchRequest" package="np" type="new"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="nameGroup">
+			<field controltype="text" datatype="text" label="ID" name="SimpleSearchRequest.name" picsize="15" properties="optional" readonly="no">
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="name_changed()" type="javascript" action="onchange"></custom.cond>
+				</conditions>				
+			</field>
+			<field controltype="radio" datatype="text" label=" " name="SimpleSearchRequest.searchType" picsize="1" properties="optional" readonly="no">
+				<dev.details.f />
+				<allowable.values ref="SimpleSearchTypeOptions"/>
+				<conditions>
+					<custom.cond function="searchType_changed()" type="javascript" action="onclick"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N"  reset="N" submit="N" title="Simple Search">
+				<pgroup border="N" heading="N" layout="1col" name="nameGroup" >
+					<pfield name="SimpleSearchRequest.searchType" vertical="Y"/>
+				</pgroup>
+				<pgroup border="N" heading="N" layout="1col">
+					<button  label="Search" name="Search" type="other" action="search()" onclick="onClickSearch()">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,18 @@
+#if($field.InTable)
+#if($field.ReadOnly)
+						<td class="list-column-left">
+							<span class="text">MM/dd/yyyy</span>
+						</td>
+#else
+						<td class="list-column-left">
+							<input type="text" class="textInput" value="" maxlength="$field.maxLength"#if($field.width) size="$field.width"#else size="10"#end/><input type="button" value="..."/>
+						</td>
+#end
+#else
+#if($field.ReadOnly)
+					<span class="text">MM/dd/yyyy</span>
+#else
+					<input type="text" id="$id" class="textInput" value="" required="${field.isRequired()}" maxlength="$field.maxLength" onchange="$generator.renderAbstractFieldConditionCall($field)"#if($field.width) size="$field.width"#else size="10"#end/>
+					<img src="date.gif"/>
+#end
+#end

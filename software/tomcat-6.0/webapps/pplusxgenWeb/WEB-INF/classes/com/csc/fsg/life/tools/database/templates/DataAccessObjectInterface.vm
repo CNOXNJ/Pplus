@@ -1,0 +1,69 @@
+package $package;
+
+import java.util.*;
+import java.sql.*;
+
+// Spring Framework
+import org.springframework.dao.*;
+
+// Data Models
+import ${modelPackage}.*;
+
+/**
+	Data access interface for table ${td.name}.
+**/
+public interface $interfaceName
+{
+
+#if($td.genInsert)
+	/**
+	 *	Insert a record into ${tableName} utilizing the data in the given model.
+	 *  @param model The object to insert.
+	 */
+	public void insert${tableName}($modelClassName model);
+
+#end
+#if($td.genUpdate)
+	/**
+	 *	Update the ${tableName} record represented by the given model.
+	 *  @param model The object to update.
+	 */
+	public void update${tableName}($modelClassName model);
+
+#end
+#if($td.genDelete)
+	/**
+	 *	Delete the ${tableName} record represented by the given model.
+	 *  @param model The object to delete.
+	 */
+	public void delete${tableName}($modelClassName model);
+	
+#end
+	/**
+	 *	Query ${tableName} by using the primary keys in the given model.
+	 *  Primary Keys are:
+#foreach($columnData in $PrimaryKeyList)
+     *    ${columnData.modelColumnName}
+#end
+	 *  @param model The object containing primary key values to query on.
+	 *  @return the row object that matched the query.
+	 */
+	public $modelClassName selectByPrimaryKey($modelClassName model);
+	
+#if($td.genSelectAll)
+	/**
+	 *	Query ${tableName} for all records.
+	 *  @return a list of all rows in table.
+	 */
+	public List selectAllFrom${tableName}();
+
+#end
+	/**
+	 *	Query ${tableName} for 1 or many records.  The query will be
+	 *	dynamically created based upon the populated attributes in the
+	 *	given model.
+	 *  @param model The object containing values to query on.
+	 *  @return the list of rows that matched the query.
+	 */
+	public List selectListFrom${tableName}($modelClassName model);
+}

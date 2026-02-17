@@ -1,0 +1,298 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Producer Replacement" menuitem="Producer Replacement" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policyproducerreplacement">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc custom.init.code="initCustom()" addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="N" id="PolicyProducerReplacement" inquiryeventtype="N" updateeventtype="N" event.condition.handler="PolicyProducerReplacementEventConditionHandler">
+		<custom.include name="PolicyProducerReplacement.js" type="javascript"/>
+		<business.object name="AgentCommissions" package="policy"/>
+		<business.object name="AgentCommissionsAcrArea" package="policy"/>
+		<business.object name="AgentChangeTransaction" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="general">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="requestedFromHistory" picsize="1" readonly="yes" label="" properties="optional" datatype="boolean" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.producerGroupCode" picsize="2" readonly="yes" label="Producer Group" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.effectiveDate" label="Effective Date" picsize="15" readonly="no" properties="optional" datatype="effective.date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="level1AgentRoleCode" label="Role" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.originatorCode" label="Originated By" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.reversalFileCode" label="Reversal File Code" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="originationDate" label="Originated On" picsize="10" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="reversalCode" label="Reverse This Event" picsize="8" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="currentProducerGroup">
+			<field name="oldAgentName" label="Producer Name" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.oldAgentId" label="Producer ID" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.oldAgentProfile" label="Profile" picsize="3" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.oldAgentHierarchyLevel" label="Level" picsize="5" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="replacementProducerGroup">
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.newAgentId" label="Producer ID" picsize="8" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="newAgentName" label="Producer Name" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.newAgentProfile" label="Profile" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="AgentChangeTransaction.AgentChangeTransactionTransactionInformation.newAgentHierarchyLevel" label="Level" picsize="5" readonly="no" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="producerIndex" occurrence="99">
+			<field name="AgentCommissions.AgentCommissionsAcrArea.agentProfile" label="Profile" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentCommissions.AgentCommissionsAcrArea.hierarchyLevel" label="Level" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentCommissions.AgentCommissionsAcrArea.contractTypeCode" label="Contract" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentCommissions.AgentCommissionsAcrArea.effectiveDate" label="Effective Date" picsize="8" readonly="yes" properties="optional" datatype="effective.date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="AgentCommissions.AgentCommissionsAcrArea.terminationDate" label="Termination Date" picsize="8" readonly="yes" properties="optional" datatype="effective.date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy Details - Producer Replacement">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete available="Y" action="processDelete()"/>
+				</standard.buttons>
+				<pgroup layout="composite.group">
+					<pgroup name="general" layout="2col" width="75%">
+						<pfield name="reversalCode" flip="Y"/>
+						<pfield name="operation" hide="Y"/>
+						<pfield name="requestedFromHistory" hide="Y"/>
+					</pgroup>
+					<pgroup layout="3col" name="currentProducerGroup" border="Y" width="75%" heading="Y" vspace.before="1" label="Current Producer">
+						<blank row.col="1.2"/>
+						<blank row.col="1.3"/>
+					</pgroup>
+					<pgroup layout="2col" name="replacementProducerGroup" border="Y" vspace.before="1" width="75%" heading="Y" label="Replacement Producer">
+						<button name="GetProfileBtn" label="Get Profile" row.col="1.2" type="other" action="getProfile()">
+							<description/>
+						</button>
+						<blank row.col="2.2"/>
+					</pgroup>
+				</pgroup>
+				<pgroup name="producerIndex" height="40%" width="75%" layout="table" border="N" heading="N" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="copyObjectMap" class="com.csc.fsg.life.biz.copyobject.CopyObjectMap">
+		<property name="copyObjectMap">
+			<map>
+#foreach($key in $baseCopyObjectMap.keySet())
+				<entry>
+		        	<key><value>${key}</value></key>
+		        	<value>${baseCopyObjectMap.get($key)}CopyObject</value>
+		      	</entry>
+#end
+			</map>
+		</property>
+	</bean>
+</beans>

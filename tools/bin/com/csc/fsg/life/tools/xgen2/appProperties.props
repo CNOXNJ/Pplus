@@ -1,0 +1,107 @@
+##
+## XGen Properties
+##
+
+#
+# Project Generator overrides, These are in here to 
+# support one F10 (biz spec generator server) for all 
+# projects.  
+#
+usecase.masterGen=com.csc.fsg.life.tools.otagen.gen.OTACodeGenerator
+usecase.errorGen=com.csc.fsg.life.tools.otagen.gen.OtaErrorGenerator
+pruusecase.masterGen=com.csc.fsg.life.tools.otagen.gen.prudential.PruCodeGenerator
+pruusecase.errorGen=com.csc.fsg.life.tools.otagen.gen.OtaErrorGenerator
+ppfausecase.masterGen=com.csc.fsg.life.tools.ppfagen.gen.PPFACodeGenerator
+pplususecase.masterGen=com.csc.fsg.life.tools.pplusgen.gen.PPLUSCodeGenerator
+
+# UseCase XML Input File
+useCaseRoot=biz_specs
+
+# Root directory
+projectRootDir=..\\..\\
+#otaProjectDir=admin
+otaProjectDir=ota
+
+# Is it ok to overwrite?
+overWrite=false
+
+# Is it ok to overwrite edits?
+overWriteEdits=false
+
+# Java output directory
+javaOutputDir=otaWeb\\source2
+
+# Test Condition output directory
+tstCondOutputDir=biz_specs\\test_conditions
+
+# JSP output directory
+jspOutputDir=otaWeb\\webApplication\\jsp
+
+# Props output directory
+propsOutputDir=ota\\props
+
+# JBO package base
+jboPackageBase=csc.fs.life.vantage.admin
+
+# JBO suffix.  This is appended onto the end of the
+# class name
+jboSuffix=Trx
+
+# Base Backing Bean class
+baseBackingBean=BaseBackingBean
+
+# Wizard default super action class
+wizardDefaultAction=OTAWizardAction
+
+# Wizard default super trxaction class
+wizardDefaultTrxAction=OTAAction
+
+# Ota Web source dir.  These may be the 
+# same as the Java output directory or maybe 
+# not. It is used to get the eventconditions.xml file
+# location.
+otaWebSourceDir=otaWeb\\source
+toolsSourceDir=tools\\source
+
+# Template directory
+templateDir=com\\csc\\fsg\\life\\tools\\xgen\\codegen_templates
+
+# Compile?
+compile=false
+
+# Domain Related Properties
+domainDir=otaConnect\\domain
+attributeDomainInput=AttributeDomainMeta.xml
+attributeDomainOutput=AttributeDomainMeta.xml
+systemDomainInput=SystemDomainMeta.xml
+systemDomainOutput=SystemDomainMeta.xml
+
+# Object Id XML Input/Output File
+objectIdFile=com\\csc\\fsg\\life\\tools\\xgen\\objectId.xml
+
+# Event Id XML Input/Output File
+eventIdFile=com\\csc\\fsg\\life\\tools\\xgen\\eventId.xml
+
+
+#
+# OTA Specific properties
+#
+
+# DCRC Related Properties
+dcrcmapDir=map\\dcrctrxs
+
+# Utilize Error Generator?
+errorGenerator=true
+
+# Table Access Properties
+jdbc=jdbc:db2:DB2G 
+username=DB2XUSR
+password=ANCHOR
+pool_min_connects=2
+pool_max_connects=20
+pool_debug_level =1
+pool_max_loan_seconds=300
+pool_max_age_seconds=250
+suffix=
+driver=COM.ibm.db2.jdbc.app.DB2Driver
+tableSet=VCSTST07

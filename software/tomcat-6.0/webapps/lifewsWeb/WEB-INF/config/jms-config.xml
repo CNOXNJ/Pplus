@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="xgJmsConfig" class="com.csc.fsg.life.xg.ws.mq.XGJmsConfigBean">
+
+		<property name="jmsStart">
+			<value type="boolean">false</value>
+		</property>
+		<property name="queueReadTimeout" value="115000" />
+		<property name="queueReadDelay" value="1000" />
+		<property name="cicsMessageExpiry" value="5000" />
+		<property name="threadPoolSize" value="10" />
+		<property name="debug" value="false" />
+		<property name="webservice">
+			<value type="boolean">false</value>
+		</property>
+		<property name="jmsResources">
+			<map>
+				<entry key="queue1" value-ref="queue1" />
+				<entry key="queue2" value-ref="queue2" />
+			</map>
+		</property>
+	</bean>
+	<bean id="queue1" class="com.csc.fsg.life.xg.ws.mq.XGJmsResourcesBean">
+
+		<!-- WebServices Request Queue Information -->
+		<property name="jmsWsReqQConnFactory" value="jms/XG_QCF" />
+		<property name="jmsWsReqQueue" value="jms/XG_IN_Q" />
+
+		<!-- WebServices Response Queue Information -->
+		<property name="jmsWsResQConnFactory" value="jms/XG_QCF" />
+		<property name="jmsWsResQueue" value="jms/XG_OUT_Q" />
+
+		<!-- XGREPOS Request Queue Information -->
+		<property name="jmsReposReqQConnFactory" value="jms/XG_REPOS_IN_QCF" />
+		<property name="jmsReposReqQueue" value="jms/XG_REPOS_IN_Q" />
+
+		<!-- XGREPOS Response Queue Information -->
+		<property name="jmsReposResQConnFactory" value="jms/XG_REPOS_OUT_QCF" />
+		<property name="jmsReposResQueue" value="jms/XG_REPOS_OUT_Q" />
+	</bean>
+	<bean id="queue2" class="com.csc.fsg.life.xg.ws.mq.XGJmsResourcesBean">
+
+		<!-- WebServices Request Queue Information -->
+		<property name="jmsWsReqQConnFactory" value="jms/XG_QCF_1" />
+		<property name="jmsWsReqQueue" value="jms/XG_IN_Q_1" />
+
+		<!-- WebServices Response Queue Information -->
+		<property name="jmsWsResQConnFactory" value="jms/XG_QCF_1" />
+		<property name="jmsWsResQueue" value="jms/XG_OUT_Q_1" />
+
+		<!-- XGREPOS Request Queue Information -->
+		<property name="jmsReposReqQConnFactory" value="jms/XG_REPOS_QCF_1" />
+		<property name="jmsReposReqQueue" value="jms/XG_REPOS_IN_Q_1" />
+
+		<!-- XGREPOS Response Queue Information -->
+		<property name="jmsReposResQConnFactory" value="jms/XG_REPOS_QCF_1" />
+		<property name="jmsReposResQueue" value="jms/XG_REPOS_OUT_Q_1" />
+	</bean>
+</beans>

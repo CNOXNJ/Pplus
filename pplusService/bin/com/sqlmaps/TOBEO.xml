@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOBEO">
+    <typeAlias alias="TOBEO" type="com.csc.fsg.life.pplus.arch.bo.TobeoModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOBEOResult" class="TOBEO">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="statCoCode" column="STAT_CO_CODE" typeHandler="HighValueStringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="covPlanCode" column="COV_PLAN_CODE" typeHandler="HighValueStringHandler" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="commOption" column="COMM_OPTION" typeHandler="HighValueStringHandler" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="abcValFreq" column="ABC_VAL_FREQ" />
+        <result property="abcValMethod" column="ABC_VAL_METHOD" typeHandler="StringHandler" />
+        <result property="waitingPeriod" column="WAITING_PERIOD" />
+        <result property="minAssetValue" column="MIN_ASSET_VALUE" />
+    </resultMap>
+
+    <select id="selectWildcardListFromTOBEO" parameterClass="TOBEO" resultMap="TOBEOResult">
+        SELECT TOBEO.COMPANY_CODE,
+               TOBEO.STAT_CO_CODE,
+               TOBEO.VARIATION_CODE_1,
+               TOBEO.VARIATION_CODE_2,
+               TOBEO.COV_PLAN_CODE,
+               TOBEO.EFFECTIVE_DATE,
+               TOBEO.COMM_OPTION,
+               TOBEO.USER_AREA,
+               TOBEO.ABC_VAL_FREQ,
+               TOBEO.ABC_VAL_METHOD,
+               TOBEO.WAITING_PERIOD,
+               TOBEO.MIN_ASSET_VALUE
+
+         FROM ${schema}.TOBEO TOBEO
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOBEO.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="statCoCode">
+                (TOBEO.STAT_CO_CODE = #statCoCode,handler=HighValueStringHandler#
+              OR TOBEO.STAT_CO_CODE = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOBEO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBEO.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOBEO.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOBEO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOBEO.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOBEO.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="covPlanCode">
+                (TOBEO.COV_PLAN_CODE = #covPlanCode,handler=HighValueStringHandler#
+              OR TOBEO.COV_PLAN_CODE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOBEO.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="commOption">
+                (TOBEO.COMM_OPTION = #commOption,handler=HighValueStringHandler#
+              OR TOBEO.COMM_OPTION = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOBEO.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY STAT_CO_CODE     ASC,
+                  VARIATION_CODE_1 ASC,
+                  VARIATION_CODE_2 ASC,
+                  COV_PLAN_CODE    ASC,
+                  EFFECTIVE_DATE   DESC,
+                  COMM_OPTION      DESC,
+                  USER_AREA        ASC
+    </select>
+</sqlMap>

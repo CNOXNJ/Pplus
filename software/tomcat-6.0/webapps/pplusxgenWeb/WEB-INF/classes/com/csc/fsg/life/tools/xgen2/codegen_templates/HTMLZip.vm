@@ -1,0 +1,17 @@
+#if($field.InTable)
+						<td class="list-column-left">
+#if($field.ReadOnly)
+							
+#else
+							<input type="text" class="textInput" value="" maxlength="5" size="5" /> - 
+							<input type="text" class="textInput" value="" maxlength="4" size="4" />
+#end
+						</td>
+#else
+#if($field.ReadOnly)
+					<span class="text">Read Only</span>
+#else
+					<input type="text" id="${id}" class="textInput" value="" required="${field.isRequired()}" maxlength="5" size="5" /> - 
+					<input type="text" id="${id}4" class="textInput" value="" required="${field.isRequired()}" maxlength="4" size="4" />
+#end
+#end

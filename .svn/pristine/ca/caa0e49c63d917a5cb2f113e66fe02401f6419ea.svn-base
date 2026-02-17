@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="RTRX">
+	
+	<typeAlias alias="RTRX" type="com.csc.fsg.life.pplus.arch.bo.RtrxModelImpl" />
+	
+	<resultMap id="RTRXResult" class="RTRX">
+		<result property="companyCd" column="COMPANY_CD" />
+		<result property="policyNum" column="POLICY_NUM" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="trxCd" column="TRX_CD" />
+		<result property="effDtR" column="EFF_DT_R"/>
+		<result property="dtProcessed" column="DT_PROCESSED" />
+		<result property="timeProcessed" column="TIME_PROCESSED" />
+		<result property="groupProcessInd" column="GROUP_PROCESS_IND" />
+		<result property="operId" column="OPER_ID" />
+		<result property="termId" column="TERM_ID" />
+		<result property="originatorCd" column="ORIGINATOR_CD" />
+		<result property="onlineDelRevInd" column="ONLINE_DEL_REV_IND" />
+		<result property="sortClassCd" column="SORT_CLASS_CD" />
+		<result property="sortSeq" column="SORT_SEQ" />
+		<result property="sortDtR" column="SORT_DT_R" />
+		<result property="fileCd" column="FILE_CD" />
+		<result property="processDtR" column="PROCESS_DT_R" />
+		<result property="sysSourceCd" column="SYS_SOURCE_CD" />
+		<result property="revCd" column="REV_CD" />
+		<result property="revDtR" column="REV_DT_R" />
+		<result property="revFileCd" column="REV_FILE_CD" />
+		<result property="sourceOfTrxCd" column="SOURCE_OF_TRX_CD" />
+		<result property="trxAmt" column="TRX_AMT" />
+		<result property="adminSeqNo" column="ADMIN_SEQ_NO" />
+		<result property="covSeqNo" column="COV_SEQ_NO" />
+		<result property="explodeInd" column="EXPLODE_IND" />
+		<result property="prodCdPrefix" column="PROD_CD_PREFIX" />
+		<result property="prodCdSuffix" column="PROD_CD_SUFFIX" />
+		<result property="clientControlNum" column="CLIENT_CONTROL_NUM" />
+		<result property="clientIdNum" column="CLIENT_ID_NUM" />
+		<result property="admnPostNumber" column="ADMN_POST_NUMBER" />
+		<result property="errArea" column="ERR_AREA" />
+		<result property="fundNumber" column="FUND_NUMBER" />
+		<result property="tradePtnrIdNum" column="TRADE_PTNR_ID_NUM" />
+		<result property="clrngHouseName" column="CLRNG_HOUSE_NAME" />
+		<result property="tradePtnrCtlNum" column="TRADE_PTNR_CTL_NUM" />
+		<result property="clrngHousCtlNum" column="CLRNG_HOUS_CTL_NUM" />
+		<result property="distrCustActNum" column="DISTR_CUST_ACT_NUM" />
+		<result property="distrTrxIdNum" column="DISTR_TRX_ID_NUM" />
+		<result property="applCtlNum" column="APPL_CTL_NUM" />
+		<result property="transactInfo" column="TRANSACT_INFO" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromRTRX" resultMap="RTRXResult" parameterClass="RTRX">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(POLICY_NUM) as POLICY_NUM,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(TRX_CD) as TRX_CD,	
+			EFF_DT_R,	
+			DT_PROCESSED,	
+			TIME_PROCESSED,	
+			GROUP_PROCESS_IND,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(ORIGINATOR_CD) as ORIGINATOR_CD,	
+			ONLINE_DEL_REV_IND,	
+			SORT_CLASS_CD,	
+			SORT_SEQ,	
+			SORT_DT_R,	
+			FILE_CD,	
+			PROCESS_DT_R,	
+			RTRIM(SYS_SOURCE_CD) as SYS_SOURCE_CD,	
+			REV_CD,	
+			REV_DT_R,	
+			REV_FILE_CD,	
+			SOURCE_OF_TRX_CD,	
+			TRX_AMT,	
+			ADMIN_SEQ_NO,	
+			RTRIM(COV_SEQ_NO) as COV_SEQ_NO,	
+			EXPLODE_IND,	
+			PROD_CD_PREFIX,	
+			PROD_CD_SUFFIX,	
+			RTRIM(CLIENT_CONTROL_NUM) as CLIENT_CONTROL_NUM,	
+			RTRIM(CLIENT_ID_NUM) as CLIENT_ID_NUM,	
+			RTRIM(ADMN_POST_NUMBER) as ADMN_POST_NUMBER,	
+			RTRIM(ERR_AREA) as ERR_AREA,	
+			RTRIM(FUND_NUMBER) as FUND_NUMBER,	
+			RTRIM(TRADE_PTNR_ID_NUM) as TRADE_PTNR_ID_NUM,	
+			RTRIM(CLRNG_HOUSE_NAME) as CLRNG_HOUSE_NAME,	
+			RTRIM(TRADE_PTNR_CTL_NUM) as TRADE_PTNR_CTL_NUM,	
+			RTRIM(CLRNG_HOUS_CTL_NUM) as CLRNG_HOUS_CTL_NUM,	
+			RTRIM(DISTR_CUST_ACT_NUM) as DISTR_CUST_ACT_NUM,	
+			RTRIM(DISTR_TRX_ID_NUM) as DISTR_TRX_ID_NUM,	
+			RTRIM(APPL_CTL_NUM) as APPL_CTL_NUM,	
+			RTRIM(TRANSACT_INFO) as TRANSACT_INFO	
+		FROM ${schema}.RTRX WHERE 
+			COMPANY_CD = #companyCd# AND			
+			POLICY_NUM = #policyNum# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			TRX_CD = #trxCd# AND			
+			EFF_DT_R = #effDtR# AND			
+			DT_PROCESSED = #dtProcessed# AND			
+			TIME_PROCESSED = #timeProcessed# AND			
+			GROUP_PROCESS_IND = #groupProcessInd# AND			
+			OPER_ID = #operId# AND			
+			TERM_ID = #termId# AND			
+			ORIGINATOR_CD = #originatorCd# AND			
+			ONLINE_DEL_REV_IND = #onlineDelRevInd# AND			
+			SORT_CLASS_CD = #sortClassCd# AND			
+			SORT_SEQ = #sortSeq# AND			
+			SORT_DT_R = #sortDtR# AND			
+			FILE_CD = #fileCd# AND			
+			PROCESS_DT_R = #processDtR# AND			
+			SYS_SOURCE_CD = #sysSourceCd# AND			
+			REV_CD = #revCd# AND			
+			REV_DT_R = #revDtR# AND			
+			REV_FILE_CD = #revFileCd# AND			
+			SOURCE_OF_TRX_CD = #sourceOfTrxCd# AND			
+			TRX_AMT = #trxAmt# AND			
+			ADMIN_SEQ_NO = #adminSeqNo# AND			
+			COV_SEQ_NO = #covSeqNo# AND			
+			EXPLODE_IND = #explodeInd# AND			
+			PROD_CD_PREFIX = #prodCdPrefix# AND			
+			PROD_CD_SUFFIX = #prodCdSuffix# AND			
+			CLIENT_CONTROL_NUM = #clientControlNum# AND			
+			CLIENT_ID_NUM = #clientIdNum# AND			
+			ADMN_POST_NUMBER = #admnPostNumber# AND			
+			ERR_AREA = #errArea# AND			
+			FUND_NUMBER = #fundNumber# AND			
+			TRADE_PTNR_ID_NUM = #tradePtnrIdNum# AND			
+			CLRNG_HOUSE_NAME = #clrngHouseName# AND			
+			TRADE_PTNR_CTL_NUM = #tradePtnrCtlNum# AND			
+			CLRNG_HOUS_CTL_NUM = #clrngHousCtlNum# AND			
+			DISTR_CUST_ACT_NUM = #distrCustActNum# AND			
+			DISTR_TRX_ID_NUM = #distrTrxIdNum# AND			
+			APPL_CTL_NUM = #applCtlNum# AND			
+			TRANSACT_INFO = #transactInfo#
+	</select>
+	
+	<select id="selectListFromRTRX" resultMap="RTRXResult" parameterClass="RTRX">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(POLICY_NUM) as POLICY_NUM,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(TRX_CD) as TRX_CD,	
+			EFF_DT_R,	
+			DT_PROCESSED,	
+			TIME_PROCESSED,	
+			GROUP_PROCESS_IND,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(ORIGINATOR_CD) as ORIGINATOR_CD,	
+			ONLINE_DEL_REV_IND,	
+			SORT_CLASS_CD,	
+			SORT_SEQ,	
+			SORT_DT_R,	
+			FILE_CD,	
+			PROCESS_DT_R,	
+			RTRIM(SYS_SOURCE_CD) as SYS_SOURCE_CD,	
+			REV_CD,	
+			REV_DT_R,	
+			REV_FILE_CD,	
+			SOURCE_OF_TRX_CD,	
+			TRX_AMT,	
+			ADMIN_SEQ_NO,	
+			RTRIM(COV_SEQ_NO) as COV_SEQ_NO,	
+			EXPLODE_IND,	
+			PROD_CD_PREFIX,	
+			PROD_CD_SUFFIX,	
+			RTRIM(CLIENT_CONTROL_NUM) as CLIENT_CONTROL_NUM,	
+			RTRIM(CLIENT_ID_NUM) as CLIENT_ID_NUM,	
+			RTRIM(ADMN_POST_NUMBER) as ADMN_POST_NUMBER,	
+			RTRIM(ERR_AREA) as ERR_AREA,	
+			RTRIM(FUND_NUMBER) as FUND_NUMBER,	
+			RTRIM(TRADE_PTNR_ID_NUM) as TRADE_PTNR_ID_NUM,	
+			RTRIM(CLRNG_HOUSE_NAME) as CLRNG_HOUSE_NAME,	
+			RTRIM(TRADE_PTNR_CTL_NUM) as TRADE_PTNR_CTL_NUM,	
+			RTRIM(CLRNG_HOUS_CTL_NUM) as CLRNG_HOUS_CTL_NUM,	
+			RTRIM(DISTR_CUST_ACT_NUM) as DISTR_CUST_ACT_NUM,	
+			RTRIM(DISTR_TRX_ID_NUM) as DISTR_TRX_ID_NUM,	
+			RTRIM(APPL_CTL_NUM) as APPL_CTL_NUM,	
+			RTRIM(TRANSACT_INFO) as TRANSACT_INFO	
+		FROM ${schema}.RTRX
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCd">
+				COMPANY_CD = #companyCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNum">
+				POLICY_NUM = #policyNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxCd">
+				TRX_CD = #trxCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effDtR">
+				EFF_DT_R = #effDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dtProcessed">
+				DT_PROCESSED = #dtProcessed#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeProcessed">
+				TIME_PROCESSED = #timeProcessed#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupProcessInd">
+				GROUP_PROCESS_IND = #groupProcessInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="operId">
+				OPER_ID = #operId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termId">
+				TERM_ID = #termId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="originatorCd">
+				ORIGINATOR_CD = #originatorCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="onlineDelRevInd">
+				ONLINE_DEL_REV_IND = #onlineDelRevInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortClassCd">
+				SORT_CLASS_CD = #sortClassCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortSeq">
+				SORT_SEQ = #sortSeq#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortDtR">
+				SORT_DT_R = #sortDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCd">
+				FILE_CD = #fileCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDtR">
+				PROCESS_DT_R = #processDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sysSourceCd">
+				SYS_SOURCE_CD = #sysSourceCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revCd">
+				REV_CD = #revCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revDtR">
+				REV_DT_R = #revDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revFileCd">
+				REV_FILE_CD = #revFileCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sourceOfTrxCd">
+				SOURCE_OF_TRX_CD = #sourceOfTrxCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxAmt">
+				TRX_AMT = #trxAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="adminSeqNo">
+				ADMIN_SEQ_NO = #adminSeqNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covSeqNo">
+				COV_SEQ_NO = #covSeqNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="explodeInd">
+				EXPLODE_IND = #explodeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prodCdPrefix">
+				PROD_CD_PREFIX = #prodCdPrefix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prodCdSuffix">
+				PROD_CD_SUFFIX = #prodCdSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clientControlNum">
+				CLIENT_CONTROL_NUM = #clientControlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clientIdNum">
+				CLIENT_ID_NUM = #clientIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="admnPostNumber">
+				ADMN_POST_NUMBER = #admnPostNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="errArea">
+				ERR_AREA = #errArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fundNumber">
+				FUND_NUMBER = #fundNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tradePtnrIdNum">
+				TRADE_PTNR_ID_NUM = #tradePtnrIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clrngHouseName">
+				CLRNG_HOUSE_NAME = #clrngHouseName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tradePtnrCtlNum">
+				TRADE_PTNR_CTL_NUM = #tradePtnrCtlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clrngHousCtlNum">
+				CLRNG_HOUS_CTL_NUM = #clrngHousCtlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distrCustActNum">
+				DISTR_CUST_ACT_NUM = #distrCustActNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distrTrxIdNum">
+				DISTR_TRX_ID_NUM = #distrTrxIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="applCtlNum">
+				APPL_CTL_NUM = #applCtlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="transactInfo">
+				TRANSACT_INFO = #transactInfo#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<!-- SHK 134273 12/3/2012 -->
+	<update id="deleteRtrx" parameterClass="RTRX">
+		UPDATE ${schema}.RTRX SET
+			ONLINE_DEL_REV_IND = #onlineDelRevInd#,
+			ORIGINATOR_CD = #originatorCd#
+		WHERE
+			COMPANY_CD = #companyCd# AND
+			(POLICY_NUM = #policyNum# OR POLICY_NUM > 'ZZZZZZZZZZZZZZZ') AND
+			AGENT_ID = #agentId# AND
+			AGENT_PROFILE = #agentProfile# AND
+			TRX_CD = #trxCd# AND
+			EFF_DT_R = #effDtR# AND
+			DT_PROCESSED = #dtProcessed# AND
+			TIME_PROCESSED = #timeProcessed# AND
+			GROUP_PROCESS_IND = #groupProcessInd#
+	</update>
+	<!-- SHK 134273 12/3/2012 -->
+	
+	<!-- changes 33937  -->
+	<update id="updateRtrx" parameterClass="RTRX">
+		UPDATE ${schema}.RTRX SET
+			ORIGINATOR_CD = #originatorCd#
+			<dynamic prepend="where">
+				<isNotEmpty prepend="AND" property="companyCd">
+					COMPANY_CD = #companyCd# 
+				</isNotEmpty>
+				<isNotEmpty prepend="AND" property="policyNum">	
+					(POLICY_NUM = #policyNum# OR POLICY_NUM > 'ZZZZZZZZZZZZZZZ') 
+				</isNotEmpty>
+				<isNotEmpty prepend="AND" property="agentId">
+					AGENT_ID = #agentId# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="agentProfile">
+					AGENT_PROFILE = #agentProfile# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="trxCd">	
+					TRX_CD = #trxCd# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="effDtR">	
+					EFF_DT_R = #effDtR# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="dtProcessed">	
+					DT_PROCESSED = #dtProcessed# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="errArea">	
+					ERR_AREA = #errArea# 
+				</isNotEmpty>	
+				<isNotEmpty prepend="AND" property="groupProcessInd">	
+					GROUP_PROCESS_IND = #groupProcessInd# 
+				</isNotEmpty>	
+				AND TIME_PROCESSED BETWEEN (#timeProcessed#-25) AND (#timeProcessed#+25)  AND
+				ONLINE_DEL_REV_IND = 'R'
+		</dynamic>
+	</update>
+	<!-- changes 33937 -->
+</sqlMap>

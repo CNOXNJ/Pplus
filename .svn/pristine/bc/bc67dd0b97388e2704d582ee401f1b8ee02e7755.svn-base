@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="avmWeb.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="avmWeb.root" file="${ant.file.avmWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="avmWeb.linked.res" location="${avmWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="avmWeb.src">
+		<dirset dir="${avmWeb.root}">
+			<include name="src" />
+			<include name="src-gen" />
+		</dirset>
+	</path>
+	<patternset id="avmWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="avmWeb.res">
+		<fileset dir="${avmWeb.root}/src">
+			<patternset refid="avmWeb.res.excludes" />
+		</fileset>
+		<fileset dir="${avmWeb.root}/src-gen">
+			<patternset refid="avmWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="avmWeb.output.dir" value="build/classes" />
+	<property name="avmWeb.output" location="${avmWeb.root}/${avmWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="avmWeb.web.context.root" value="avm" />
+	<property name="avmWeb.web.content.dir" value="WebContent" />
+	<property name="avmWeb.web.content" location="${avmWeb.root}/${avmWeb.web.content.dir}" />
+	<property name="avmWeb.war" value="${avmWeb.root}/build/avmWeb.war" />
+
+	<!-- Web App libraries related -->
+	<path id="avmWeb.web.app.libraries">
+		<path refid="JavaServer Faces 1.2" />
+		<path refid="MyFaces Tomahawk 1.1.8 JSF 1.2" />
+		<path refid="Facelets 1.1.15" />
+		<path refid="iBATIS 2.3.4" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Sun XACML 1.2" />
+		<path refid="Commons Collections 3.2.1" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="RichFaces 3.3.0" />
+	</path>
+	<property name="avmWeb.web.app.library.dir" value="${avmWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="avmWeb.web.app.library" location="${avmWeb.root}/build/lib" />
+</project>

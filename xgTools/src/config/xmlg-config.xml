@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="xmlgConfig" class="com.csc.fsg.life.xg.db.ApplicationConfig" singleton="true">
+		<property name="copybookOccursLimit" value="4" />
+		<property name="defaultPassword" value="password" />
+		<property name="externalTranslationAdapters">
+			<props>
+				<!-- prop key="jets">com.csc.fsg.life.xg.translation.DummyTranslationSystem1</prop-->
+			</props>
+		</property>
+		<property name="dataSources">
+			<map>
+				<entry key="WMA0720" value-ref="WMA0720" />
+			</map>
+		</property>
+	</bean>
+	<bean id="WMA0720" class="com.csc.fsg.life.xg.db.EnvironmentBean">
+		<property name="dbSchema" value="WMA0720R" />
+		<property name="xmlgWorkDir" value="D:\XMLG\WMA0720" />
+		<property name="description" value="WMA0720" />
+		<property name="jndiDataSource" ref="XGDataSource" />
+		<property name="mapperDB">
+			<value type="boolean">true</value>
+		</property>
+	</bean>
+
+	<bean id="XGDataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="com.ibm.db2.jcc.DB2Driver" />
+		<property name="url" value="jdbc:db2://cscdbbehc004:50070/XGPRDA" />
+		<property name="username" value="db2admin" />
+		<property name="password" value="DB2@min5" />
+	</bean>
+</beans>

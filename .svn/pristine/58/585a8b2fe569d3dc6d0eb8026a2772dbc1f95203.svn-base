@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST_POLHIST_PREMIUM">
+
+	<typeAlias alias="POLHISTPREMIUM"
+		type="com.csc.fsg.life.pplus.arch.bo.PolHistPremiumModelImpl" />
+
+	<resultMap id="POLHISTPREMIUMResult" class="POLHISTPREMIUM">
+
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="trxCode" column="TRX_CODE" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="processDate" column="PROCESS_DATE" />
+		<result property="reversalFileCode" column="REVERSAL_FILE_CODE" />
+		<result property="reversalCode" column="REVERSAL_CODE" />
+		<result property="trxAmount" column="TRX_AMOUNT" />
+		<result property="coverageSequenceNo" column="COVERAGE_SEQUENCE_NO" />
+		<result property="admnPostNumber" column="ADMN_POST_NUMBER" />
+		<result property="fundNumber" column="FUND_NUMBER" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="ten35Indicator" column="TEN35_INDICATOR" />
+		<result property="basisAmount" column="BASIS_AMOUNT" />
+		<result property="contraPremiumInd" column="CONTRA_PREMIUM_IND" />
+		<!-- SHK -->
+		<result property="premiumCategory" column="PREMIUM_CATEGORY" />
+		<result property="originalProcessDate" column="ORIG_PROCESS_DT_R" />
+		<!-- SHK -->
+		<!-- SHK 2/14/2012 124778 -->
+		<result property="planCode" column="CVG_PLAN_CODE" />
+		<result property="coverageQualifier" column="COVERAGE_QUALIFIER" />
+		<!-- SHK 2/14/2012 124778 -->
+	</resultMap>
+
+	<!-- SHK 09/14/2011 122941 -->
+	<select id="selectListFromPolHistPremium" resultMap="POLHISTPREMIUMResult"
+		parameterClass="POLHISTPREMIUM">
+
+		Select DISTINCT
+
+		A.COMPANY_CODE as COMPANY_CODE,
+		A.POLICY_NUMBER as POLICY_NUMBER,
+		A.EFFECTIVE_DATE as EFFECTIVE_DATE,
+		A.PROCESS_DATE as PROCESS_DATE,
+		A.TRX_CODE as TRX_CODE,
+		A.FILE_CODE as FILE_CODE,
+		A.REVERSAL_CODE as REVERSAL_CODE,
+		A.REVERSAL_FILE_CODE as REVERSAL_FILE_CODE,
+		A.COVERAGE_SEQUENCE_NO as COVERAGE_SEQUENCE_NO,
+		A.ADMN_POST_NUMBER as ADMN_POST_NUMBER,
+		A.FUND_NUMBER as FUND_NUMBER,
+		A.TRX_AMOUNT as TRX_AMOUNT,
+		B.CONTRA_PREMIUM_IND as CONTRA_PREMIUM_IND,
+		B.TEN35_INDICATOR as TEN35_INDICATOR,
+		B.BASIS_AMOUNT as BASIS_AMOUNT,
+		B.INSURED_LAST_NAME as INSURED_LAST_NAME
+		,B.PREMIUM_CATEGORY as PREMIUM_CATEGORY
+		,A.ORIG_PROCESS_DT_R as ORIG_PROCESS_DT_R
+		,B.PLAN_CODE as CVG_PLAN_CODE
+		,B.COVERAGE_QUALIFIER as COVERAGE_QUALIFIER
+
+		FROM ${schema}.POLHIST AS A LEFT OUTER JOIN
+		(SELECT P.*, C.PLAN_CODE FROM ${schema}.POLHIST_PREMIUM P JOIN ${schema}.COVCOMM C
+		ON P.COMPANY_CODE = C.COMPANY_CODE
+		AND P.POLICY_NUMBER = C.POLICY_NUMBER
+		AND P.COVERAGE_QUALIFIER = C.COVERAGE_QUALIFIER
+		) AS B
+		ON A.POLICY_NUMBER = B.POLICY_NUMBER
+		AND A.FILE_CODE = B.FILE_CODE
+		and a.COMPANY_CODE = b.COMPANY_CODE
+		WHERE A.POLICY_NUMBER = #policyNumber#
+		AND A.COMPANY_CODE = #companyCode#
+	          order by COMPANY_CODE, POLICY_NUMBER, FILE_CODE DESC  
+		  
+			
+	</select>
+	<!-- SHK 09/14/2011 122941 -->
+
+</sqlMap>

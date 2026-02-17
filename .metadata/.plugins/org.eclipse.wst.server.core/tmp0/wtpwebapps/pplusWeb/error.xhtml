@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<f:view id="error"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:t="http://myfaces.apache.org/tomahawk"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:a="http://www.csc-fsg.com/accelerator">
+
+<html>
+	<head>
+        <meta content="no-cache" http-equiv="Cache-Control" />
+        <meta content="no-cache" http-equiv="Pragma" />
+        <title>CSC-FSG PerformancePlus</title>
+		<link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css" />
+	
+		<script>
+			var detailsVisible = false;
+			var expandImg = "#{facesContext.externalContext.requestContextPath}/images/common/expand.gif";
+			var collapseImg = "#{facesContext.externalContext.requestContextPath}/images/common/collapse.gif";
+			function toggleDetails() {
+				if (!detailsVisible) {
+					document.getElementById('errorDetails').style.display = "";
+					document.getElementById('detailsImage').src = collapseImg;
+					detailsVisible = true;
+				} else {
+					document.getElementById('errorDetails').style.display = "none";
+					document.getElementById('detailsImage').src = expandImg;
+					detailsVisible = false;
+				}
+			}
+		</script>
+	</head>
+    <body class="errorviewbody">
+		<table cellborder="0" cellpadding="0" border="0" width="100%" style="background-color: #000; border-bottom: 2 solid #000000;">
+			<tr>
+				<td align="right" width="120"><span class="appname">PerformancePlus</span></td>
+				<td align="right" style="margin-left: 15px">               
+					<h:form style="margin: 0">
+       					<input type="hidden" id="isErrorPage" name="isErrorPage" value="true" />
+						<a:InitBean bean="#{IconBarBackingBean}"/>
+						<t:commandButton id="logoutIcon" forceId="true" style="margin-right: 10px" image="/images/common/iconbar/icon_exit.gif" title="Logout" action="#{IconBarBackingBean.logout}"/>
+					</h:form>
+				</td>
+			</tr>
+		</table>
+        <h:form id="mainform">
+			<h:outputText styleClass="globalError" escape="false" value="#{ErrorDisplay.infoMessage}" />
+			<br/><br/>
+			<div>
+				<h:outputLink value="#" style="font: 10pt Verdana;font-weight: bold" onclick="toggleDetails()">
+					<t:graphicImage id="detailsImage" forceId="true" value="/images/common/expand.gif" style="border: 0;"/>
+					<h:outputText value="Click for details:"/>
+				</h:outputLink>
+				<br/><br/>
+				<div id="errorDetails" align="center" style="display:none;">
+					<h:inputTextarea readonly="true" rows="25" value="#{ErrorDisplay.stackTrace}" style="width: 90%; font: 9pt Verdana;"/>
+				</div>
+			</div>
+        </h:form>
+    </body>
+</html>
+</f:view>

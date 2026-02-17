@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PageMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/page/PageDetail_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.page.PageDetail" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{PageMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="PageMaintenanceBackingBean" value="#{PageMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{PageMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{PageMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PageMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PageMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageMaintenanceDetail"/>
+		<table  id="pageMaintenanceDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.pageInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="availablePagesModelApplKeyLabel" forceId="true" value="#{msg.availablePagesModelApplKey}"/><t:htmlTag id="availablePagesModelApplKeyReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="availablePagesModelApplKey" forceId="true" styleClass="textInput"   value="#{PageMaintenanceBackingBean.availablePagesModel.applKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{PageMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="availablePagesModelApplKeySelectItems" value="#{PageMaintenanceBackingBean.availablePagesModelApplKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="availablePagesModelApplKey" id="availablePagesModelApplKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="availablePagesModelPageIdLabel" forceId="true" value="#{msg.availablePagesModelPageId}"/><t:htmlTag id="availablePagesModelPageIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="availablePagesModelPageId" forceId="true" styleClass="textInput"  value="#{PageMaintenanceBackingBean.availablePagesModel.pageId}" required="true" maxlength="100" size="79"  displayValueOnly="#{PageMaintenanceBackingBean.updateMode}"
+ displayValueOnlyStyleClass="text"
+ onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="availablePagesModelPageId" id="availablePagesModelPageIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="availablePagesModelPageDescLabel" forceId="true" value="#{msg.availablePagesModelPageDesc}"/><t:htmlTag id="availablePagesModelPageDescReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="availablePagesModelPageDesc" forceId="true" styleClass="textInput"  value="#{PageMaintenanceBackingBean.availablePagesModel.pageDesc}" required="true" maxlength="70" size="79"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="availablePagesModelPageDesc" id="availablePagesModelPageDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="availablePagesModelLstChangedByLabel" forceId="true" value="#{msg.availablePagesModelLstChangedBy}"/><t:htmlTag id="availablePagesModelLstChangedByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="availablePagesModelLstChangedBy" forceId="true" value="#{PageMaintenanceBackingBean.availablePagesModel.lstChangedBy}" styleClass="text"/>
+
+					<t:message for="availablePagesModelLstChangedBy" id="availablePagesModelLstChangedByMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="availablePagesModelLstChangeDateLabel" forceId="true" value="#{msg.availablePagesModelLstChangeDate}"/><t:htmlTag id="availablePagesModelLstChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="availablePagesModelLstChangeDate" value="#{PageMaintenanceBackingBean.availablePagesModel.lstChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="availablePagesModelLstChangeDate" id="availablePagesModelLstChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="process" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.process}" value="#{msg.process}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="delete" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.delete}" value="#{msg.delete}" immediate="false"  onclick="return confirmDelete()" disabled="#{PageMaintenanceBackingBean.addMode}"/>
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PageMaintenanceBackingBean.submit}" 
+           rendered="#{PageMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PageMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC Financial Services Group (CSC Financial Services Group) -->
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="AV Field Index" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="FieldMaintenance" axPackage="field" inquiryeventtype="Y" addeventtype="N" updateeventtype="N" deleteeventtype="N" generateBO="N" custom.init.code="init()">
+		<custom.include name="FieldMaintenance.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="AvFieldIndexSelectedCriteria">
+			<field controltype="dropdown" datatype="text" label="Company" name="companyKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product" name="product" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Trx Code" name="trxCode" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Search Text" name="searchText" picsize="45" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Search By" name="searchOption" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="N"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values>
+					<code id="N">Field Name</code>
+					<code id="D">Field Description</code>
+				</allowable.values>
+			</field>
+		</group>
+		<group name="AvFieldIndexTable" occurrence="100">
+			<dev.details.g existingJbo="AvFieldIndexModel"/>
+			<field controltype="text" datatype="text" label="Field Name" name="FieldIndex.fieldName" picsize="80" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Application" name="FieldIndex.applid" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="FieldIndex.envrnmntid" picsize="33" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Company" name="FieldIndex.companyKey" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Product" name="FieldIndex.productKey" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Trx Code" name="FieldIndex.trxCodeKey" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page" name="FieldIndex.pageId" picsize="100" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Status" name="FieldIndex.fieldStatus" picsize="1" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceKeyInformation">
+			<field controltype="text" datatype="text" label="Application" name="AvFieldIndexModel.applid" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="AvFieldIndexModel.envrnmntid" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Project" name="AvFieldIndexModel.projectId" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Company" name="AvFieldIndexModel.companyKey" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product" name="AvFieldIndexModel.productKey" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Trx Code" name="AvFieldIndexModel.trxCodeKey" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="Type" name="AvFieldIndexModel.fieldType" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+					<custom.cond function="fieldTypeChanged" type="java" action="onclick"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Page" name="AvFieldIndexModel.pageKey" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Field Status" name="AvFieldIndexModel.fieldStatus" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Field Name" name="AvFieldIndexModel.fieldName" picsize="80" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AvFieldIndexModel.fieldDesc" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="FieldMaintenanceTable" occurrence="100">
+			<dev.details.g existingJbo="AvvalPresentationModel"/>
+			<group.conditions>
+				<custom.cond action="hide" function="allowableValuesRendered" type="java"/>
+			</group.conditions>
+			<field controltype="dropdown" datatype="text" label="Status" name="AvFieldIndexModel.AllowableValues.allvalStatus" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field controltype="text" datatype="text" label="Core Value" name="AvFieldIndexModel.AllowableValues.coreValue" picsize="15" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="checkbox" datatype="text" label="Default" name="AvFieldIndexModel.AllowableValues.defaultInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="defaultClicked(this)" type="javascript" action="onclick"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Display Value" name="AvFieldIndexModel.AllowableValues.displayValue" picsize="128" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Project" name="AvFieldIndexModel.AllowableValues.allvalProject" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceRange">
+			<group.conditions>
+				<custom.cond action="hide" function="allowableRangesRendered" type="java"/>
+			</group.conditions>
+			<field controltype="text" datatype="real.number" label="Range Default Value" name="AvFieldIndexModel.rangeDefault" picsize="11.10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.000"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="FieldMaintenanceRangeTable" occurrence="100">
+			<dev.details.g existingJbo="AvrngModel"/>
+			<group.conditions>
+				<custom.cond action="hide" function="allowableRangesRendered" type="java"/>
+			</group.conditions>
+			<field controltype="dropdown" datatype="text" label="Status" name="AvFieldIndexModel.AllowableRanges.allrngStatus" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Minimum Value" name="AvFieldIndexModel.AllowableRanges.minValue" picsize="11.10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Maximum Value" name="AvFieldIndexModel.AllowableRanges.maxValue" picsize="11.10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Project" name="AvFieldIndexModel.AllowableRanges.allrngProject" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceProject">
+			<field controltype="dropdown" datatype="text" label="Save Under Project" name="projectId" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="FieldIndex" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Allowable Values Field Index">
+				<pgroup border="N" heading="Y" label="Field Filter Criteria" layout="2col" name="AvFieldIndexSelectedCriteria">
+					<pfield name="companyKey" colspan="2"/>
+					<pfield name="searchText" visible.picsize="25"/>
+					<button align="left" label="View Results" name="viewResults" row.col="4.1" type="other" action="viewResults()">
+						<description>Fetch all Fields the meet the search criteria</description>
+					</button>
+				</pgroup>
+				<pgroup heading="Y" label="Available Fields" layout="table" name="AvFieldIndexTable" table.pageable="Y" table.rows="11">
+					<dev.details.pgroup selection="single"/>
+				</pgroup>
+				<pgroup layout="5col">
+					<button label="Clone" name="clone" row.col="1.2" type="other" action="cloneField()" onclick="cloneClicked()">
+						<description>Clone</description>
+					</button>
+					<button label="Add" name="add" row.col="1.3" type="other" action="add()" onclick="addClicked()">
+						<description>Redirects user to the AvField Maintenance Page in Add Mode</description>
+					</button>
+					<button label="Maintain" name="maintain" row.col="1.4" type="other" action="update()" onclick="maintainClicked()">
+						<description>Redirects user to the AvField Maintenance Page for the row selected</description>
+					</button>
+					<button label="Back" name="back" row.col="1.5" type="other" action="back()">
+						<description>Redirects user back to the Application/ Environment Selection Page</description>
+					</button>
+				</pgroup>
+			</page>
+			<page id="FieldDetail" dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Allowable Value Field Maintenance">
+				<pgroup layout="3col" name="FieldMaintenanceKeyInformation">
+					<pfield name="AvFieldIndexModel.fieldName" visible.picsize="22"/>
+					<pfield name="AvFieldIndexModel.fieldDesc" visible.picsize="30" colspan="2"/>
+				</pgroup>
+				<pgroup layout="table" name="FieldMaintenanceTable" heading="Y" label="Allowable Values" table.pageable="Y" table.rows="150">
+					<dev.details.pgroup table.delete="N" table.addMultiple="Y"/>
+					<pfield name="AvFieldIndexModel.AllowableValues.displayValue" visible.picsize="35"/>
+				</pgroup>
+				<pgroup layout="1col">
+					<pgroup layout="1col" name="FieldMaintenanceRange"/>
+					<pgroup heading="Y" label="Allowable Ranges" layout="table" name="FieldMaintenanceRangeTable">
+						<dev.details.pgroup table.addMultiple="Y" table.delete="N"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="4col" name="FieldMaintenanceProject">
+					<button label="Process" name="process" row.col="1.2" type="other" action="process()" onclick="processClicked()">
+						<description>Process</description>
+						<custom.cond type="java" action="disable" function="baseChangeAllowed"/>
+					</button>
+					<button label="Cancel" name="cancel" row.col="1.3" type="cancel" action="cancel()">
+						<description>Back to previous page</description>
+					</button>
+					<button label="View Pages" name="viewpages" row.col="1.4" type="other" action="viewPages()">
+						<description>Transfers to AV Field Page Page</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerList.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("ProducerListAgtList_SelectedRows")!=null)	
+          onLoadSelect("ProducerListAgtList");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/search/ProducerList_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.search.ProducerList" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerListBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerListBackingBean" value="#{ProducerListBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerListBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerListBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="pageSelection"/>
+		<table  id="pageSelection"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="right" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="pageNameLabel" forceId="true" value="#{msg.pageName}"/><t:htmlTag id="pageNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="pageName" forceId="true" styleClass="textInput"   value="#{ProducerListBackingBean.pageName}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="pageNameSelectItems" value="#{ProducerListBackingBean.pageNameOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="pageName" id="pageNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="ProducerListAgtListDiv" width="100%">
+		<a name="producerIndexTableGroup"/>
+        <t:inputHidden forceId="true" id="ProducerListAgtList_SelectedRows" 
+                       value="#{ProducerListBackingBean.producerListAgtListSelectedRows}" />
+        <t:dataTable id="ProducerListAgtList" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerListBackingBean.producerListAgtListTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'ProducerListAgtList', false, event);"
+		   sortColumn="#{ProducerListBackingBean.producerListAgtListSorter.sort}"
+		   sortAscending="#{ProducerListBackingBean.producerListAgtListSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerListProducerListAgtListCompanyCodeHeader" onclick="clearSelection('ProducerListAgtList');" columnName="companyCode" arrow="true" immediate="true">
+					       <h:outputText id="producerListProducerListAgtListCompanyCodeHeaderText" value="#{msg.producerListProducerListAgtListCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerListProducerListAgtListCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerListProducerListAgtListAgentIdHeader" onclick="clearSelection('ProducerListAgtList');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="producerListProducerListAgtListAgentIdHeaderText" value="#{msg.producerListProducerListAgtListAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerListProducerListAgtListAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerListProducerListAgtListNameHeader" onclick="clearSelection('ProducerListAgtList');" columnName="name" arrow="true" immediate="true">
+					       <h:outputText id="producerListProducerListAgtListNameHeaderText" value="#{msg.producerListProducerListAgtListName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerListProducerListAgtListName" forceId="true" forceIdIndex="true" value="#{row.name}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerListProducerListAgtListAgencyNumberHeader" onclick="clearSelection('ProducerListAgtList');" columnName="agencyNumber" arrow="true" immediate="true">
+					       <h:outputText id="producerListProducerListAgtListAgencyNumberHeaderText" value="#{msg.producerListProducerListAgtListAgencyNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerListProducerListAgtListAgencyNumber" forceId="true" forceIdIndex="true" value="#{row.agencyNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerListProducerListAgtListAgentStatusHeader" onclick="clearSelection('ProducerListAgtList');" columnName="agentStatus" arrow="true" immediate="true">
+					       <h:outputText id="producerListProducerListAgtListAgentStatusHeaderText" value="#{msg.producerListProducerListAgtListAgentStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerListProducerListAgtListAgentStatus" forceId="true" forceIdIndex="true" value="#{row.agentStatus}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{ProducerListBackingBean.maintainRecord}" value="#{msg.maintain}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerListBackingBean.submit}" 
+           rendered="#{ProducerListBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerListBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerListBackingBean.delete}" 
+           rendered="#{ProducerListBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,86 @@
+<html>
+    <body>
+        <center>
+            <h4>XMLGateway Remap Conflict Report</h4>
+        </center>
+        <b><i><font color="blue">Executed By : </b></font></i>$remapResults.getUserId()
+        <br/>
+        <b><i><font color="blue">Date : </b></font></i>$reportDate
+        <br/>
+        <b><i><font color="blue">Type of compare : </b></font></i>$remapResults.getRemapType()
+        <br/>
+        <b><i><font color="blue">Source : </b></font></i>$remapResults.getSource().getIdentifier()
+        <br/>
+        <b><i><font color="blue">Target : </b></font></i>$remapResults.getTarget().getIdentifier()
+        <br/>
+        <br/>
+        <hr/>
+		#set($pureConflicts = $remapResults.getUnresolvableConflicts())
+        <b>I. PATH CONFLICTS ($pureConflicts.size())</b>
+        <hr/>
+        <br/>
+        <table width="100%" border="0">
+            <tr>
+                <td>
+                    <b>
+                        <i><font color="blue">Node</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Source Node/Target Node</font></i>
+                    </b>
+                </td>
+            </tr>            
+    		#foreach($node in $pureConflicts)
+    		<tr>
+				#set ($delimIndex = $node.lastIndexOf("/") +1 )
+    			<td>$node.substring($delimIndex)</td>
+    			<td>$node.toString()</td>
+    		</tr>
+    		#end
+        </table>
+        <br/>
+        <hr/>
+        #set($possibleMatches = $remapResults.getPotentialMatches())
+        <b>II. PATH CONFLICTS WITH POTENTIAL RESOLUTION ($possibleMatches.size())</b>
+        <hr/>
+        <br/>
+        <table width="100%" border="0">
+            <tr>
+                <td>
+                    <b>
+                        <i><font color="blue">Node</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Source Node & Target Node</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Resolution</font></i>
+                    </b>
+                </td>
+            </tr>
+    		#foreach($node in $possibleMatches.keySet())
+    		<tr>
+				#set ($delimIndex = $node.lastIndexOf("/") +1 )				
+    			<td>$node.substring($delimIndex)</td>
+    			<td>$node.toString()</td>
+				<td>$resolutionType</td>
+			</tr>
+				#set($nodeMatches = $possibleMatches.get($node))
+    		#foreach($match in $nodeMatches)
+    		<tr>
+    			<td></td>
+    			<td>$match.toString()</td>
+				<td></td>			
+    		</tr>
+			#end
+    		#end
+        </table>
+        <br/>
+    </body>
+</html>

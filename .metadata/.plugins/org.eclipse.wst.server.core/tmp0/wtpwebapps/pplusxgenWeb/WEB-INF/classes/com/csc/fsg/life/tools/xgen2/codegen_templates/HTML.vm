@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+   <style type="text/css">
+		body {
+			font-family: verdana;
+		}
+		.rowEven {
+			cursor: hand ! IMPORTANT;
+			font-weight: normal;
+			font: "Verdana";
+			font-size: 8pt;
+			color: black;
+			margin: 5;
+			padding: 5;
+		}
+		.rowOdd {
+			cursor: hand ! IMPORTANT;
+			font: 8pt "Verdana";
+			color: #000000;
+			border: solid 1px #000000;
+			padding: 5;
+		}
+		tr.rowOdd td {
+			padding: 3;
+			border-top: solid 1px #cccccc;
+			border-bottom: solid 1px #cccccc;
+		}
+		tr.rowEven td {
+			padding: 3;
+		}
+		tr.highlight td {
+			padding: 3;
+			border-top: solid 1px #cccccc;
+			border-bottom: solid 1px #cccccc;
+		}
+		.section {
+			background-color: #ffffff;
+			margin: 3px;
+			padding: 1px;
+		}
+		.list-background {
+			background-color: #ffffff;
+			border: solid 1px black;
+			font-size: 10pt;
+		}
+		.compositeGroupTitle {
+			padding-left: 4px;
+			font: bold 12px "Verdana";
+			vertical-align: top;
+			color: black;
+			text-align: left;
+			text-decoration: none;
+			margin-top: -10px;
+			margin-bottom: 5px;
+		}
+		.rule {
+			border: 0px;
+			height: 1px;
+			background-color: black;
+		}
+		.rulediv {
+			margin-top: 4px;
+			margin-bottom: 4px;
+			padding: 1px;
+		}
+		.textTitle {
+			padding-top: 8px;
+			padding-bottom: 2px;
+			font: 10pt "Verdana";
+			font-weight: bold;
+			font-stretch: expanded;
+			vertical-align: bottom;
+			color: #000000;
+			text-align: left;
+			height: 23px;
+			text-decoration: none;
+			font-variant: small-caps;
+		}
+		.textTitleBar {
+			margin: 0;
+			padding: 2; 
+			padding-top: 4;
+			border: 0;
+			border-top: solid 5px #444444; 
+			background-color: #666666; 
+			font: 13pt 'Verdana'; 
+			color: #ffffff;
+			vertical-align: bottom;
+			text-align: left;
+		}
+		.text {
+			padding: 0px;
+			font: bold 8pt "Verdana";
+			vertical-align: middle;
+			color: #000000;
+			text-align: left;
+			text-decoration: none;
+		    white-space: nowrap;
+		}
+		.textInput {
+			font: 8pt "Verdana";
+			text-decoration: none;
+			text-transform: uppercase;
+		}
+		.textInputDisabled  {
+			font: 8pt "Verdana";
+			background-color: #cdcdcd;
+			text-decoration: none;
+        }
+        .numberText {
+            text-align: right;
+        }
+        .textLabel {
+			margin-top: 0px;
+			padding: 0px;
+			font: 8pt "Verdana";
+			vertical-align: middle;
+			color: #000000;
+			text-align: right;
+			text-decoration: none;
+		    white-space: nowrap;
+		}
+		.textLabel a {
+			margin-top: 0px;
+			padding: 0px;
+			font: 8pt "Verdana";
+			vertical-align: middle;
+			color: #000000;
+			cursor: help;
+			text-align: right;
+			text-decoration: none;
+		    white-space: nowrap;
+		}
+		.textLabelLeft {
+			margin-top: 0px;
+			padding: 0px;
+			font: 8pt "Verdana";
+			vertical-align: middle;
+			color: #000000;
+			text-align: left;
+			text-decoration: none;
+		    white-space: nowrap;
+		}
+		.textLabelRequired {
+			margin: 1px;
+		    padding: 0px;
+			font: bold oblique 8pt/ 10pt "Verdana";
+			cursor: default ! IMPORTANT;
+			color: red;
+			text-align: right
+		}
+		a {
+			text-decoration: underline;
+			color: navy;
+			font-family: verdana;
+			font-weight: inherit;
+			font-size: 10pt;
+		}
+		.header {
+			margin: 0;
+			padding: 0;
+			font: 9pt "Verdana";
+			text-align: left;
+			font-weight: normal;
+			background-color: #CCCCCC;
+			color: black;
+			border: solid 1px #000000;
+			border-bottom: solid 2px #000000;
+			cursor: hand;
+		}
+		.header a {
+			text-align: left;
+			margin: 5;
+			color: black;
+			cursor: hand;
+			text-decoration: none;
+		}
+       .pageHeading {
+           font: 11pt "Verdana";
+           font-weight: bold;
+           text-decoration: underline;
+           color: navy;
+           margin: 5px;
+       }
+    </style>
+    
+ <script type="" language="javascript">
+<!--//javascript
+	/**
+	   Hack function until forceId() works universally on myFaces.
+	**/
+	function getById(id)
+	{
+		var obj = document.getElementById(id);
+		if (obj != null)
+			return obj;
+	
+		// Try the mainform:  version
+		return document.getElementById("mainform:" + id);
+	}
+	/**
+	   Gets the suffix of an id.
+	   @param id - The id to work with.
+	   @param basedid - The prefix to remove from id.
+	**/
+	function getIdSuffix(id, baseid)
+	{
+		var idIdx = id.indexOf(baseid);
+		var suffix = id.substr(idIdx + baseid.length);
+		return suffix;
+	}
+	/**
+	   Determines the option in the radio group that
+	   is checked and returns that option.
+	**/
+	function getCheckedRadio(radioName)
+	{
+		if (radioName)
+		{
+		    for (var i = 0; i < radioName.length; i++) {
+		        if (radioName[i].tagName == "INPUT" && radioName[i].checked)
+		            return radioName[i];
+		    }
+		}
+		
+	    return null;
+	}
+	/**
+	   Built specifically for MyFaces dataTable ID's.
+	   This may need to change for other JSF implementations.
+	**/
+	function buildIdSuffix(id, idx)
+	{
+		return id + "[" + idx + "]";
+	}
+
+    function onLoadMain() {
+#foreach($abstractCondField in $abstractCondFieldList)
+#if($abstractCondField.InTable == false)
+        $generator.renderAbstractFieldConditionCall($abstractCondField, true);
+#end
+#end
+
+##
+## Now loop over table condtions b/c they need to be in a loop.
+##
+#set( $tablegroups = $generator.organizeByTables($abstractCondFieldList) )
+#foreach($table in $tablegroups)
+          var foundRow = true;
+          for(var i = 0; foundRow; i++)
+          {
+		      foundRow = false;
+#foreach($abstractCondField in $table)
+              var control = getById(buildIdSuffix("$abstractCondField.ScopedId", i));
+              if (control != null)
+              {
+              	$generator.renderAbstractFieldConditionCall($abstractCondField, true);
+				foundRow = true;
+              }
+#end
+          }      
+#end
+    }
+#foreach($abstractCondField in $abstractCondFieldList)
+    
+$generator.renderAbstractFieldConditionCode($abstractCondField)
+#end
+    
+-->
+ </script>
+ </head>
+ <body onload="onLoadMain()">
+   <form name="mainform">
+#foreach($page in $pages)
+$generator.renderPage($page)
+#end
+	</form>
+ </body>
+</html>

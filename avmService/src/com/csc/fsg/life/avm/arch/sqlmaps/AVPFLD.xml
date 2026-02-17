@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVPFLD">
+
+  <typeAlias alias="AVPFLD" type="com.csc.fsg.life.avm.arch.bo.AvpfldModelImpl" />
+  <typeAlias alias="PageFieldIndex" type="com.csc.fsg.life.avm.arch.bo.PageFieldIndexModelImpl" />
+  <typeAlias alias="AVPAGE" type="com.csc.fsg.life.avm.arch.bo.AvpageModelImpl" />
+  <typeAlias alias="AVPFLDIDX" type="com.csc.fsg.life.avm.arch.bo.FieldPageIndexModelImpl" />
+  <typeAlias alias="AVAEP" type="com.csc.fsg.life.avm.arch.bo.AvaepModelImpl" />
+
+  <resultMap id="AVPFLDResult" class="AVPFLD">
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="PageFieldIndexResult" class="PageFieldIndex">
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="fieldDesc" column="FIELD_DESC" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="pageKey" column="PAGE_KEY" />
+  </resultMap>
+
+  <resultMap id="AVPFLDIDXResult" class="AVPFLDIDX">
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+  </resultMap>
+
+  <resultMap id="AVPAGEResult" class="AVPAGE">
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+  </resultMap>
+
+  <select id="selectPagesForField" resultMap="AVPFLDIDXResult" parameterClass="AVPFLDIDX">
+      SELECT DISTINCT PAGE.PAGE_KEY, 
+             PAGE.PAGE_ID as PAGE_ID, 
+             PAGE.PAGE_DESC as PAGE_DESC, 
+             ENV.ENVRNMNT_KEY, 
+             ENV.ENVRNMNT_ID 
+        FROM ${schema}.AVAPPL APPL, 
+             ${schema}.AVENV ENV, 
+             ${schema}.AVPAGE PAGE, 
+             ${schema}.AVPFLD PFLD 
+       WHERE PFLD.PAGE_KEY = PAGE.PAGE_KEY 
+         AND PFLD.ENVRNMNT_KEY = ENV.ENVRNMNT_KEY 
+         AND PAGE.APPL_KEY = #applKey# 
+         AND PFLD.ENVRNMNT_KEY IN (#envrnmntKey#, 'AVENVBASE') 
+         AND UPPER(PFLD.FIELD_NAME) = #fieldName# 
+    ORDER BY PAGE.PAGE_DESC
+  </select>
+
+  <select id="selectAvailablePagesForField" resultMap="AVPAGEResult" parameterClass="AVPFLDIDX">
+      SELECT PAGE1.PAGE_KEY, 
+             PAGE1.PAGE_ID as PAGE_ID, 
+             PAGE1.PAGE_DESC as PAGE_DESC 
+        FROM ${schema}.AVPAGE PAGE1 
+       WHERE PAGE1.APPL_KEY = #applKey#
+         <dynamic>
+           <isNotEmpty prepend="AND" property="pageId">
+             UPPER(PAGE1.PAGE_ID) LIKE '%$pageId$%'
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="pageDesc">
+             UPPER(PAGE1.PAGE_DESC) LIKE '%$pageDesc$%'
+           </isNotEmpty>
+         </dynamic>
+         AND PAGE1.PAGE_KEY NOT IN ( 
+                    SELECT DISTINCT PAGE2.PAGE_KEY 
+                      FROM ${schema}.AVAPPL APPL, 
+                           ${schema}.AVENV ENV, 
+                           ${schema}.AVPAGE PAGE2, 
+                           ${schema}.AVPFLD PFLD 
+                     WHERE PFLD.PAGE_KEY = PAGE2.PAGE_KEY 
+                       AND PFLD.ENVRNMNT_KEY = ENV.ENVRNMNT_KEY 
+                       AND PAGE2.APPL_KEY = #applKey# 
+                       AND PFLD.ENVRNMNT_KEY IN (#envrnmntKey#, 'AVENVBASE') 
+                       AND UPPER(PFLD.FIELD_NAME) = #fieldName# 
+              ) 
+    ORDER BY PAGE1.PAGE_DESC
+  </select>
+
+  <select id="selectByPrimaryKeyFromAVPFLD" resultMap="AVPFLDResult" parameterClass="AVPFLD">
+      SELECT RTRIM(PAGE_KEY) as PAGE_KEY, 
+             RTRIM(FIELD_NAME) as FIELD_NAME, 
+             RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVPFLD 
+       WHERE PAGE_KEY = #pageKey# 
+         AND FIELD_NAME = #fieldName# 
+         AND ENVRNMNT_KEY = #envrnmntKey# 
+         AND LST_CHANGED_BY = #lstChangedBy# 
+         AND LST_CHANGE_DATE = #lstChangeDate# 
+         AND TIME_STAMP = #timeStamp#
+  </select>
+
+  <select id="selectListFromAVPFLD" resultMap="AVPFLDResult" parameterClass="AVPFLD">
+      SELECT RTRIM(PAGE_KEY) as PAGE_KEY, 
+             RTRIM(FIELD_NAME) as FIELD_NAME, 
+             RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVPFLD
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="pageKey">
+             PAGE_KEY = #pageKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fieldName">
+             FIELD_NAME = #fieldName#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="envrnmntKey">
+             ENVRNMNT_KEY = #envrnmntKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+  </select>
+
+  <select id="selectListForImportPageExistance" resultMap="AVPFLDResult" parameterClass="AVPFLD">
+      SELECT RTRIM(AVPFLD.PAGE_KEY) AS PAGE_KEY, 
+             RTRIM(AVPFLD.FIELD_NAME) AS FIELD_NAME, 
+             RTRIM(AVPFLD.ENVRNMNT_KEY) AS ENVRNMNT_KEY,
+             RTRIM(AVPFLD.LST_CHANGED_BY) AS LST_CHANGED_BY, 
+             AVPFLD.LST_CHANGE_DATE AS LST_CHANGE_DATE, 
+             AVPFLD.TIME_STAMP AS TIME_STAMP 
+        FROM ${schema}.AVPFLD AS AVPFLD 
+       WHERE AVPFLD.PAGE_KEY = #pageKey# 
+         AND AVPFLD.FIELD_NAME = #fieldName# 
+         AND AVPFLD.ENVRNMNT_KEY IN ('AVENVBASE', #envrnmntKey#)
+  </select>
+
+  <insert id="AVPFLD.insert" parameterClass="AVPFLD">
+      INSERT 
+        INTO ${schema}.AVPFLD ( 
+                  PAGE_KEY, 
+                  FIELD_NAME, 
+                  ENVRNMNT_KEY, 
+                  LST_CHANGED_BY ) 
+      VALUES ( #pageKey#, 
+               #fieldName#,
+               #envrnmntKey#, 
+               #lstChangedBy# )
+  </insert>
+
+  <delete id="deleteAVPFLD" parameterClass="AVPFLD">
+      DELETE 
+        FROM ${schema}.AVPFLD 
+       WHERE ENVRNMNT_KEY = #envrnmntKey# 
+         AND PAGE_KEY = #pageKey# 
+         AND FIELD_NAME = #fieldName#
+  </delete>
+
+  <delete id="deleteAllAvpfldForApplicationPages" parameterClass="AVAEP">
+      DELETE 
+        FROM ${schema}.AVPFLD 
+       WHERE ENVRNMNT_KEY = #envrnmntKey# 
+         AND PAGE_KEY IN ( 
+                SELECT TBL1.PAGE_KEY 
+                  FROM ${schema}.AVPAGE TBL1
+                 WHERE TBL1.APPL_KEY = #applKey# 
+             )
+  </delete>
+
+  <select id="selectAllFieldsForPage" resultMap="PageFieldIndexResult" parameterClass="AVPFLD">
+      SELECT DISTINCT(AVFLD.FIELD_NAME), 
+             AVFLD.FIELD_DESC, 
+             AVPFLD.ENVRNMNT_KEY, 
+             AVPFLD.PAGE_KEY, 
+             AVENV.ENVRNMNT_ID 
+        FROM ${schema}.AVFLD AS AVFLD, 
+             ${schema}.AVPFLD AS AVPFLD, 
+             ${schema}.AVENV AS AVENV 
+       WHERE AVPFLD.FIELD_NAME = AVFLD.FIELD_NAME 
+         AND AVPFLD.ENVRNMNT_KEY = AVENV.ENVRNMNT_KEY 
+         AND AVPFLD.ENVRNMNT_KEY IN ('AVENVBASE', #envrnmntKey#) 
+         AND AVPFLD.PAGE_KEY = #pageKey# 
+    ORDER BY AVFLD.FIELD_NAME
+  </select>
+  
+</sqlMap>

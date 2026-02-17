@@ -1,0 +1,831 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerAuthorizationLicense.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          producerLicenseSegmentLicenseType_changed();
+          producerLicenseLoaSegmentLicenseLoaStatus_changed();
+          producerLicenseSegmentCorporateAgentId_changed();
+          onChangeActionField();
+          onStatusChange();
+	  if(document.getElementById("LicenseIndex_SelectedRows")!=null)	
+          onLoadSelect("LicenseIndex");
+
+		  prepareLoaDetailModalDialogControls();
+          if (isLoaDetailModalDialogRendered())
+          	displayLoaDetailModalDialog();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerAuthorizationLicense_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function producerLicenseSegmentLicenseType_changed()
+    {
+        if (getById("producerLicenseSegmentLicenseType") == null)
+            return;
+        var fieldValue = getById("producerLicenseSegmentLicenseType").value
+        if (fieldValue == "S")
+        {
+			var obj = getById("producerLicenseSegmentCorporateAgentId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("producerLicenseSegmentCorporateAgentId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+    }
+
+    
+    function producerLicenseLoaSegmentLicenseLoaStatus_changed()
+    {
+        if (getById("producerLicenseLoaSegmentLicenseLoaStatus") == null)
+            return;
+        var fieldValue = getById("producerLicenseLoaSegmentLicenseLoaStatus").value
+        if (fieldValue == "A")
+        {
+            var obj = getById("producerLicenseLoaSegmentLicLoaTermDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("producerLicenseLoaSegmentLicLoaTermDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("producerLicenseLoaSegmentLicLoaTermDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("producerLicenseLoaSegmentLicLoaTermDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("producerLicenseLoaSegmentLoaTermReason");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("producerLicenseLoaSegmentLoaTermReason");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+			var obj = getById("producerLicenseLoaSegmentLicLoaTermDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("producerLicenseLoaSegmentLicLoaTermDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("producerLicenseLoaSegmentLicLoaTermDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("producerLicenseLoaSegmentLicLoaTermDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+			var obj = getById("producerLicenseLoaSegmentLoaTermReason");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("producerLicenseLoaSegmentLoaTermReason");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+    }
+
+    
+    function producerLicenseSegmentCorporateAgentId_changed()
+    {
+        if (getById("producerLicenseSegmentCorporateAgentId") == null)
+            return;
+        var fieldValue = getById("producerLicenseSegmentCorporateAgentId").value
+        if (fieldValue == "S")
+        {
+            var obj = getById("producerLicenseSegmentLicenseType");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("producerLicenseSegmentLicenseType");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerAuthorizationLicense" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerAuthorizationLicenseBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerAuthorizationLicenseBackingBean" value="#{ProducerAuthorizationLicenseBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.operation}" />
+		<t:inputHidden id="confirm" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.confirm}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Active"/>
+		<table  id="active"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="checkActiveLabel" forceId="true" value="#{msg.checkActive}"/><t:htmlTag id="checkActiveReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="checkActive" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.checkActive}"  immediate="true" valueChangeListener="#{ProducerAuthorizationLicenseBackingBean.processDisplayActiveRecords}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="checkActive" id="checkActiveMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="LicenseIndexDiv" width="75%">
+		<a name="ProducerLicense"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="LicenseIndex_SelectedRows" 
+                        value="#{ProducerAuthorizationLicenseBackingBean.licenseIndexSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerAuthorizationLicenseBackingBean.licenseIndexSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="LicenseIndex" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerAuthorizationLicenseBackingBean.licenseIndexTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerAuthorizationLicenseBackingBean.licenseIndexData}"
+		   rowOnClick="selectRow(this, 'LicenseIndex', false, event);"
+		   sortColumn="#{ProducerAuthorizationLicenseBackingBean.licenseIndexSorter.sort}"
+		   sortAscending="#{ProducerAuthorizationLicenseBackingBean.licenseIndexSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.licenseIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexStateCodeHeader" onclick="clearSelection('LicenseIndex');" columnName="stateCode" arrow="true" immediate="true">
+					       <h:outputText id="licenseIndexStateCodeHeaderText" value="#{msg.licenseIndexStateCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseIndexStateCode" forceId="true" forceIdIndex="true" value="#{row.stateCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexLicenseTypeHeader" onclick="clearSelection('LicenseIndex');" columnName="licenseType" arrow="true" immediate="true">
+					       <h:outputText id="licenseIndexLicenseTypeHeaderText" value="#{msg.licenseIndexLicenseType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseIndexLicenseType" forceId="true" forceIdIndex="true" value="#{row.licenseType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexLOAHeader" onclick="clearSelection('LicenseIndex');" columnName="LOA" arrow="true" immediate="true">
+					       <h:outputText id="licenseIndexLOAHeaderText" value="#{msg.licenseIndexLOA}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseIndexLOA" forceId="true" forceIdIndex="true" value="#{row.LOA}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexLicenseStatusHeader" onclick="clearSelection('LicenseIndex');" columnName="licenseStatus" arrow="true" immediate="true">
+					       <h:outputText id="licenseIndexLicenseStatusHeaderText" value="#{msg.licenseIndexLicenseStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseIndexLicenseStatus" forceId="true" forceIdIndex="true" value="#{row.licenseStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexLicenseEffectiveDateHeader" onclick="clearSelection('LicenseIndex');" columnName="licenseEffectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseIndexLicenseEffectiveDateHeaderText" value="#{msg.licenseIndexLicenseEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.licenseEffectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexTerminationDateHeader" onclick="clearSelection('LicenseIndex');" columnName="terminationDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseIndexTerminationDateHeaderText" value="#{msg.licenseIndexTerminationDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.terminationDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseIndexLicRenewalDateHeader" onclick="clearSelection('LicenseIndex');" columnName="licRenewalDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseIndexLicRenewalDateHeaderText" value="#{msg.licenseIndexLicRenewalDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.licRenewalDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="LicenseIndexScroll"
+							for="LicenseIndex"
+							binding="#{ProducerAuthorizationLicenseBackingBean.licenseIndexDataScroller}"
+							fastStep="10"
+							pageCountVar="LicenseIndexPageCount"
+							pageIndexVar="LicenseIndexPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerAuthorizationLicenseBackingBean.licenseIndexClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="LicenseIndexScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="LicenseIndexScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="LicenseIndexScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="LicenseIndexScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="LicenseIndexScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="LicenseIndexScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="actionfieldLabel" forceId="true" value="#{msg.actionfield}"/><t:htmlTag id="actionfieldReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="actionfield" forceId="true" styleClass="textInput"   immediate="true" valueChangeListener="#{ProducerAuthorizationLicenseBackingBean.processAction}"  value="#{ProducerAuthorizationLicenseBackingBean.actionfield}" 
+ onchange="setFieldChange(true);;onChangeActionField();this.form.onsubmit();this.form.submit();">
+						<f:selectItems id="actionfieldSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.actionfieldOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="actionfield" id="actionfieldMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.keyInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="licenseGroup"/>
+		<table  id="licenseGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseSegmentStateCodeLabel" forceId="true" value="#{msg.producerLicenseSegmentStateCode}"/><t:htmlTag id="producerLicenseSegmentStateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseSegmentStateCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.stateCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerLicenseSegmentStateCodeSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegmentStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseSegmentStateCode" id="producerLicenseSegmentStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseSegmentLicenseTypeLabel" forceId="true" value="#{msg.producerLicenseSegmentLicenseType}"/><t:htmlTag id="producerLicenseSegmentLicenseTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseSegmentLicenseType" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.licenseType}" 
+ onchange="setFieldChange(true);producerLicenseSegmentLicenseType_changed();;">
+						<f:selectItems id="producerLicenseSegmentLicenseTypeSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegmentLicenseTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseSegmentLicenseType" id="producerLicenseSegmentLicenseTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseLoaSegmentLicenseLoaLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLicenseLoa}"/><t:htmlTag id="producerLicenseLoaSegmentLicenseLoaReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseLoaSegmentLicenseLoa" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.licenseLoa}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerLicenseLoaSegmentLicenseLoaSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegmentLicenseLoaOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseLoaSegmentLicenseLoa" id="producerLicenseLoaSegmentLicenseLoaMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseLoaSegmentLicLoaEffDateLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLicLoaEffDate}"/><t:htmlTag id="producerLicenseLoaSegmentLicLoaEffDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerLicenseLoaSegmentLicLoaEffDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.licLoaEffDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="producerLicenseLoaSegmentLicLoaEffDate" id="producerLicenseLoaSegmentLicLoaEffDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentLicExpirationDateLabel" forceId="true" value="#{msg.producerLicenseSegmentLicExpirationDate}"/><t:htmlTag id="producerLicenseSegmentLicExpirationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerLicenseSegmentLicExpirationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.licExpirationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="producerLicenseSegmentLicExpirationDate" id="producerLicenseSegmentLicExpirationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentLicenseNumberLabel" forceId="true" value="#{msg.producerLicenseSegmentLicenseNumber}"/><t:htmlTag id="producerLicenseSegmentLicenseNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerLicenseSegmentLicenseNumber" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.licenseNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerLicenseSegmentLicenseNumber" id="producerLicenseSegmentLicenseNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseLoaSegmentLicenseLoaStatusLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLicenseLoaStatus}"/><t:htmlTag id="producerLicenseLoaSegmentLicenseLoaStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseLoaSegmentLicenseLoaStatus" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.licenseLoaStatus}" 
+ onchange="setFieldChange(true);producerLicenseLoaSegmentLicenseLoaStatus_changed();;">
+						<f:selectItems id="producerLicenseLoaSegmentLicenseLoaStatusSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegmentLicenseLoaStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseLoaSegmentLicenseLoaStatus" id="producerLicenseLoaSegmentLicenseLoaStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="residentInd" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.residentInd}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="residentInd" id="residentIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="residentIndLabel" forceId="true" value="#{msg.residentInd}"/><t:htmlTag id="residentIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseSegmentCountryCodeLabel" forceId="true" value="#{msg.producerLicenseSegmentCountryCode}"/><t:htmlTag id="producerLicenseSegmentCountryCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseSegmentCountryCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.countryCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerLicenseSegmentCountryCodeSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegmentCountryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseSegmentCountryCode" id="producerLicenseSegmentCountryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentCorporateAgentIdLabel" forceId="true" value="#{msg.producerLicenseSegmentCorporateAgentId}"/><t:htmlTag id="producerLicenseSegmentCorporateAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerLicenseSegmentCorporateAgentId" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.corporateAgentId}" required="false" maxlength="10" size="13"  onblur="producerLicenseSegmentCorporateAgentId_changed();" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerLicenseSegmentCorporateAgentId" id="producerLicenseSegmentCorporateAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseLoaSegmentLicLoaTermDateLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLicLoaTermDate}"/><t:htmlTag id="producerLicenseLoaSegmentLicLoaTermDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerLicenseLoaSegmentLicLoaTermDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.licLoaTermDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="producerLicenseLoaSegmentLicLoaTermDate" id="producerLicenseLoaSegmentLicLoaTermDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerLicenseLoaSegmentLoaTermReasonLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLoaTermReason}"/><t:htmlTag id="producerLicenseLoaSegmentLoaTermReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerLicenseLoaSegmentLoaTermReason" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.loaTermReason}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerLicenseLoaSegmentLoaTermReasonSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegmentLoaTermReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerLicenseLoaSegmentLoaTermReason" id="producerLicenseLoaSegmentLoaTermReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentUserAreaLabel" forceId="true" value="#{msg.producerLicenseSegmentUserArea}"/><t:htmlTag id="producerLicenseSegmentUserAreaReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:inputText id="producerLicenseSegmentUserArea" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.userArea}" required="false" maxlength="60" size="71"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerLicenseSegmentUserArea" id="producerLicenseSegmentUserAreaMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseLoaSegmentUserAreaLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentUserArea}"/><t:htmlTag id="producerLicenseLoaSegmentUserAreaReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:inputText id="producerLicenseLoaSegmentUserArea" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.userArea}" required="false" maxlength="60" size="71"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerLicenseLoaSegmentUserArea" id="producerLicenseLoaSegmentUserAreaMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentLastChangeOperatorLabel" forceId="true" value="#{msg.producerLicenseSegmentLastChangeOperator}"/><t:htmlTag id="producerLicenseSegmentLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerLicenseSegmentLastChangeOperator" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="producerLicenseSegmentLastChangeOperator" id="producerLicenseSegmentLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseLoaSegmentLastChangeOperatorLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLastChangeOperator}"/><t:htmlTag id="producerLicenseLoaSegmentLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerLicenseLoaSegmentLastChangeOperator" forceId="true" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="producerLicenseLoaSegmentLastChangeOperator" id="producerLicenseLoaSegmentLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseSegmentLastChangeDateLabel" forceId="true" value="#{msg.producerLicenseSegmentLastChangeDate}"/><t:htmlTag id="producerLicenseSegmentLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="producerLicenseSegmentLastChangeDate" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseSegment.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="producerLicenseSegmentLastChangeDate" id="producerLicenseSegmentLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerLicenseLoaSegmentLastChangeDateLabel" forceId="true" value="#{msg.producerLicenseLoaSegmentLastChangeDate}"/><t:htmlTag id="producerLicenseLoaSegmentLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="producerLicenseLoaSegmentLastChangeDate" value="#{ProducerAuthorizationLicenseBackingBean.producerLicenseLoaSegment.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="producerLicenseLoaSegmentLastChangeDate" id="producerLicenseLoaSegmentLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="addLOA" forceId="true" styleClass="button"  action="#{ProducerAuthorizationLicenseBackingBean.processAddLOA}" value="#{msg.addLOA}" immediate="false"  onclick="return onAddLOA()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerAuthorizationLicenseBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerAuthorizationLicenseBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerAuthorizationLicenseBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerAuthorizationLicenseBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerAuthorizationLicenseBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProducerAuthorizationLicenseBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+
+   <a:modalDialog backingBean="#{ProducerAuthorizationLicenseBackingBean}" dialogId="loaDetailModalDialog" cappedDialogId="LoaDetailModalDialog" title="LOA License">
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="loaDetail"/>
+		<table  id="loaDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licLOALabel" forceId="true" value="#{msg.licLOA}"/><t:htmlTag id="licLOAReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licLOA" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.licLOA}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="licLOASelectItems" value="#{ProducerAuthorizationLicenseBackingBean.licLOAOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licLOA" id="licLOAMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="loaEffDateLabel" forceId="true" value="#{msg.loaEffDate}"/><t:htmlTag id="loaEffDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="loaEffDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationLicenseBackingBean.loaEffDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="loaEffDate" id="loaEffDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="loaStatusLabel" forceId="true" value="#{msg.loaStatus}"/><t:htmlTag id="loaStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="loaStatus" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.loaStatus}" 
+ onchange="setFieldChange(true);;onStatusChange();">
+						<f:selectItems id="loaStatusSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.loaStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="loaStatus" id="loaStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="loaTerminationDateLabel" forceId="true" value="#{msg.loaTerminationDate}"/><t:htmlTag id="loaTerminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="loaTerminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationLicenseBackingBean.loaTerminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="loaTerminationDate" id="loaTerminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="loaTermReasonLabel" forceId="true" value="#{msg.loaTermReason}"/><t:htmlTag id="loaTermReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="loaTermReason" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationLicenseBackingBean.loaTermReason}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="loaTermReasonSelectItems" value="#{ProducerAuthorizationLicenseBackingBean.loaTermReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="loaTermReason" id="loaTermReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="loaComments"/>
+		<table  id="loaComments"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="commentsLabel" forceId="true" value="#{msg.comments}"/><t:htmlTag id="commentsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:inputText id="comments" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationLicenseBackingBean.comments}" required="false" maxlength="60" size="36"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="comments" id="commentsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+   </a:modalDialog>
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

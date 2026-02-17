@@ -1,0 +1,19 @@
+#if($field.InTable)
+						<td class="list-column-left">
+#if($field.ReadOnly)
+							
+#else
+							<select id="$id" multiple="true">
+#foreach($allowableValue in $allowableValues)
+  								<option value="$allowableValue.core"#if($allowableValue.Default) selected="true"#end>$allowableValue.display</option>
+#end
+							</select>
+#end
+						</td>
+#else
+					<select id="$id" multiple="true">
+#foreach($allowableValue in $allowableValues)
+  						<option value="$allowableValue.core"#if($allowableValue.Default) selected="true"#end>$allowableValue.display</option>
+#end
+					</select>
+#end

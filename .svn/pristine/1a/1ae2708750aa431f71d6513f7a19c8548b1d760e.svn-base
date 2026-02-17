@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+	  if(document.getElementById("AlphaSearchSearchReturn_SelectedRows")!=null)	
+          onLoadSelect("AlphaSearchSearchReturn");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/search/AlphaSearch_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.search.AlphaSearch" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AlphaSearchBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AlphaSearchBackingBean" value="#{AlphaSearchBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AlphaSearchBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AlphaSearchBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{AlphaSearchBackingBean.page}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageKey"/>
+		<table  id="pageKey"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AlphaSearchSearchReturnDiv" width="75%">
+		<a name="IndividualAlphaSearch"/>
+        <t:inputHidden forceId="true" id="AlphaSearchSearchReturn_SelectedRows" 
+                       value="#{AlphaSearchBackingBean.alphaSearchSearchReturnSelectedRows}" />
+        <t:dataTable id="AlphaSearchSearchReturn" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AlphaSearchBackingBean.alphaSearchSearchReturnTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{AlphaSearchBackingBean.alphaSearchSearchReturnData}"
+		   rowOnClick="selectRow(this, 'AlphaSearchSearchReturn', false, event);"
+		   sortColumn="#{AlphaSearchBackingBean.alphaSearchSearchReturnSorter.sort}"
+		   sortAscending="#{AlphaSearchBackingBean.alphaSearchSearchReturnSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnCompanyCodeHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="companyCode" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnCompanyCodeHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnAgentIdHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnAgentIdHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnCorporateNameHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="corporateName" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnCorporateNameHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnCorporateName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnCorporateName" forceId="true" forceIdIndex="true" value="#{row.corporateName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnTaxNumberHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="taxNumber" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnTaxNumberHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnTaxNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnTaxNumber" forceId="true" forceIdIndex="true" value="#{row.taxNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnOfficeIdHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="officeId" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnOfficeIdHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnOfficeId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnOfficeId" forceId="true" forceIdIndex="true" value="#{row.officeId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="alphaSearchAlphaSearchSearchReturnCityHeader" onclick="clearSelection('AlphaSearchSearchReturn');" columnName="city" arrow="true" immediate="true">
+					       <h:outputText id="alphaSearchAlphaSearchSearchReturnCityHeaderText" value="#{msg.alphaSearchAlphaSearchSearchReturnCity}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="alphaSearchAlphaSearchSearchReturnCity" forceId="true" forceIdIndex="true" value="#{row.city}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AlphaSearchSearchReturnScroll"
+							for="AlphaSearchSearchReturn"
+							binding="#{AlphaSearchBackingBean.alphaSearchSearchReturnDataScroller}"
+							fastStep="10"
+							pageCountVar="AlphaSearchSearchReturnPageCount"
+							pageIndexVar="AlphaSearchSearchReturnPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{AlphaSearchBackingBean.alphaSearchSearchReturnClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AlphaSearchSearchReturnScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AlphaSearchSearchReturnScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AlphaSearchSearchReturnScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AlphaSearchSearchReturnScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AlphaSearchSearchReturnScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AlphaSearchSearchReturnScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AlphaSearchBackingBean.submit}" 
+           rendered="#{AlphaSearchBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{AlphaSearchBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AlphaSearchBackingBean.delete}" 
+           rendered="#{AlphaSearchBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVAPPL">
+
+  <typeAlias alias="AVAPPL" type="com.csc.fsg.life.avm.arch.bo.AvapplModelImpl" />
+
+  <resultMap id="AVAPPLResult" class="AVAPPL">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="applId" column="APPL_ID" />
+    <result property="applDesc" column="APPL_DESC" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVAPPL" resultMap="AVAPPLResult" parameterClass="AVAPPL">
+      SELECT RTRIM(APPL_KEY) as APPL_KEY, 
+             RTRIM(APPL_ID) as APPL_ID, 
+             RTRIM(APPL_DESC) as APPL_DESC, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY,
+             LST_CHANGE_DATE, TIME_STAMP 
+        FROM ${schema}.AVAPPL 
+       WHERE APPL_KEY = #applKey# 
+         AND APPL_ID = #applId# 
+         AND APPL_DESC = #applDesc# 
+         AND LST_CHANGED_BY = #lstChangedBy# 
+         AND LST_CHANGE_DATE = #lstChangeDate# 
+         AND TIME_STAMP = #timeStamp#
+  </select>
+
+  <select id="selectListFromAVAPPL" resultMap="AVAPPLResult" parameterClass="AVAPPL">
+      SELECT RTRIM(APPL_KEY) as APPL_KEY,	
+             RTRIM(APPL_ID) as APPL_ID,	
+             RTRIM(APPL_DESC) as APPL_DESC,	
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY,	
+             LST_CHANGE_DATE,	
+             TIME_STAMP	
+        FROM ${schema}.AVAPPL
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="applKey">
+             APPL_KEY = #applKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="applId">
+             APPL_ID = #applId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="applDesc">
+             APPL_DESC = #applDesc#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+             ORDER BY APPL_ID
+  </select>
+
+  <insert id="insertAVAPPL" parameterClass="AVAPPL">
+      INSERT 
+        INTO ${schema}.AVAPPL ( 
+                 APPL_KEY, 
+                 APPL_ID, 
+                 APPL_DESC, 
+                 LST_CHANGED_BY ) 
+      VALUES ( #applKey#, 
+               #applId#, 
+               #applDesc#,
+               #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVAPPL" parameterClass="AVAPPL">
+      UPDATE ${schema}.AVAPPL 
+         SET APPL_ID = #applId#,
+             APPL_DESC = #applDesc#,
+             LST_CHANGED_BY = #lstChangedBy#,
+             LST_CHANGE_DATE = DEFAULT,
+             TIME_STAMP = DEFAULT
+       WHERE APPL_KEY = #applKey#
+  </update>
+
+</sqlMap>

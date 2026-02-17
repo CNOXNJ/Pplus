@@ -1,0 +1,2301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+          eventId_changed();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/PendingPayDetail_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function eventId_changed()
+    {
+        if (getById("eventId") == null)
+            return;
+        var fieldValue = getById("eventId").value
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaymentSource");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaymentSourceLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaymentSource");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaymentSourceLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataReversalCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataReversalCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataReversalCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataReversalCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "CSA" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataAmountPaid");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataAmountPaidLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataAmountPaid");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataAmountPaidLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPolicyNumber");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPolicyNumberLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPolicyNumber");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPolicyNumberLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaymentAccount");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaymentAccountLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaymentAccount");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaymentAccountLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCheckDate");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCheckDateLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCheckDate");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCheckDateLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCheckNumber");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCheckNumberLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCheckNumber");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCheckNumberLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataDebitCreditCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataDebitCreditCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataDebitCreditCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataDebitCreditCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCovPlanCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCovPlanCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCovPlanCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCovPlanCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataDuration");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataDurationLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataDuration");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataDurationLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCoverageSeqNo");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCoverageSeqNoLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCoverageSeqNo");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCoverageSeqNoLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPayDescription");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPayDescriptionLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPayDescription");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPayDescriptionLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentNumber");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentNumberLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentNumber");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentNumberLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentLevel");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentLevelLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentLevel");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentLevelLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPremiumAmount");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPremiumAmountLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPremiumAmount");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPremiumAmountLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCommPercentSpl");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCommPercentSplLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCommPercentSpl");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCommPercentSplLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "AB" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataOrigTrxCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataOrigTrxCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataOrigTrxCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataOrigTrxCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AR" || 
+             fieldValue == "AB" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataCommRate");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataCommRateLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataCommRate");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataCommRateLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataTradePartIdNum");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataTradePartIdNumLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataTradePartIdNum");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataTradePartIdNumLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataClearinghouseName");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataClearinghouseNameLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataClearinghouseName");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataClearinghouseNameLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataTradePrtCtlNum");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataTradePrtCtlNumLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataTradePrtCtlNum");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataTradePrtCtlNumLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataClearCtlNum");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataClearCtlNumLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataClearCtlNum");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataClearCtlNumLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataApplCtlNum");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataApplCtlNumLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataApplCtlNum");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataApplCtlNumLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdmnPostNumber");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataAdmnPostNumberLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdmnPostNumber");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataAdmnPostNumberLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataIssueState");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataIssueStateLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataIssueState");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataIssueStateLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataBasisAmount");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataBasisAmountLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataBasisAmount");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataBasisAmountLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataVestingPercent");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataVestingPercentLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataVestingPercent");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataVestingPercentLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataEntryDefCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataEntryDefCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataEntryDefCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataEntryDefCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataNumberOfLives");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataNumberOfLivesLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataNumberOfLives");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataNumberOfLivesLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("basisPoints");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("basisPointsLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("basisPoints");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("basisPointsLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("surrenderedPremium");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("surrenderedPremiumLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("surrenderedPremium");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("surrenderedPremiumLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("chargebackRate");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("chargebackRateLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("chargebackRate");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("chargebackRateLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("surrenderedCommission");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("surrenderedCommissionLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("surrenderedCommission");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("surrenderedCommissionLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPctPaid");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPctPaidLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPctPaid");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPctPaidLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdvancePlanCode");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataAdvancePlanCodeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdvancePlanCode");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataAdvancePlanCodeLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("prevSupId");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("prevSupIdLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("prevSupId");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("prevSupIdLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("newSupId");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("newSupIdLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("newSupId");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("newSupIdLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentId");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentIdLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaidAgentId");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaidAgentIdLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataRegionNumber");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataRegionNumberLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataRegionNumber");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataRegionNumberLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataWritingAgentId");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataWritingAgentIdLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataWritingAgentId");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataWritingAgentIdLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataWritingAgentProf");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataWritingAgentProfLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataWritingAgentProf");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataWritingAgentProfLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("prevInfo");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("prevInfoLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("prevInfo");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("prevInfoLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("newInfo");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("newInfoLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("newInfo");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("newInfoLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaySubordAgent");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataPaySubordAgentLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataPaySubordAgent");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataPaySubordAgentLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "CSA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdvanceBasis");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataAdvanceBasisLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataAdvanceBasis");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataAdvanceBasisLabel").style.display = "block";
+			}
+        } 
+
+        if (fieldValue == "AJ" || 
+             fieldValue == "OA" || 
+             fieldValue == "OR" || 
+             fieldValue == "PI" || 
+             fieldValue == "PD" || 
+             fieldValue == "PK" || 
+             fieldValue == "PE" || 
+             fieldValue == "PJ" || 
+             fieldValue == "PP" || 
+             fieldValue == "AO" || 
+             fieldValue == "AR" || 
+             fieldValue == "AE" || 
+             fieldValue == "CI" || 
+             fieldValue == "DU" || 
+             fieldValue == "EX" || 
+             fieldValue == "SF" || 
+             fieldValue == "AB" || 
+             fieldValue == "DE" || 
+             fieldValue == "DA" || 
+             fieldValue == "SV" || 
+             fieldValue == "FA" || 
+             fieldValue == "IA" || 
+             fieldValue == "SA" || 
+             fieldValue == "99" || 
+             fieldValue == "AU" || 
+             fieldValue == "AX" || 
+             fieldValue == "CSM" || 
+             fieldValue == "RO" || 
+             fieldValue == "RC" || 
+             fieldValue == "CKCD" || 
+             fieldValue == "AT")
+        {
+			var obj = getById("producerPaymentRecordsApayOccursDataContractType");
+			if(obj != null) {
+				obj.style.display = "none";
+				getById("producerPaymentRecordsApayOccursDataContractTypeLabel").style.display = "none";
+			}
+        }
+		else {
+			var obj = getById("producerPaymentRecordsApayOccursDataContractType");
+			if(obj != null) {
+				obj.style.display = "block";
+				getById("producerPaymentRecordsApayOccursDataContractTypeLabel").style.display = "block";
+			}
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.PendingPayDetail" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PendingPayDetailBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PendingPayDetailBackingBean" value="#{PendingPayDetailBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PendingPayDetailBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PendingPayDetailBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="eventId" forceId="true" value="#{PendingPayDetailBackingBean.eventId}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PayDetailHide"/>
+		<table  id="payDetailHide"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PayDetailHead"/>
+     	<table  id="payDetailHead"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="50%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="transIdLabel" forceId="true" value="#{msg.transId}"/><t:htmlTag id="transIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="transId" value="#{PendingPayDetailBackingBean.transId}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="transId" id="transIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPolicyNumberLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPolicyNumber}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPolicyNumber" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.policyNumber}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPolicyNumber" id="producerPaymentRecordsApayOccursDataPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataEffectiveDateLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataEffectiveDate}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataEffectiveDate" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.effectiveDate}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataEffectiveDate" id="producerPaymentRecordsApayOccursDataEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataProcessDateLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataProcessDate}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataProcessDate" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.processDate}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataProcessDate" id="producerPaymentRecordsApayOccursDataProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PayDetail"/>
+     	<table  id="payDetail"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="60%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaymentSourceLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaymentSource}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaymentSourceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaymentSource" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paymentSource}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaymentSource" id="producerPaymentRecordsApayOccursDataPaymentSourceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataWritingAgentIdLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataWritingAgentId}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataWritingAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataWritingAgentId" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.writingAgentId}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataWritingAgentId" id="producerPaymentRecordsApayOccursDataWritingAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataAmountPaidLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataAmountPaid}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataAmountPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerPaymentRecordsApayOccursDataAmountPaid" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.amountPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="producerPaymentRecordsApayOccursDataAmountPaid" id="producerPaymentRecordsApayOccursDataAmountPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataWritingAgentProfLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataWritingAgentProf}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataWritingAgentProfReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataWritingAgentProf" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.writingAgentProf}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataWritingAgentProf" id="producerPaymentRecordsApayOccursDataWritingAgentProfMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaymentAccountLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaymentAccount}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaymentAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaymentAccount" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paymentAccount}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaymentAccount" id="producerPaymentRecordsApayOccursDataPaymentAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataDebitCreditCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataDebitCreditCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataDebitCreditCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataDebitCreditCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.debitCreditCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataDebitCreditCode" id="producerPaymentRecordsApayOccursDataDebitCreditCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCoverageSeqNoLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCoverageSeqNo}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCoverageSeqNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCoverageSeqNo" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.coverageSeqNo}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCoverageSeqNo" id="producerPaymentRecordsApayOccursDataCoverageSeqNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentIdLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaidAgentId}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaidAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentId" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paidAgentId}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaidAgentId" id="producerPaymentRecordsApayOccursDataPaidAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentLevelLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaidAgentLevel}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaidAgentLevelReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentLevel" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paidAgentLevel}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaidAgentLevel" id="producerPaymentRecordsApayOccursDataPaidAgentLevelMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataOrigTrxCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataOrigTrxCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataOrigTrxCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataOrigTrxCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.origTrxCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataOrigTrxCode" id="producerPaymentRecordsApayOccursDataOrigTrxCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPayDescriptionLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPayDescription}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPayDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPayDescription" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.payDescription}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPayDescription" id="producerPaymentRecordsApayOccursDataPayDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdvancePlanCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataAdvancePlanCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataAdvancePlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdvancePlanCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.advancePlanCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataAdvancePlanCode" id="producerPaymentRecordsApayOccursDataAdvancePlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataReversalCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataReversalCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataReversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataReversalCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.reversalCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataReversalCode" id="producerPaymentRecordsApayOccursDataReversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCommPercentSplLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCommPercentSpl}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCommPercentSplReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCommPercentSpl" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.commPercentSpl}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCommPercentSpl" id="producerPaymentRecordsApayOccursDataCommPercentSplMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCovPlanCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCovPlanCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCovPlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCovPlanCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.covPlanCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCovPlanCode" id="producerPaymentRecordsApayOccursDataCovPlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPctPaidLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPctPaid}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPctPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPctPaid" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.pctPaid}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPctPaid" id="producerPaymentRecordsApayOccursDataPctPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPremiumAmountLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPremiumAmount}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPremiumAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerPaymentRecordsApayOccursDataPremiumAmount" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.premiumAmount}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPremiumAmount" id="producerPaymentRecordsApayOccursDataPremiumAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataBasisAmountLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataBasisAmount}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataBasisAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerPaymentRecordsApayOccursDataBasisAmount" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.basisAmount}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="producerPaymentRecordsApayOccursDataBasisAmount" id="producerPaymentRecordsApayOccursDataBasisAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCommRateLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCommRate}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCommRateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCommRate" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.commRate}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCommRate" id="producerPaymentRecordsApayOccursDataCommRateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataEntryDefCodeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataEntryDefCode}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataEntryDefCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataEntryDefCode" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.entryDefCode}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataEntryDefCode" id="producerPaymentRecordsApayOccursDataEntryDefCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdvanceBasisLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataAdvanceBasis}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataAdvanceBasisReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdvanceBasis" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.advanceBasis}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataAdvanceBasis" id="producerPaymentRecordsApayOccursDataAdvanceBasisMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataDurationLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataDuration}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataDuration" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.duration}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataDuration" id="producerPaymentRecordsApayOccursDataDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataIssueStateLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataIssueState}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataIssueStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataIssueState" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.issueState}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataIssueState" id="producerPaymentRecordsApayOccursDataIssueStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentNumberLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaidAgentNumber}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaidAgentNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaidAgentNumber" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paidAgentNumber}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaidAgentNumber" id="producerPaymentRecordsApayOccursDataPaidAgentNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaySubordAgentLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataPaySubordAgent}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataPaySubordAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataPaySubordAgent" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.paySubordAgent}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataPaySubordAgent" id="producerPaymentRecordsApayOccursDataPaySubordAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCheckDateLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCheckDate}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCheckDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCheckDate" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.checkDate}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCheckDate" id="producerPaymentRecordsApayOccursDataCheckDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataCheckNumberLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataCheckNumber}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataCheckNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataCheckNumber" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.checkNumber}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataCheckNumber" id="producerPaymentRecordsApayOccursDataCheckNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataTradePartIdNumLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataTradePartIdNum}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataTradePartIdNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataTradePartIdNum" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.tradePartIdNum}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataTradePartIdNum" id="producerPaymentRecordsApayOccursDataTradePartIdNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataClearinghouseNameLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataClearinghouseName}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataClearinghouseNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataClearinghouseName" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.clearinghouseName}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataClearinghouseName" id="producerPaymentRecordsApayOccursDataClearinghouseNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataTradePrtCtlNumLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataTradePrtCtlNum}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataTradePrtCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataTradePrtCtlNum" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.tradePrtCtlNum}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataTradePrtCtlNum" id="producerPaymentRecordsApayOccursDataTradePrtCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataClearCtlNumLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataClearCtlNum}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataClearCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataClearCtlNum" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.clearCtlNum}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataClearCtlNum" id="producerPaymentRecordsApayOccursDataClearCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataApplCtlNumLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataApplCtlNum}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataApplCtlNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataApplCtlNum" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.applCtlNum}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataApplCtlNum" id="producerPaymentRecordsApayOccursDataApplCtlNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdmnPostNumberLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataAdmnPostNumber}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataAdmnPostNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataAdmnPostNumber" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.admnPostNumber}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataAdmnPostNumber" id="producerPaymentRecordsApayOccursDataAdmnPostNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataRegionNumberLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataRegionNumber}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataRegionNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataRegionNumber" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.regionNumber}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataRegionNumber" id="producerPaymentRecordsApayOccursDataRegionNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataContractTypeLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataContractType}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataContractTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataContractType" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.contractType}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataContractType" id="producerPaymentRecordsApayOccursDataContractTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataVestingPercentLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataVestingPercent}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataVestingPercentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataVestingPercent" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.vestingPercent}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataVestingPercent" id="producerPaymentRecordsApayOccursDataVestingPercentMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataNumberOfLivesLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataNumberOfLives}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataNumberOfLivesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataNumberOfLives" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.numberOfLives}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataNumberOfLives" id="producerPaymentRecordsApayOccursDataNumberOfLivesMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerPaymentRecordsApayOccursDataNsfIndicatorLabel" forceId="true" value="#{msg.producerPaymentRecordsApayOccursDataNsfIndicator}"/><t:htmlTag id="producerPaymentRecordsApayOccursDataNsfIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerPaymentRecordsApayOccursDataNsfIndicator" forceId="true" value="#{PendingPayDetailBackingBean.producerPaymentRecordsApayOccursData.nsfIndicator}" styleClass="text"/>
+
+					<t:message for="producerPaymentRecordsApayOccursDataNsfIndicator" id="producerPaymentRecordsApayOccursDataNsfIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="back" forceId="true" styleClass="button"  action="#{PendingPayDetailBackingBean.backToPPay}" value="#{msg.back}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PendingPayDetailBackingBean.submit}" 
+           rendered="#{PendingPayDetailBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PendingPayDetailBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PendingPayDetailBackingBean.delete}" 
+           rendered="#{PendingPayDetailBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

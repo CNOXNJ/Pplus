@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CaseAdd.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/CaseAdd_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.CaseAdd" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CaseAddBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CaseAddBackingBean" value="#{CaseAddBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CaseAddBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CaseAddBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanEffDteLabel" forceId="true" value="#{msg.planInfoPlanEffDte}"/><t:htmlTag id="planInfoPlanEffDteReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:inputCalendar id="planInfoPlanEffDte" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{CaseAddBackingBean.planInfo.planEffDte}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="planInfoPlanEffDte" id="planInfoPlanEffDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="planInfoPlanIdLabel" forceId="true" value="#{msg.planInfoPlanId}"/><t:htmlTag id="planInfoPlanIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="planInfoPlanId" forceId="true" value="#{CaseAddBackingBean.planInfo.planId}" styleClass="text"/>
+
+					<t:message for="planInfoPlanId" id="planInfoPlanIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoCommissionOptionCodeLabel" forceId="true" value="#{msg.planInfoCommissionOptionCode}"/><t:htmlTag id="planInfoCommissionOptionCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="planInfoCommissionOptionCode" forceId="true" styleClass="textInput"   value="#{CaseAddBackingBean.planInfo.commissionOptionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="planInfoCommissionOptionCodeSelectItems" value="#{CaseAddBackingBean.planInfoCommissionOptionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="planInfoCommissionOptionCode" id="planInfoCommissionOptionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoGroupParticipantIndLabel" forceId="true" value="#{msg.planInfoGroupParticipantInd}"/><t:htmlTag id="planInfoGroupParticipantIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="planInfoGroupParticipantInd" forceId="true" value="#{CaseAddBackingBean.planInfo.groupParticipantInd}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{CaseAddBackingBean.planInfoGroupParticipantIndOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="planInfoGroupParticipantInd" id="planInfoGroupParticipantIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planInfoPlanDurDefLabel" forceId="true" value="#{msg.planInfoPlanDurDef}"/><t:htmlTag id="planInfoPlanDurDefReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="planInfoPlanDurDef" forceId="true" value="#{CaseAddBackingBean.planInfo.planDurDef}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{CaseAddBackingBean.planInfoPlanDurDefOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="planInfoPlanDurDef" id="planInfoPlanDurDefMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="advanceIndicator" forceId="true" value="#{CaseAddBackingBean.advanceIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="advanceIndicator" id="advanceIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="advanceIndicatorLabel" forceId="true" value="#{msg.advanceIndicator}"/><t:htmlTag id="advanceIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="billingIndicator" forceId="true" value="#{CaseAddBackingBean.billingIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="billingIndicator" id="billingIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="billingIndicatorLabel" forceId="true" value="#{msg.billingIndicator}"/><t:htmlTag id="billingIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="specialCaseIndicator" forceId="true" value="#{CaseAddBackingBean.specialCaseIndicator}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="specialCaseIndicator" id="specialCaseIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="specialCaseIndicatorLabel" forceId="true" value="#{msg.specialCaseIndicator}"/><t:htmlTag id="specialCaseIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="preferredProducer" forceId="true" value="#{CaseAddBackingBean.preferredProducer}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="preferredProducer" id="preferredProducerMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="preferredProducerLabel" forceId="true" value="#{msg.preferredProducer}"/><t:htmlTag id="preferredProducerReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CaseAddBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{CaseAddBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{CaseAddBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{CaseAddBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{CaseAddBackingBean.delete}" 
+           onclick="onCancel()" 
+           rendered="#{CaseAddBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,38 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+
+<ui:composition>
+
+	<t:inputCalendar id="${id}" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" 
+	                 renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" 
+                     size="10" styleClass="textInput" currentDayCellClass="currentDayCell" 
+                     value="${businessObject.effectiveDate}" renderAsPopup="true"
+					 popupTodayString="Today is:" popupWeekString="Wk" 
+                     popupDateFormat="MM/dd/yyyy" required="${required}"
+	                 onchange="formatDate(this);setFieldChange(true);checkBackdateReason(this);"/>
+	<t:htmlTag value="span" rendered="${backdate}" styleClass="textLabel">
+	  Backdate Reason: 
+	  <t:selectOneMenu id="backdateReason" forceId="true" styleClass="textInput"
+                       value="#{businessObject.backdateCode}" 
+                       onchange="setFieldChange(true);">
+		 <f:selectItems value="#{backingBean.backdateReasonOptions}"/>
+	  </t:selectOneMenu>
+	</t:htmlTag>
+<t:htmlTag value="script" rendered="${backdate}">
+<!-- 
+var aartDate = convertStringToDate("${backingBean.userContext.aartDateDisplay}");
+function checkBackdateReasonLocal() 
+{
+  checkBackdateReason(getById("${id}"));
+}
+window.attachEvent("onload", checkBackdateReasonLocal);
+-->
+</t:htmlTag>
+	<t:message for="${id}" showDetail="true" showSummary="false"/>
+
+</ui:composition>
+
+</html>

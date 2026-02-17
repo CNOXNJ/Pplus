@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProductHierarchyIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/ProductHierarchyGroupMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.ProductHierarchyGroupMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProductHierarchyIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProductHierarchyIndexBackingBean" value="#{ProductHierarchyIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProductHierarchyIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProductHierarchyIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{ProductHierarchyIndexBackingBean.page}" />
+		<t:inputHidden id="prhiOperation" forceId="true" value="#{ProductHierarchyIndexBackingBean.prhiOperation}" />
+		<t:inputHidden id="prhis1Operation" forceId="true" value="#{ProductHierarchyIndexBackingBean.prhis1Operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageNavigation"/>
+		<table  id="pageNavigation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhis1ProductOrGroupLabel" forceId="true" value="#{msg.prhis1ProductOrGroup}"/><t:htmlTag id="prhis1ProductOrGroupReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prhis1ProductOrGroup" forceId="true" value="#{ProductHierarchyIndexBackingBean.prhis1ProductOrGroup}" styleClass="text"/>
+
+					<t:message for="prhis1ProductOrGroup" id="prhis1ProductOrGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhis1PlanCodeLabel" forceId="true" value="#{msg.prhis1PlanCode}"/><t:htmlTag id="prhis1PlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prhis1PlanCode" forceId="true" value="#{ProductHierarchyIndexBackingBean.prhis1PlanCode}" styleClass="text"/>
+
+					<t:message for="prhis1PlanCode" id="prhis1PlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.productGroupDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhis1ProdGroupLabel" forceId="true" value="#{msg.prhis1ProdGroup}"/><t:htmlTag id="prhis1ProdGroupReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="prhis1ProdGroup" forceId="true" styleClass="textInput"   value="#{ProductHierarchyIndexBackingBean.prhis1ProdGroup}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="prhis1ProdGroupSelectItems" value="#{ProductHierarchyIndexBackingBean.prhis1ProdGroupOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="prhis1ProdGroup" id="prhis1ProdGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhis1GroupPriorityLabel" forceId="true" value="#{msg.prhis1GroupPriority}"/><t:htmlTag id="prhis1GroupPriorityReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="prhis1GroupPriority" forceId="true" styleClass="textInput"  value="#{ProductHierarchyIndexBackingBean.prhis1GroupPriority}" required="true" maxlength="2" size="3"  onblur=";blurUnitControl(this,2,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="prhis1GroupPriority" id="prhis1GroupPriorityMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.lastChangedDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhiModelLastChgOperatorLabel" forceId="true" value="#{msg.prhiModelLastChgOperator}"/><t:htmlTag id="prhiModelLastChgOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="prhiModelLastChgOperator" forceId="true" value="#{ProductHierarchyIndexBackingBean.prhiModel.lastChgOperator}" styleClass="text"/>
+
+					<t:message for="prhiModelLastChgOperator" id="prhiModelLastChgOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="prhiModelLastChangeDteLabel" forceId="true" value="#{msg.prhiModelLastChangeDte}"/><t:htmlTag id="prhiModelLastChangeDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="prhiModelLastChangeDte" value="#{ProductHierarchyIndexBackingBean.prhiModel.lastChangeDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="prhiModelLastChangeDte" id="prhiModelLastChangeDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="back" forceId="true" styleClass="button"  action="#{ProductHierarchyIndexBackingBean.processBackButton}" value="#{msg.back}" immediate="true" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProductHierarchyIndexBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProductHierarchyIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProductHierarchyIndexBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{ProductHierarchyIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProductHierarchyIndexBackingBean.processDelete}" 
+           onclick="onSubmit()" 
+           rendered="#{ProductHierarchyIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

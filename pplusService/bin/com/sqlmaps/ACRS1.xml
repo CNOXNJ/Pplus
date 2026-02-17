@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+                        
+<sqlMap namespace="ACRS1">
+	<typeAlias alias="ACRS1" type="com.csc.fsg.life.pplus.arch.bo.Acrs1ModelImpl" />
+	
+	<resultMap id="ACRS1Result" class="ACRS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="sequenceNumber" column="SEQUENCE_NUMBER" />
+		<result property="coveragePlanCode" column="COVERAGE_PLAN_CODE" />
+		<result property="productCode" column="PRODUCT_CODE" />
+		<result property="commRateOride" column="COMM_RATE_ORIDE" />
+		<result property="tblEntOride" column="TBL_ENT_ORIDE" />
+		<result property="overrideIndicator" column="OVERRIDE_INDICATOR" />
+	</resultMap>
+
+	<select id="selectByPrimaryKeyFromACRS1" resultMap="ACRS1Result" parameterClass="ACRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			TERMINATION_DTE,	
+			SEQUENCE_NUMBER,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			COMM_RATE_ORIDE,	
+			RTRIM(TBL_ENT_ORIDE) as TBL_ENT_ORIDE,	
+			OVERRIDE_INDICATOR	
+		FROM ${schema}.ACRS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			TERMINATION_DTE = #terminationDte# AND			
+			SEQUENCE_NUMBER = #sequenceNumber# AND			
+			COVERAGE_PLAN_CODE = #coveragePlanCode# AND			
+			PRODUCT_CODE = #productCode# AND			
+			COMM_RATE_ORIDE = #commRateOride# AND			
+			TBL_ENT_ORIDE = #tblEntOride# AND			
+			OVERRIDE_INDICATOR = #overrideIndicator#
+	</select>
+	
+	<select id="selectListFromACRS1" resultMap="ACRS1Result" parameterClass="ACRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			TERMINATION_DTE,	
+			SEQUENCE_NUMBER,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			COMM_RATE_ORIDE,	
+			RTRIM(TBL_ENT_ORIDE) as TBL_ENT_ORIDE,	
+			OVERRIDE_INDICATOR	
+		FROM ${schema}.ACRS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceNumber">
+				SEQUENCE_NUMBER = #sequenceNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coveragePlanCode">
+				COVERAGE_PLAN_CODE = #coveragePlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productCode">
+				PRODUCT_CODE = #productCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commRateOride">
+				COMM_RATE_ORIDE = #commRateOride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tblEntOride">
+				TBL_ENT_ORIDE = #tblEntOride#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="overrideIndicator">
+				OVERRIDE_INDICATOR = #overrideIndicator#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+
+    <select id="selectWildcardListFromACRS1" parameterClass="ACRS1" resultMap="ACRS1Result">
+        SELECT RTRIM(COMPANY_CODE) as COMPANY_CODE,  
+               RTRIM(AGENT_ID) as AGENT_ID,  
+               RTRIM(AGENT_PROFILE) as AGENT_PROFILE,  
+               TERMINATION_DTE,  
+               SEQUENCE_NUMBER,  
+               RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,  
+               RTRIM(PRODUCT_CODE) as PRODUCT_CODE,  
+               COMM_RATE_ORIDE,  
+               RTRIM(TBL_ENT_ORIDE) as TBL_ENT_ORIDE,  
+               OVERRIDE_INDICATOR
+        
+          FROM ${schema}.ACRS1
+    
+        <dynamic prepend="where">
+            <isNotEmpty prepend="AND" property="companyCode">
+                COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="agentId">
+                AGENT_ID = #agentId#
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="agentProfile">
+                AGENT_PROFILE = #agentProfile#
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="terminationDte">
+                TERMINATION_DTE = #terminationDte#
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="coveragePlanCode">
+                (COVERAGE_PLAN_CODE = #coveragePlanCode#
+              OR COVERAGE_PLAN_CODE = '******')
+            </isNotEmpty>
+            
+            <isNotEmpty prepend="AND" property="productCode">
+                (PRODUCT_CODE = #productCode#
+              OR PRODUCT_CODE = '**')
+            </isNotEmpty>
+        </dynamic>
+    </select>
+</sqlMap>

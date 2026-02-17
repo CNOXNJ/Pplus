@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVENV">
+
+  <typeAlias alias="AVENV" type="com.csc.fsg.life.avm.arch.bo.AvenvModelImpl" />
+
+  <resultMap id="AVENVResult" class="AVENV">
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="envrnmntDesc" column="ENVRNMNT_DESC" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVENV" resultMap="AVENVResult" parameterClass="AVENV">
+      SELECT RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY, 
+             RTRIM(ENVRNMNT_ID) as ENVRNMNT_ID, 
+             RTRIM(ENVRNMNT_DESC) as ENVRNMNT_DESC,
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVENV 
+       WHERE ENVRNMNT_KEY = #envrnmntKey#
+  </select>
+
+  <select id="selectListFromAVENV" resultMap="AVENVResult" parameterClass="AVENV">
+      SELECT RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY, 
+             RTRIM(ENVRNMNT_ID) as ENVRNMNT_ID, 
+             RTRIM(ENVRNMNT_DESC) as ENVRNMNT_DESC,
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVENV
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="envrnmntKey">
+             ENVRNMNT_KEY = #envrnmntKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="envrnmntId">
+             ENVRNMNT_ID = #envrnmntId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="envrnmntDesc">
+             NVRNMNT_DESC = #envrnmntDesc#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+        ORDER BY ENVRNMNT_ID
+  </select>
+
+  <insert id="insertAVENV" parameterClass="AVENV">
+      INSERT 
+        INTO ${schema}.AVENV ( 
+                  ENVRNMNT_KEY, 
+                  ENVRNMNT_ID, 
+                  ENVRNMNT_DESC, 
+                  LST_CHANGED_BY 
+        ) 
+      VALUES ( #envrnmntKey#, 
+               #envrnmntId#,
+               #envrnmntDesc#, 
+               #lstChangedBy# 
+      )
+  </insert>
+
+  <update id="updateAVENV" parameterClass="AVENV">
+      UPDATE ${schema}.AVENV 
+         SET ENVRNMNT_ID = #envrnmntId#, 
+             ENVRNMNT_DESC = #envrnmntDesc#, 
+             LST_CHANGED_BY = #lstChangedBy#,
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT 
+       WHERE ENVRNMNT_KEY = #envrnmntKey# 
+         AND ENVRNMNT_ID = #envrnmntId#
+  </update>
+
+  <delete id="deleteAVENV" parameterClass="AVENV">
+      DELETE 
+        FROM ${schema}.AVENV 
+       WHERE ENVRNMNT_KEY = #envrnmntKey# 
+         AND ENVRNMNT_ID = #envrnmntId#
+  </delete>
+
+</sqlMap>

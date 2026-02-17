@@ -1,0 +1,728 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyDepositQT_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyDepositQT" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyDepositQTBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyDepositQTBackingBean" value="#{PolicyDepositQTBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyDepositQTBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyDepositQTBackingBean.scrollOffset}" />
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="depositInformation"/>
+		<table  id="depositInformation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.depositInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionCoveragePlanCodeLabel" forceId="true" value="#{msg.policyCommissionCoveragePlanCode}"/><t:htmlTag id="policyCommissionCoveragePlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCommissionCoveragePlanCode" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.coveragePlanCode}" styleClass="text"/>
+
+					<t:message for="policyCommissionCoveragePlanCode" id="policyCommissionCoveragePlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionPolicyEffectiveDateLabel" forceId="true" value="#{msg.policyCommissionPolicyEffectiveDate}"/><t:htmlTag id="policyCommissionPolicyEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCommissionPolicyEffectiveDate" value="#{PolicyDepositQTBackingBean.policyCommission.policyEffectiveDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyCommissionPolicyEffectiveDate" id="policyCommissionPolicyEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionPolicyStatusLabel" forceId="true" value="#{msg.policyCommissionPolicyStatus}"/><t:htmlTag id="policyCommissionPolicyStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCommissionPolicyStatus" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.policyStatus}" styleClass="text"/>
+
+					<t:message for="policyCommissionPolicyStatus" id="policyCommissionPolicyStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionPolicyIssueDateLabel" forceId="true" value="#{msg.policyCommissionPolicyIssueDate}"/><t:htmlTag id="policyCommissionPolicyIssueDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCommissionPolicyIssueDate" value="#{PolicyDepositQTBackingBean.policyCommission.policyIssueDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyCommissionPolicyIssueDate" id="policyCommissionPolicyIssueDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionPolicyDurationLabel" forceId="true" value="#{msg.policyCommissionPolicyDuration}"/><t:htmlTag id="policyCommissionPolicyDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCommissionPolicyDuration" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.policyDuration}" styleClass="text"/>
+
+					<t:message for="policyCommissionPolicyDuration" id="policyCommissionPolicyDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionApplicationSignedDateLabel" forceId="true" value="#{msg.policyCommissionApplicationSignedDate}"/><t:htmlTag id="policyCommissionApplicationSignedDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCommissionApplicationSignedDate" value="#{PolicyDepositQTBackingBean.policyCommission.applicationSignedDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyCommissionApplicationSignedDate" id="policyCommissionApplicationSignedDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionIssueAgeLabel" forceId="true" value="#{msg.policyCommissionIssueAge}"/><t:htmlTag id="policyCommissionIssueAgeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCommissionIssueAge" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.issueAge}" styleClass="text"/>
+
+					<t:message for="policyCommissionIssueAge" id="policyCommissionIssueAgeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionPaidToDateLabel" forceId="true" value="#{msg.policyCommissionPaidToDate}"/><t:htmlTag id="policyCommissionPaidToDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCommissionPaidToDate" value="#{PolicyDepositQTBackingBean.policyCommission.paidToDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyCommissionPaidToDate" id="policyCommissionPaidToDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionFaceAmountLabel" forceId="true" value="#{msg.policyCommissionFaceAmount}"/><t:htmlTag id="policyCommissionFaceAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCommissionFaceAmount" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.faceAmount}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionFaceAmount" id="policyCommissionFaceAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionModalPremiumLabel" forceId="true" value="#{msg.policyCommissionModalPremium}"/><t:htmlTag id="policyCommissionModalPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionModalPremium" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.modalPremium}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionModalPremium" id="policyCommissionModalPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionNonStandardPremiumLabel" forceId="true" value="#{msg.policyCommissionNonStandardPremium}"/><t:htmlTag id="policyCommissionNonStandardPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionNonStandardPremium" forceId="true" value="#{PolicyDepositQTBackingBean.policyCommission.nonStandardPremium}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionNonStandardPremium" id="policyCommissionNonStandardPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="TotalPrems"/>
+		<table  id="totalPrems"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.depositAllocationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalFirstYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.totalRenewal}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.deposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.deposits}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.regularDeposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="regularPremiumsLabel" forceId="true" value="#{msg.regularPremiums}"/><t:htmlTag id="regularPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="regularPremiums" forceId="true" value="#{PolicyDepositQTBackingBean.regularPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="regularPremiums" id="regularPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewRegPremiumLabel" forceId="true" value="#{msg.renewRegPremium}"/><t:htmlTag id="renewRegPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewRegPremium" forceId="true" value="#{PolicyDepositQTBackingBean.renewRegPremium}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewRegPremium" id="renewRegPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.dumpInDeposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="dumpInPremiumsLabel" forceId="true" value="#{msg.dumpInPremiums}"/><t:htmlTag id="dumpInPremiumsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="dumpInPremiums" forceId="true" value="#{PolicyDepositQTBackingBean.dumpInPremiums}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="dumpInPremiums" id="dumpInPremiumsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewDumpinPremLabel" forceId="true" value="#{msg.renewDumpinPrem}"/><t:htmlTag id="renewDumpinPremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewDumpinPrem" forceId="true" value="#{PolicyDepositQTBackingBean.renewDumpinPrem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewDumpinPrem" id="renewDumpinPremMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.totalDeposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="firstYrCommTotalLabel" forceId="true" value="#{msg.firstYrCommTotal}"/><t:htmlTag id="firstYrCommTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="firstYrCommTotal" forceId="true" value="#{PolicyDepositQTBackingBean.firstYrCommTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="firstYrCommTotal" id="firstYrCommTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCommTotalLabel" forceId="true" value="#{msg.renewCommTotal}"/><t:htmlTag id="renewCommTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCommTotal" forceId="true" value="#{PolicyDepositQTBackingBean.renewCommTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCommTotal" id="renewCommTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category1Deposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat1PremLabel" forceId="true" value="#{msg.cat1Prem}"/><t:htmlTag id="cat1PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat1Prem" forceId="true" value="#{PolicyDepositQTBackingBean.cat1Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat1Prem" id="cat1PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat1PremLabel" forceId="true" value="#{msg.renewCat1Prem}"/><t:htmlTag id="renewCat1PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat1Prem" forceId="true" value="#{PolicyDepositQTBackingBean.renewCat1Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat1Prem" id="renewCat1PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category2Deposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat2PremLabel" forceId="true" value="#{msg.cat2Prem}"/><t:htmlTag id="cat2PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat2Prem" forceId="true" value="#{PolicyDepositQTBackingBean.cat2Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat2Prem" id="cat2PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat2PremLabel" forceId="true" value="#{msg.renewCat2Prem}"/><t:htmlTag id="renewCat2PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat2Prem" forceId="true" value="#{PolicyDepositQTBackingBean.renewCat2Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat2Prem" id="renewCat2PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.category3Deposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="cat3PremLabel" forceId="true" value="#{msg.cat3Prem}"/><t:htmlTag id="cat3PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="cat3Prem" forceId="true" value="#{PolicyDepositQTBackingBean.cat3Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="cat3Prem" id="cat3PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCat3PremLabel" forceId="true" value="#{msg.renewCat3Prem}"/><t:htmlTag id="renewCat3PremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCat3Prem" forceId="true" value="#{PolicyDepositQTBackingBean.renewCat3Prem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCat3Prem" id="renewCat3PremMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.totalDeposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="catPremTotalLabel" forceId="true" value="#{msg.catPremTotal}"/><t:htmlTag id="catPremTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="catPremTotal" forceId="true" value="#{PolicyDepositQTBackingBean.catPremTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="catPremTotal" id="catPremTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewCatPremTotalLabel" forceId="true" value="#{msg.renewCatPremTotal}"/><t:htmlTag id="renewCatPremTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renewCatPremTotal" forceId="true" value="#{PolicyDepositQTBackingBean.renewCatPremTotal}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renewCatPremTotal" id="renewCatPremTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.nonCommDeposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="nonCommPremLabel" forceId="true" value="#{msg.nonCommPrem}"/><t:htmlTag id="nonCommPremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="nonCommPrem" forceId="true" value="#{PolicyDepositQTBackingBean.nonCommPrem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="nonCommPrem" id="nonCommPremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renNonCommPremLabel" forceId="true" value="#{msg.renNonCommPrem}"/><t:htmlTag id="renNonCommPremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="renNonCommPrem" forceId="true" value="#{PolicyDepositQTBackingBean.renNonCommPrem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="renNonCommPrem" id="renNonCommPremMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.costOfInsurance}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="coiBasisLabel" forceId="true" value="#{msg.coiBasis}"/><t:htmlTag id="coiBasisReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="coiBasis" forceId="true" value="#{PolicyDepositQTBackingBean.coiBasis}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="coiBasis" id="coiBasisMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Standard"/>
+		<table  id="standard"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.nonStandardPremiumsAndCommissionCodesGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pcrModelModalPremiumLabel" forceId="true" value="#{msg.pcrModelModalPremium}"/><t:htmlTag id="pcrModelModalPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="pcrModelModalPremium" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.modalPremium}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pcrModelModalPremium" id="pcrModelModalPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="NonStandard"/>
+		<table  id="nonStandard"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pcrModelSpecClassPremLabel" forceId="true" value="#{msg.pcrModelSpecClassPrem}"/><t:htmlTag id="pcrModelSpecClassPremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="pcrModelSpecClassPrem" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.specClassPrem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pcrModelSpecClassPrem" id="pcrModelSpecClassPremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="pcrModelSpecialClassCodeLabel" forceId="true" value="#{msg.pcrModelSpecialClassCode}"/><t:htmlTag id="pcrModelSpecialClassCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="pcrModelSpecialClassCode" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.specialClassCode}" styleClass="text"/>
+
+					<t:message for="pcrModelSpecialClassCode" id="pcrModelSpecialClassCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pcrModelFlatExtraPremiumLabel" forceId="true" value="#{msg.pcrModelFlatExtraPremium}"/><t:htmlTag id="pcrModelFlatExtraPremiumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="pcrModelFlatExtraPremium" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.flatExtraPremium}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pcrModelFlatExtraPremium" id="pcrModelFlatExtraPremiumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="pcrModelFlatExtComCodesLabel" forceId="true" value="#{msg.pcrModelFlatExtComCodes}"/><t:htmlTag id="pcrModelFlatExtComCodesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="pcrModelFlatExtComCodes" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.flatExtComCodes}" styleClass="text"/>
+
+					<t:message for="pcrModelFlatExtComCodes" id="pcrModelFlatExtComCodesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pcrModelNonStandardPremLabel" forceId="true" value="#{msg.pcrModelNonStandardPrem}"/><t:htmlTag id="pcrModelNonStandardPremReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="pcrModelNonStandardPrem" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.nonStandardPrem}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pcrModelNonStandardPrem" id="pcrModelNonStandardPremMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="pcrModelNonStandardIndLabel" forceId="true" value="#{msg.pcrModelNonStandardInd}"/><t:htmlTag id="pcrModelNonStandardIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="pcrModelNonStandardInd" forceId="true" value="#{PolicyDepositQTBackingBean.pcrModel.nonStandardInd}" styleClass="text"/>
+
+					<t:message for="pcrModelNonStandardInd" id="pcrModelNonStandardIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyDepositQTBackingBean.submit}" 
+           rendered="#{PolicyDepositQTBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PolicyDepositQTBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyDepositQTBackingBean.delete}" 
+           rendered="#{PolicyDepositQTBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

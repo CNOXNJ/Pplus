@@ -1,0 +1,87 @@
+## Modifications: ENH855
+##
+#set($pattern = $generator.getPercentPattern($field))
+#set($hasDisableAndSetValueCond = $field.hasDisableAndSetValueConditions())
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column #if($field.ConditionallyHidden)rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<t:inputText id="$id" forceId="true" value="#{row.$fieldLeaf}" displayValueOnly="true">
+						<a:percentConverter scale="$field.picSizePrecision" displayZeroes="$field.displayZeroes"/>
+					</t:inputText>
+#if ($field.hasTotal())
+					<f:facet name="footer">
+						<h:panelGroup>
+#if($field.total == 1)
+							<t:outputText value="Count: "/>
+#elseif($field.total == 2)
+							<t:outputText value="Remaining: "/>
+#else
+							<t:outputText value="Total: "/>
+#end
+							<t:outputText forceId="true" id="${id}Total" value="" />
+#if($group.targetTotalRow >= 0)
+							<t:inputHidden forceId="true" id="${id}TotalRow" value="$group.targetTotalRow" />
+#end
+						</h:panelGroup>
+				    </f:facet>
+#end
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput numberText" value="#{row.$fieldLeaf}" maxlength="$field.maxLength"#if($field.width) size="$field.width"#end#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if($customDisableCond) displayValueOnly="#{row.${customDisableCond.function}}"#end
+							onblur="blurPercentControl(this,$field.picSizeLength,$field.picSizePrecision);" onchange="setFieldChange(true); #if($field.hasAbstractFieldConditions())${field.getScopedId()}_changed(this);#end $generator.renderCustomConditionCall($field); #if($field.hasTotal()) setTotal('$id', 1, $field.total, $field.picSizeLength, $field.picSizePrecision#if(${field.parent.tablePageable} && ${field.total} == 0), ${generator.buildFieldId(${field})}FirstRowIdxNum, ${generator.buildFieldId(${field})}InitialTotalNum#end);#end#if($customCond) this.form.onsubmit();this.form.submit();#end"#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end#if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}"#end>
+						<a:percentConverter scale="$field.picSizePrecision" displayZeroes="$field.displayZeroes"/>
+					</t:inputText>
+#if ($field.hasTotal())
+					<f:facet name="footer">
+						<h:panelGroup>
+#if($field.total == 1)
+							<t:outputText value="Count: "/>
+#elseif($field.total == 2)
+							<t:outputText value="Remaining: "/>
+#else
+							<t:outputText value="Total: "/>
+#end
+							<t:outputText forceId="true" id="${id}Total" value="" />
+#if($group.targetTotalRow >= 0)
+							<t:inputHidden forceId="true" id="${id}TotalRow" value="$group.targetTotalRow" />
+#end
+						</h:panelGroup>
+				    </f:facet>
+#end
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+					<t:inputText id="$id" value="#{${backingBean}.$value}" displayValueOnly="true" styleClass="text">
+                         <a:percentConverter scale="$field.picSizePrecision" displayZeroes="$field.displayZeroes"/>
+               		</t:inputText>
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput numberText" value="#{${backingBean}.$value}" maxlength="$field.maxLength"#if($field.width) size="$field.width"#end required="${field.isRequired()}" #if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}"#end#if($hasDisableAndSetValueCond) valueChangeListener="#{$backingBean.${field.valueChangeListenerName}}"#end
+#if($customDisableCond)
+                            
+                                 displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"
+#end
+#if($customHideCond) 
+                                 rendered="#{${backingBean}.${customHideCond.function}}"
+#end
+					             onblur="blurPercentControl(this,$field.picSizeLength,$field.picSizePrecision);" onchange="setFieldChange(true); $generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);#if($customCond)this.form.onsubmit();this.form.submit();#end">
+                         <a:percentConverter scale="$field.picSizePrecision" displayZeroes="$field.displayZeroes"/>
+               		</t:inputText>
+#end
+#end

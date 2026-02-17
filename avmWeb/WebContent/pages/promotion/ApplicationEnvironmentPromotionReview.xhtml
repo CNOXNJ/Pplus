@@ -1,0 +1,338 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/promotion/ApplicationEnvironmentPromotionReview_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.promotion.ApplicationEnvironmentPromotionReview" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentPromoteBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentPromoteBackingBean" value="#{ApplicationEnvironmentPromoteBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentPromoteBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentPromoteBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="reviewPromotionOptions"/>
+     	<table  id="reviewPromotionOptions"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.promotionExportOptionsChosenGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPromoteModelToEnvironmentIdLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelToEnvironmentId}"/><t:htmlTag id="applicationEnvironmentPromoteModelToEnvironmentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentPromoteModelToEnvironmentId" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.toEnvironmentId}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentPromoteModelToEnvironmentId" id="applicationEnvironmentPromoteModelToEnvironmentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPromoteModelPromotionDescLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelPromotionDesc}"/><t:htmlTag id="applicationEnvironmentPromoteModelPromotionDescReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:outputText id="applicationEnvironmentPromoteModelPromotionDesc" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.promotionDesc}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentPromoteModelPromotionDesc" id="applicationEnvironmentPromoteModelPromotionDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="applicationEnvironmentPromoteModelPromotionOptionLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelPromotionOption}"/><t:htmlTag id="applicationEnvironmentPromoteModelPromotionOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.promotionOption}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="applicationEnvironmentPromoteModelPromotionOption" id="applicationEnvironmentPromoteModelPromotionOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPromoteModelPromotionChgDateLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelPromotionChgDate}"/><t:htmlTag id="applicationEnvironmentPromoteModelPromotionChgDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="applicationEnvironmentPromoteModelPromotionChgDate" value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.promotionChgDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="applicationEnvironmentPromoteModelPromotionChgDate" id="applicationEnvironmentPromoteModelPromotionChgDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPromoteModelPromotionProjectLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelPromotionProject}"/><t:htmlTag id="applicationEnvironmentPromoteModelPromotionProjectReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentPromoteModelPromotionProject" forceId="true" value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.promotionProject}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentPromoteModelPromotionProject" id="applicationEnvironmentPromoteModelPromotionProjectMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PromoteAvalfldModelListDiv">
+		<a name="reviewPromoteResultsTable"/>
+        <t:dataTable id="PromoteAvalfldModelList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentPromoteBackingBean.promoteAvalfldModelListTableModel}"
+		   var="row"
+		   rows="15"
+		   binding="#{ApplicationEnvironmentPromoteBackingBean.promoteAvalfldModelListData}"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.requestedPromotionResultsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldNameHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldName}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldName" forceId="true" forceIdIndex="true" value="#{row.fieldName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListPageIdHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListPageId}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListCompanyKeyHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListCompanyKey}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListCompanyKey" forceId="true" forceIdIndex="true" value="#{row.companyKey}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListProductHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListProduct}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListProduct" forceId="true" forceIdIndex="true" value="#{row.product}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListTrxCodeHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListTrxCode}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListTrxCode" forceId="true" forceIdIndex="true" value="#{row.trxCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldProjectHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldProject}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldProject" forceId="true" forceIdIndex="true" value="#{row.fieldProject}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldStatusHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldStatus}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListFieldStatus" forceId="true" forceIdIndex="true" value="#{row.fieldStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListLstChangedByHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListLstChangedBy}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListLstChangedBy" forceId="true" forceIdIndex="true" value="#{row.lstChangedBy}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentPromoteModelPromoteAvalfldModelListLstChangeDateHeaderText" value="#{msg.applicationEnvironmentPromoteModelPromoteAvalfldModelListLstChangeDate}" />
+					</f:facet>
+					<h:outputText value="#{row.lstChangeDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PromoteAvalfldModelListScroll"
+							for="PromoteAvalfldModelList"
+							binding="#{ApplicationEnvironmentPromoteBackingBean.promoteAvalfldModelListDataScroller}"
+							fastStep="15"
+							pageCountVar="PromoteAvalfldModelListPageCount"
+							pageIndexVar="PromoteAvalfldModelListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PromoteAvalfldModelListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PromoteAvalfldModelListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PromoteAvalfldModelListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PromoteAvalfldModelListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PromoteAvalfldModelListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PromoteAvalfldModelListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="reviewPromoteExportFile"/>
+		<table  id="reviewPromoteExportFile"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentPromoteModelExportFileNameLabel" forceId="true" value="#{msg.applicationEnvironmentPromoteModelExportFileName}"/><t:htmlTag id="applicationEnvironmentPromoteModelExportFileNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="applicationEnvironmentPromoteModelExportFileName" forceId="true" styleClass="textInput"  value="#{ApplicationEnvironmentPromoteBackingBean.applicationEnvironmentPromoteModel.exportFileName}" required="false" maxlength="25" size="44"  displayValueOnly="#{ApplicationEnvironmentPromoteBackingBean.promoteMode}"
+ displayValueOnlyStyleClass="text"
+ onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="applicationEnvironmentPromoteModelExportFileName" id="applicationEnvironmentPromoteModelExportFileNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdExport" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPromoteBackingBean.exportValues}" value="#{msg.cmdExport}" immediate="false"  rendered="#{ApplicationEnvironmentPromoteBackingBean.exportMode}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdPromote" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPromoteBackingBean.promoteValues}" value="#{msg.cmdPromote}" immediate="false"  rendered="#{ApplicationEnvironmentPromoteBackingBean.promoteMode}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCancelReview" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentPromoteBackingBean.cancelReview}" value="#{msg.cmdCancelReview}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentPromoteBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentPromoteBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentPromoteBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

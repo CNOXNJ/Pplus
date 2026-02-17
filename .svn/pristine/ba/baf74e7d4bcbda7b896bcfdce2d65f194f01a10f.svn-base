@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="wsCommon Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="wsCommon.library.filename" value="${library.dir}/wsCommon.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${wsCommon.output}"/>
+		<uptodate property="wsCommon.library.uptodate" targetfile="${wsCommon.library.filename}">
+			<srcfiles dir="${wsCommon.output}" />
+		</uptodate>
+		<antcall target="build.wsCommon.library" />
+	</target>
+
+	<target name="build.wsCommon.library" unless="wsCommon.library.uptodate" depends="uptodateMessage">
+		<echo message="${wsCommon Library Builder.indent}Building wsCommon library..." />
+		<mkdir dir="${wsCommon.output}" />
+		<jar jarfile="${wsCommon.library.filename}">
+			<fileset dir="${wsCommon.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="wsCommon.library.uptodate">
+		<echo message="${wsCommon Library Builder.indent}wsCommon library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[wsCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="wsCommon Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

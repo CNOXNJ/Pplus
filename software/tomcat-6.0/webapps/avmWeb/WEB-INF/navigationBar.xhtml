@@ -1,0 +1,17 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+  
+  <ui:composition>
+  	<h:form id="navForm" style="display:none;" onsubmit="if (confirmCancel()) { wait(); return true; } else { return false; }">
+		<t:inputHidden id="navRequestStartTime" forceId="true" value="#{RequestTimerData.requestStartTime}" />
+		<t:inputHidden id="NavLastRequestId" forceId="true" value="#{RequestTimerData.lastRequestId}"/>
+		<t:inputHidden id="navLastRequestTime" forceId="true" value="#{RequestTimerData.lastRequestTime}"/>
+		<t:inputHidden id="selectedNavItem" forceId="true" value="#{NavigationBackingBean.selectedNavItem}"/>
+        <t:commandLink id="hiddenNavLink" forceId="true" style="display:none; visibility: hidden;" action="#{NavigationBackingBean.submit}" />
+    </h:form>
+    <h:outputText value="#{NavigationBackingBean.renderedOutput}" escape="false"/>
+  </ui:composition>
+</html>
