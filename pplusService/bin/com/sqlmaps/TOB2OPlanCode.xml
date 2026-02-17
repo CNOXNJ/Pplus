@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<!-- SHK 01/13/2011 123460 -->
+<sqlMap namespace="TOB2OPlanCode">
+    <typeAlias alias="TOB2OPlanCode" type="com.csc.fsg.life.pplus.arch.bo.Tob2oPlanCodeModelImpl" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOB2OPlanCodeResult" class="TOB2OPlanCode">
+        <result property="baseCovPlanCd" column="BASE_COV_PLAN_CD" typeHandler="HighValueStringHandler" />
+    </resultMap>
+    <select id="selectPlanCodeListFromTOB2O" parameterClass="TOB2OPlanCode" resultMap="TOB2OPlanCodeResult">
+        SELECT DISTINCT BASE_COV_PLAN_CD
+         FROM ${schema}.TOB2O
+         WHERE COMPANY_CODE = #companyCode#
+    </select>
+</sqlMap>
+<!-- SHK 01/13/2011 123460 -->

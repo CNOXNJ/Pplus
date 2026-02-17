@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="tools Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="tools.library.filename" value="${library.dir}/tools.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${tools.output}"/>
+		<uptodate property="tools.library.uptodate" targetfile="${tools.library.filename}">
+			<srcfiles dir="${tools.output}" />
+		</uptodate>
+		<antcall target="build.tools.library" />
+	</target>
+
+	<target name="build.tools.library" unless="tools.library.uptodate" depends="uptodateMessage">
+		<echo message="${tools Library Builder.indent}Building tools library..." />
+		<mkdir dir="${tools.output}" />
+		<jar jarfile="${tools.library.filename}">
+			<fileset dir="${tools.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="tools.library.uptodate">
+		<echo message="${tools Library Builder.indent}tools library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[tools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="tools Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

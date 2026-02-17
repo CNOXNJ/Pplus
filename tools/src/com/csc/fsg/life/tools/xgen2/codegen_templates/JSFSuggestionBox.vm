@@ -1,0 +1,56 @@
+		<rich:suggestionbox id="${field.simpleId}SuggestionBox" for="${field.simpleId}"
+							ajaxSingle="true" nothingLabel="No Records Found" cellpadding="2"
+							tokens="," frequency="0" ignoreDupResponses="true" rules="none" border="1"
+							first="${field.suggestionBox.first}" minChars="${field.suggestionBox.minChars}" requestDelay="${field.suggestionBox.requestDelay}"
+#if(${field.suggestionBox.reRender})
+							reRender="${field.suggestionBox.reRender}"
+#end							
+#if(${field.suggestionBox.width})
+							width="${field.suggestionBox.width}"
+#end
+#if(${field.suggestionBox.height})
+							height="${field.suggestionBox.height}"
+#end
+							var="result" fetchValue="#{result.${resultFetchValue}}"
+							suggestionAction="#{${generator.BackingBeanName}.get${actionProperty}}"
+							onselect="onAjaxSubmit();setSelected${field.methodId}Suggestion(suggestion.getCurrentEntry().autocompleteIndex)"
+							onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" eventsQueue="${field.simpleId}EventsQueue">
+#foreach($column in ${suggestionBoxColumns})
+			<h:column>
+#if(${doesSuggestionBoxHaveHeader})
+				<!-- Currently the header will remain unrendered due to a bug in RichFaces -->
+				<f:facet name="header">
+					<h:outputText value="${column.label}" />
+				</f:facet>
+#end
+				<h:outputText value="#{result.${generator.getFieldLeaf(${column})}}">
+#if(${column.dataType} == 0)
+					<a:currencyConverter displayZeroes="${column.displayZeroes}" />
+#elseif(${column.dataType} == 1)
+					<a:percentConverter scale="${column.picSizePrecision}" displayZeroes="${column.displayZeroes}" />
+#elseif(${column.dataType} == 2)
+					<f:converter converterId="NumberConverter" />
+#elseif(${column.dataType} == 3)
+					<f:converter converterId="DisplayConverter" />
+#elseif(${column.dataType} == 4)
+					<f:converter converterId="DateConverter" />
+#elseif(${column.dataType} == 8)
+					<a:unitConverter scale="${column.picSizePrecision}" />
+#elseif(${column.dataType} == 11)
+					<a:unitConverter scale="${column.picSizePrecision}" />
+#elseif(${column.dataType} == 14)
+					<f:converter converterId="BooleanDisplayConverter" />
+#end
+				</h:outputText>
+			</h:column>
+#end
+		</rich:suggestionbox>
+		<a4j:jsFunction name="setSelected${field.methodId}Suggestion" ajaxSingle="true"
+						action="#{${generator.BackingBeanName}.setSelected${field.methodId}}"
+#if(${field.suggestionBox.reRender})
+						reRender="${field.suggestionBox.reRender}"
+#end							
+						oncomplete="onAjaxComplete()">  
+			<a4j:actionparam name="selected${field.methodId}SuggestionIndex" 
+							 assignTo="#{${generator.BackingBeanName}.selected${field.methodId}SuggestionIndex}" />
+		</a4j:jsFunction>

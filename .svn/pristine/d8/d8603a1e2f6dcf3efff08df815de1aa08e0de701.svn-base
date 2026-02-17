@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="xgClient.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="xgClient.root" file="${ant.file.xgClient.path}" />
+
+	<!-- Java build path related -->
+	<path id="xgClient.src">
+		<dirset dir="${xgClient.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="xgClient.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="xgClient.res">
+		<fileset dir="${xgClient.root}/src">
+			<patternset refid="xgClient.res.excludes" />
+		</fileset>
+	</path>
+	<property name="xgClient.output.dir" value="bin" />
+	<property name="xgClient.output" location="${xgClient.root}/${xgClient.output.dir}" />
+</project>

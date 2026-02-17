@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerAuthorizationFinra.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("ProducerFinra_SelectedRows")!=null)	
+          onLoadSelect("ProducerFinra");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerAuthorizationFinra_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerAuthorizationFinra" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerAuthorizationFinraBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerAuthorizationFinraBackingBean" value="#{ProducerAuthorizationFinraBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.operation}" />
+		<t:inputHidden id="confirm" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.confirm}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hideGroup"/>
+		<table  id="hideGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ProducerFinraDiv" width="75%">
+		<a name="tableGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="ProducerFinra_SelectedRows" 
+                        value="#{ProducerAuthorizationFinraBackingBean.producerFinraSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerAuthorizationFinraBackingBean.producerFinraSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="ProducerFinra" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerAuthorizationFinraBackingBean.producerFinraTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerAuthorizationFinraBackingBean.producerFinraData}"
+		   rowOnClick="selectRow(this, 'ProducerFinra', false, event);"
+		   sortColumn="#{ProducerAuthorizationFinraBackingBean.producerFinraSorter.sort}"
+		   sortAscending="#{ProducerAuthorizationFinraBackingBean.producerFinraSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerFinraStateHeader" onclick="clearSelection('ProducerFinra');" columnName="state" arrow="true" immediate="true">
+					       <h:outputText id="producerFinraStateHeaderText" value="#{msg.producerFinraState}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerFinraState" forceId="true" forceIdIndex="true" value="#{row.state}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerFinraSeriesHeader" onclick="clearSelection('ProducerFinra');" columnName="series" arrow="true" immediate="true">
+					       <h:outputText id="producerFinraSeriesHeaderText" value="#{msg.producerFinraSeries}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerFinraSeries" forceId="true" forceIdIndex="true" value="#{row.series}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerFinraEffDateHeader" onclick="clearSelection('ProducerFinra');" columnName="effDate" arrow="true" immediate="false">
+					       <h:outputText id="producerFinraEffDateHeaderText" value="#{msg.producerFinraEffDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerFinraTermDateHeader" onclick="clearSelection('ProducerFinra');" columnName="termDate" arrow="true" immediate="false">
+					       <h:outputText id="producerFinraTermDateHeaderText" value="#{msg.producerFinraTermDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.termDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ProducerFinraScroll"
+							for="ProducerFinra"
+							binding="#{ProducerAuthorizationFinraBackingBean.producerFinraDataScroller}"
+							fastStep="10"
+							pageCountVar="ProducerFinraPageCount"
+							pageIndexVar="ProducerFinraPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerAuthorizationFinraBackingBean.producerFinraClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ProducerFinraScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ProducerFinraScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ProducerFinraScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ProducerFinraScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ProducerFinraScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ProducerFinraScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="caseGroup"/>
+		<table  id="caseGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerFinraLicenseSegmentStateCodeLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentStateCode}"/><t:htmlTag id="producerFinraLicenseSegmentStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerFinraLicenseSegmentStateCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerFinraLicenseSegmentStateCodeSelectItems" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegmentStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerFinraLicenseSegmentStateCode" id="producerFinraLicenseSegmentStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerFinraLicenseSegmentFinraSeriesCodeLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentFinraSeriesCode}"/><t:htmlTag id="producerFinraLicenseSegmentFinraSeriesCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerFinraLicenseSegmentFinraSeriesCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.finraSeriesCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerFinraLicenseSegmentFinraSeriesCodeSelectItems" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegmentFinraSeriesCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerFinraLicenseSegmentFinraSeriesCode" id="producerFinraLicenseSegmentFinraSeriesCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerFinraLicenseSegmentFinraEffDateLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentFinraEffDate}"/><t:htmlTag id="producerFinraLicenseSegmentFinraEffDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerFinraLicenseSegmentFinraEffDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.finraEffDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="producerFinraLicenseSegmentFinraEffDate" id="producerFinraLicenseSegmentFinraEffDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerFinraLicenseSegmentLicenseNumberLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentLicenseNumber}"/><t:htmlTag id="producerFinraLicenseSegmentLicenseNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerFinraLicenseSegmentLicenseNumber" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.licenseNumber}" required="true" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="producerFinraLicenseSegmentLicenseNumber" id="producerFinraLicenseSegmentLicenseNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerFinraLicenseSegmentFinraTermDateLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentFinraTermDate}"/><t:htmlTag id="producerFinraLicenseSegmentFinraTermDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerFinraLicenseSegmentFinraTermDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.finraTermDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="producerFinraLicenseSegmentFinraTermDate" id="producerFinraLicenseSegmentFinraTermDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerFinraLicenseSegmentFinraTermReasonCodeLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentFinraTermReasonCode}"/><t:htmlTag id="producerFinraLicenseSegmentFinraTermReasonCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerFinraLicenseSegmentFinraTermReasonCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.finraTermReasonCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerFinraLicenseSegmentFinraTermReasonCodeSelectItems" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegmentFinraTermReasonCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerFinraLicenseSegmentFinraTermReasonCode" id="producerFinraLicenseSegmentFinraTermReasonCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="lastChange"/>
+		<table  id="lastChange"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerFinraLicenseSegmentLastChangeOperatorLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentLastChangeOperator}"/><t:htmlTag id="producerFinraLicenseSegmentLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerFinraLicenseSegmentLastChangeOperator" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="producerFinraLicenseSegmentLastChangeOperator" id="producerFinraLicenseSegmentLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerFinraLicenseSegmentLastChangeDateLabel" forceId="true" value="#{msg.producerFinraLicenseSegmentLastChangeDate}"/><t:htmlTag id="producerFinraLicenseSegmentLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerFinraLicenseSegmentLastChangeDate" forceId="true" value="#{ProducerAuthorizationFinraBackingBean.producerFinraLicenseSegment.lastChangeDate}" styleClass="text"/>
+
+					<t:message for="producerFinraLicenseSegmentLastChangeDate" id="producerFinraLicenseSegmentLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerAuthorizationFinraBackingBean.processAdd}" value="#{msg.add}" immediate="false"  onclick="return onAdd()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerAuthorizationFinraBackingBean.processSubmit}" 
+           rendered="#{ProducerAuthorizationFinraBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerAuthorizationFinraBackingBean.processCancel}" 
+           rendered="#{ProducerAuthorizationFinraBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerAuthorizationFinraBackingBean.processDelete}" 
+           rendered="#{ProducerAuthorizationFinraBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

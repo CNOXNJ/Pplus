@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="pplusxgenWeb" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeWeb/build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+	<import file="../tools/build-path.xml" />
+	<import file="../pplusTools/build-path.xml" />
+	<import file="../pplusService/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="pplusxgenWeb.classpath">
+		<pathelement location="${pplusxgenWeb.output}" />
+		<pathelement location="${pplusService.output}" />
+		<pathelement location="${pplusTools.output}" />
+		<pathelement location="${tools.output}" />
+		<pathelement location="${lifeWeb.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="pplusxgenWeb.web.app.libraries" />
+		<path refid="JEE 5 Runtime" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${pplusxgenWeb.indent}Building ${ant.project.name}..." />
+		<pplusxgenWeb.externalToolBuilder file="Linked Resource Builder.xml" />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${pplusxgenWeb.indent}Cleaning ${ant.project.name}..." />
+		<pplusxgenWeb.externalToolBuilder file="Linked Resource Builder.xml" target="clean" />
+		<echo message="${pplusxgenWeb.indent}  Cleaning compiler output..." />
+		<delete dir="${pplusxgenWeb.output}" />
+		<antcall target="eclipse.refresh.output.dir" />
+		<echo message="${pplusxgenWeb.indent}  Cleaning build output..." />
+		<delete dir="${pplusxgenWeb.root}/build" />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pplusxgenWeb.indent}Refreshing ${ant.project.name}..." />
+		<pplusxgenWeb.externalToolBuilder file="Linked Resource Builder.xml" target="refresh" />
+		<echo message="${pplusxgenWeb.indent}  Refreshing compiler output..." />
+		<antcall target="eclipse.refresh.output.dir" />
+		<echo message="${pplusxgenWeb.indent}  Refreshing build output..." />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${pplusxgenWeb.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="expapp" depends="ant.init" if="run.from.app.project">
+		<echo message="${pplusxgenWeb.indent}Exporting application ${ant.project.name}..." />
+		<delete dir="${pplusxgenWeb.web.app.library}" failonerror="false" />
+		<mkdir dir="${pplusxgenWeb.web.app.library}" />
+		<property name="library.dir" value="${pplusxgenWeb.web.app.library}" />
+		<pplusxgenWeb.externalToolBuilder project.root="${lifeCommon.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${lifeWeb.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${tools.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${pplusTools.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${pplusService.root}" file="Library Builder.xml" />
+		<echo message="${pplusxgenWeb.indent}  Copying libraries..." />
+		<copy todir="${pplusxgenWeb.web.app.library}">
+			<path refid="pplusxgenWeb.web.app.libraries" />
+		</copy>
+		<jar jarfile="${pplusxgenWeb.war}">
+			<zipfileset dir="${pplusxgenWeb.web.content}" excludes="META-INF/MANIFEST.MF,META-INF/context.xml" />
+			<zipfileset dir="${pplusxgenWeb.output}" prefix="WEB-INF/classes" />
+			<zipfileset dir="${pplusxgenWeb.web.app.library}" prefix="WEB-INF/lib" />
+		</jar>
+		<delete dir="${pplusxgenWeb.web.app.library}" failonerror="false" />
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+
+	<target name="expproj" depends="ant.init" if="run.from.app.project">
+		<echo message="${pplusxgenWeb.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/pplusxgenWeb" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${pplusxgenWeb.root}">
+				<exclude name="${pplusxgenWeb.output.dir}/" />
+				<exclude name="build/" />
+			</fileset>
+		</copy>
+		<!-- Exclude linked resources -->
+		<mkdir dir="${pplusxgenWeb.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${export.project.dir}">
+				<present present="both" targetdir="${pplusxgenWeb.linked.res}" />
+			</fileset>
+		</delete>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" depends="ant.init" if="run.from.app.project">
+		<echo message="${pplusxgenWeb.indent}Publishing application ${ant.project.name}..." />
+		<property name="publish.application.dir" location="${publish.target.dir}/${pplusxgenWeb.web.context.root}" />
+		<mkdir dir="${publish.application.dir}" />
+		<!-- Publish WebContent -->
+		<copy todir="${publish.application.dir}" preservelastmodified="true">
+			<fileset dir="${pplusxgenWeb.web.content}" />
+		</copy>
+		<!-- Purge WebContent -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${publish.application.dir}">
+				<present present="srconly" targetdir="${pplusxgenWeb.web.content}" />
+				<exclude name="WEB-INF/classes/" />
+				<exclude name="WEB-INF/lib/" />
+			</fileset>
+		</delete>
+		<!-- Publish output -->
+		<mkdir dir="${pplusxgenWeb.output}" />
+		<copy todir="${publish.application.dir}/WEB-INF/classes" preservelastmodified="true">
+			<fileset dir="${pplusxgenWeb.output}" />
+		</copy>
+		<!-- Purge output -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${publish.application.dir}/WEB-INF/classes">
+				<present present="srconly" targetdir="${pplusxgenWeb.output}" />
+			</fileset>
+		</delete>
+		<!-- Publish libraries -->
+		<property name="library.dir" value="${publish.application.dir}/WEB-INF/lib" />
+		<mkdir dir="${library.dir}" />
+		<pplusxgenWeb.externalToolBuilder project.root="${lifeCommon.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${lifeWeb.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${tools.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${pplusTools.root}" file="Library Builder.xml" />
+		<pplusxgenWeb.externalToolBuilder project.root="${pplusService.root}" file="Library Builder.xml" />
+		<echo message="${pplusxgenWeb.indent}  Copying libraries..." />
+		<copy todir="${library.dir}" preservelastmodified="true">
+			<path refid="pplusxgenWeb.web.app.libraries" />
+		</copy>
+	</target>
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${pplusxgenWeb.indent}  Compiling..." />
+		<mkdir dir="${pplusxgenWeb.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${pplusxgenWeb.output}">
+			<path refid="pplusxgenWeb.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${pplusxgenWeb.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="pplusxgenWeb.src" />
+			<classpath refid="pplusxgenWeb.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${pplusxgenWeb.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="pplusxgenWeb.externalToolBuilder">
+		<attribute name="project.root" default="${pplusxgenWeb.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${pplusxgenWeb.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusxgenWeb.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicySequence.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("PolicySequenceCustom_SelectedRows")!=null)	
+          onLoadSelect("PolicySequenceCustom");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicySequence_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicySequence" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicySequenceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicySequenceBackingBean" value="#{PolicySequenceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicySequenceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicySequenceBackingBean.scrollOffset}" />
+
+		<div style="margin-top:7px;" id="PolicySequenceCustomDiv" width="75%">
+		<a name="SequenceIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="PolicySequenceCustom_SelectedRows" 
+                        value="#{PolicySequenceBackingBean.policySequenceCustomSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicySequenceBackingBean.policySequenceCustomSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="PolicySequenceCustom" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-right, list-column-right, list-column-left, list-column-right, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicySequenceBackingBean.policySequenceCustomTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PolicySequenceBackingBean.policySequenceCustomData}"
+		   rowOnClick="selectRow(this, 'PolicySequenceCustom', false, event);"
+		   sortColumn="#{PolicySequenceBackingBean.policySequenceCustomSorter.sort}"
+		   sortAscending="#{PolicySequenceBackingBean.policySequenceCustomSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.sequenceIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policySequenceCustomSequenceHeader" onclick="clearSelection('PolicySequenceCustom');" columnName="sequence" arrow="true" immediate="true">
+					       <h:outputText id="policySequenceCustomSequenceHeaderText" value="#{msg.policySequenceCustomSequence}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policySequenceCustomSequence" forceId="true" forceIdIndex="true" value="#{row.sequence}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="policySequenceCustomSequenceCapAmountHeader"  onclick="clearSelection('PolicySequenceCustom');" columnName="sequenceCapAmount" arrow="true" immediate="false">
+					       <h:outputText id="policySequenceCustomSequenceCapAmountHeaderText" value="#{msg.policySequenceCustomSequenceCapAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="policySequenceCustomSequenceCapAmount" value="#{row.sequenceCapAmount}" displayValueOnly="true">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="policySequenceCustomSequenceEffectiveDateHeader" onclick="clearSelection('PolicySequenceCustom');" columnName="sequenceEffectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="policySequenceCustomSequenceEffectiveDateHeaderText" value="#{msg.policySequenceCustomSequenceEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.sequenceEffectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policySequenceCustomSequenceDurationHeader" onclick="clearSelection('PolicySequenceCustom');" columnName="sequenceDuration" arrow="true" immediate="true">
+					       <h:outputText id="policySequenceCustomSequenceDurationHeaderText" value="#{msg.policySequenceCustomSequenceDuration}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policySequenceCustomSequenceDuration" forceId="true" forceIdIndex="true" value="#{row.sequenceDuration}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="policySequenceCustomProducerGroupCodeHeader" onclick="clearSelection('PolicySequenceCustom');" columnName="producerGroupCode" arrow="true" immediate="true">
+					       <h:outputText id="policySequenceCustomProducerGroupCodeHeaderText" value="#{msg.policySequenceCustomProducerGroupCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="policySequenceCustomProducerGroupCode" forceId="true" forceIdIndex="true" value="#{row.producerGroupCode}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PolicySequenceCustomScroll"
+							for="PolicySequenceCustom"
+							binding="#{PolicySequenceBackingBean.policySequenceCustomDataScroller}"
+							fastStep="10"
+							pageCountVar="PolicySequenceCustomPageCount"
+							pageIndexVar="PolicySequenceCustomPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PolicySequenceBackingBean.policySequenceCustomClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PolicySequenceCustomScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PolicySequenceCustomScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PolicySequenceCustomScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PolicySequenceCustomScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PolicySequenceCustomScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PolicySequenceCustomScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="viewProducerInformation" forceId="true" styleClass="button"  action="#{PolicySequenceBackingBean.processProducerInfo}" value="#{msg.viewProducerInformation}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="viewAdvanceInformation" forceId="true" styleClass="button"  action="#{PolicySequenceBackingBean.processAdvanceInfo}" value="#{msg.viewAdvanceInformation}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.sequenceDetailGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="sequenceLabel" forceId="true" value="#{msg.sequence}"/><t:htmlTag id="sequenceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="sequence" value="#{PolicySequenceBackingBean.sequence}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="sequence" id="sequenceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDateLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDate}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDate" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.sequenceEffectiveDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDate" id="policyCommissionSequenceCapLimitsInfoAreaSequenceEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceDurationLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaSequenceDuration}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaSequenceDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceDuration" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.sequenceDuration}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaSequenceDuration" id="policyCommissionSequenceCapLimitsInfoAreaSequenceDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmountLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmount}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmount" forceId="true" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.sequenceCapAmount}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmount" id="policyCommissionSequenceCapLimitsInfoAreaSequenceCapAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.currentYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.priorYear}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.deposits}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<h:outputText value="#{msg.deposits}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaidLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaid}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaid" forceId="true" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.policyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.firstYearPremiumsPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaid" id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsFirstYearPremiumsPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaidLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaid}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaid" forceId="true" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.policyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.firstYearPremiumsPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaid" id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsFirstYearPremiumsPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaidLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaid}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaid" forceId="true" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.policyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.renewalPremiumsPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaid" id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiumsRenewalPremiumsPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaidLabel" forceId="true" value="#{msg.policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaid}"/><t:htmlTag id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="right">
+					<t:inputText id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaid" forceId="true" value="#{PolicySequenceBackingBean.policyCommissionSequenceCapLimitsInfoArea.policyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.renewalPremiumsPaid}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaid" id="policyCommissionSequenceCapLimitsInfoAreaPolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiumsRenewalPremiumsPaidMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicySequenceBackingBean.submit}" 
+           rendered="#{PolicySequenceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PolicySequenceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicySequenceBackingBean.delete}" 
+           rendered="#{PolicySequenceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

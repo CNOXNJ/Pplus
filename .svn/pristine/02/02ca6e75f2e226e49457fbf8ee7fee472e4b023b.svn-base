@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5" metadata-complete="true">
+	<display-name>XML Gateway Web Application</display-name>
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>			
+			classpath*:config/authorizationContext.xml
+			/WEB-INF/config/jndi-config.xml
+			/WEB-INF/config/jets-adapter-config.xml
+			/WEB-INF/config/ppfa-adapter-config.xml
+			/WEB-INF/config/xmlg-config.xml
+			/WEB-INF/config/xmlg-config-context.xml
+		</param-value>
+	</context-param>
+	<listener>
+		<listener-class>
+			org.springframework.web.context.ContextLoaderListener
+		</listener-class>
+	</listener>
+	<servlet id="Servlet_1">
+		<display-name>XGActionServlet</display-name>
+		<servlet-name>XGActionServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.webapp.xg.lib.action.XGActionServlet</servlet-class>
+		<init-param id="InitParam_1">
+			<param-name>debug</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	<servlet-mapping id="ServletMapping_1">
+		<servlet-name>XGActionServlet</servlet-name>
+		<url-pattern>/action/*</url-pattern>
+	</servlet-mapping>
+
+     <servlet id="Servlet_21">
+        <display-name>FileActionServlet</display-name>
+        <servlet-name>FileActionServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.webapp.xg.lib.action.XGActionServlet</servlet-class>
+        <init-param id="InitParam_2">
+          <param-name>debug</param-name>
+          <param-value>true</param-value>
+        </init-param>
+     </servlet>
+
+     <servlet id="Servlet_2">
+        <servlet-name>DragNDropBase</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.DragNDropBase</servlet-class>
+        <load-on-startup>1</load-on-startup>
+      </servlet>
+     <servlet id="Servlet_3">
+        <servlet-name>TreeModelServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.TreeModelServlet</servlet-class>
+        <!-- load-on-startup>1</load-on-startup-->
+      </servlet>
+     <servlet id="Servlet_4">
+        <servlet-name>RulesBaseServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.rules.RulesBaseServlet</servlet-class>
+        <!-- load-on-startup>1</load-on-startup-->
+      </servlet>
+     <servlet id="Servlet_5">
+         <servlet-name>TransformationBaseServlet</servlet-name>
+         <servlet-class>com.csc.fsg.life.xg.servlet.transformation.TransformationBaseServlet</servlet-class>
+         <!-- load-on-startup>1</load-on-startup-->
+      </servlet>
+     <servlet id="Servlet_7">
+        <display-name>TableMaintenanceServlet</display-name>
+        <servlet-name>TableMaintenanceServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.translation.TableMaintenanceServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_8">
+        <display-name>TablesFunctionsServlet</display-name>
+        <servlet-name>TablesFunctionsServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.translation.TablesFunctionsServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_9">
+        <display-name>DataSaveServlet</display-name>
+        <servlet-name>DataSaveServlet</servlet-name>
+         <servlet-class>com.csc.fsg.life.xg.servlet.translation.DataSaveServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_10">
+        <display-name>TranslationBaseServlet</display-name>
+        <servlet-name>TranslationBaseServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.translation.TranslationBaseServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_11">
+        <display-name>SelectionPanelServlet</display-name>
+        <servlet-name>SelectionPanelServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.SelectionPanelServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_12">
+        <display-name>SaveMapServlet</display-name>
+        <servlet-name>SaveMapServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.SaveMapServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_13">
+        <display-name>TranslationInfoServlet</display-name>
+        <servlet-name>TranslationInfoServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.translation.TranslationInfoServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_14">
+        <display-name>OpenMapServlet</display-name>
+        <servlet-name>OpenMapServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.OpenMapServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_18">
+        <display-name>DeleteMapServlet</display-name>
+        <servlet-name>DeleteMapServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.DeleteMapServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_19">
+        <display-name>TranslationServlet</display-name>
+        <servlet-name>TranslationServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.translation.TranslationServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_20">
+        <display-name>RemapServlet</display-name>
+        <servlet-name>RemapServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.remapper.RemapServlet</servlet-class>
+      </servlet>
+     <servlet id="Servlet_22">
+        <display-name>MapAuthenticationServlet</display-name>
+        <servlet-name>MapAuthenticationServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.mapper.MapAuthenticationServlet</servlet-class>
+      </servlet>
+      <servlet id="Servlet_23">
+        <display-name>TransformationInfoServlet</display-name>
+        <servlet-name>TransformationInfoServlet</servlet-name>
+        <servlet-class>com.csc.fsg.life.xg.servlet.transformation.TransformationInfoServlet</servlet-class>
+      </servlet>
+     <servlet>
+       	<description></description>
+      	<display-name>ManagerServlet</display-name>
+      	<servlet-name>ManagerServlet</servlet-name>
+      	<servlet-class>
+      	com.csc.fsg.life.xg.servlet.mapper.ManagerServlet</servlet-class>
+      </servlet>
+     <servlet>
+      	<description></description>
+      	<display-name>DataSourceServlet</display-name>
+      	<servlet-name>DataSourceServlet</servlet-name>
+      	<servlet-class>
+      	com.csc.fsg.life.xg.servlet.mapper.DataSourceServlet</servlet-class>
+      </servlet>
+
+      <servlet-mapping id="ServletMapping_21">
+        <servlet-name>FileActionServlet</servlet-name>
+        <url-pattern>/fileaction/*</url-pattern>
+      </servlet-mapping>
+
+      <servlet-mapping id="ServletMapping_2">
+         <servlet-name>DragNDropBase</servlet-name>
+         <url-pattern>/servlet/DragNDropBase</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_3">
+         <servlet-name>TreeModelServlet</servlet-name>
+         <url-pattern>/servlet/TreeModelServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_5">
+        <servlet-name>TableMaintenanceServlet</servlet-name>
+        <url-pattern>/servlet/translation/TableMaintenanceServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_6">
+        <servlet-name>TablesFunctionsServlet</servlet-name>
+        <url-pattern>/servlet/translation/TablesFunctionsServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_7">
+        <servlet-name>DataSaveServlet</servlet-name>
+        <url-pattern>/servlet/translation/DataSaveServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_8">
+        <servlet-name>TransformationBaseServlet</servlet-name>
+        <url-pattern>/servlet/TransformationBaseServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_9">
+        <servlet-name>TranslationBaseServlet</servlet-name>
+        <url-pattern>/servlet/TranslationBaseServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_10">
+        <servlet-name>SelectionPanelServlet</servlet-name>
+        <url-pattern>/servlet/SelectionPanelServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_11">
+        <servlet-name>SaveMapServlet</servlet-name>
+        <url-pattern>/servlet/SaveMapServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_12">
+        <servlet-name>TranslationInfoServlet</servlet-name>
+        <url-pattern>/servlet/TranslationInfoServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_13">
+        <servlet-name>RulesBaseServlet</servlet-name>
+        <url-pattern>/servlet/RulesBaseServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_14">
+        <servlet-name>OpenMapServlet</servlet-name>
+        <url-pattern>/servlet/OpenMapServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_18">
+        <servlet-name>DeleteMapServlet</servlet-name>
+        <url-pattern>/servlet/DeleteMapServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_19">
+        <servlet-name>TranslationServlet</servlet-name>
+        <url-pattern>/servlet/TranslationServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_20">
+        <servlet-name>RemapServlet</servlet-name>
+        <url-pattern>/servlet/RemapServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_22">
+        <servlet-name>MapAuthenticationServlet</servlet-name>
+        <url-pattern>/servlet/MapAuthenticationServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping id="ServletMapping_23">
+        <servlet-name>TransformationInfoServlet</servlet-name>
+        <url-pattern>/servlet/TransformationInfoServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+      	<servlet-name>ManagerServlet</servlet-name>
+      	<url-pattern>/servlet/ManagerServlet</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+      	<servlet-name>DataSourceServlet</servlet-name>
+      	<url-pattern>/servlet/DataSourceServlet</url-pattern>
+      </servlet-mapping>
+	<session-config id="SessionConfig_1">
+		<session-timeout>100</session-timeout>
+	</session-config>
+
+	<mime-mapping id="MimeMapping_1">
+		<extension>jnlp</extension>
+		<mime-type>application/x-java-jnlp-file</mime-type>
+	</mime-mapping>
+	<welcome-file-list>
+		<welcome-file>welcome.html</welcome-file>
+	</welcome-file-list>
+	<env-entry>
+		<description>
+		Auto Generated - SDO Datasource connection to jdbc:db2://ntdb2sit:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>avmDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://ntdb2sit:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,AVMCONN,sbm#v9m</env-entry-value>
+	</env-entry>
+	<env-entry>
+		<description>Auto Generated - SDO Datasource connection to jdbc:db2://ntdb2sit:50000/DB0I:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>mfDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://ntdb2sit:50000/DB0I:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,DPPSCON,PPS45TST</env-entry-value>
+	</env-entry>
+</web-app>

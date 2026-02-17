@@ -1,0 +1,697 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerTemplateMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          netCommissionInd_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/template/ProducerTemplateMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function netCommissionInd_changed()
+    {
+        if (getById("netCommissionInd") == null)
+            return;
+        var fieldValue;
+		if (getById("netCommissionInd").checked)
+		    fieldValue = "Y";
+	    else
+		    fieldValue = "N";
+        if (fieldValue == "N")
+        {
+            var obj = getById("agentTemplateNetCommEligibilityDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentTemplateNetCommEligibilityDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("agentTemplateNetCommEligibilityDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentTemplateNetCommEligibilityDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "N")
+        {
+            if (getById("agentTemplateNetCommEligibilityDate") != null) {
+                getById("agentTemplateNetCommEligibilityDate").value = '';
+            }
+        }
+
+        if (fieldValue == "Y")
+        {
+			var obj = getById("agentTemplateNetCommEligibilityDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentTemplateNetCommEligibilityDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("agentTemplateNetCommEligibilityDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentTemplateNetCommEligibilityDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.template.ProducerTemplateMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerTemplateMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerTemplateMaintenanceBackingBean" value="#{ProducerTemplateMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="templateGroup"/>
+		<table  id="templateGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="generalGroup"/>
+     	<table  id="generalGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.generalInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateEffectiveDateLabel" forceId="true" value="#{msg.agentTemplateEffectiveDate}"/><t:htmlTag id="agentTemplateEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentTemplateEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentTemplateEffectiveDate" id="agentTemplateEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentTemplateAgentTypeLabel" forceId="true" value="#{msg.agentTemplateAgentType}"/><t:htmlTag id="agentTemplateAgentTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentTemplateAgentType" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.agentType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentTemplateAgentTypeSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplateAgentTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentTemplateAgentType" id="agentTemplateAgentTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="100%" >
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateOverCtrNumberLabel" forceId="true" value="#{msg.agentTemplateOverCtrNumber}"/><t:htmlTag id="agentTemplateOverCtrNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentTemplateOverCtrNumber" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.overCtrNumber}" styleClass="text"/>
+
+					<t:message for="agentTemplateOverCtrNumber" id="agentTemplateOverCtrNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateAgencyNumberLabel" forceId="true" value="#{msg.agentTemplateAgencyNumber}"/><t:htmlTag id="agentTemplateAgencyNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateAgencyNumber" forceId="true" styleClass="textInput"  value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.agencyNumber}" required="true" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentTemplateAgencyNumber" id="agentTemplateAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentTemplateRegionCodeLabel" forceId="true" value="#{msg.agentTemplateRegionCode}"/><t:htmlTag id="agentTemplateRegionCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentTemplateRegionCode" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.regionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentTemplateRegionCodeSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplateRegionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentTemplateRegionCode" id="agentTemplateRegionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#generalGroup" onclick="scrollContent('generalGroup'); return false;">
+	  					<f:verbatim>General Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#payInformationDetailGroup" onclick="scrollContent('payInformationDetailGroup'); return false;">
+	  					<f:verbatim>Pay Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#miscellaneousGroup" onclick="scrollContent('miscellaneousGroup'); return false;">
+	  					<f:verbatim>Miscellaneous Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="payInformationDetailGroup"/>
+     	<table  id="payInformationDetailGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.payInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="paymentMethodLabel" forceId="true" value="#{msg.paymentMethod}"/><t:htmlTag id="paymentMethodReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="paymentMethod" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.paymentMethod}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="paymentMethodSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.paymentMethodOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="paymentMethod" id="paymentMethodMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="statementMethodLabel" forceId="true" value="#{msg.statementMethod}"/><t:htmlTag id="statementMethodReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="statementMethod" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.statementMethod}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="statementMethodSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.statementMethodOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="statementMethod" id="statementMethodMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="frequencyCodeLabel" forceId="true" value="#{msg.frequencyCode}"/><t:htmlTag id="frequencyCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="frequencyCode" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.frequencyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="frequencyCodeSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.frequencyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="frequencyCode" id="frequencyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#generalGroup" onclick="scrollContent('generalGroup'); return false;">
+	  					<f:verbatim>General Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#payInformationDetailGroup" onclick="scrollContent('payInformationDetailGroup'); return false;">
+	  					<f:verbatim>Pay Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#miscellaneousGroup" onclick="scrollContent('miscellaneousGroup'); return false;">
+	  					<f:verbatim>Miscellaneous Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="miscellaneousGroup"/>
+     	<table  id="miscellaneousGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.miscellaneousInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateMaximumAdvanceBalanceLabel" forceId="true" value="#{msg.agentTemplateMaximumAdvanceBalance}"/><t:htmlTag id="agentTemplateMaximumAdvanceBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateMaximumAdvanceBalance" forceId="true" styleClass="textInput numberText" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.maximumAdvanceBalance}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentTemplateMaximumAdvanceBalance" id="agentTemplateMaximumAdvanceBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentTemplateAdvanceInterestRateCodeLabel" forceId="true" value="#{msg.agentTemplateAdvanceInterestRateCode}"/><t:htmlTag id="agentTemplateAdvanceInterestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentTemplateAdvanceInterestRateCode" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.advanceInterestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentTemplateAdvanceInterestRateCodeSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplateAdvanceInterestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentTemplateAdvanceInterestRateCode" id="agentTemplateAdvanceInterestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="netCommissionIndLabel" forceId="true" value="#{msg.netCommissionInd}"/><t:htmlTag id="netCommissionIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="netCommissionInd" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.netCommissionInd}"  onclick="setFieldChange(true);netCommissionInd_changed();enableButton();"  />
+
+					<t:message for="netCommissionInd" id="netCommissionIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateNetCommEligibilityDateLabel" forceId="true" value="#{msg.agentTemplateNetCommEligibilityDate}"/><t:htmlTag id="agentTemplateNetCommEligibilityDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentTemplateNetCommEligibilityDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.netCommEligibilityDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentTemplateNetCommEligibilityDate" id="agentTemplateNetCommEligibilityDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateProtectedCommissionLimitLabel" forceId="true" value="#{msg.agentTemplateProtectedCommissionLimit}"/><t:htmlTag id="agentTemplateProtectedCommissionLimitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateProtectedCommissionLimit" forceId="true" styleClass="textInput numberText" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.protectedCommissionLimit}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentTemplateProtectedCommissionLimit" id="agentTemplateProtectedCommissionLimitMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateMinCheckOverrideLabel" forceId="true" value="#{msg.agentTemplateMinCheckOverride}"/><t:htmlTag id="agentTemplateMinCheckOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateMinCheckOverride" forceId="true" styleClass="textInput numberText" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.minCheckOverride}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentTemplateMinCheckOverride" id="agentTemplateMinCheckOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentTemplateHoldCodeLabel" forceId="true" value="#{msg.agentTemplateHoldCode}"/><t:htmlTag id="agentTemplateHoldCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentTemplateHoldCode" forceId="true" styleClass="textInput"   value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.holdCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentTemplateHoldCodeSelectItems" value="#{ProducerTemplateMaintenanceBackingBean.agentTemplateHoldCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentTemplateHoldCode" id="agentTemplateHoldCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="employeeIndLabel" forceId="true" value="#{msg.employeeInd}"/><t:htmlTag id="employeeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="employeeInd" forceId="true" value="#{ProducerTemplateMaintenanceBackingBean.employeeInd}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="employeeInd" id="employeeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateUserArea1Label" forceId="true" value="#{msg.agentTemplateUserArea1}"/><t:htmlTag id="agentTemplateUserArea1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateUserArea1" forceId="true" styleClass="textInput"  value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.userArea1}" required="false" maxlength="60" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentTemplateUserArea1" id="agentTemplateUserArea1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentTemplateUserArea2Label" forceId="true" value="#{msg.agentTemplateUserArea2}"/><t:htmlTag id="agentTemplateUserArea2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentTemplateUserArea2" forceId="true" styleClass="textInput"  value="#{ProducerTemplateMaintenanceBackingBean.agentTemplate.userArea2}" required="false" maxlength="60" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentTemplateUserArea2" id="agentTemplateUserArea2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#generalGroup" onclick="scrollContent('generalGroup'); return false;">
+	  					<f:verbatim>General Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#payInformationDetailGroup" onclick="scrollContent('payInformationDetailGroup'); return false;">
+	  					<f:verbatim>Pay Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#miscellaneousGroup" onclick="scrollContent('miscellaneousGroup'); return false;">
+	  					<f:verbatim>Miscellaneous Information</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerTemplateMaintenanceBackingBean.processSubmit}" 
+           rendered="#{ProducerTemplateMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerTemplateMaintenanceBackingBean.processCancel}" 
+           rendered="#{ProducerTemplateMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerTemplateMaintenanceBackingBean.processDelete}" 
+           rendered="#{ProducerTemplateMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOB3O">
+    <typeAlias alias="TOB3O" type="com.csc.fsg.life.pplus.arch.bo.Tob3oModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOB3OResult" class="TOB3O">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="tableSubset" column="TABLE_SUBSET" typeHandler="StringHandler" />
+        <result property="statCompCode" column="STAT_COMP_CODE" typeHandler="HighValueStringHandler" />
+        <result property="numberOfLives" column="NUMBER_OF_LIVES" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="issueAge" column="ISSUE_AGE" />
+        <result property="duration" column="DURATION" />
+        <result property="businessType" column="BUSINESS_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="insuredSex" column="INSURED_SEX" typeHandler="HighValueStringHandler" />
+        <result property="trxType" column="TRX_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="premiumClassCode" column="PREMIUM_CLASS_CODE" typeHandler="HighValueStringHandler" />
+        <result property="specialClassCode" column="SPECIAL_CLASS_CODE" typeHandler="HighValueStringHandler" />
+        <result property="fundNumber" column="FUND_NUMBER" />
+        <result property="commRteVarCdes" column="COMM_RTE_VAR_CDES" typeHandler="HighValueStringHandler" />
+        <result property="ccpaAmount" column="CCPA_AMOUNT" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="legendCode" column="LEGEND_CODE" typeHandler="StringHandler" />
+        <result property="entryDef" column="ENTRY_DEF" typeHandler="StringHandler" />
+        <result property="commRateAmount" column="COMM_RATE_AMOUNT" />
+        <result property="commRateCode" column="COMM_RATE_CODE" typeHandler="HighValueStringHandler" />
+        <result property="commRteVarCdeA" column="COMM_RTE_VAR_CDE_A" typeHandler="HighValueStringHandler" />
+        <result property="commRteVarCdeB" column="COMM_RTE_VAR_CDE_B" typeHandler="HighValueStringHandler" />
+        <result property="commRteVarCdeC" column="COMM_RTE_VAR_CDE_C" typeHandler="HighValueStringHandler" />
+    </resultMap>
+
+    <select id="selectListByTableSubsetFromTOB3O" parameterClass="TOB3O" resultMap="TOB3OResult">
+        SELECT TOB3O.COMPANY_CODE,
+               TOB3O.TABLE_SUBSET,
+               TOB3O.STAT_COMP_CODE,
+               TOB3O.NUMBER_OF_LIVES,
+               TOB3O.EFFECTIVE_DATE,
+               TOB3O.ISSUE_AGE,
+               TOB3O.DURATION,
+               TOB3O.BUSINESS_TYPE,
+               TOB3O.INSURED_SEX,
+               TOB3O.TRX_TYPE,
+               TOB3O.PREMIUM_CLASS_CODE,
+               TOB3O.SPECIAL_CLASS_CODE,
+               TOB3O.FUND_NUMBER,
+               TOB3O.COMM_RTE_VAR_CDES,
+               TOB3O.CCPA_AMOUNT,
+               TOB3O.USER_AREA,
+               TOB3O.LEGEND_CODE,
+               TOB3O.ENTRY_DEF,
+               TOB3O.COMM_RATE_AMOUNT,
+               TOB3O.COMM_RATE_CODE,
+               TOB3O.COMM_RTE_VAR_CDE_A,
+               TOB3O.COMM_RTE_VAR_CDE_B,
+               TOB3O.COMM_RTE_VAR_CDE_C
+               
+         FROM ${schema}.TOB3O TOB3O
+          
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <iterate prepend="AND" property="tableSubsetList" 
+                     open="(" close=")" conjunction="OR">
+                TABLE_SUBSET = #tableSubsetList[]#
+            </iterate>
+            
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+        </dynamic>
+            
+         ORDER BY TABLE_SUBSET       ASC, 
+                  STAT_COMP_CODE     ASC,
+                  NUMBER_OF_LIVES    ASC,                         
+                  EFFECTIVE_DATE     DESC,
+                  ISSUE_AGE          ASC,
+                  DURATION           ASC,
+                  BUSINESS_TYPE      ASC,
+                  INSURED_SEX        ASC,
+                  TRX_TYPE           ASC,
+                  PREMIUM_CLASS_CODE ASC,
+                  SPECIAL_CLASS_CODE ASC,
+                  FUND_NUMBER        ASC,
+                  COMM_RTE_VAR_CDES  ASC,                        
+                  CCPA_AMOUNT        ASC,
+                  USER_AREA          ASC
+    </select>
+</sqlMap>

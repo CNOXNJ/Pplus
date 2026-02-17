@@ -1,0 +1,24 @@
+   CREATE TABLESPACE TAVPAGE
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVPAGE')
+  ;
+   CREATE TABLE AVM.AVPAGE
+       (
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_ID                  CHAR(100)  NOT NULL WITH DEFAULT,
+         PAGE_DESC                CHAR(70)  NOT NULL WITH DEFAULT,
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (PAGE_KEY)
+       ) 
+       IN TAVPAGE
+  ;
+   CREATE UNIQUE INDEX AVM.IAVPAGE2
+         ON AVM.AVPAGE
+          (PAGE_ID               ASC,
+           APPL_KEY              ASC)
+  ;
+   COMMIT
+  ;

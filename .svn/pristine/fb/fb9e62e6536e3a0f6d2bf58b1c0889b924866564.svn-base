@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:config="http://www.csc.com/schema/config"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+						http://www.springframework.org/schema/beans/spring-beans.xsd 
+						http://www.csc.com/schema/config 
+						http://www.csc.com/schema/config/config.xsd">
+	
+	<bean id="pwEnvironments" class="com.csc.fsg.life.common.config.CommonApplicationConfigBean">
+		<description>List of all CD Environments</description>
+		<property name="environments">
+			<map>
+				<entry key="BASEA" value-ref="BASEA" />
+			</map>
+		</property>
+	</bean>
+	
+	<config:environment id="BASEA" displayName="SIT - DB0I" dataSchema="PPSPP01" converter="cicsConverter" 
+						rulesSchema="PPSPP01" dataFile="A" rulesFile="A" databaseId="DB2G" highValueEncoding="cp1252" >
+		<config:datasource jndiName="java:comp/env/jdbc/cdApplDataSource"/>
+		<config:connection systemId="PPLUS" transactionId="VIXT" ipAddress="mfwebi.conseco.com" port="51101" timeout="600000" />
+	</config:environment>
+</beans>

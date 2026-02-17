@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="LICLOA">
+	
+	<typeAlias alias="LICLOA" type="com.csc.fsg.life.pplus.arch.bo.LicloaModelImpl" />
+	
+	<resultMap id="LICLOAResult" class="LICLOA">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="licenseType" column="LICENSE_TYPE" />
+		<result property="licLoaEffDt" column="LIC_LOA_EFF_DT" />
+		<result property="licenseLoa" column="LICENSE_LOA" />
+		<result property="licLoaTermDt" column="LIC_LOA_TERM_DT" />
+		<result property="lastChangeOper" column="LAST_CHANGE_OPER" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="licenseLoaStatus" column="LICENSE_LOA_STATUS" />
+		<result property="termLoaReason" column="TERM_LOA_REASON" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromLICLOA" resultMap="LICLOAResult" parameterClass="LICLOA">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			LICENSE_TYPE,	
+			LIC_LOA_EFF_DT,	
+			RTRIM(LICENSE_LOA) as LICENSE_LOA,	
+			LIC_LOA_TERM_DT,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			LICENSE_LOA_STATUS,	
+			RTRIM(TERM_LOA_REASON) as TERM_LOA_REASON,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.LICLOA WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND			
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode# AND			
+			LICENSE_TYPE = #licenseType# AND			
+			LIC_LOA_EFF_DT = #licLoaEffDt# AND			
+			LICENSE_LOA = #licenseLoa#
+	</select>
+	
+	<select id="selectListFromLICLOA" resultMap="LICLOAResult" parameterClass="LICLOA">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			LICENSE_TYPE,	
+			LIC_LOA_EFF_DT,	
+			RTRIM(LICENSE_LOA) as LICENSE_LOA,	
+			LIC_LOA_TERM_DT,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			LICENSE_LOA_STATUS,	
+			RTRIM(TERM_LOA_REASON) as TERM_LOA_REASON,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.LICLOA
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseType">
+				LICENSE_TYPE = #licenseType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licLoaEffDt">
+				LIC_LOA_EFF_DT = #licLoaEffDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLoa">
+				LICENSE_LOA = #licenseLoa#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licLoaTermDt">
+				LIC_LOA_TERM_DT = #licLoaTermDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeOper">
+				LAST_CHANGE_OPER = #lastChangeOper#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLoaStatus">
+				LICENSE_LOA_STATUS = #licenseLoaStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termLoaReason">
+				TERM_LOA_REASON = #termLoaReason#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

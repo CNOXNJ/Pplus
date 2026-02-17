@@ -1,0 +1,1704 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Agreements" name="Producer Inquiry/Maintenance - Agreements " trx=" "
+	functional.area="producer" business.function="maintenance" business.event="agreements">
+	<revision.history>
+		<mod.comment reference="SPR 87" author="VA" type="add" source="SPR" change.date="7/24/2008" comment="modified to make effective date as required field"/>
+		<mod.comment reference="SPR 117" author="VA" type="modified" source="SPR" change.date="7/30/2008" comment="modified to make 'Number', 'Branch Number', 'Assigned Rep Number', 'OSJ' editable"/>
+		<mod.comment reference="ENH881" author="PZ" type="add" source="BASE.ENHANCEMENT" change.date="9/29/2008" comment="Added support for Compensation Business Rule Lookup page."/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="producer" custom.init.code="initCustom()" deleteeventtype="N" id="AgreementInquiryMaintenance" inquiryeventtype="Y" updateeventtype="N" generateBO="N" event.condition.handler="AgreementInquiryMaintenanceEventConditionHandler">
+		<custom.include name="AgreementInquiryMaintenance.js" type="javascript"/>
+		<business.object package="policy" name="AgentCommission"/>
+		<business.object package="policy" name="AgentCommissionPlanTableOverrideData"/>
+		<business.object package="np" name="AcrHindexModel"/>
+		<business.object name="IdChange" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Add/Update Producer Agreements </BOLD>
+			<P>At various times during a producer’s relationship with a financial services provider, it is necessary to add new agreements or update existing agreements</P>
+			<BOLD>Scenario 1 - Add an Agreement</BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user clicks “Add Agreement”.</LI>
+				<LI>The user enters the appropriate data.</LI>
+				<LI>The user clicks “Process”.</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The database is updated with the agreement information.</LI>
+				<LI>The Agreements page is re-displayed with the updated agreement information.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The newly added agreement is displayed in the list box.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Delete an Agreement</BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user selects a record in the list box.</LI>
+				<LI>The user clicks "Delete".</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>A warning message is displayed "Are you sure"</LI>
+				<LI>The user clicks "Yes"</LI>
+				<LI>Editing is invoked.</LI>
+				<LI>The warning message box is closed. The Agreement is deleted from the database and removed from the listbox.</LI>
+				<LI>The Agreement page is redisplayed.</LI>
+				<LI>A confirmation message id displayed.</LI>
+				<LI>The user clicks "Cancel".</LI>
+				<LI>The warning message box is closed.  No action is taken .</LI>
+			</OL>
+			<BOLD>Scenario 3 - Change an agreement (point-in-time change)</BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user selects a record in the list box.</LI>
+				<LI>The user changes the effective date.</LI>
+				<LI>The user changes the appropriate information.</LI>
+				<LI>The user clicks "Process".</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The current agreement is terminated.</LI>
+				<LI>A new agreement is added with the new effective date.</LI>
+				<LI>The Agreement page is redisplayed.</LI>
+				<LI>A confirmation message is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 4 - Change or terminate  an agreement (replace) </BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user selects a record in the list box.</LI>
+				<LI>The user clicks "Replace Agreement" check box.</LI>
+				<LI>The user changes the appropriate information.</LI>
+				<LI>The user clicks "Process".</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The current agreement is updated.</LI>
+				<LI>The Agreement page is redisplayed.</LI>
+				<LI>A confirmation message is displayed.</LI>
+			</OL>
+			<BOLD>Scenario 5 - View all agreements regardless of status</BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user unclicks "Display Active Agreements Only"</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>All agreements, both active and terminated are displayed in the list box.</LI>
+			</OL>
+			<BOLD>Scenario 6 - View a producer's up-line hierarchy</BOLD>
+			<OL>
+				<LI>The Agreements page is displayed.  The agreements (if any exist) that are initially displayed in the list box are active agreements only as of the current date.  The records are sorted by profile.</LI>
+				<LI>The user clicks "Display Hierarchy".</LI>
+			</OL>
+			<BOLD>Post Scenario</BOLD>
+			<OL>
+				<LI>The Hierarchy Index pop-up window is displayed.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history type="Maintenance"/>
+			<page.errors>
+				<error.codes>
+					<code id="C416" type="Regular">The level specified is invalid for superior producer. The level of the superior must be greater than the producer.</code>
+					<code id="C307" type="Regular">ACR does not exist for Producer/profile entered.</code>
+					<code id="C126" type="Regular">Agreement already exists.</code>
+					<code id="Cxxx" type="Regular">Delete cannot process, other profiles point to this record in their hierarchy</code>
+					<code id="C584" type="Regular">Cannot change this record, not latest agreement</code>
+					<code id="C763" type="Regular">Cannot Delete, policy hierarchy record exists that ties to the agreement</code>
+					<code id="C414" type="Regular">Superior Producer is asteriks, Compensation Reverts to cannot be N</code>
+					<code id="C092" type="Regular">Compensation reverts to is L, level must be 02-20</code>
+					<code id="C415" type="Regular">Compensation reverts to is L, level cannot be found in producer's hierarchy</code>
+				</error.codes>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>
+						<P> When the Agreements page is first displayed, no entry in the Display List Box will be highlighted and the data entry fields will be disabled.  The Add Agreement push button will be enabled.</P>
+					</LI>
+					<LI>
+						<P> If the user selects an inactive Agreement in the Display List Box (e.g., record is terminate prior to current date, or record is effective after the current date) and then selects the “Display Hierarchy” push button, the hierarchy will be displayed as of the effective date of the Agreement record, and that date will be displayed in the Hierarchy Effective Date field.  The system will look first for a future effective record.  If not found it will look for or display a previously terminated record.</P>
+					</LI>
+					<LI>
+						<P>Disassociating a Template record from an Agreement:</P>
+						<UL>
+							<LI>The user selects an entry from the Display List Box.</LI>
+							<LI>The “Using a Template” check box is initially set as checked.  </LI>
+							<LI>The User will uncheck the "Using a Template" check box.</LI>
+							<LI>The Template ID and Template Name fields are initialized (set to blank)               </LI>
+							<LI>The user selects “Process”.</LI>
+							<LI>The Agreement record is updated on database with the revised information.
+							The Agreement page is re-displayed.</LI>
+						</UL>
+					</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<cond action="enable" value="UPDATE,ADD" field="cmdRateOverrideAdd"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" name="supAgtInd" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" readonly="yes" name="overrideC763" properties="conditional" datatype="text" picsize="1">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<!-- SHK -->
+			<!-- C55964 START -->
+			<field controltype="text" readonly="no" name="savedCompanyCode" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="date" readonly="no" name="savedTerminationDate" properties="conditional" datatype="date" picsize="8">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<!-- C55964 END -->
+		</group>
+		<group name="mainGroup">
+			<field controltype="dropdown" datatype="text" label="Agreement Display" name="displayAgreement" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DisplayAgreement"/>
+				<conditions>
+					<custom.cond action="onchange" function="filterAgreements" type="java"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Replace Agreement " name="replacementInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.terminationDate" value="Y"/>
+					<cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.terminationReason" value="Y"/>
+					<cond action="disable" field="AgentCommission.AgentCommissionAgentCommissionData.effectiveDate" value="Y"/>
+					<!-- SHK -->
+					<!-- cond action="set-value" value="Y" field="AgentCommission.AgentCommissionAgentCommissionData.terminationDate" target.value=""/ -->
+					<!-- cond action="set-value" value="Y" field="AgentCommission.AgentCommissionAgentCommissionData.terminationReason" target.value=""/ -->
+					<!-- SHK -->
+				</conditions>
+			</field>
+		</group>
+		<group name="agentCommission" occurrence="99">
+			<dev.details.g existingJbo="AcrHindexModel" />
+				<field controltype="text" datatype="text" label="Profile" name="AcrHindexModel.agentProfile" picsize="26" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="number" label="Level" name="AcrHindexModel.hierarchyLevel" picsize="2" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Contract" name="AcrHindexModel.contractTypeCode" picsize="25" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values ref="ContractTypeCode"/>
+					<conditions/>
+				</field>
+				<field controltype="date" datatype="date" label="Effective Date" name="AcrHindexModel.effectiveDte" picsize="8" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Superior Producer ID" name="AcrHindexModel.superiorAgentId" picsize="10" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Profile" name="AcrHindexModel.superiorAgtPro" picsize="26" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="date" datatype="date" label="Termination Date" name="AcrHindexModel.terminationDte" picsize="8" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Agreements Used For " name="AcrHindexModel.userArea1" picsize="60" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+		</group>
+		<group name="keyInfo">
+			<field controltype="text" datatype="text" label="Profile" name="AgentCommission.agentProfile" picsize="3" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C059" type="Regular">Profile must be entered</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Level" name="AgentCommission.AgentCommissionAgentCommissionData.hierarchyLevel" picsize="2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C305" type="JBO">Level must be 01-20</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Contract" name="AgentCommission.AgentCommissionAgentCommissionData.contractTypeCode" picsize="4" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="Regular">Enter valid contract</code>
+					<code id="C404" type="JBO">Contract does not exist for producer</code>
+				</error.codes>
+				<allowable.values ref="ContractTypeCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Distribution Table Number" name="AgentCommission.AgentCommissionAgentCommissionData.distTableId" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="CF40" type="JBO">Invalid Distribution Table Entry Number</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="date" datatype="date" label="Effective Date" name="AgentCommission.AgentCommissionAgentCommissionData.effectiveDate" picsize="8" properties="conditional" readonly="no">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A002" type="JBO">invalid date entered</code>
+					<code id="C518" type="Regular">Agreement changed, effective date must be greater than last effective date.</code>
+					<code id="C609" type="Regular">The effective date must be greater than or equal to the APR effective date.</code>
+					<code id="C698" type="Regular">Effective date cannot be prior to producer's effective date.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Advance Rule " name="AgentCommission.AgentCommissionAgentCommissionData.advancePlanCode" picsize="21" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C366" type="JBO">Invalid Advance Rule Value</code>
+				</error.codes>
+				<allowable.values ref="AdvancePlanCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="No Superior Producer	" name="noSuperiorAgent" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<!-- SHK -->
+					<cond action="set-value" value="Y" field="AgentCommission.superiorAgentId" target.value=""/>
+					<cond action="set-value" value="Y" field="AgentCommission.superiorAgentProfile" target.value=""/>
+					<!--  custom.cond function="noSuperiorAgent_changed" type="javascript" action="onclick"/ -->
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<!-- SHK -->
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Superior Producer ID" name="AgentCommission.superiorAgentId" picsize="10" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This field is required when No Superior checkbox is unchecked.</description>
+				<error.codes>
+					<code id="C059" type="IE">Please enter a valid Superior Producer ID</code>
+					<code id="C308" type="Regular">Invalid Superior Producer ID - cannot be found</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Superior Profile" name="AgentCommission.superiorAgentProfile" picsize="3" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This field is required when No Superior checkbox is unchecked.</description>
+				<error.codes>
+					<code id="C307" type="IE">Please enter a valid Superior Producer ID</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="More Indicator" name="moreIndicator" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Previous Indicator" name="previousIndicator" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="eligibility">
+			<field controltype="date" datatype="date" label="Service Date" name="AgentCommission.AgentCommissionAgentCommissionData.serviceDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Agreements Used For " name="AgentCommission.AgentCommissionAgentCommissionData.userArea1" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Referral Fee " name="referralFeeInd" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Expense Allowance " name="expenseAllowanceInd" picsize="44" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Service Fees " name="serviceFeeInd" picsize="26" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Net Commissions " name="netCommissionInd" picsize="23" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.netCommEligibilityDate" value="Y"/>
+					<cond action="set-value" field="AgentCommission.AgentCommissionAgentCommissionData.netCommEligibilityDate" target.value="" value="N"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Net Commissions Can Begin " name="AgentCommission.AgentCommissionAgentCommissionData.netCommEligibilityDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C491" type="JBO">Invalid net commission eligibility date</code>
+					<code id="C478" type="Regular">Net Commission Eligibility Date less than agreement effective date</code>
+					<code id="C479" type="Regular">Net commission eligibility date must be entered when Net Commission Eligibility is Yes</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- C55964 START -->
+			<field controltype="text" datatype="text" label="CAF Vesting Code" name="AgentCommission.AgentCommissionAgentCommissionData.cafVestingCode" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- C55964 END -->
+			<field controltype="date" datatype="date" label="Termination Date" name="AgentCommission.AgentCommissionAgentCommissionData.terminationDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A002" type="IE">Invalid Date</code>
+					<code id="C585" type="Regular">Termination date less than effective date.</code>
+					<code id="Cxxx" type="Regular">Termination date less than APR effective date.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Reason For Termination " name="AgentCommission.AgentCommissionAgentCommissionData.terminationReason" picsize="31" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C302" type="JBO">Invalid Termination Reason</code>
+					<code id="C565" type="Regular">System generated value (M1, M2, ST) selected, not allowed</code>
+				</error.codes>
+				<allowable.values ref="TerminationReason"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Agent Term Status" name="AgentCommission.AgentCommissionAgentCommissionData.agentTermStatus" picsize="40" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AgentTermStatus"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Compensation Reverts To " name="AgentCommission.AgentCommissionAgentCommissionData.reversionCode" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This field is required when the user enters a termination date.</description>
+				<error.codes>
+					<code id="C234" type="IE">Please select reversion.</code>
+				</error.codes>
+				<allowable.values ref="ReversionCode"/>
+				<conditions>
+					<!-- <cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.revertLevel" value="L"/> -->
+					<!-- SHK -->
+					<!-- <cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.revertAgentId" value="O,5,8"/> -->
+					<!-- <cond action="enable" field="AgentCommission.AgentCommissionAgentCommissionData.revertAgentPro" value="O,5,8"/> -->
+ 					<!--<cond action="set-value" field="AgentCommission.AgentCommissionAgentCommissionData.revertLevel" target.value="" value="H,S,N, ,O,5,8"/>
+					<cond action="set-value" field="AgentCommission.AgentCommissionAgentCommissionData.revertAgentId" target.value="" value="H,S,N, ,L"/>
+					<cond action="set-value" field="AgentCommission.AgentCommissionAgentCommissionData.revertAgentPro" target.value="" value="H,S,N, ,L"/> -->
+					<!-- <custom.cond function="enableButton()" type="javascript" action="onchange"/> -->
+					<custom.cond action="onchange" function="myCondition();enableButton()" type="javascript"/>
+					<!-- SHK -->
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Revert Level" name="AgentCommission.AgentCommissionAgentCommissionData.revertLevel" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>This field is required when the Reversion Code is equal to L (Revert to level indicated).</description>
+				<error.codes>
+					<code id="C092" type="IE">Please enter a reversion level.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Revert to Producer ID" name="AgentCommission.AgentCommissionAgentCommissionData.revertAgentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Revert to Profile" name="AgentCommission.AgentCommissionAgentCommissionData.revertAgentPro" picsize="3" properties="conditional" readonly="no">
+				<default.value>
+				
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Comments" name="AgentCommission.AgentCommissionAgentCommissionData.userArea2" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="misc">
+			<field controltype="text" datatype="text" label="Template ID" name="AgentCommission.AgentCommissionAgentCommissionData.templateId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Template Name" name="templateName" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Broker Dealer Number" name="AgentCommission.AgentCommissionAgentCommissionData.brokerDealerNum" picsize="5" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Assigned Rep Number" name="AgentCommission.AgentCommissionAgentCommissionData.otherBdCode" picsize="9" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Branch Number" name="AgentCommission.AgentCommissionAgentCommissionData.bdBranchNum" picsize="9" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="OSJ" name="AgentCommission.AgentCommissionAgentCommissionData.osjInd" picsize="6" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Legacy System Identifier" name="AgentCommission.AgentCommissionAgentCommissionData.translNumber" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Vesting Code" name="AgentCommission.AgentCommissionAgentCommissionData.regionNumber" picsize="5" properties="optional" readonly="no">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f/>
+				<!-- SHK -->
+				<description>Vesting Code Descriptions are in agreementVestingDescriptions.html</description>
+				<!-- SHK -->
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="VestingCode"/>
+				<!-- SHK -->
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Generate Downstream Extract  " name="AgentCommission.AgentCommissionAgentCommissionData.waccIndicator" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="CC65" type="JBO">invalid generate downstream extract</code>
+				</error.codes>
+				<allowable.values ref="WaccIndicator"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			
+			<field controltype="checkbox" datatype="boolean" label="House Account" name="houseAccount" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Compensation Qualified For FICA Processing " name="ficaInd" picsize="3" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Position Type" name="AgentCommission.AgentCommissionAgentCommissionData.positionTypeInd" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="PositionTypeIndicator"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" name="statusMessage" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Access Effective Date " name="AgentCommission.AgentCommissionAgentCommissionData.dartEffectiveDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Access Termination Date " name="AgentCommission.AgentCommissionAgentCommissionData.dartTerminDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A002" type="IE">invalid date</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AgentCommission.AgentCommissionAgentCommissionData.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="AgentCommission.AgentCommissionAgentCommissionData.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		
+		<group name="IDChangeTypeGroup">
+			<group.conditions>
+				<custom.cond function="idChangeRendered" type="java" action="hide"/>
+			</group.conditions>
+			<field name="idChangeDisplay" picsize="1" datatype="boolean" readonly="no" properties="conditional" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" datatype="text" label="" name="changeType" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="profileChangeGroup">
+			<group.conditions>
+				<custom.cond function="idChangeRendered" type="java" action="hide"/>
+			</group.conditions>
+			<field controltype="text" datatype="text" label="Profile" name="IdChange.oldAgentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="New Id" name="IdChange.newAgentProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="A011" type="JBO">Please enter a valid value for this field</code>
+				</error.codes>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="rateOverRideIndex" occurrence="99">
+			<field controltype="text" label="Coverage Plan Code" readonly="yes" name="AgentCommission.AgentCommissionPlanTableOverrideData.coveragePlanCode" properties="conditional" datatype="text" picsize="6">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" label="Product Code" readonly="yes" name="AgentCommission.AgentCommissionPlanTableOverrideData.productCode" properties="conditional" datatype="text" picsize="2">
+				<dev.details.f/>
+				<allowable.values ref="ProductCode"/>
+			</field>
+			<field controltype="text" label="Commission Rate Override" readonly="yes" name="AgentCommission.AgentCommissionPlanTableOverrideData.commissionRateOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" label="Table Entry Override" readonly="yes" name="AgentCommission.AgentCommissionPlanTableOverrideData.tableEntryOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="rateOverRideDetail">
+			<field controltype="text" readonly="no" name="rateOverrideDisplayMode" properties="conditional" datatype="text" picsize="1">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" label="Coverage Plan Code" readonly="no" name="coveragePlanCode" properties="conditional" datatype="text" picsize="6">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="dropdown" label="Product Code" readonly="no" name="productCode" properties="conditional" datatype="text" picsize="2">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProductCode"/>
+			</field>
+			<field controltype="text" label="Commission Rate Override" readonly="no" name="commissionRateOverride" properties="conditional" datatype="real.number" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" label="Table Entry Override" readonly="no" name="tableEntryOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="rulesLookupInputDialog">
+			<field name="isRulesLookupInputDialogVisible" controltype="text" datatype="boolean" picsize="1" readonly="no" properties="conditional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="isRulesLookupPageVisible" controltype="text" datatype="boolean" picsize="1" readonly="no" properties="conditional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="rulesLookupEffDate" label="Date" controltype="date" datatype="date" picsize="8" readonly="no" properties="required">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="rulesLookupProductCode" label="Product Code" controltype="dropdown" datatype="text" picsize="2" readonly="no" properties="required">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProductCode"/>
+			</field>
+			<field name="rulesLookupPlanCode" label="Plan Code" controltype="dropdown" datatype="text" picsize="6" readonly="no" properties="required">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="rulesLookupIssueState" label="Issue State" controltype="dropdown" datatype="text" picsize="3" readonly="no" properties="required">
+				<dev.details.f presentation.only="Y"/>
+				<!-- SHK -->
+				<allowable.values ref="StateCode"/>
+				<!-- SHK -->
+			</field>
+			<field name="rulesLookupCommOption" label="Commission Option" controltype="dropdown" datatype="text" picsize="4" readonly="no" properties="conditional">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="CommOptionCode"/>
+			</field>
+			<field name="rulesLookupRole" label="Role" controltype="dropdown" datatype="text" picsize="2" readonly="no" properties="conditional">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="RoleCode"/>
+			</field>
+		</group>
+		<group name="obaRulesGroup" occurrence="99">
+			<dev.details.g existingJbo="TobaoModel"/>
+			<field name="ObaRules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.basePlanCode" label="Base Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.bandingDef" label="Band Def" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.bandingMethod" label="Band Meth" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.commRateDurDef" label="Comm Rate Dur Def" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.coverageInd" label="Cov Ind" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.premiumInd" label="Prem Ind" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.minPremEndDur" label="Min Prem End Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.coiBegDur" label="COI Beg Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.coiEndDur" label="COI End Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.tableSubset" label="Tbl Sub" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.chrbkInd" label="C/B Ind" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.chrbkMaxDur" label="C/B Max Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.chrbkBasis" label="C/B Basis" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.chrbkCntrl" label="C/B Cntl" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.chrbkDurDef" label="C/B Dur Def" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.ageDef" label="Age Def" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObaRules.highWaterInd" label="HWM Ind" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ob2RulesGroup" occurrence="99">
+			<dev.details.g existingJbo="Tob2oModel"/>
+			<field name="Ob2Rules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.baseCovPlanCd" label="Base Cov Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.contractType" label="Contract Type" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.levelIndicator" label="Lvl" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commOption" label="Comm Opt" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.agentRoleCode" label="Role" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.issueState" label="Iss St" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commRateTbl1" label="Ptr 1" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commRateTbl2" label="Ptr 2" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commRateTbl3" label="Ptr 3" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commCalcRule" label="Comm Calc Rule" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.referralFee" label="Ref Fee" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.commMaxDuration" label="Comm Max Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.expAllowRule" label="Exp All Rule" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.expAllowDur" label="Exp All Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.expAllowTbl" label="Exp All Tbl" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob2Rules.serFeeMaxDur" label="SF Max Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ob2RulesMessageGroup">
+			<group.conditions>
+				<custom.cond function="ob2RulesTableMessageFound" type="java" action="hide"/>
+			</group.conditions>
+			<field name="ob2RulesMessage" datatype="text" controltype="text" picsize="40" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="obcRulesGroup" occurrence="99">
+			<dev.details.g existingJbo="TobcoModel"/>
+			<field name="ObcRules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.baseCovPlanCd" label="Base Cov Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.contractType" label="Contract Type" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.levelIndicator" label="Lvl" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.commOption" label="Comm Opt" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.agentRoleCode" label="Role" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.issueState" label="Iss St" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.commRateTbl1" label="Ptr 1" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.commRateTbl2" label="Ptr 2" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObcRules.commRateTbl3" label="Ptr 3" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ob3RulesGroup" occurrence="99">
+			<dev.details.g existingJbo="Tob3oModel"/>
+			<field name="Ob3Rules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.tableSubset" label="Tbl" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.statCompCode" label="Stat Co" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.numberOfLives" label="# of Lives" datatype="number" controltype="text" picsize="7" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.issueAge" label="Iss Age" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.duration" label="Dur" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.businessType" label="Bus Type" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.insuredSex" label="Sex" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.trxType" label="Trx" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.premiumClassCode" label="Prem Class Code" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.specialClassCode" label="Spec Class Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.fundNumber" label="Fund #" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRteVarCdes" label="Comm Rate Var Codes" datatype="text" controltype="text" picsize="7" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.ccpaAmount" label="CCPA Amt" datatype="real.number" controltype="text" picsize="9.2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.legendCode" label="Leg Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.entryDef" label="Entry Def" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRateAmount" label="Comm Rate Amt" datatype="number" controltype="text" picsize="11" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRateCode" label="Comm Rate Code" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRteVarCdeA" label="Comm Rate Var A" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRteVarCdeB" label="Comm Rate Var B" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob3Rules.commRteVarCdeC" label="Comm Rate Var C" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ob3RulesMessageGroup">
+			<group.conditions>
+				<custom.cond function="ob3RulesTableMessageFound" type="java" action="hide"/>
+			</group.conditions>
+			<field name="ob3RulesMessage" datatype="text" controltype="text" picsize="40" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="ob4RulesGroup" occurrence="99">
+			<dev.details.g existingJbo="Tob4oModel"/>
+			<group.conditions>
+				<custom.cond function="advancePlanFound" type="java" action="hide"/>
+			</group.conditions>
+			<field name="Ob4Rules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.advPlanCode" label="Adv Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.covPlanCode" label="Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.trxType" label="Trx" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.duration" label="Dur" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.levelCode" label="Lvl" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.agentRoleCode" label="Role" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.advanceBasis" label="Adv Basis" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd1" label="Bill Opt 1" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd2" label="Bill Opt 2" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd3" label="Bill Opt 3" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd4" label="Bill Opt 4" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd5" label="Bill Opt 5" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.billOptCd6" label="Bill Opt 6" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.pctMonUseCode" label="% Mon Use Code" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.advancePct" label="Adv %" datatype="percent" controltype="text" picsize="3.2" readonly="yes" properties="conditional" displayZeroes="yes">
+				<dev.details.f/>
+			</field>
+			<field name="Ob4Rules.advanceMon" label="Adv Mon" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ob4RulesMessageGroup">
+			<group.conditions>
+				<custom.cond function="ob4RulesTableMessageFound" type="java" action="hide"/>
+			</group.conditions>
+			<field name="ob4RulesMessage" datatype="text" controltype="text" picsize="40" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="ob5RulesGroup" occurrence="99">
+			<dev.details.g existingJbo="Tob5oModel"/>
+			<field name="Ob5Rules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.baseCovPlanCd" label="Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.contractType" label="Contract Type" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.levelIndicator" label="Lvl" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.chgbkEvent" label="C/B Event" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.trxCode" label="Trx" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.issueAge" label="Iss Age" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.duration" label="Dur" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="Ob5Rules.chgbkPercent" label="C/B %" datatype="percent" controltype="text" picsize="3.4" readonly="yes" properties="conditional" displayZeroes="yes">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="obeRulesGroup" occurrence="99">
+			<dev.details.g existingJbo="TobeoModel"/>
+			<field name="ObeRules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.statCoCode" label="Stat Co" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.covPlanCode" label="Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.commOption" label="Comm Option" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.abcValFreq" label="ABC Val Freq" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.abcValMethod" label="ABC Val Meth" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.waitingPeriod" label="Wait Per" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObeRules.minAssetValue" label="Min Asset Value" datatype="real.number" controltype="text" picsize="9.2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="obvRulesGroup" occurrence="99">
+			<dev.details.g existingJbo="TobvrModel"/>
+			<field name="ObvRules.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.statutoryCompany" label="Stat Co" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.lob" label="LOB" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.planCode" label="Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.contractType" label="Contract Type" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.level" label="Lvl" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.role" label="Role" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.payType" label="Pay Type" datatype="text" controltype="text" picsize="4" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.termReason" label="Term Reason" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.durOfService" label="Dur of Serv" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.effectiveDate" label="Eff Date" datatype="date" controltype="date" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.vestDurType" label="Vest Dur Type" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.vestDur" label="Vest Dur" datatype="number" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.vestPct" label="Vest %" datatype="percent" controltype="text" picsize="8.3" readonly="yes" properties="conditional" displayZeroes="yes">
+				<dev.details.f/>
+			</field>
+			<field name="ObvRules.reverDateRule" label="Rev Date Rule" datatype="text" controltype="text" picsize="1" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="rateOverridesGroup" occurrence="99">
+			<dev.details.g existingJbo="Acrs1Model"/>
+			<field name="RateOverrides.companyCode" label="Co Code" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.agentId" label="Agent ID" datatype="text" controltype="text" picsize="10" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.agentProfile" label="Profile" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.terminationDte" label="Term Date" datatype="number" controltype="text" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.coveragePlanCode" label="Plan Code" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.productCode" label="Product Code" datatype="text" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.commRateOride" label="Rate O/R" datatype="real.number" controltype="text" picsize="3.2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="RateOverrides.tblEntOride" label="Tbl Entry O/R" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<!-- SHK -->
+		<group name="displayHierarchyGroupFlag">
+			<group.conditions>
+				<custom.cond function="isDisplayHierarchyPageVisible" type="java" action="hide"/>
+			</group.conditions>
+			<field name="isDisplayHierarchyPageVisible" picsize="1" datatype="boolean" readonly="no" properties="conditional" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="displayHierarchyEffectiveDate" label="Hierarchy Date" picsize="8" datatype="date" readonly="no" properties="optional" controltype="date">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="displayHierarchyGroup" occurrence="99">
+			<field name="DisplayHierarchy.hierarchyLevel" label="Level" datatype="number" controltype="text" picsize="2" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="DisplayHierarchy.agentId" label="Agent ID" datatype="text" controltype="text" picsize="10" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="DisplayHierarchy.agentProfile" label="Profile" datatype="text" controltype="text" picsize="3" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="DisplayHierarchy.agentName" label="Name" datatype="text" controltype="text" picsize="80" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="DisplayHierarchy.effectiveDte" label="Effective Date" datatype="date" controltype="text" picsize="8" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+			<field name="DisplayHierarchy.contractTypeCode" label="Contract" datatype="text" controltype="text" picsize="6" readonly="yes" properties="conditional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<!-- SHK -->
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title=" Producer Inquiry/Maintenance-Agreements" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+					<pfield name="supAgtInd" hide="Y"/>
+					<!-- SHK -->
+					<pfield name="overrideC763" hide="Y"/>
+					<!-- SHK -->
+					<!-- C55964 START -->
+					<pfield name="savedCompanyCode" hide="Y"/>
+					<pfield name="savedTerminationDate" hide="Y"/>
+					<!-- C55964 END -->
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="2col" name="mainGroup" width="75%">
+						<pfield row.col="1.1" name="displayAgreement"/>
+						<pfield row.col="1.2" name="replacementInd" flip="Y"/>
+					</pgroup>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="40%" label="Agreement Index" layout="table" name="agentCommission" width="75%" table.pageable="Y" table.rows="10">
+					<pfield name="AcrHindexModel.agentProfile" width="60"/>
+						<pfield name="AcrHindexModel.hierarchyLevel" width="40"/>
+						<pfield name="AcrHindexModel.contractTypeCode"/>
+						<pfield name="AcrHindexModel.superiorAgentId" width="80"/>
+						<pfield name="AcrHindexModel.superiorAgtPro" width="40"/>
+						<pfield name="AcrHindexModel.effectiveDte"/>
+						<pfield name="AcrHindexModel.terminationDte"/>
+						<pfield name="AcrHindexModel.userArea1" width="150"/>
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="5col" width="75%">
+					<button row.col="1.1" label="Add Agreements" name="addAgreements" type="other" action="processAdd()">
+						<description/>
+					</button>
+					<button row.col="1.2" label="Change Profile ID" name="changeprofileId" type="other" action="linkToIdChange()">
+						<description>This button is enabled when the user clicks on a record in the list box.  When the user clicks on Change Profile ID, the Key Change page is displayed.</description>
+					</button>
+					<button row.col="1.3" label="Display Hierarchy" name="displayHierarchy" type="other" action="displayHierarchy()">
+						<description>This button is enabled when the user clicks on a record in the list box.  When the user clicks on Display Hierarchy, the Hierarchy Index page is displayed.</description>
+					</button>
+					<button row.col="1.4" label="Validate Upline" name="validateUpline" type="other" action="validateUpline()">
+						<description></description>
+					</button>
+					<button row.col="1.5" label="Comp Rules" name="cmdCompRules" type="other" action="lookupCompensationBusinessRules()">
+						<description/>
+						<custom.cond type="java" function="compensationRulesLookupDisabled" action="disable"/>
+					</button>
+				</pgroup>
+					<pgroup layout="1col" label="Key Information" heading="Y" height="100%" width="75%">
+						<pgroup layout="3col" label="" name="keyInfo">
+							<pfield row.col="1.1" name="AgentCommission.agentProfile"/>
+							<pfield row.col="1.2" name="AgentCommission.AgentCommissionAgentCommissionData.hierarchyLevel"/>
+							<blank row.col="1.3"/>
+							<pfield row.col="2.1" name="AgentCommission.AgentCommissionAgentCommissionData.contractTypeCode"/>
+							<blank row.col="2.2"/>
+							<pfield row.col="2.3" name="AgentCommission.AgentCommissionAgentCommissionData.distTableId"/>
+							<pfield row.col="3.1" name="AgentCommission.AgentCommissionAgentCommissionData.effectiveDate"/>
+							<blank row.col="3.2"/>
+							<pfield row.col="3.3" name="AgentCommission.AgentCommissionAgentCommissionData.advancePlanCode"/>
+							<pfield row.col="4.1" name="noSuperiorAgent" flip="Y"/>
+							<pfield row.col="4.2" name="AgentCommission.superiorAgentId"/>
+							<pfield row.col="4.3" name="AgentCommission.superiorAgentProfile"/>
+							<pfield hide="Y" name="moreIndicator"/>
+							<pfield hide="Y" name="previousIndicator"/>
+							<blank row.col="5.1"/>
+						</pgroup>
+						<pgroup layout="2col" name="eligibility">
+							<pfield row.col="1.1" name="AgentCommission.AgentCommissionAgentCommissionData.serviceDate"/>
+							<pfield row.col="1.2" name="AgentCommission.AgentCommissionAgentCommissionData.userArea1" visible.picsize="20"/>
+							<pfield row.col="2.1" name="referralFeeInd"/>
+							<pfield row.col="3.1" name="expenseAllowanceInd"/>
+							<pfield row.col="4.1" name="serviceFeeInd"/>
+							<pfield row.col="5.1" name="netCommissionInd"/>
+							<pfield row.col="6.1" name="AgentCommission.AgentCommissionAgentCommissionData.netCommEligibilityDate"/>
+							<pfield row.col="7.1" name="AgentCommission.AgentCommissionAgentCommissionData.cafVestingCode"/>
+							<blank row.col="8.1"/>
+							<pfield row.col="2.2" name="AgentCommission.AgentCommissionAgentCommissionData.terminationDate"/>
+							<pfield row.col="3.2" name="AgentCommission.AgentCommissionAgentCommissionData.terminationReason"/>
+							<pfield row.col="4.2" name="AgentCommission.AgentCommissionAgentCommissionData.agentTermStatus"/>
+							<pfield row.col="5.2" name="AgentCommission.AgentCommissionAgentCommissionData.reversionCode"/>
+							<pfield row.col="6.2" name="AgentCommission.AgentCommissionAgentCommissionData.revertLevel"/>
+							<pfield row.col="7.2" name="AgentCommission.AgentCommissionAgentCommissionData.revertAgentId"/>
+							<pfield row.col="8.2" name="AgentCommission.AgentCommissionAgentCommissionData.revertAgentPro"/>
+							<pfield row.col="9.1" name="AgentCommission.AgentCommissionAgentCommissionData.userArea2" visible.picsize="20" />
+						</pgroup>
+					</pgroup>
+					
+					<pgroup layout="1col" label="Miscellaneous Information" heading="Y" height="100%" width="75%">
+						<pgroup layout="2col" name="misc">
+							<pfield hide="Y" name="statusMessage"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="Rate Override Information" heading="Y" height="100%" width="75%">
+						<pgroup border="N" heading="Y" label="Rate Override Index" layout="table" name="rateOverRideIndex" width="75%">
+							<dev.details.pgroup selection="single" use.selection.event="N"/>
+						</pgroup>
+						<pgroup layout="3col" width="75%">
+							<button type="other" name="cmdRateOverrideAdd" label="Add" action="addRateOverride()">
+								<description/>
+							</button>
+							<button type="other" name="cmdRateOverrideUpdate" label="Update" action="updateRateOverride()">
+								<description/>
+							</button>
+							<button type="other" name="cmdRateOverrideDelete" label="Delete" action="deleteRateOverride()">
+								<description/>
+							</button>
+						</pgroup>
+					</pgroup>
+				<pgroup layout="1col" label="ID Change" modal.dialog="Y">
+					<pgroup layout="1col" width="100%" align="center" name="IDChangeTypeGroup">
+						<pfield name="idChangeDisplay" hide="Y"/>
+					</pgroup>
+					<pgroup layout="3col" align="center" label="Profile Change">
+						<pgroup layout="1col" name="profileChangeGroup"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="2col" label="Rate Overrides" name="rateOverRideDetail" modal.dialog="Y">
+					<pfield name="rateOverrideDisplayMode" hide="Y"/>
+				</pgroup>
+				<pgroup layout="1col" label="Comp Rule Lookup" name="rulesLookupInputDialog" modal.dialog="Y">
+					<pfield name="isRulesLookupInputDialogVisible" hide="Y"/>
+					<pfield name="isRulesLookupPageVisible" hide="Y"/>
+				</pgroup>
+			</page>
+			<page id="CompensationRuleLookup" title="Compensation Business Rule Lookup" delete="N" dynamic.title="N" reset="N" submit="N" topOfPage="Y">
+				<standard.buttons>
+					<cancel action="returnFromBusinessRuleLookup()"/>
+				</standard.buttons>
+					<pgroup layout="1col" label="OB2 - Commission Specification" heading="Y" width="100%">
+						<pgroup name="ob2RulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+						<pgroup name="ob2RulesMessageGroup" layout="1col" width="1" align="left">
+							<pfield name="ob2RulesMessage" flip="Y"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="OBC - Coverage Specification" heading="Y" width="100%">
+						<pgroup name="obcRulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="OB3 - Commission Rates" heading="Y" width="100%">
+						<pgroup name="ob3RulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="Y"/>
+						</pgroup>
+						<pgroup name="ob3RulesMessageGroup" layout="1col" width="1" align="left">
+							<pfield name="ob3RulesMessage" flip="Y"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="OB4 - Advance Plan" heading="Y" width="100%">
+						<pgroup name="ob4RulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+						<pgroup name="ob4RulesMessageGroup" layout="1col" width="1" align="left">
+							<pfield name="ob4RulesMessage" flip="Y"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="OB5 - Chargeback Processing" heading="Y" width="100%">
+						<pgroup name="ob5RulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup>
+					<!-- SHK -->
+					<pgroup layout="1col" label="OBA - Compensation Policy Plan" heading="Y" width="100%">
+						<pgroup name="obaRulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup>
+					<!-- SHK -->
+					<pgroup layout="1col" label="OBE - Asset Based Commissions" heading="Y" width="100%">
+						<pgroup name="obeRulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup>
+					<!-- SHK -->
+					<!-- <pgroup layout="1col" label="OBV - Vesting" heading="Y" width="100%">
+						<pgroup name="obvRulesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" label="Commission Rates Overrides" heading="Y" width="100%">
+						<pgroup name="rateOverridesGroup" layout="table" width="100%">
+							<dev.details.pgroup sort="N"/>
+						</pgroup>
+					</pgroup> -->
+					<!-- SHK -->
+			</page>
+			<!-- SHK -->
+			<page id="DisplayHierarchy" title="Hierarchy Index" delete="N" dynamic.title="N" reset="N" submit="N" topOfPage="Y">
+				<standard.buttons>
+					<cancel action="returnFromDisplayHierarchy()"/>
+				</standard.buttons>
+				<pgroup layout="1col" width="100%">
+					<pgroup name="displayHierarchyGroupFlag" layout="1col" width="100%">
+						<pfield name="isDisplayHierarchyPageVisible" hide="Y"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="6col" label="Display Hierarchy" heading="Y" width="100%">
+					<pgroup name="displayHierarchyGroup" layout="table" width="100%">
+						<dev.details.pgroup sort="N"/>
+					</pgroup>
+				</pgroup>
+			</page>
+			<!-- SHK -->
+			<page id="validation" delete="N" dynamic.title="N" reset="N" submit="N" topOfPage="Y" title="Upline Validation Result" >
+				<pgroup layout="1col" align="center">
+					<button  label="OK" name="processEvent" type="other" action="processEvent()">
+						<description></description>
+					</button>
+				</pgroup>
+			</page>
+			
+		</pages>
+	</presentation>
+</pplususecase>

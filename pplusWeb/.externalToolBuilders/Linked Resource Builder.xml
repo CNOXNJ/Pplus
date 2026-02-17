@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Linked Resource Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifeWeb/build-path.xml" optional="true" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Copying linked resources..." />
+		<mkdir dir="${pplusWeb.linked.res}" />
+		<copy.linked.resources todir="${pplusWeb.root}" />
+		<copy.linked.resources todir="${pplusWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+	<macrodef name="copy.linked.resources">
+		<attribute name="todir" />
+		<sequential>
+			<copy todir="@{todir}/WebContent/images/common">
+				<fileset dir="${lifeWeb.root}/WebContent/images">
+					<patternset>
+						<include name="**/*.*" />
+					</patternset>
+				</fileset>
+			</copy>
+			<copy todir="@{todir}/WebContent/scripts/common">
+				<fileset dir="${lifeWeb.root}/WebContent/scripts">
+					<patternset>
+						<include name="*.*" />
+					</patternset>
+				</fileset>
+			</copy>
+			<copy todir="@{todir}/WebContent/META-INF">
+				<fileset dir="${pplusWeb.root}/datasources" includes="context.xml" />
+			</copy>
+		</sequential>
+	</macrodef>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Cleaning linked resources..." />
+		<mkdir dir="${pplusWeb.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${pplusWeb.root}">
+				<present present="both" targetdir="${pplusWeb.linked.res}" />
+			</fileset>
+		</delete>
+		<delete dir="${pplusWeb.linked.res}" />
+		<mkdir dir="${pplusWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Refreshing linked resources..." />
+		<mkdir dir="${pplusWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+	<target name="eclipse.refresh.linked.resources" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="pplusWeb/WebContent/images" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/WebContent/scripts" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/WebContent/META-INF" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusWeb/build/linked-resources" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pplusWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Linked Resource Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVFLD">
+
+  <typeAlias alias="AVFLD" type="com.csc.fsg.life.avm.arch.bo.AvfldModelImpl" />
+  <typeAlias alias="AvFieldIndexModel" type="com.csc.fsg.life.avm.arch.bo.AvFieldIndexModelImpl" />
+
+  <resultMap id="AVFLDResult" class="AVFLD">
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="fieldDesc" column="FIELD_DESC" />
+    <result property="fieldType" column="FIELD_TYPE" />
+    <result property="listDefaultEncoded" column="LIST_DEFAULT" />
+    <result property="rangeDefault" column="RANGE_DEFAULT" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVFLD" resultMap="AVFLDResult" parameterClass="AVFLD">
+      SELECT RTRIM(FIELD_KEY) as FIELD_KEY, 
+             RTRIM(FIELD_NAME) as FIELD_NAME, 
+             RTRIM(FIELD_DESC) as FIELD_DESC, 
+             FIELD_TYPE,
+             RTRIM(LIST_DEFAULT) as LIST_DEFAULT, 
+             RANGE_DEFAULT, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVFLD 
+       WHERE FIELD_KEY = #fieldKey#
+  </select>
+
+  <select id="selectListFromAVFLD" resultMap="AVFLDResult" parameterClass="AVFLD">
+      SELECT RTRIM(FIELD_KEY) as FIELD_KEY, 
+             RTRIM(FIELD_NAME) as FIELD_NAME, 
+             RTRIM(FIELD_DESC) as FIELD_DESC, 
+             FIELD_TYPE,
+             RTRIM(LIST_DEFAULT) as LIST_DEFAULT, 
+             RANGE_DEFAULT, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVFLD
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="fieldKey">
+             FIELD_KEY = #fieldKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fieldName">
+             FIELD_NAME = #fieldName#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fieldDesc">
+             FIELD_DESC = #fieldDesc#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="fieldType">
+             FIELD_TYPE = #fieldType#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="listDefaultEncoded">
+             LIST_DEFAULT = #listDefaultEncoded#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="rangeDefault">
+             RANGE_DEFAULT = #rangeDefault#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+  </select>
+
+  <insert id="insertAVFLD" parameterClass="AvFieldIndexModel">
+      INSERT 
+        INTO ${schema}.AVFLD ( 
+                    FIELD_KEY, 
+                    FIELD_NAME, 
+                    FIELD_DESC, 
+                    FIELD_TYPE,
+                 <isNotNull property="listDefaultEncoded">
+                    LIST_DEFAULT,
+                 </isNotNull>
+                 <isNotNull property="rangeDefault">
+                    RANGE_DEFAULT,
+                 </isNotNull>
+                    LST_CHANGED_BY ) 
+        VALUES ( #fieldKey#, 
+                 #fieldName#, 
+                 #fieldDesc#, 
+                 #fieldType#,
+              <isNotNull property="listDefaultEncoded">
+                 #listDefaultEncoded#,
+              </isNotNull>
+              <isNotNull property="rangeDefault">
+                 #rangeDefault#,
+              </isNotNull>
+                 #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVFLD" parameterClass="AvFieldIndexModel">
+      UPDATE ${schema}.AVFLD 
+         SET FIELD_NAME = #fieldName#, 
+             FIELD_DESC = #fieldDesc#, 
+             FIELD_TYPE = #fieldType#,
+          <isNotNull property="listDefaultEncoded">
+             LIST_DEFAULT = #listDefaultEncoded#,
+          </isNotNull>
+          <isNull property="listDefaultEncoded">
+             LIST_DEFAULT = DEFAULT,
+          </isNull>
+          <isNotNull property="rangeDefault">
+             RANGE_DEFAULT = #rangeDefault#,
+          </isNotNull>
+             LST_CHANGED_BY = #lstChangedBy#, 
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT 
+       WHERE FIELD_KEY = #fieldKey#
+  </update>
+
+  <delete id="deleteAVFLD" parameterClass="AvFieldIndexModel">
+      DELETE 
+        FROM ${schema}.AVFLD 
+       WHERE FIELD_KEY = #fieldKey#
+  </delete>
+
+</sqlMap>

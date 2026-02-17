@@ -1,0 +1,760 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Policy Coverage" menuitem="Coverage" menu="account"
+	functional.area="policy" business.function="maintenance" business.event="policycoverage">
+	<revision.history/>
+	<!-- SHK 10/29/2014 146056 -->
+	<dev.details.uc axPackage="policy" existingJbo="Y" generateBO="N" id="PolicyCoverage" custom.init.code="initCustom()" generateService="Y" event.condition.handler="PolicyCoverageEventConditionHandler">
+	<!-- SHK 10/29/2014 146056 -->
+		<custom.include name="PolicyCoverage.js" type="javascript"/>
+		<business.object package="policy" name="PolicyCoverageInq"/>
+		<business.object package="policy" name="PolicyCoverageInqCoverageIoArea"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="coverageIndex" occurrence="10">
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.coveragePhase" label="Coverage" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.coverageType" label="Type" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="CoverageType"/>
+				<!-- SHK -->
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.effectiveDate" label="Effective Date" picsize="4" readonly="yes" properties="optional" datatype="effective.date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.underwritingStatusCode" label="Duration" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.planCode" label="Plan Code" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInq.PolicyCoverageInqCoverageIoArea.producerGroupCode" label="Producer Group" picsize="4" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="general">
+			<field name="PolicyCoverageInqCoverageIoArea.coveragePhase" label="Coverage Phase" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.effectiveDate" label="Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.coverageType" label="Coverage Type" picsize="5" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="CoverageType"/>
+				<!-- SHK -->
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.issueDate" label="Issue Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.planCode" label="Plan Code" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.applicationSignedDate" label="Application Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="planName" label="Plan" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			
+			<field name="PolicyCoverageInqCoverageIoArea.covHoRecvdDate" label="H.O. Received Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			
+			<field name="statusCode" label="Status" picsize="10" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.statusDate" label="Status Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="duration" label="Duration" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.faceAmount" label="Face Amount" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.producerGroupCode" label="Producer Group" picsize="2" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.modalPremium" label="Modal Deposit" picsize="9.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.issueAge" label="Issue Age" picsize="8" readonly="yes" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.nonStandardPremium" label="Non Standard Deposit" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.lastChangeDate" label="Last Change On" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="targetPremium" label="Target Premium" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.covIssueState" label="Issue State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.covResidentState" label="Resident State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.covDeliveryState" label="Policy Delivery State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.covIssueCounty" label="Issue County" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.covApplnState" label="Application Signed State" picsize="20" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.specialClassCode" label="Special Class Code" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.lastChangeOperator" label="Last Changed By" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK 10/29/2014 146056 -->
+			<field name="PolicyCoverageInqCoverageIoArea.premiumClassCode" label="Deposit Class Code" picsize="8" readonly="no" properties="optional" datatype="text" controltype="text">
+			<!-- SHK 10/29/2014 146056 -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<!-- SHK 10/29/2014 146056 -->
+				<conditions>
+				<!-- START: Raghu Pulishetti 12/1/2015 151522 -->
+					<custom.cond action="hide" function="generalEditFieldsVisible" type="java"/>
+				<!-- END: Raghu Pulishetti 12/1/2015 151522 -->
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+				<!-- SHK 10/29/2014 146056 -->
+			</field>
+			<field name="annualPremium" label="Annual Premium" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field name="coverageQualifer" label="Coverage Qualifer" picsize="40" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<!-- START: Raghu Pulishetti 11/19/2015 151522 -->
+			<field name="PolicyCoverageInqCoverageIoArea.commissionOptionCode" label="Commission Option Code" picsize="4" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CommOptionCode"/>
+				<conditions>
+					<custom.cond action="hide" function="generalEditFieldsVisible" type="java"/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- END: Raghu Pulishetti 11/19/2015 151522 -->
+		</group>
+		<group name="depositAllocation">
+			<field name="PolicyCoverageInqCoverageIoArea.fregularPremiums" label="Regular Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rregularPremiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.fdumpInPremiums" label="Dump-In Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rdumpInPremiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="firstYrDepositTotalDeposit" label="Total Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="renewalDepositTotalDeposit" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.fcategory1Premiums" label="Category 1 Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rcategory1Premiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.fcategory2Premiums" label="Category 2 Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rcategory2Premiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.fcategory3Premiums" label="Category 3 Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rcategory3Premiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="firstYrDepositTotalCategoryDep" label="Total" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="renewalDepositTotalCategoryDep" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.fnonCommissionablePremiums" label="Non Commissionable Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.rnonCommissionablePremiums" label="" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.coiBasis" label="COI Basis Commissions" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="nsdcCodes">
+			<field name="standardDeposit" label="Standard Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.specialClassPremium" label="Special Class Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="specialClassCode" label="Special Class Code" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.flatExtraPremium" label="Flat Extra Deposit" picsize="11.2" readonly="yes" properties="optional" datatype="real.number" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="flatExtraCommissionCode" label="Flat Extra Code" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.ratingFactorPremium" label="Rating Deposit" picsize="15" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="PolicyCoverageInqCoverageIoArea.ratingFactorCommissionCode" label="Rating Code" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<!-- SHK 10/29/2014 146056 -->
+			<page dynamic.title="N" title="Policy Details - Coverages" topOfPage="Y">
+				<!-- SHK 10/29/2014 146056 -->
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete  available="N"/>
+				</standard.buttons>
+				<!-- SHK 10/29/2014 146056 -->
+				<pgroup layout="3col" label="Coverage Index" heading="Y" width="75%">
+				</pgroup>
+				<pgroup name="coverageIndex" layout="table" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Coverage Index" name="covIndex_1" target="coverageIndex" row.col="1.1"/>
+					<bookmark label="Coverage Details" name="covDetails_1" target="general" row.col="1.2"/>
+					<bookmark label="Deposit Allocation" name="depAllocation_1" target="depositAllocation" row.col="1.3"/>
+					<bookmark label="Non-Std Prem Codes" name="nonStdPremCodes_1" target="nsdcCodes" row.col="1.4"/>
+					<blank/>
+					<blank/>
+				</pgroup>
+				<pgroup layout="2col" heading="Y" label="Coverage Detail" name="general" align="center" width="75%">
+					<blank />
+					<blank />
+					<button action="processProducerInfo()" align="right" label="View Producer Information" name="viewProducerInformation" type="other">
+						<description/>
+					</button>
+					<button action="processAdvanceInfo()" align="left" label="View Advance Information" name="viewAdvanceInformation" type="other">
+						<description/>
+					</button>
+					<pgroup layout="1col"  label="General" heading="Y" align="center" width="100%"/>
+					<blank />	
+				</pgroup>
+				<pgroup layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Coverage Index" name="covIndex_2" target="coverageIndex" row.col="1.1"/>
+					<bookmark label="Coverage Details" name="covDetails_2" target="general" row.col="1.2"/>
+					<bookmark label="Deposit Allocation" name="depAllocation_2" target="depositAllocation" row.col="1.3"/>
+					<bookmark label="Non-Std Prem Codes" name="nonStdPremCodes_2" target="nsdcCodes" row.col="1.4"/>
+					<blank/>
+					<blank/>
+				</pgroup>
+				<pgroup layout="2col" label="Deposit Allocation" name="depositAllocation" heading="Y" width="75%" align="center">
+					<blank row.col="1.1"/>
+					<blank row.col="1.2"/>
+					<label align="center" row.col="2.1">Total First Year </label>
+					<label align="center" row.col="2.2">Total Renewal </label>
+					<label align="center" row.col="3.1">Deposit</label>
+					<label align="center" row.col="3.2">Deposit</label>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fregularPremiums" row.col="4.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rregularPremiums" row.col="4.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fdumpInPremiums" row.col="5.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rdumpInPremiums" row.col="5.2"/>
+					<pfield align="right" name="firstYrDepositTotalDeposit" row.col="6.1"/>
+					<pfield align="right" name="renewalDepositTotalDeposit" row.col="6.2"/>
+					<blank row.col="7.1"/>
+					<blank row.col="7.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fcategory1Premiums" row.col="8.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rcategory1Premiums" row.col="8.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fcategory2Premiums" row.col="9.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rcategory2Premiums" row.col="9.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fcategory3Premiums" row.col="10.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rcategory3Premiums" row.col="10.2"/>
+					<pfield align="right" name="firstYrDepositTotalCategoryDep" row.col="11.1"/>
+					<pfield align="right" name="renewalDepositTotalCategoryDep" row.col="11.2"/>
+					<blank row.col="12.1"/>
+					<blank row.col="12.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.fnonCommissionablePremiums" row.col="13.1"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.rnonCommissionablePremiums" row.col="13.2"/>
+					<blank row.col="14.1"/>
+					<blank row.col="14.2"/>
+					<pfield align="right" name="PolicyCoverageInqCoverageIoArea.coiBasis" row.col="15.1"/>
+				</pgroup>
+				<pgroup layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Coverage Index" name="covIndex_3" target="coverageIndex" row.col="1.1"/>
+					<bookmark label="Coverage Details" name="covDetails_3" target="general" row.col="1.2"/>
+					<bookmark label="Deposit Allocation" name="depAllocation_3" target="depositAllocation" row.col="1.3"/>
+					<bookmark label="Non-Std Prem Codes" name="nonStdPremCodes_3" target="nsdcCodes" row.col="1.4"/>
+					<blank/>
+					<blank/>
+				</pgroup>
+				<pgroup layout="2col" name="nsdcCodes" label="Non-Standard Deposit and Commission Codes" heading="Y" width="75%">
+					<blank/>
+					<blank/>
+					<blank row.col="2.2"/>
+				</pgroup>
+				<pgroup layout="4col" label="" width="75%">
+					<blank/>
+					<blank/>
+					<bookmark label="Coverage Index" name="covIndex_4" target="coverageIndex" row.col="1.1"/>
+					<bookmark label="Coverage Details" name="covDetails_4" target="general" row.col="1.2"/>
+					<bookmark label="Deposit Allocation" name="depAllocation_4" target="depositAllocation" row.col="1.3"/>
+					<bookmark label="Non-Std Prem Codes" name="nonStdPremCodes_4" target="nsdcCodes" row.col="1.4"/>
+					<blank/>
+					<blank/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

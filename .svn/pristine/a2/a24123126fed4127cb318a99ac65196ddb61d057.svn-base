@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/OfficeNotes.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+	  if(document.getElementById("NotepadMainNotepadArea_SelectedRows")!=null)	
+          onLoadSelect("NotepadMainNotepadArea");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/organization/OfficeNotepad_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.organization.OfficeNotepad" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{OfficeNotepadBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="OfficeNotepadBackingBean" value="#{OfficeNotepadBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{OfficeNotepadBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{OfficeNotepadBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{OfficeNotepadBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="HiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="NotepadMainNotepadAreaDiv" width="75%">
+		<a name="tableGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="NotepadMainNotepadArea_SelectedRows" 
+                        value="#{OfficeNotepadBackingBean.notepadMainNotepadAreaSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{OfficeNotepadBackingBean.notepadMainNotepadAreaSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="NotepadMainNotepadArea" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{OfficeNotepadBackingBean.notepadMainNotepadAreaTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'NotepadMainNotepadArea', false, event);"
+		   sortColumn="#{OfficeNotepadBackingBean.notepadMainNotepadAreaSorter.sort}"
+		   sortAscending="#{OfficeNotepadBackingBean.notepadMainNotepadAreaSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="notepadMainNotepadMainNotepadAreaNoteTypeHeader" onclick="clearSelection('NotepadMainNotepadArea');" columnName="noteType" arrow="true" immediate="true">
+					       <h:outputText id="notepadMainNotepadMainNotepadAreaNoteTypeHeaderText" value="#{msg.notepadMainNotepadMainNotepadAreaNoteType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="notepadMainNotepadMainNotepadAreaNoteType" forceId="true" forceIdIndex="true" value="#{row.noteType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="notepadMainNotepadMainNotepadAreaChangedOperidHeader" onclick="clearSelection('NotepadMainNotepadArea');" columnName="changedOperid" arrow="true" immediate="true">
+					       <h:outputText id="notepadMainNotepadMainNotepadAreaChangedOperidHeaderText" value="#{msg.notepadMainNotepadMainNotepadAreaChangedOperid}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="notepadMainNotepadMainNotepadAreaChangedOperid" forceId="true" forceIdIndex="true" value="#{row.changedOperid}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="notepadMainNotepadMainNotepadAreaChangedDateHeader" onclick="clearSelection('NotepadMainNotepadArea');" columnName="changedDate" arrow="true" immediate="false">
+					       <h:outputText id="notepadMainNotepadMainNotepadAreaChangedDateHeaderText" value="#{msg.notepadMainNotepadMainNotepadAreaChangedDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.changedDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="addNoteB" forceId="true" styleClass="button"  action="#{OfficeNotepadBackingBean.processAdd}" value="#{msg.addNoteB}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="notepadNoteTypeLabel" forceId="true" value="#{msg.notepadNoteType}"/><t:htmlTag id="notepadNoteTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="notepadNoteType" forceId="true" styleClass="textInput"   value="#{OfficeNotepadBackingBean.notepad.noteType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="notepadNoteTypeSelectItems" value="#{OfficeNotepadBackingBean.notepadNoteTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="notepadNoteType" id="notepadNoteTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="notepadDataLabel" forceId="true" value="#{msg.notepadData}"/><t:htmlTag id="notepadDataReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputTextarea id="notepadData" forceId="true" rows="16" cols="78" value="#{OfficeNotepadBackingBean.notepadData}" required="false" styleClass="textInput" displayValueOnly="false" displayValueOnlyStyleClass="text" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="notepadData" id="notepadDataMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{OfficeNotepadBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{OfficeNotepadBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{OfficeNotepadBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{OfficeNotepadBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{OfficeNotepadBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{OfficeNotepadBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

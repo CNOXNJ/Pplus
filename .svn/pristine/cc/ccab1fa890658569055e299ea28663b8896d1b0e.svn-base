@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST_ASSET_BASED_COMM">
+	
+	<typeAlias alias="POLHIST_ASSET_BASED_COMM" type="com.csc.fsg.life.pplus.arch.bo.Polhist_asset_based_commModelImpl" />
+	
+	<resultMap id="POLHIST_ASSET_BASED_COMMResult" class="POLHIST_ASSET_BASED_COMM">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="priorAccountValue" column="PRIOR_ACCOUNT_VALUE" />
+		<result property="currentAccountValue" column="CURRENT_ACCOUNT_VALUE" />
+		<result property="totalPolicyCommissions" column="TOTAL_POLICY_COMMISSIONS" />
+		<result property="statutoryCompanyCode" column="STATUTORY_COMPANY_CODE" />
+		<result property="planCode" column="PLAN_CODE" />
+		<result property="lineOfBusinessCode" column="LINE_OF_BUSINESS_CODE" />
+		<result property="lastFinActivityDate" column="LAST_FIN_ACTIVITY_DATE" />
+		<result property="abcValuationMethod" column="ABC_VALUATION_METHOD" />
+		<result property="abcValuationFrequency" column="ABC_VALUATION_FREQUENCY" />
+		<result property="lastValuationDate" column="LAST_VALUATION_DATE" />
+		<result property="nextValuationDate" column="NEXT_VALUATION_DATE" />
+		<result property="waitingPeriod" column="WAITING_PERIOD" />
+		<result property="minimumAssetValue" column="MINIMUM_ASSET_VALUE" />
+		<result property="commissionIndicator" column="COMMISSION_INDICATOR" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIST_ASSET_BASED_COMM" resultMap="POLHIST_ASSET_BASED_COMMResult" parameterClass="POLHIST_ASSET_BASED_COMM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			PRIOR_ACCOUNT_VALUE,	
+			CURRENT_ACCOUNT_VALUE,	
+			TOTAL_POLICY_COMMISSIONS,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			LAST_FIN_ACTIVITY_DATE,	
+			ABC_VALUATION_METHOD,	
+			ABC_VALUATION_FREQUENCY,	
+			LAST_VALUATION_DATE,	
+			NEXT_VALUATION_DATE,	
+			WAITING_PERIOD,	
+			MINIMUM_ASSET_VALUE,	
+			COMMISSION_INDICATOR	
+		FROM ${schema}.POLHIST_ASSET_BASED_COMM WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			FILE_CODE = #fileCode#
+	</select>
+	
+	<select id="selectListFromPOLHIST_ASSET_BASED_COMM" resultMap="POLHIST_ASSET_BASED_COMMResult" parameterClass="POLHIST_ASSET_BASED_COMM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			PRIOR_ACCOUNT_VALUE,	
+			CURRENT_ACCOUNT_VALUE,	
+			TOTAL_POLICY_COMMISSIONS,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			LAST_FIN_ACTIVITY_DATE,	
+			ABC_VALUATION_METHOD,	
+			ABC_VALUATION_FREQUENCY,	
+			LAST_VALUATION_DATE,	
+			NEXT_VALUATION_DATE,	
+			WAITING_PERIOD,	
+			MINIMUM_ASSET_VALUE,	
+			COMMISSION_INDICATOR	
+		FROM ${schema}.POLHIST_ASSET_BASED_COMM
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="priorAccountValue">
+				PRIOR_ACCOUNT_VALUE = #priorAccountValue#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="currentAccountValue">
+				CURRENT_ACCOUNT_VALUE = #currentAccountValue#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="totalPolicyCommissions">
+				TOTAL_POLICY_COMMISSIONS = #totalPolicyCommissions#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statutoryCompanyCode">
+				STATUTORY_COMPANY_CODE = #statutoryCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planCode">
+				PLAN_CODE = #planCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lineOfBusinessCode">
+				LINE_OF_BUSINESS_CODE = #lineOfBusinessCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastFinActivityDate">
+				LAST_FIN_ACTIVITY_DATE = #lastFinActivityDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcValuationMethod">
+				ABC_VALUATION_METHOD = #abcValuationMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcValuationFrequency">
+				ABC_VALUATION_FREQUENCY = #abcValuationFrequency#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastValuationDate">
+				LAST_VALUATION_DATE = #lastValuationDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextValuationDate">
+				NEXT_VALUATION_DATE = #nextValuationDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="waitingPeriod">
+				WAITING_PERIOD = #waitingPeriod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="minimumAssetValue">
+				MINIMUM_ASSET_VALUE = #minimumAssetValue#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionIndicator">
+				COMMISSION_INDICATOR = #commissionIndicator#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

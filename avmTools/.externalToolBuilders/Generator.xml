@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+
+<project name="Generator" default="build" basedir="..">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifeCommon/build-path.xml" optional="true" />
+	<import file="${basedir}/../tools/build-path.xml" optional="true" />
+	<import file="${basedir}/../avmBizSpec/build-path.xml" optional="true" />
+	<import file="${basedir}/../avmService/build-path.xml" optional="true" />
+	<import file="${basedir}/../avmWeb/build-path.xml" optional="true" />
+
+	<property name="logger.quiet.tasks" value="@java@attribute-compiler@" />
+
+	<!-- classpaths -->
+	<path id="gen.class.path">
+		<pathelement path="${avmTools.output}" />
+		<pathelement path="${tools.output}" />
+		<pathelement path="${lifeCommon.output}" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Velocity 1.6.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="IBM DB2 JDBC Universal Driver" />
+		<path refid="MF XDB JDBC Driver" />
+	</path>
+
+	<!-- genui related -->
+	<property name="genui.completed.file" location="${avmTools.root}/build/genuiCompleted.txt" />
+	<property name="genui.debug" value="0" />
+	<property name="genui.usecase" value="" />
+	<property name="genui.generator" value="10" />
+	<!-- appProperties.props - genui configuration -->
+	<property name="genui.config.res" value="com/csc/fsg/life/tools/avmgen/appProperties.props" />
+	<!-- metadata.xml - created by genui - used by gencopyobjects & gendataaccess -->
+	<property name="genui.metadata.file" location="${avmBizSpec.root}/copybooks/metadata.xml" />
+	<!-- navigationItems.xml - created by genui - used by avm application -->
+	<property name="genui.navigation.file" location="${avmWeb.web.content}/WEB-INF/navigationItems.xml" />
+	<!-- faces-config-trx.xml - created by genui - used by avm application -->
+	<property name="genui.faces.config.trx.file" location="${avmWeb.web.content}/WEB-INF/faces-config-trx.xml" />
+
+	<target name="build" description="Runs Generator" depends="ant.init">
+		<antcall target="genui" />
+		<antcall target="eclipse.refresh" />
+		<antcall target="generator.uptodate.message" />
+	</target>
+
+	<target name="clean" description="Cleans generator output" depends="ant.init">
+		<echo message="${Generator.indent}Cleaning generator output..." />
+		<delete includeEmptyDirs="true" failonerror="false">
+			<!-- Generator output -->
+			<fileset file="${genui.metadata.file}" />
+			<fileset file="${genui.navigation.file}" />
+			<fileset file="${genui.faces.config.trx.file}" />
+			<fileset dir="${avmService.root}/src-gen" includes="*/" />
+			<fileset dir="${avmWeb.root}/src-gen" includes="*/" />
+			<fileset dir="${avmWeb.web.content}/pages" includes="*/" />
+			<!-- Completion flags -->
+			<fileset file="${genui.completed.file}" />
+		</delete>
+		<property name="do.eclipse.refresh" value="true" />
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="refresh" description="Refreshes generator output" depends="ant.init">
+		<echo message="${Generator.indent}Refreshing generator output..." />
+		<property name="do.eclipse.refresh" value="true" />
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="eclipse.refresh" description="Refreshes eclipse resources" depends="ant.init" if="do.eclipse.refresh">
+		<antcall target="eclipse.refresh.run" />
+	</target>
+	<target name="eclipse.refresh.run" description="Refreshes eclipse resources" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="avmTools/build" depth="infinite" />
+		<eclipse.refreshLocal resource="avmBizSpec/copybooks" depth="infinite" />
+		<eclipse.refreshLocal resource="avmService/src-gen" depth="infinite" />
+		<eclipse.refreshLocal resource="avmWeb/src-gen" depth="infinite" />
+		<eclipse.refreshLocal resource="avmWeb/WebContent/pages" depth="infinite" />
+		<eclipse.refreshLocal resource="avmWeb/WebContent/WEB-INF" depth="infinite" />
+	</target>
+
+	<target name="generator.uptodate.message" description="Display message if all generated code is up-to-date" depends="ant.init" if="generator.uptodate">
+		<echo message="${Generator.indent}Generated code is up-to-date" />
+	</target>
+
+	<target name="genuifromusecase" description="Generates UI from a use case" depends="ant.init">
+		<condition property="genui.usecase.name" value="${genui.usecase}">
+			<not>
+				<isset property="genui.usecase.name" />
+			</not>
+		</condition>
+		<echo message="${Generator.indent}Generating UI for &quot;${genui.usecase.name}&quot; use case..." />
+		<property name="logger.indent" value="${Generator.indent}  " />
+		<java classname="com.csc.fsg.life.tools.xgen2.UseCaseGenerator" failonerror="true">
+			<arg value="-props" />
+			<arg value="${genui.config.res}" />
+			<arg value="-debug" />
+			<arg value="${genui.debug}" />
+			<arg value="-rootdir" />
+			<arg value="${workspace.root.dir}/" />
+			<arg value="-overwrite" />
+			<arg value="-usecase" />
+			<arg value="${genui.usecase}" />
+			<arg value="-generator" />
+			<arg value="${genui.generator}" />
+			<classpath refid="gen.class.path" />
+		</java>
+	</target>
+
+	<macrodef name="genuifromlist">
+		<attribute name="file" />
+		<sequential>
+			<antcall target="genuifromlist">
+				<param name="listfile" value="@{file}" />
+			</antcall>
+		</sequential>
+	</macrodef>
+	<target name="genuifromlist" description="Generates UI from a list of use cases" depends="ant.init">
+		<property name="logger.indent" value="${Generator.indent}    " />
+		<echo message="${Generator.indent}  Processing &quot;${listfile}&quot; use case list..." />
+		<java classname="com.csc.fsg.life.tools.xgen2.UseCaseGenerator" failonerror="true">
+			<arg value="-props" />
+			<arg value="${genui.config.res}" />
+			<arg value="-debug" />
+			<arg value="${genui.debug}" />
+			<arg value="-rootdir" />
+			<arg value="${workspace.root.dir}/" />
+			<arg value="-overwrite" />
+			<arg value="-usecaselist" />
+			<arg file="${avmBizSpec.root}/${listfile}" />
+			<arg value="-generator" />
+			<arg value="${genui.generator}" />
+			<classpath refid="gen.class.path" />
+		</java>
+	</target>
+
+	<target name="genui" description="Generates UI from use cases" depends="ant.init" if="genui.run">
+		<antcall target="clean" />
+		<echo message="${Generator.indent}Generating UI from use cases..." />
+		<genuifromlist file="gen_list.txt" />
+		<mkdir dir="${avmTools.root}/build" />
+		<echo message="Completed" file="${genui.completed.file}" />
+	</target>
+
+	<target name="ant.init">
+		<!-- Determine which portions of the generator need to run -->
+		<condition property="genui.run">
+			<not>
+				<available file="${genui.completed.file}" />
+			</not>
+		</condition>
+		<!-- Determine if eclipse refresh is needed -->
+		<condition property="do.eclipse.refresh">
+			<and>
+				<isset property="eclipse.running" />
+				<or>
+					<isset property="genui.run" />
+				</or>
+			</and>
+		</condition>
+		<!-- Determine if all generated code is up to date -->
+		<condition property="generator.uptodate">
+			<not>
+				<or>
+					<isset property="genui.run" />
+				</or>
+			</not>
+		</condition>
+		<!-- Indent setup -->
+		<condition property="parent.indent" value="[avmTools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Generator.indent" value="${parent.indent}  " />
+	</target>
+</project>

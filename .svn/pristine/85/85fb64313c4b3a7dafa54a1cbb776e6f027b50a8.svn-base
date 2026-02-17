@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XMLSPY v5 rel. 3 U (http://www.xmlspy.com) by Sandeep Kumar (CSC India) --><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by D. Nascimbeni (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="organization" menuitem="Office" name="Office Maintenance" trx=""
+	functional.area="office" business.function="maintenance" business.event="officemaintenance">
+	<revision.history>
+		<mod.comment author="VA" change.date="7/30/2008" comment="added cancel button functionality" reference="SPR 128,135" source="SPR" type="add"/>
+	</revision.history>
+	<dev.details.uc axPackage="organization" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="Office">
+		<custom.include name="Office.js" type="javascript"/>
+		<business.object name="AgencyCB" package="office"/>
+		<business.object name="IdChange" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Office Maintenance</BOLD>
+			<P>This page is used to add and maintain office information.</P>
+			<P>Scenario 1 - Maintain Office Information</P>
+			<OL>
+				<LI>The user access the Office page.</LI>
+				<LI>The user enters all pertinent changes on enabled fields associated with the office.</LI>
+				<LI>The user clicks the 'Process' button.</LI>
+			</OL>
+			<P>Scenario 1 - Post Conditions</P>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The database is updated.</LI>
+				<LI>Confirmation message 'Office has been updated' is displayed.</LI>
+				<LI>The Office Maintenance page is redisplayed.</LI>
+			</OL>
+			<P>Scenario 2 - Delete an Office</P>
+			<OL>
+				<LI>The user access the Office page.</LI>
+				<LI>The user clikcs the 'Delete' button.</LI>
+			</OL>
+			<P>Scenario 2 - Post Conditions</P>
+			<OL>
+				<LI>A deletion verification message stating: 'Are you sure you want to delete this record' will be displayed.</LI>
+				<LI>The user clicks 'Yes'</LI>
+				<LI>The database is updated.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The page is re-displayed with no data displayed.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hideGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="2" properties="conditional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" label="Office ID" name="AgencyCB.agencyNumber" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="AgencyCB.effectiveDate" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<!-- SHK 6/7/2012 129136 -->
+			<field controltype="text" datatype="text" label="Office Name" name="AgencyCB.agencyName" picsize="80" properties="required" readonly="no">
+			<!-- SHK 6/7/2012 129136 -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="AgencyCB.terminationDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Office Type" name="AgencyCB.agencyType" picsize="11" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="AgencyType"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Access Effective Date" name="AgencyCB.dartEffectiveDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Associated Producers" name="AgencyCB.aprCounter" picsize="7" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Access Termination Date" name="AgencyCB.dartTerminDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Translation Number " name="AgencyCB.dartTranslate" picsize="5" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ManagerGroup">
+			<field controltype="text" datatype="text" label=" ID " name="AgencyCB.managementAgent" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" Name " name="managerName" picsize="80" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="GeneralInfoGroup">
+			<field controltype="text" datatype="text" label="" name="AgencyCB.userArea1" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="interestRateGroup">
+			<field controltype="dropdown" datatype="text" label="Advance" name="AgencyCB.advanceInterestRateCode" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Loans" name="AgencyCB.secondaryInterestRateCode" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="changeInfoGroup">
+			<field controltype="text" datatype="text" label="Last Change By" name="AgencyCB.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed On" name="AgencyCB.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="addressGroup">
+			<field controltype="text" datatype="text" label="Address Line1" name="AgencyCB.addressLine1" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address Line2" name="AgencyCB.addressLine2" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address Line3" name="AgencyCB.addressLine3" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Address Line4" name="AgencyCB.addressLine4" picsize="35" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="City" name="AgencyCB.cityCode" picsize="30" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="State " name="stateCode" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Country " name="countryCode" picsize="13" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="United States"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="zipCodegroup">
+			<field controltype="text" datatype="text" label="Zip / Postal" name="AgencyCB.zipPrefix" picsize="5" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="AgencyCB.zipSuffix" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="IDChangeTypeGroup">
+			<group.conditions>
+				<custom.cond action="hide" function="idChangeRendered" type="java"/>
+			</group.conditions>
+			<field controltype="text" datatype="boolean" name="idChangeDisplay" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" datatype="text" label="" name="changeType" picsize="9" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="idChangeDetails">
+			<group.conditions>
+				<custom.cond action="hide" function="idChangeRendered" type="java"/>
+			</group.conditions>
+			<field controltype="text" datatype="text" label="Office ID" name="IdChange.oldAgencyNumber" picsize="6" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="New ID" name="IdChange.newAgencyNumber" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Office Maintenance" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" available="Y"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hideGroup">
+					<pfield hide="Y" name="operation"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" heading="Y" label="General Office Info" layout="2col" name="mainGroup" vspace.before="1" width="75%">
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<button action="LinkToIdChange()" label="Office ID Change" name="officeIdChange" type="other">
+							<description/>
+						</button>
+						<!-- SHK 6/7/2012 129136 -->
+						<pfield name="AgencyCB.agencyName" visible.picsize="40"/>
+						<!-- SHK 6/7/2012 129136 -->
+						<pfield name="AgencyCB.dartTranslate" visible.picsize="15"/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Manager Information" layout="2col" name="ManagerGroup" vspace.before="1" width="75%">
+						<pfield name="AgencyCB.managementAgent" visible.picsize="15"/>
+						<pfield name="managerName" visible.picsize="20"/>
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<button action="verifyMgr()" label="Verify Manager" name="verifyManager" type="other">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Address Information" layout="3col" name="addressGroup" width="75%">
+						<pfield name="AgencyCB.addressLine1" row.col="1.1" visible.picsize="15"/>
+						<blank row.col="1.2"/>
+						<blank row.col="1.3"/>
+						<pfield name="AgencyCB.addressLine2" row.col="2.1" visible.picsize="15"/>
+						<blank row.col="2.2"/>
+						<blank row.col="2.3"/>
+						<pfield name="AgencyCB.addressLine3" row.col="3.1" visible.picsize="15"/>
+						<blank row.col="3.2"/>
+						<blank row.col="3.3"/>
+						<pfield name="AgencyCB.addressLine4" row.col="4.1" visible.picsize="15"/>
+						<blank row.col="4.2"/>
+						<blank row.col="4.3"/>
+						<pfield name="AgencyCB.cityCode" row.col="5.1" visible.picsize="15"/>
+						<blank row.col="5.2"/>
+						<blank row.col="5.3"/>
+						<pfield name="stateCode" row.col="6.1"/>
+						<blank row.col="6.2"/>
+						<blank row.col="6.3"/>
+						<pfield name="countryCode" row.col="7.1"/>
+						<pgroup layout="2col" name="zipCodegroup">
+							<pfield name="AgencyCB.zipPrefix"/>
+							<pfield flip="Y" name="AgencyCB.zipSuffix"/>
+						</pgroup>
+						<blank row.col="7.3"/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Default Interest Rates" layout="2col" name="interestRateGroup" width="75%"/>
+					<pgroup border="N" heading="Y" label="Comments" layout="1col" name="GeneralInfoGroup" width="75%">
+						<pfield name="AgencyCB.userArea1" visible.picsize="30"/>
+					</pgroup>
+					<pgroup layout="2col" name="changeInfoGroup" width="75%"/>
+				</pgroup>
+				<pgroup label="ID Change" layout="1col" modal.dialog="Y">
+					<pgroup align="center" layout="1col" name="IDChangeTypeGroup" width="100%">
+						<pfield hide="Y" name="idChangeDisplay"/>
+					</pgroup>
+					<pgroup align="center" layout="1col" name="idChangeDetails">
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Linked Resource Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../tools/build-path.xml" optional="true" />
+	<import file="${basedir}/../avmTools/build-path.xml" optional="true" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Copying linked resources..." />
+		<mkdir dir="${avmxgenWeb.linked.res}" />
+		<copy.linked.resources todir="${avmxgenWeb.root}" />
+		<copy.linked.resources todir="${avmxgenWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+	<macrodef name="copy.linked.resources">
+		<attribute name="todir" />
+		<sequential>
+			<copy todir="@{todir}/src">
+				<fileset dir="${tools.root}/src" includes="*\**\*.vm" />
+			</copy>
+			<copy todir="@{todir}/src" overwrite="true">
+				<fileset dir="${avmTools.root}/src" includes="*\**\*.vm" />
+			</copy>
+			<copy todir="@{todir}/WebContent/META-INF">
+				<fileset dir="${avmxgenWeb.root}/datasources" includes="context.xml" />
+			</copy>
+		</sequential>
+	</macrodef>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Cleaning linked resources..." />
+		<mkdir dir="${avmxgenWeb.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${avmxgenWeb.root}">
+				<present present="both" targetdir="${avmxgenWeb.linked.res}" />
+			</fileset>
+		</delete>
+		<delete dir="${avmxgenWeb.linked.res}" />
+		<mkdir dir="${avmxgenWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+	
+	<target name="refresh" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Refreshing linked resources..." />
+		<mkdir dir="${avmxgenWeb.linked.res}" />
+		<antcall target="eclipse.refresh.linked.resources" />
+	</target>
+	<target name="eclipse.refresh.linked.resources" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="avmxgenWeb/src" depth="infinite" />
+		<eclipse.refreshLocal resource="avmxgenWeb/WebContent/META-INF" depth="infinite" />
+		<eclipse.refreshLocal resource="avmxgenWeb/build/linked-resources" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[avmxgenWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Linked Resource Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

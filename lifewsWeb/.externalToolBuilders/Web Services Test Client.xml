@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+
+<project name="Web Services Test Client" default="run" basedir="..">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="logger.quiet.tasks" value="@java@" />
+	<property name="test.client.server.url" value="http://localhost:8080/lifews/services" />
+	<property name="test.client.timeout" value="100" />
+	<property name="test.client.user" value="autotest" />
+    <property name="test.client.password" value="autotest" />
+	<property name="test.client.output.dir" location="${basedir}/tst/output" />
+
+	<!-- classpath -->
+	<path id="test.client.class.path">
+		<pathelement path="${lifewsWeb.output}" />
+		<path refid="Axis 1.1" />
+		<path refid="Commons Logging 1.0.4" />
+	</path>
+
+	<target name="run" description="Runs web services test client" depends="ant.init">
+		<echo message="${Web Services Test Client.indent}Running Web Services Test Client using &quot;${test.client.input.filename}&quot; input file..." />
+		<property name="logger.indent" value="${Web Services Test Client.indent}  " />
+        <mkdir dir="${test.client.output.dir}"/>
+		<java classname="com.csc.fsg.life.webservices.test.WebserviceTester" failonerror="true">
+			<arg value="${test.client.user}" />
+			<arg value="${test.client.password}" />
+			<arg path="${test.client.input.file}" />
+			<arg line="-ep" />
+			<arg value="${test.client.server.url}/${test.client.service.name}" />
+			<arg line="-debug 0" />
+			<arg line="-output" />
+			<arg value="${test.client.output.dir}" />
+			<arg line="-timeout ${test.client.timeout}" />
+			<classpath refid="test.client.class.path" />
+		</java>
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="eclipse.refresh" description="Refreshes eclipse resources" if="eclipse.running">
+		<eclipse.refreshLocal resource="lifewsWeb/tst" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Web Services Test Client.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<!-- SHK -->
+<pplususecase trx=" " name="License" menu="producer" menuitem="License"
+	business.event.type="INQUIRY"
+	functional.area="producer" business.function="maintenance" business.event="license">
+<!-- SHK -->
+	<revision.history>
+		<mod.comment reference="ENH905B" author="dbehki" type="add" source="BASE.ENHANCEMENT" change.date="4/24/2009" comment="Enhanced License and Appointment Online Process"/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" generateBO="N" custom.init.code="initCustom()" axPackage="producer" deleteeventtype="N" id="ProducerAuthorizationLicense" inquiryeventtype="N" updateeventtype="N" >
+		<custom.include name="ProducerAuthorizationLicense.js" type="javascript"/>
+		<business.object name="ProducerLicenseSegment" package="producer" />
+		<business.object name="ProducerLicenseLoaSegment" package="producer"/>
+		<business.object name="LicenseIndex" package="np" type="new"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="Active">
+			<field name="operation" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="checkActive" label="Display Active Records Only" readonly="no" properties="optional" picsize="1" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="processDisplayActiveRecords" type="java" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="ProducerLicense" occurrence="20">
+			<field name="LicenseIndex.stateCode" label="State" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStateCode"/>
+			</field>
+			<field name="LicenseIndex.licenseType" label="Type" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseType"/>
+			</field>
+			<field name="LicenseIndex.LOA" label="LOA" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+			</field>
+			<field name="LicenseIndex.licenseStatus" label="Status" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStatus"/>
+			</field>
+			<field name="LicenseIndex.licenseEffectiveDate" label="LOA Eff. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			
+			<field name="LicenseIndex.terminationDate" label="LOA Term. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.licRenewalDate" label="Lic Ren Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.LicenseNumber" label="" controltype="text" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.ResidentInd" label="" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.CountryCode" label="" controltype="text" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.CorporateAgentId" label="" controltype="text" datatype="text" picsize="10" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.LicLoaTermDate" label="" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.LoaTermReason" label="" controltype="text" datatype="text" picsize="60" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.licUserArea" label="" controltype="text" datatype="text" picsize="60" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.loaUserArea" label="" controltype="text" datatype="text" picsize="60" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.licLastChangeDate" label="" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.loaLastChangeDate" label="" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.licLastChangeOperator" label="" controltype="text" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.loaLastChangeOperatorte" label="" controltype="text" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.timestampLic" label="" controltype="text" datatype="timestamp" picsize="20" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="LicenseIndex.timestampLoa" label="" controltype="text" datatype="timestamp" picsize="20" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="actionGroup">
+			<field name="actionfield" picsize="15" label="Action" readonly="no" properties="required" datatype="text" controltype="dropdown">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ActionFieldLicense"/>
+				<conditions>
+					<custom.cond function="onChangeActionField()" type="javascript" action="onchange"></custom.cond>
+					<custom.cond function="processAction" type="java" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="licenseGroup">
+			<field name="ProducerLicenseSegment.stateCode" picsize="20" label="State" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStateCode"/>
+				<conditions/>
+			</field>
+			<field name="ProducerLicenseSegment.licenseType" picsize="15" label="License Type" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseType"/>
+				<conditions>
+					<cond action="enable" value="S" field="ProducerLicenseSegment.corporateAgentId"></cond>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseLoaSegment.licenseLoa" picsize="31" label="Lic LOA" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+				<conditions>
+				</conditions>
+			</field>
+				<field name="ProducerLicenseLoaSegment.licLoaEffDate" picsize="8" label="Effective Date" readonly="no" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseSegment.licExpirationDate" picsize="8" label="Renewal Date" readonly="no" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseSegment.licenseNumber" picsize="15" label="License Number" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseLoaSegment.licenseLoaStatus" picsize="10" label="Status" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<cond action="disable" value="A" field="ProducerLicenseLoaSegment.licLoaTermDate"></cond>
+					<cond action="disable" value="A" field="ProducerLicenseLoaSegment.loaTermReason"></cond>
+					<cond action="enable" value="T" field="ProducerLicenseLoaSegment.licLoaTermDate"></cond>
+					<cond action="enable" value="T" field="ProducerLicenseLoaSegment.loaTermReason"></cond>
+				</conditions>
+			</field>
+			<field name="residentInd" picsize="3" label="Resident License" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values />
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseSegment.countryCode" picsize="13" label="Country" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseSegment.corporateAgentId" picsize="10" label="Corporate Producer ID" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+					<cond action="disable" value="S" field="ProducerLicenseSegment.licenseType"></cond>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseLoaSegment.licLoaTermDate" picsize="8" label="Termination Date" readonly="no" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerLicenseLoaSegment.loaTermReason" picsize="31" label="Termination Reason" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="TerminationReason"/>
+			</field>
+			<field name="ProducerLicenseSegment.userArea" picsize="60" label="License Comments" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseLoaSegment.userArea" picsize="60" label="LOA Comments" readonly="no" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+				<conditions>
+				</conditions>
+			</field>
+			<field name="ProducerLicenseSegment.lastChangeOperator" picsize="8" label="Lic Last Change By" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerLicenseLoaSegment.lastChangeOperator" picsize="8" label="LOA Last Change By" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerLicenseSegment.lastChangeDate" picsize="8" label="Lic Last Change Date" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+			<field name="ProducerLicenseLoaSegment.lastChangeDate" picsize="8" label="LOA Last Change Date" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<dev.details.f/>
+			</field>
+	    </group>
+		<group name="loaDetail">
+			<dev.details.g/>
+			<field controltype="dropdown" datatype="text" label="Lic LOA" name="licLOA" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<!-- SHK -->
+				<allowable.values ref="Lineofbusiness"/>
+				<!-- SHK -->
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="loaEffDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Status" name="loaStatus" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="LicenseStatus"/>
+				<conditions>
+					<custom.cond function="onStatusChange()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			
+			<field controltype="date" datatype="date" label="Termination Date" name="loaTerminationDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Termination Reason" name="loaTermReason" picsize="31" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="TerminationReason"/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="loaComments">
+			<field name="comments" picsize="60" label="Comments" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="ProducerAuthorizationLicense" title="Producer Authorizations - License/LOAs" topOfPage="Y" width="50%">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="Active" align="center">
+					<pfield name="operation" hide="Y"/>
+					<pfield name="confirm" hide="Y" />
+				</pgroup>
+				<pgroup name="ProducerLicense" width="75%" border="N" heading="Y" label="License Index" layout="table" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+					<pfield	name="LicenseIndex.LicenseNumber" hide="Y" />
+					<pfield	name="LicenseIndex.ResidentInd" hide="Y" />
+					<pfield	name="LicenseIndex.CountryCode" hide="Y" />
+					<pfield	name="LicenseIndex.CorporateAgentId" hide="Y" />
+					<pfield	name="LicenseIndex.LicLoaTermDate" hide="Y" />
+					<pfield	name="LicenseIndex.LoaTermReason" hide="Y" />
+					<pfield	name="LicenseIndex.licUserArea" hide="Y" />
+					<pfield	name="LicenseIndex.loaUserArea" hide="Y" />
+					<pfield	name="LicenseIndex.licLastChangeDate" hide="Y" />
+					<pfield	name="LicenseIndex.loaLastChangeDate" hide="Y" />
+					<pfield	name="LicenseIndex.licLastChangeOperator" hide="Y" />
+					<pfield	name="LicenseIndex.loaLastChangeOperatorte"   hide="Y" />
+					<pfield	name="LicenseIndex.timestampLic" hide="Y" />
+					<pfield	name="LicenseIndex.timestampLoa" hide="Y" />
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="3col" width="75%" name="actionGroup" />
+				</pgroup>
+				<pgroup layout="1col" heading="Y" label="Key Information" height="100%" width="75%">
+						<pgroup layout="2col" name="licenseGroup" width="100%">
+							<pfield row.col="4.2" name="residentInd" flip="Y"/>
+							<pfield row.col="7.1" name="ProducerLicenseSegment.userArea" colspan="3" visible.picsize="40"/>
+							<pfield row.col="7.2" name="ProducerLicenseLoaSegment.userArea" colspan="3" visible.picsize="40"/>
+						</pgroup>
+					</pgroup>
+					<pgroup layout="1col" width="75%">
+						<button type="other" name="addLOA" label="ADD LOA" action="processAddLOA()" onclick="onAddLOA()" align="center">
+							<description/>
+						</button>
+					</pgroup>
+				
+				<pgroup layout="1col" label="LOA License" modal.dialog="Y" >
+					<pgroup border="N" heading="N" label="LOA Details" layout="2col" name="loaDetail" >
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<next.field/>
+						<next.field/>
+					</pgroup>
+					<pgroup name="loaComments" layout="1col" >
+						<pfield name="comments" visible.picsize="20" colspan="2"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

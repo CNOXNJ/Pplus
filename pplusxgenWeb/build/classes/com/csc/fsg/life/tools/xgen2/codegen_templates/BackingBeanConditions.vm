@@ -1,0 +1,131 @@
+####
+####  M A C R O S
+####
+####  Macro to write out an object condition method.
+####
+####  @param objcond the object condition object
+####  @param action the action string ... just used for comments
+####  @param suffix the method suffix
+####  @param successvalue the value to return if the condition passes.
+####  @param failvalue the value to return if the condition fails.
+####
+#macro( objectcondmethod $objcond $action $suffix $successvalue $failvalue )
+#set( $polVar = $objcond.objectFieldRef.objectFieldName )
+
+    /**
+	   Determine if field or group is $action.
+	**/
+    public boolean is${generator.capitalizeFirstChar($conditionObject.nameToId($conditionObject.name))}$suffix()
+    {
+		String $polVar = null;
+		WMAUserContext userContext = (WMAUserContext)getUserContext();
+		PolicySummary ps = userContext.getPolicySummary();
+		if (ps != null)
+		{
+			$polVar = (($objcond.objectFieldRef.objectFieldClass)ps).${objcond.objectFieldRef.objectFieldGetter}();
+			if ($objcond.valueSet.getJspConditionClause("$polVar", "			    "))
+				return $successvalue;
+			else
+			    return $failvalue;
+		}
+		return $failvalue;
+	}
+#end
+####
+#### Start of main template
+####
+#set($disableAndSetValueFields = $generator.fieldsWithDisableAndSetValueCondition)
+#foreach($disableAndSetValueField in $disableAndSetValueFields)
+#set($id = $disableAndSetValueField.nameToId($disableAndSetValueField.name))
+
+	/**
+	 * Respond to change in value of ${id}
+	 */
+	public void ${disableAndSetValueField.valueChangeListenerName}(ValueChangeEvent event)
+	{
+#if($disableAndSetValueField.dataType == 0 || $disableAndSetValueField.dataType == 1)
+		String value = null;
+		Double numValue = (Double) event.getNewValue();
+		if (numValue != null)
+			value = transformEventValueToString(numValue);
+
+#elseif($disableAndSetValueField.dataType == 2)
+		String value = null;
+		Long numValue = (Long) event.getNewValue();
+		if (numValue != null)
+			value = transformEventValueToString(numValue);
+			
+#elseif($disableAndSetValueField.dataType == 4)
+		String value = null;
+		Date dateValue = (Date) event.getNewValue();
+		if (dateValue != null)
+			value = transformEventValueToString(dateValue);
+
+#elseif($disableAndSetValueField.dataType == 14)
+		Boolean value = (Boolean) event.getNewValue();
+		
+#else
+		String value = (String) event.getNewValue();
+#end
+		if (value == null)
+			return;
+
+		try
+		{
+#set($conditions=$disableAndSetValueField.disableAndSetValueConditions)
+#foreach($cond in $conditions)
+			if ($cond.valueSet.getJspConditionClause("value", "             "))
+			{
+#foreach($target in $cond.targets)
+#set($fullSetter = $target.fullSetterName)
+#if($target.controlType == 6)
+#if(${cond.newValue} == "Y")
+				${fullSetter}(true);
+#else
+				${fullSetter}(false);
+#end
+#else
+				${fullSetter}(${target.buildSetExpression(${cond.newValue})});
+#end			
+#end
+			}
+#end
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+	}
+#end
+####
+#### Deal with Object Conditions
+####
+#### For each field or group that has object conditions ... 
+#set( $conditionObjects = $generator.conditionObjects )
+#foreach( $conditionObject in $conditionObjects)
+####
+#### For each object condition  ...
+#foreach( $objcond in $conditionObject.ObjectConditions)
+####
+#### Enable Action
+#if($objcond.action == 1)
+#objectcondmethod( $objcond "enabled" "Disabled" "false" "true" )
+####
+#### Disble Action
+#elseif($objcond.action == 2)
+#objectcondmethod( $objcond "disabled" "Disabled" "true" "false" )
+####
+#### Hide Action
+#elseif($objcond.action == 3)
+#objectcondmethod( $objcond "hidden" "Rendered" "false" "true" )
+####
+#### Show Action
+#elseif($objcond.action == 4)
+#objectcondmethod( $objcond "shown" "Rendered" "true" "false" )
+####
+#### Set Value Action
+#elseif($objcond.action == 5)
+########### SET-VALUE object condition not yet implemented.  Should it be done in init()?
+#end
+#end
+#end

@@ -1,0 +1,460 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator">  
+  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ClassicSearch.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+		  init();
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/ClassicSearch_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.search.ClassicSearch" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ClassicSearchBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ClassicSearchBackingBean" value="#{ClassicSearchBackingBean}"/>
+   		<div class="navRow1" id="navRow1" align="center" style="position:absolute; top:0px; left:0px;" width="100%">                
+        	<table cellpadding="1" cellspacing="0" align="center" width="111%">
+				<tr>
+					<td align="center"><span id="alphaSearchBtn" class="navItem1"><a href="javascript:switchSearch('alphaSearchDiv')">Alpha</a></span>
+					</td>
+					<td align="center"><span id="producerSearchBtn" class="navItem1"><a href="javascript:switchSearch('producerSearchDiv')">Producer</a></span>
+					</td>
+					<td align="center"><span id="accountSearchBtn" class="navItem1"><a href="javascript:switchSearch('accountSearchDiv')">Policy</a></span>
+					</td>
+					<td align="center"><span id="taxSearchBtn" class="navItem1"><a href="javascript:switchSearch('taxIDSearchDiv')">Tax</a></span>
+					</td>
+					<td align="center"><span id="officeSearchBtn" class="navItem1"><a href="javascript:switchSearch('officeSearchDiv')">Office</a></span>
+					</td>
+				</tr>
+			</table>
+       </div>
+   
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="goButtonOnClick();wait()">
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ClassicSearchBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="requestStartTime" forceId="true" value="#{RequestTimerData.requestStartTime}" />
+	    <t:inputHidden id="currentRequestId" forceId="true" value="#{RequestTimerData.currentRequestId}"/>
+	    <t:inputHidden id="lastRequestId" forceId="true" value="#{RequestTimerData.lastRequestId}"/>
+	    <t:inputHidden id="lastRequestTime" forceId="true" value="#{RequestTimerData.lastRequestTime}"/>
+	    <t:inputHidden id="searchType" forceId="true" value="#{ClassicSearchBackingBean.searchType}"/>
+
+        
+
+   <table cellpadding="1" cellspacing="0"  align="center" width="100%">
+	<tr>
+	<td>
+	   <div style="position:relative; top:0px;"/>
+	    
+       <div id="alphaSearchDiv" style="position:absolute; top:80px;">
+		<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<!-- 	<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestCompanyCodeLabel" forceId="true" value="#{msg.classicSearchRequestCompanyCode}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:selectOneMenu id="classicSearchRequestCompanyCode" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.companyCode}" 
+	 onchange="setFieldChange(true);;;">
+							<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestCompanyCodeOptions}"/>
+						</t:selectOneMenu>
+	
+						<t:message for="classicSearchRequestCompanyCode" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>  -->
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestTypeLabel" forceId="true" value="#{msg.classicSearchRequestType}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+	  					<t:selectOneRadio id="classicSearchRequestType" forceId="true" value="#{ClassicSearchBackingBean.classicSearchRequest.type}" styleClass="radioLabel"
+							layout="pageDirection" onchange="setFieldChange(true);" onclick="nameSearchTypeChange(this.value)"
+													>
+							<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestTypeOptions}"/>
+						</t:selectOneRadio>
+	
+						<t:message for="classicSearchRequestType" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestNameLabel" forceId="true" value="#{msg.classicSearchRequestName}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:inputText id="classicSearchRequestName" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.name}" required="false" maxlength="25" size="20"  onblur=";" 
+	 onchange="setFieldChange(true);;">
+						</t:inputText>
+	
+						<t:message for="classicSearchRequestName" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestFirstnameLabel" forceId="true" value="#{msg.classicSearchRequestFirstname}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:inputText id="classicSearchRequestFirstname" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.firstname}" required="false" maxlength="25" size="20"  onblur=";" 
+	 onchange="setFieldChange(true);;">
+						</t:inputText>
+	
+						<t:message for="classicSearchRequestFirstname" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestLastnameLabel" forceId="true" value="#{msg.classicSearchRequestLastname}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:inputText id="classicSearchRequestLastname" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.lastname}" required="false" maxlength="25" size="20"  onblur=";" 
+	 onchange="setFieldChange(true);;">
+						</t:inputText>
+	
+						<t:message for="classicSearchRequestLastname" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestCorporationLabel" forceId="true" value="#{msg.classicSearchRequestCorporation}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:inputText id="classicSearchRequestCorporation" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.corporation}" required="false" maxlength="25" size="20"  onblur=";" 
+	 onchange="setFieldChange(true);;">
+						</t:inputText>
+	
+						<t:message for="classicSearchRequestCorporation" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestProducerTypeOfSearchLabel" forceId="true" value="#{msg.classicSearchRequestProducerTypeOfSearch}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:selectOneMenu id="classicSearchRequestProducerTypeOfSearch" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.producerTypeOfSearch}" 
+	 onchange="setFieldChange(true);;;">
+							<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestProducerTypeOfSearchOptions}"/>
+						</t:selectOneMenu>
+	
+						<t:message for="classicSearchRequestProducerTypeOfSearch" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="textLabel">
+						<t:outputText id="classicSearchRequestOfficeLabel" forceId="true" value="#{msg.classicSearchRequestOffice}"/><span class="textLabelRequired"> </span>
+					</td>
+					<td>
+						<t:inputText id="classicSearchRequestOffice" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.office}" required="false" maxlength="25" size="20"  onblur=";" 
+	 onchange="setFieldChange(true);;">
+						</t:inputText>
+	
+						<t:message for="classicSearchRequestOffice" showDetail="true" showSummary="false"/>
+					</td>
+				</tr>
+		
+			</table>       
+       </div>
+       </td>
+       </tr>
+       
+       <tr>
+       <td>
+		<div id="producerSearchDiv" style="position:absolute; top:80px;">
+		<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestProducerTypeLabel" forceId="true" value="#{msg.classicSearchRequestProducerType}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+  					<t:selectOneRadio id="classicSearchRequestProducerType" forceId="true" value="#{ClassicSearchBackingBean.classicSearchRequest.producerType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						onchange="setFieldChange(true);"
+												>
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestProducerTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="classicSearchRequestProducerType" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestProducerIDLabel" forceId="true" value="#{msg.classicSearchRequestProducerID}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:inputText id="classicSearchRequestProducerID" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.producerID}" required="false" maxlength="10" size="34"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="classicSearchRequestProducerID" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestProducerCompanyCodeLabel" forceId="true" value="#{msg.classicSearchRequestProducerCompanyCode}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestProducerCompanyCode" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.producerCompanyCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestProducerCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestProducerCompanyCode" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerTypeOfSearchLabel" forceId="true" value="#{msg.classicSearchRequestProducerTypeOfSearch}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerTypeOfSearch" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.producerTypeOfSearch}" 
+ onchange="setFieldChange(true);producerSearchTypeChange();;">
+						<f:selectItems value="#{ClassicSearchBackingBean.producerTypeOfSearchOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerTypeOfSearch" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestProducerStateLabel" forceId="true" value="#{msg.classicSearchRequestProducerState}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestProducerState" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.producerState}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestProducerStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestProducerState" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>		
+		</div> 
+		</td>
+		</tr>
+		
+		<tr>
+		<td>
+		<div id="taxIDSearchDiv" style="position:absolute; top:80px;">
+
+		<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestTaxTypeLabel" forceId="true" value="#{msg.classicSearchRequestTaxType}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+  					<t:selectOneRadio id="classicSearchRequestTaxType" forceId="true" value="#{ClassicSearchBackingBean.classicSearchRequest.taxType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						onchange="setFieldChange(true);"
+												>
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestTaxTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="classicSearchRequestTaxType" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestTaxIDLabel" forceId="true" value="#{msg.classicSearchRequestTaxID}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:inputText id="classicSearchRequestTaxID" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.taxID}" required="false" maxlength="10" size="25"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="classicSearchRequestTaxID" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestTaxTypeOfSearchLabel" forceId="true" value="#{msg.classicSearchRequestTaxTypeOfSearch}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestTaxTypeOfSearch" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.taxTypeOfSearch}" 
+ onchange="setFieldChange(true);taxSearchTypeChange();;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestTaxTypeOfSearchOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestTaxTypeOfSearch" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestTaxStateLabel" forceId="true" value="#{msg.classicSearchRequestTaxState}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestTaxState" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.taxState}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestTaxStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestTaxState" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+		</div>
+		</td>
+		</tr>
+		
+		<tr>
+		<td>
+		<div id="accountSearchDiv" style="position:absolute; top:80px;">
+
+		<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestAccountIDLabel" forceId="true" value="#{msg.classicSearchRequestAccountID}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:inputText id="classicSearchRequestAccountID" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.accountID}" required="false" maxlength="15" size="34"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="classicSearchRequestAccountID" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestAccountTypeOfSearchLabel" forceId="true" value="#{msg.classicSearchRequestAccountTypeOfSearch}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestAccountTypeOfSearch" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.accountTypeOfSearch}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestAccountTypeOfSearchOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestAccountTypeOfSearch" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestAccountCompanyCodeLabel" forceId="true" value="#{msg.classicSearchRequestAccountCompanyCode}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestAccountCompanyCode" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.accountCompanyCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestAccountCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestAccountCompanyCode" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+		</div>
+		</td>
+		</tr>
+		
+		<tr>
+		<td>
+		<div id="officeSearchDiv" style="position:absolute; top:80px;">
+		<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestOfficeIDLabel" forceId="true" value="#{msg.classicSearchRequestOfficeID}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:inputText id="classicSearchRequestOfficeID" forceId="true" styleClass="textInput"  value="#{ClassicSearchBackingBean.classicSearchRequest.officeID}" required="false" maxlength="6" size="44"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="classicSearchRequestOfficeID" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="classicSearchRequestOfficeTypeOfSearchLabel" forceId="true" value="#{msg.classicSearchRequestOfficeTypeOfSearch}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:selectOneMenu id="classicSearchRequestOfficeTypeOfSearch" forceId="true" styleClass="textInput"   value="#{ClassicSearchBackingBean.classicSearchRequest.officeTypeOfSearch}" 
+ onchange="setFieldChange(true);officeTypeOfSearchChanged();;">
+						<f:selectItems value="#{ClassicSearchBackingBean.classicSearchRequestOfficeTypeOfSearchOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="classicSearchRequestOfficeTypeOfSearch" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+		
+		</div>
+		</td>
+		</tr>
+		<tr>
+		<td>
+		<div style="position:relative; top:0px;"/>
+		<div id="buttonsDiv" style="position:absolute; top:350px;">
+			<table cellpadding="1" cellspacing="0"  align="center" width="100%">
+				<tr>
+					<td align="center">
+					<t:commandButton id="searchAction" forceId="true" 
+					styleClass="button"  
+					action="#{ClassicSearchBackingBean.search}" 
+					value="Submit Query" immediate="false"  
+					onclick="return goButtonOnClick()"/>
+   	   
+					</td>
+				</tr>
+			</table>
+		</div>
+		</td>
+		</tr>
+		</table>
+		
+		
+		
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ClassicSearchBackingBean.submit}" 
+           rendered="#{ClassicSearchBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ClassicSearchBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

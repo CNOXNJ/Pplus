@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 rel. 3 sp1 (http://www.altova.com) by Louis Hodges (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase menu="organization" menuitem="Goals" name="Production Goals" trx=" " functional.area="office" business.function="maintenance" business.event="officegoals">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" generateBO="N" axPackage="organization" deleteeventtype="N" id="OfficeGoals" inquiryeventtype="Y" updateeventtype="N" custom.init.code="initCustom()" generateService="N">
+		<custom.include name="OfficeGoals.js" type="javascript"/>
+		<business.object package="producer" name="ProducerGoalRecord" />
+		<business.object package="producer" name="ProducerGoalIndex" />
+		<business.object package="producer" name="ProducerGoalIndexGoalAchievementOccurs" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Producer Goals</BOLD>
+			<P>This PerformancePlus page will allow the user to add, update, delete and view goals that have been set for the producer.  These goals can be at the MPR (Tax ID), APR (Producer ID) or ACR (Agreement) Level.  </P>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors>
+				<error.codes/>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>
+						<P> When the page is first displayed, no entry in the Display List Box will be highlighted and the data entry fields will be disabled.  The Add  button will be enabled.</P>
+					</LI>
+					<LI>
+						<P>There will be records that have been added by an external system; these records are for viewing purposes only.  If the Last Changed User = BW, the record will be displayed as inquiry only</P>
+					</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="80" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="warning" picsize="80" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="agentGoalIndex" occurrence="99">
+			<field controltype="text" datatype="text" label="Goal Type" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.goalType" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="GoalType"/>
+			</field>
+			<field controltype="text" datatype="currency" label="Goal Amount" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.goalAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="currency" label="Actual Amount" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.actualAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Begin Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.beginDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Target Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.targetDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Status Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.statusDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Achievement Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.achievementDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="agentGoalDetail1">
+			<field controltype="dropdown" datatype="text" label="Goal Type" name="ProducerGoalRecord.goalType" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="GoalType"/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Goal Amount" name="ProducerGoalRecord.goalAmount" picsize="11.2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Begin Date" name="ProducerGoalRecord.beginDate" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Target Date" name="ProducerGoalRecord.targetDate" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentGoalDetail2">
+			<field controltype="text" datatype="currency" label="Actual Amount" name="ProducerGoalRecord.actualAmount" picsize="11.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Status Date" name="ProducerGoalRecord.statusDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Achievement Date" name="ProducerGoalRecord.achievementDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+  					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentGoalDetail3">
+			<field controltype="text" datatype="text" label="Last Changed By" name="ProducerGoalRecord.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="ProducerGoalRecord.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Office Goals" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="mainGroup" vspace.before="1">
+					<pfield hide="Y" name="operation"/>
+					<pfield hide="Y" name="warning"/>
+					<pfield name="confirm" hide="Y" />
+				</pgroup>
+				<pgroup layout="table" name="agentGoalIndex" vspace.before="2">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" width="">
+					<button label="Add Goal" name="cmdAdd" type="other" action="processAdd()" onclick="onAdd()">
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup layout="2col" name="agentGoalDetail1" vspace.before="2"/>
+				<pgroup layout="3col" name="agentGoalDetail2" vspace.before="2"/>
+				<pgroup layout="2col" name="agentGoalDetail3" vspace.before="2"/>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

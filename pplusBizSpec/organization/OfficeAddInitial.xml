@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.1 U (http://www.xmlspy.com) by Katherine Huit (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="organization" menuitem="Office" name="Office Add Init" trx="N/A"
+	functional.area="office" business.function="add" business.event="officeadd"> 
+	<revision.history/>
+	<dev.details.uc axPackage="organization" generateBO="N" id="OfficeAddInit" generateService="N" event.condition.handler="OfficeAddInitEventConditionHandler">
+		<custom.include name="OfficeAddInit.js" type="javascript"/>
+		<business.object name="Agency" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents></related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="dropdown" datatype="text" label="Company" name="Agency.companyCode" picsize="25" properties="required" readonly="no">
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="CompanyCode"/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Office ID" name="Agency.agencyNumber" picsize="6" properties="required" readonly="no">
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButtons()" type="javascript" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>	
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Office Add Init" topOfPage="N">
+				<standard.buttons>
+					<submit/>
+					<cancel action="processCancel()"/>
+					<delete/>
+				</standard.buttons>
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" name="mainGroup">
+					</pgroup>
+					<pgroup layout="1col" align="center" width="75%">
+						 <button name="enter" type="other" label="Enter" action="processEnter()">
+						 	<description>Submit the Page to Move to Office Add</description>
+						 </button>						
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

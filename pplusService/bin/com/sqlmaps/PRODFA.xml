@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PRODFA">
+	
+	<typeAlias alias="PRODFA" type="com.csc.fsg.life.pplus.arch.bo.ProdfaModelImpl" />
+	
+	<resultMap id="PRODFAResult" class="PRODFA">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="producerId" column="PRODUCER_ID" />
+		<result property="agtAcctId" column="AGT_ACCT_ID" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+		<result property="templateId" column="TEMPLATE_ID" />
+		<result property="templateName" column="TEMPLATE_NAME" />
+		<result property="statusCd" column="STATUS_CD" />
+		<result property="minAcctBal" column="MIN_ACCT_BAL" />
+		<result property="maxAcctBal" column="MAX_ACCT_BAL" />
+		<result property="processFreqCode" column="PROCESS_FREQ_CODE" />
+		<result property="lastProcessDate" column="LAST_PROCESS_DATE" />
+		<result property="nextProcessDate" column="NEXT_PROCESS_DATE" />
+		<result property="annualIntRate" column="ANNUAL_INT_RATE" />
+		<result property="intCalcFreq" column="INT_CALC_FREQ" />
+		<result property="lastIntCalcDate" column="LAST_INT_CALC_DATE" />
+		<result property="nextIntCalcDate" column="NEXT_INT_CALC_DATE" />
+		<result property="acctBalCurr" column="ACCT_BAL_CURR" />
+		<result property="acctBalPend" column="ACCT_BAL_PEND" />
+		<result property="acctBalPrev" column="ACCT_BAL_PREV" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPRODFA" resultMap="PRODFAResult" parameterClass="PRODFA">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PRODUCER_ID) as PRODUCER_ID,	
+			RTRIM(AGT_ACCT_ID) as AGT_ACCT_ID,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME,	
+			STATUS_CD,	
+			MIN_ACCT_BAL,	
+			MAX_ACCT_BAL,	
+			PROCESS_FREQ_CODE,	
+			LAST_PROCESS_DATE,	
+			NEXT_PROCESS_DATE,	
+			ANNUAL_INT_RATE,	
+			RTRIM(INT_CALC_FREQ) as INT_CALC_FREQ,	
+			LAST_INT_CALC_DATE,	
+			NEXT_INT_CALC_DATE,	
+			ACCT_BAL_CURR,	
+			ACCT_BAL_PEND,	
+			ACCT_BAL_PREV,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.PRODFA WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCER_ID = #producerId# AND			
+			AGT_ACCT_ID = #agtAcctId#
+	</select>
+	
+	<select id="selectListFromPRODFA" resultMap="PRODFAResult" parameterClass="PRODFA">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PRODUCER_ID) as PRODUCER_ID,	
+			RTRIM(AGT_ACCT_ID) as AGT_ACCT_ID,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME,	
+			STATUS_CD,	
+			MIN_ACCT_BAL,	
+			MAX_ACCT_BAL,	
+			PROCESS_FREQ_CODE,	
+			LAST_PROCESS_DATE,	
+			NEXT_PROCESS_DATE,	
+			ANNUAL_INT_RATE,	
+			RTRIM(INT_CALC_FREQ) as INT_CALC_FREQ,	
+			LAST_INT_CALC_DATE,	
+			NEXT_INT_CALC_DATE,	
+			ACCT_BAL_CURR,	
+			ACCT_BAL_PEND,	
+			ACCT_BAL_PREV,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.PRODFA
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerId">
+				PRODUCER_ID = #producerId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agtAcctId">
+				AGT_ACCT_ID = #agtAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateId">
+				TEMPLATE_ID = #templateId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateName">
+				TEMPLATE_NAME = #templateName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusCd">
+				STATUS_CD = #statusCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="minAcctBal">
+				MIN_ACCT_BAL = #minAcctBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxAcctBal">
+				MAX_ACCT_BAL = #maxAcctBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processFreqCode">
+				PROCESS_FREQ_CODE = #processFreqCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastProcessDate">
+				LAST_PROCESS_DATE = #lastProcessDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextProcessDate">
+				NEXT_PROCESS_DATE = #nextProcessDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="annualIntRate">
+				ANNUAL_INT_RATE = #annualIntRate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="intCalcFreq">
+				INT_CALC_FREQ = #intCalcFreq#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastIntCalcDate">
+				LAST_INT_CALC_DATE = #lastIntCalcDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextIntCalcDate">
+				NEXT_INT_CALC_DATE = #nextIntCalcDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctBalCurr">
+				ACCT_BAL_CURR = #acctBalCurr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctBalPend">
+				ACCT_BAL_PEND = #acctBalPend#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctBalPrev">
+				ACCT_BAL_PREV = #acctBalPrev#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+	 <update id="updatePRODFA" parameterClass="PRODFA">
+		UPDATE ${schema}.PRODFA SET 						
+			PRODUCER_ID = #producerId# 	,		
+			AGT_ACCT_ID = #agtAcctId#	,
+			TEMPLATE_IND = #templateInd#,	
+			TEMPLATE_ID = #templateId#,
+			TEMPLATE_NAME = #templateName#,
+			STATUS_CD = #statusCd# ,	
+			MIN_ACCT_BAL = #minAcctBal#,	
+			MAX_ACCT_BAL = #maxAcctBal#,	
+			PROCESS_FREQ_CODE = #processFreqCode#,	
+			LAST_PROCESS_DATE = #lastProcessDate#,	
+			NEXT_PROCESS_DATE = #nextProcessDate#,	
+			ANNUAL_INT_RATE  = #annualIntRate#,	
+			INT_CALC_FREQ = #intCalcFreq#,	
+			LAST_INT_CALC_DATE = #lastIntCalcDate#,	
+			NEXT_INT_CALC_DATE  = #nextIntCalcDate#,	
+			ACCT_BAL_CURR = #acctBalCurr#,	
+			ACCT_BAL_PEND = #acctBalPend#,	
+			ACCT_BAL_PREV = #acctBalPrev#,	
+			LAST_CHANGE_DTE = #lastChangeDte#,	
+			LAST_CHG_OPERATOR = #lastChgOperator#			
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCER_ID = #producerId# AND			
+			AGT_ACCT_ID = #agtAcctId#
+	</update>
+	
+	<insert id="insertPRODFA" parameterClass="PRODFA">
+		INSERT into ${schema}.PRODFA(
+			COMPANY_CODE,	
+			PRODUCER_ID,	
+			AGT_ACCT_ID,	
+			TEMPLATE_IND,
+			TEMPLATE_NAME,	
+			STATUS_CD,		
+			PROCESS_FREQ_CODE,	
+			LAST_PROCESS_DATE,	
+			NEXT_PROCESS_DATE,
+			LAST_INT_CALC_DATE,	
+			NEXT_INT_CALC_DATE,	
+			LAST_CHANGE_DTE,	
+			LAST_CHG_OPERATOR			
+			) VALUES (
+			 #companyCode#,			
+			 #producerId#, 			
+			 #agtAcctId#,
+			 #templateInd#,	
+			 #templateName#,
+			 #statusCd#,	
+			 #processFreqCode#,	
+			 #lastProcessDate#,	
+			 #nextProcessDate#,	
+			 #lastIntCalcDate#,	
+			 #nextIntCalcDate#,	
+			 #lastChangeDte#,	
+			 #lastChgOperator#
+			)
+	</insert>
+	
+	<delete id="deletePRODFA" parameterClass="PRODFA">
+		DELETE FROM ${schema}.PRODFA WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCER_ID = #producerId# AND			
+			AGT_ACCT_ID = #agtAcctId#
+	</delete>
+</sqlMap>

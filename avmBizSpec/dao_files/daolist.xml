@@ -1,0 +1,176 @@
+<daomodelinfo>
+<!--
+  <daomodel type="table" name="AVAPPL" generateXml="true">
+    <order>
+	  <col name="APPL_ID"/>
+	</order>
+  </daomodel>
+  <daomodel type="table" name="AVENV" generateXml="true">
+    <order>
+	  <col name="ENVRNMNT_ID"/>
+	</order>
+  </daomodel>
+  <daomodel type="table" name="AVAPEN" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVPROJ" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVPAGE" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVFLD" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVRNG" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVVAL" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVPFLD" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVAEP" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVALFLD" generateXml="true">
+    <order/>
+  </daomodel>
+  <daomodel type="table" name="AVSECR" generateXml="true">
+    <order>
+	  <col name="AVSECR_USER_ID"/>
+	</order>
+  </daomodel>
+  
+  <daomodel type="ext" tableName="AVPAGE" name="AVPAGEAKPI">
+    <primary.keys>
+	  <key name="APPL_KEY"/>
+	  <key name="PAGE_ID"/>
+	</primary.keys>
+  	<order>
+	  <col name="PAGE_ID"/>
+	</order>
+  </daomodel>
+  
+  <daomodel type="ext" tableName="AVPAGE" name="AVPAGEAK">
+    <primary.keys>
+	  <key name="APPL_KEY"/>
+	</primary.keys>
+  	<order>
+	  <col name="PAGE_ID"/>
+	</order>
+  </daomodel>
+
+  <daomodel type="ext" tableName="AVPFLD" name="AVPFLDFNEK">
+    <primary.keys>
+	  <key name="FIELD_NAME"/>
+	  <key name="ENVRNMNT_KEY"/>
+	</primary.keys>
+  	<order/>
+  </daomodel>
+  
+  <daomodel type="ext" tableName="AVVAL" name="AVVALFKASSortedCore">
+    <primary.keys>
+	  <key name="FIELD_KEY"/>
+	  <key name="ALLVAL_STATUS"/>
+	</primary.keys>
+  	<order>
+	  <col name="CORE_VALUE"/>
+	</order>
+  </daomodel>
+
+  <daomodel type="ext" tableName="AVVAL" name="AVVALFKASSortedDisplay">
+    <primary.keys>
+	  <key name="FIELD_KEY"/>
+	  <key name="ALLVAL_STATUS"/>
+	</primary.keys>
+  	<order>
+	  <col name="DISPLAY_VALUE"/>
+	</order>
+  </daomodel>
+
+  <daomodel type="sql" name="ImportFieldExistCheck">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT AVALFLD.FIELD_KEY,
+       AVFLD.FIELD_NAME
+  FROM AVALFLD, AVFLD
+ WHERE AVALFLD.FIELD_KEY=AVFLD.FIELD_KEY
+   AND AVALFLD.APPL_KEY IN ('AVAPPLALL', ?)
+   AND AVALFLD.ENVRNMNT_KEY IN ('AVENVBASE', ?)
+   AND UPPER(AVFLD.FIELD_NAME)=?
+	</sql>
+  </daomodel>
+
+  <daomodel type="sql" name="AVALFLDCacheClean">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT DISTINCT(AVALFLD.FIELD_KEY)
+  FROM AVALFLD
+ WHERE AVALFLD.APPL_KEY IN ('AVAPPLALL', ?)
+   AND AVALFLD.ENVRNMNT_KEY IN ('AVENVBASE', ?)
+   AND AVALFLD.TIME_STAMP > ?
+   	</sql>
+  </daomodel>
+  
+  <daomodel type="sql" name="AVRNGCacheClean">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT DISTINCT(AVRNG.FIELD_KEY)
+  FROM AVRNG, AVALFLD
+ WHERE AVRNG.FIELD_KEY = AVALFLD.FIELD_KEY
+   AND AVALFLD.APPL_KEY IN ('AVAPPLALL', ?)
+   AND AVALFLD.ENVRNMNT_KEY IN ('AVENVBASE', ?)
+   AND AVRNG.TIME_STAMP > ?
+   	</sql>
+  </daomodel>
+-->
+  <daomodel type="sql" name="AVAEPAKEKPKLookUp">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT AVAEP.PAGE_KEY
+  FROM AVAEP 
+ WHERE AVAEP.APPL_KEY=?
+   AND AVAEP.ENVRNMNT_KEY IN ('AVENVBASE',?)
+   AND AVAEP.PAGE_KEY = ?
+   	</sql>
+  </daomodel>
+
+  <daomodel type="sql" name="AVPFLDPKFNEKLookUp">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT AVPFLD.PAGE_KEY
+  FROM AVPFLD 
+ WHERE AVPFLD.PAGE_KEY=?
+   AND AVPFLD.FIELD_NAME=?
+   AND AVPFLD.ENVRNMNT_KEY IN ('AVENVBASE',?)
+   	</sql>
+  </daomodel>
+
+  <daomodel type="sql" name="AVFieldPagesALL">
+    <primary.keys/>
+  	<order/>
+	<sql>
+SELECT AVPAGE.PAGE_KEY, 
+       AVPAGE.PAGE_ID, 
+       AVPAGE.PAGE_DESC,
+       AVENV.ENVRNMNT_ID,
+       AVAPPL.APPL_KEY,
+       AVAPPL.APPL_ID
+  FROM AVPFLD, AVPAGE, AVAPPL, AVENV
+ WHERE AVPFLD.PAGE_KEY=AVPAGE.PAGE_KEY
+   AND AVPAGE.APPL_KEY=AVAPPL.APPL_KEY
+   AND AVPFLD.ENVRNMNT_KEY=AVENV.ENVRNMNT_KEY
+   AND AVPAGE.APPL_KEY=?
+   AND AVPFLD.ENVRNMNT_KEY IN ('AVENVBASE',?)
+   AND UPPER(AVPFLD.FIELD_NAME)=?
+   	</sql>
+  </daomodel>
+
+</daomodelinfo>

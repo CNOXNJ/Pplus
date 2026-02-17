@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<project name="Log Directory Builder" default="build" basedir="../..">
+	<property name="pwWeb.log.dir" location="c:/pwLogs" />
+	<available property="pwWeb.log.dir.present" file="${pwWeb.log.dir}" type="dir" />
+
+	<target name="build" depends="ant.init" unless="pwWeb.log.dir.present">
+		<echo message="${Log Directory Builder.indent}Creating log directory..." />
+		<mkdir dir="${pwWeb.log.dir}" />
+	    <antcall target="eclipse.refresh.log.dir"/>
+	</target>
+	<target name="eclipse.refresh.log.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="pwWeb/logs" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Log Directory Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

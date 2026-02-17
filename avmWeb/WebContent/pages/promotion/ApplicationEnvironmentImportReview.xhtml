@@ -1,0 +1,317 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationEnvironmentImport.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/promotion/ApplicationEnvironmentImportReview_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.promotion.ApplicationEnvironmentImportReview" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentImportBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentImportBackingBean" value="#{ApplicationEnvironmentImportBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentImportBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentImportBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="isTargetBaseEnvironment" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.isTargetBaseEnvironment}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="reviewImportOptions"/>
+     	<table  id="reviewImportOptions"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.originalExportOptionsChosenGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentImportModelImportFileNameLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelImportFileName}"/><t:htmlTag id="applicationEnvironmentImportModelImportFileNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentImportModelImportFileName" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.importFileName}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentImportModelImportFileName" id="applicationEnvironmentImportModelImportFileNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentImportModelFromEnvironmentIdLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelFromEnvironmentId}"/><t:htmlTag id="applicationEnvironmentImportModelFromEnvironmentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentImportModelFromEnvironmentId" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.fromEnvironmentId}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentImportModelFromEnvironmentId" id="applicationEnvironmentImportModelFromEnvironmentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="applicationEnvironmentImportModelExportOptionLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelExportOption}"/><t:htmlTag id="applicationEnvironmentImportModelExportOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.exportOption}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="applicationEnvironmentImportModelExportOption" id="applicationEnvironmentImportModelExportOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentImportModelExportDescLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelExportDesc}"/><t:htmlTag id="applicationEnvironmentImportModelExportDescReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentImportModelExportDesc" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.exportDesc}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentImportModelExportDesc" id="applicationEnvironmentImportModelExportDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentImportModelExportChgDateLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelExportChgDate}"/><t:htmlTag id="applicationEnvironmentImportModelExportChgDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="applicationEnvironmentImportModelExportChgDate" value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.exportChgDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="applicationEnvironmentImportModelExportChgDate" id="applicationEnvironmentImportModelExportChgDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="applicationEnvironmentImportModelExportProjectLabel" forceId="true" value="#{msg.applicationEnvironmentImportModelExportProject}"/><t:htmlTag id="applicationEnvironmentImportModelExportProjectReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="applicationEnvironmentImportModelExportProject" forceId="true" value="#{ApplicationEnvironmentImportBackingBean.applicationEnvironmentImportModel.exportProject}" styleClass="text"/>
+
+					<t:message for="applicationEnvironmentImportModelExportProject" id="applicationEnvironmentImportModelExportProjectMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="otherOptions"/>
+		<table  id="otherOptions"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PromoteAvalfldModelListDiv">
+		<a name="reviewImportResults"/>
+        <t:dataTable id="PromoteAvalfldModelList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentImportBackingBean.promoteAvalfldModelListTableModel}"
+		   var="row"
+		   rows="15"
+		   binding="#{ApplicationEnvironmentImportBackingBean.promoteAvalfldModelListData}"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.requestedImportResultsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldNameHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListFieldName}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldName" forceId="true" forceIdIndex="true" value="#{row.fieldName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListPageIdHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListPageId}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListCompanyKeyHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListCompanyKey}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListCompanyKey" forceId="true" forceIdIndex="true" value="#{row.companyKey}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListProductHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListProduct}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListProduct" forceId="true" forceIdIndex="true" value="#{row.product}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListTrxCodeHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListTrxCode}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListTrxCode" forceId="true" forceIdIndex="true" value="#{row.trxCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldProjectHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListFieldProject}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldProject" forceId="true" forceIdIndex="true" value="#{row.fieldProject}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldStatusHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListFieldStatus}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListFieldStatus" forceId="true" forceIdIndex="true" value="#{row.fieldStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListLstChangedByHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListLstChangedBy}" />
+					</f:facet>
+					<t:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListLstChangedBy" forceId="true" forceIdIndex="true" value="#{row.lstChangedBy}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="applicationEnvironmentImportModelPromoteAvalfldModelListLstChangeDateHeaderText" value="#{msg.applicationEnvironmentImportModelPromoteAvalfldModelListLstChangeDate}" />
+					</f:facet>
+					<h:outputText value="#{row.lstChangeDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PromoteAvalfldModelListScroll"
+							for="PromoteAvalfldModelList"
+							binding="#{ApplicationEnvironmentImportBackingBean.promoteAvalfldModelListDataScroller}"
+							fastStep="15"
+							pageCountVar="PromoteAvalfldModelListPageCount"
+							pageIndexVar="PromoteAvalfldModelListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PromoteAvalfldModelListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PromoteAvalfldModelListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PromoteAvalfldModelListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PromoteAvalfldModelListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PromoteAvalfldModelListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PromoteAvalfldModelListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdImport" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentImportBackingBean.importValues}" value="#{msg.cmdImport}" immediate="false"  onclick="return confirmImport()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCancelReview" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentImportBackingBean.cancelReview}" value="#{msg.cmdCancelReview}" immediate="true" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentImportBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentImportBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentImportBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

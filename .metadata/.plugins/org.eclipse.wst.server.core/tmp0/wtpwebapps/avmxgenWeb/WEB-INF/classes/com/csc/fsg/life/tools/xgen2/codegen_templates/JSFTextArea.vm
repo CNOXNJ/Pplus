@@ -1,0 +1,16 @@
+#if($field.InTable)
+				<h:column>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText value="#{msg.$id}" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText value="#{msg.$id}" />
+#end
+					</f:facet>
+					<t:inputTextarea id="$id" forceId="true" rows="$rows" cols="$cols" value="#{row.$fieldLeaf}" displayValueOnly="$field.ReadOnly" displayValueOnlyStyleClass="text" onchange="setFieldChange(true);"/>
+				</h:column>
+#else
+					<t:inputTextarea id="$id" forceId="true" rows="$rows" cols="$cols" value="#{${backingBean}.$value}" required="${field.isRequired()}" styleClass="textInput" displayValueOnly="$field.ReadOnly" displayValueOnlyStyleClass="text" onchange="setFieldChange(true);$generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);"/>
+#end

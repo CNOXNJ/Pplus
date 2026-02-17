@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PreCalcCompensationHistory.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          searchTypeOption_changed(this);
+          dateSearchType_changed(this);
+          setFieldChange(false);
+          setFieldChange(false);
+	  if(document.getElementById("AgthistModel_SelectedRows")!=null)	
+          onLoadSelect("AgthistModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PreCalcCompensationHistory_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PreCalcCompensationHistory" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PreCalcCompensationHistoryBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PreCalcCompensationHistoryBackingBean" value="#{PreCalcCompensationHistoryBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PreCalcCompensationHistoryBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PreCalcCompensationHistoryBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="scrollInstruction" forceId="true" value="#{PreCalcCompensationHistoryBackingBean.scrollInstruction}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SearchOptions"/>
+		<table  id="searchOptions"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchTypeOptionLabel" forceId="true" value="#{msg.searchTypeOption}"/><t:htmlTag id="searchTypeOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="searchTypeOption" forceId="true" value="#{PreCalcCompensationHistoryBackingBean.searchTypeOption}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); searchTypeOption_changed(this); "
+						>
+						<f:selectItems value="#{PreCalcCompensationHistoryBackingBean.searchTypeOptionOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="searchTypeOption" id="searchTypeOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="dateSearchTypeLabel" forceId="true" value="#{msg.dateSearchType}"/><t:htmlTag id="dateSearchTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="dateSearchType" forceId="true" value="#{PreCalcCompensationHistoryBackingBean.dateSearchType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); dateSearchType_changed(this); "
+						>
+						<f:selectItems value="#{PreCalcCompensationHistoryBackingBean.dateSearchTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="dateSearchType" id="dateSearchTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="startDateLabel" forceId="true" value="#{msg.startDate}"/><t:htmlTag id="startDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="startDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PreCalcCompensationHistoryBackingBean.startDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="startDate" id="startDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="endDateLabel" forceId="true" value="#{msg.endDate}"/><t:htmlTag id="endDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="endDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PreCalcCompensationHistoryBackingBean.endDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="endDate" id="endDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="search" forceId="true" styleClass="button"  action="#{PreCalcCompensationHistoryBackingBean.processSearch}" value="#{msg.search}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgthistModelDiv" width="75%">
+		<a name="CAJXHistoryIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgthistModel_SelectedRows" 
+                        value="#{PreCalcCompensationHistoryBackingBean.agthistModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PreCalcCompensationHistoryBackingBean.agthistModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgthistModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PreCalcCompensationHistoryBackingBean.agthistModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{PreCalcCompensationHistoryBackingBean.agthistModelData}"
+		   rowOnClick="selectRow(this, 'AgthistModel', false, event);"
+		   sortColumn="#{PreCalcCompensationHistoryBackingBean.agthistModelSorter.sort}"
+		   sortAscending="#{PreCalcCompensationHistoryBackingBean.agthistModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.preCalculatedHistoryIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelAgentIdHeader" onclick="clearSelection('AgthistModel');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="agthistModelAgentIdHeaderText" value="#{msg.agthistModelAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelPaidAgentProfileHeader" onclick="clearSelection('AgthistModel');" columnName="paidAgentProfile" arrow="true" immediate="true">
+					       <h:outputText id="agthistModelPaidAgentProfileHeaderText" value="#{msg.agthistModelPaidAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistModelPaidAgentProfile" forceId="true" forceIdIndex="true" value="#{row.paidAgentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelPaidAgentLevelHeader" onclick="clearSelection('AgthistModel');" columnName="paidAgentLevel" arrow="true" immediate="true">
+					       <h:outputText id="agthistModelPaidAgentLevelHeaderText" value="#{msg.agthistModelPaidAgentLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistModelPaidAgentLevel" forceId="true" forceIdIndex="true" value="#{row.paidAgentLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelTransIdHeader" onclick="clearSelection('AgthistModel');" columnName="transId" arrow="true" immediate="true">
+					       <h:outputText id="agthistModelTransIdHeaderText" value="#{msg.agthistModelTransId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistModelTransId" forceId="true" forceIdIndex="true" value="#{row.transId}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelEffectiveDateHeader" onclick="clearSelection('AgthistModel');" columnName="effectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="agthistModelEffectiveDateHeaderText" value="#{msg.agthistModelEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelAmountPaidHeader"  onclick="clearSelection('AgthistModel');" columnName="amountPaid" arrow="true" immediate="false">
+					       <h:outputText id="agthistModelAmountPaidHeaderText" value="#{msg.agthistModelAmountPaid}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="agthistModelAmountPaid" value="#{row.amountPaid}" displayValueOnly="true">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistModelProcessDateHeader" onclick="clearSelection('AgthistModel');" columnName="processDate" arrow="true" immediate="false">
+					       <h:outputText id="agthistModelProcessDateHeaderText" value="#{msg.agthistModelProcessDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.processDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgthistModelScroll"
+							for="AgthistModel"
+							binding="#{PreCalcCompensationHistoryBackingBean.agthistModelDataScroller}"
+							fastStep="10"
+							pageCountVar="AgthistModelPageCount"
+							pageIndexVar="AgthistModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PreCalcCompensationHistoryBackingBean.agthistModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgthistModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgthistModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgthistModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgthistModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgthistModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgthistModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;" rendered="#{PreCalcCompensationHistoryBackingBean.producerHistoryDetailButtonVisible}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="5%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdShowDetail" forceId="true" styleClass="button"  action="#{PreCalcCompensationHistoryBackingBean.showProducerHistoryDetail}" value="#{msg.cmdShowDetail}" immediate="false"  rendered="#{PreCalcCompensationHistoryBackingBean.producerHistoryDetailButtonVisible}"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PreCalcCompensationHistoryBackingBean.submit}" 
+           rendered="#{PreCalcCompensationHistoryBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PreCalcCompensationHistoryBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PreCalcCompensationHistoryBackingBean.delete}" 
+           rendered="#{PreCalcCompensationHistoryBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

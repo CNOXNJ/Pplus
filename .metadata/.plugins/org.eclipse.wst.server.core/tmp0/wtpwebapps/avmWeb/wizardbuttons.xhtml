@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <!-- Include wizard button bar -->
+	<tr height="30px">
+		<td id="controlstd" align="center">
+		<table cellpadding="" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td style="padding-left: 25px;">&nbsp;</td>
+				<td width="50%" align="right">
+				<table cellpadding="0" cellspacing="0" border="0">
+					<tr>
+						<td><input class="button" type="button" name="previousbutton" value="Previous" onclick="getElementById('Previous').click();" /></td>
+						<td><input class="button" type="button" name="nextbutton" value="Next" onclick="getElementById('Next').click();" /></td>
+                        <td class="textLabel" style="padding-left: 15"><input type="checkbox" name="pendbox" value="" onclick="setPend(this)"/>Pend</td>
+                        <td class="textLabel"><input type="checkbox" name="overridebox" value="" onclick="setOverride(this)"/>Override</td>
+                        <td class="textLabel"><input type="checkbox" name="realtimebox" value="" onclick="setRealtime(this)"/>Realtime</td>
+                        <td style="padding-left: 15; padding-right: 15"><input class="button" type="button" name="finishbutton"
+							value="Finish" onclick="getElementById('Finish').click();" /></td>
+					</tr>
+				</table>
+				</td>
+			</tr>
+		</table>
+		</td>
+	</tr>
+
+<script language="javascript">
+
+/**
+   Set the initial button state when the page displays.
+**/
+function setButtonState()
+{
+	if (document.getElementById("Next") == null)
+	    document.getElementById("nextbutton").disabled = true;
+	if (document.getElementById("Previous") == null)
+	    document.getElementById("previousbutton").disabled = true;
+	if (document.getElementById("Finish") == null) {
+	    document.getElementById("finishbutton").disabled = true;
+	    document.getElementById("overridebox").disabled = true;
+	    document.getElementById("realtimebox").disabled = true;
+	    document.getElementById("pendbox").disabled = true;
+	} else {
+		if (realtime == false) {
+	    	document.getElementById("realtimebox").disabled = true;
+	        setRealtime(document.getElementById("realtimebox"));
+	    } else {
+	    	document.getElementById("realtimebox").disabled = false;
+	    	if (document.getElementById("realtimeInd").value == "R")
+	        	document.getElementById("realtimebox").checked = true;
+	    	else if (document.getElementById("realtimeInd").value == "D")
+	        	document.getElementById("realtimebox").checked = false;
+	        else {
+	        	document.getElementById("realtimebox").checked = true;
+	        	setRealtime(document.getElementById("realtimebox"));
+	        }
+	        
+	        if (document.getElementById("errorOverrideInd").value == "Y")
+        		document.getElementById("overridebox").checked = true;
+    		else
+        		document.getElementById("overridebox").checked = false;
+	    }
+	    
+        if (pend) {
+        	document.getElementById("pendbox").disabled = false;
+        	if (document.getElementById("pendInd").value == "Y")
+		    	document.getElementById("pendbox").checked = true;
+		    else
+		        document.getElementById("pendbox").checked = false;
+		} else {
+			document.getElementById("pendbox").disabled = true;
+		}
+	}
+}
+
+function setOverride(obj)
+{
+    if (obj.checked)
+        document.getElementById("errorOverrideInd").value = "Y";
+    else
+        document.getElementById("errorOverrideInd").value = "N";
+}
+
+function setRealtime(obj)
+{
+    if (obj.checked)
+        document.getElementById("realtimeInd").value = "R";
+    else
+        document.getElementById("realtimeInd").value = "D";
+}
+
+function setPend(obj)
+{
+    if (obj.checked)
+        document.getElementById("pendInd").value = "Y";
+    else
+        document.getElementById("pendInd").value = "N";
+}
+
+window.attachEvent("onload", setButtonState);
+
+</script>
+</ui:composition>

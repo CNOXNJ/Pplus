@@ -1,0 +1,133 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+<head>
+  <title>Allowable Values Management</title>
+
+  <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css"/>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/quick_tabs.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/jsframe.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common.js"> </script>
+  
+  <!-- Common scripts -->
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_date.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jstotal.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_num.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/NumberFormat101.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jscurrency.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jspercent.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsunit.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsf_table.js"> </script>
+  
+  <ui:insert name="includes"> </ui:insert>
+  
+  <script language="javascript">
+    <!-- 
+    // allow access to context in javascript
+    var context = "#{facesContext.externalContext.requestContextPath}";
+
+    function onBodyLoad() {     
+      initWizard();   
+      onLoadMain();
+      ensureFit();
+    }
+    
+    function initWizard(obj) {
+        var wizardOpen = document.getElementById("wizardOpen").value;
+        var wizardToggle = document.getElementById("wizardToggle");
+        if (wizardOpen == "true") {
+            document.getElementById("subnavigation").style.display = '';
+            document.getElementById("wizardToggle").title = "Close Navigation Tree";
+        } else {
+            document.getElementById("subnavigation").style.display = 'none';
+            document.getElementById("wizardToggle").title = "View Navigation Tree";
+        }
+    }
+    
+    function toggleWizard(obj) {
+        var wizardOpen = document.getElementById("wizardOpen").value;
+        if (wizardOpen == "true") {
+            document.getElementById("subnavigation").style.display = 'none';
+            document.getElementById("wizardOpen").value = "false";
+            document.getElementById("wizardToggle").title = "View Navigation Tree";
+        } else {
+            document.getElementById("subnavigation").style.display = '';
+            document.getElementById("wizardOpen").value = "true";
+            document.getElementById("wizardToggle").title = "Close Navigation Tree";
+        }
+
+        ensureFit();
+    }
+    
+    function ensureFit() {
+      // Ensure quick div and content views fit within window
+      var winW = document.body.clientWidth;
+    
+      // Get current widths and ensure they fit.
+      var qWidth = document.getElementById("navigation").clientWidth;
+      var cWidth = document.getElementById("contentdivtd").clientWidth;
+        
+      cWidth = winW - qWidth;
+    
+      // Reset widths
+      document.getElementById("contentdiv").style.width=cWidth+'px';
+      
+      // HACK to correct width of narrow pages
+      if (qWidth > document.getElementById("navigation").clientWidth) {
+          cWidth = winW - document.getElementById("navigation").clientWidth;
+        
+          // Reset widths
+          document.getElementById("contentdiv").style.width=cWidth+'px';
+      }  
+    }
+    -->
+  </script>
+</head>
+
+<body class="contentviewbody" link="#0000FF" vlink="#800080" text="#000000" onload="onBodyLoad()" onresize="ensureFit()">
+  <f:view>
+  	  <ui:insert name="bundle"></ui:insert>
+  
+	  <ui:insert name="init"></ui:insert>
+
+	  <table height="100%" width="100%" cellspacing="0" cellpadding="0" border="0">
+
+		  <!-- Include the iconbar -->
+		  <tr height="30px" class="titlebar">
+		    <td width="100%" colspan="2">
+		      <ui:include src="iconbar.xhtml"/>
+		    </td>
+		  </tr>
+          
+          <!-- Render the content and buttons -->
+		  <tr>
+            <td id="navigation" valign="top" style="padding: 5px;" nowrap="nowrap">
+                <t:graphicImage id="wizardToggle" forceId="true" value="/images/view_tree.gif" onclick="toggleWizard(this)" title="Close Navigaton Tree"/>
+                <t:div id="subnavigation" forceId="true" style="margin-top: 2px">
+                    <ui:insert name="wizard"/>
+                </t:div>
+            </td>
+            <td align="left" valign="top">
+                <table height="100%" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+            		    <td id="contentdivtd" height="100%" width="100%" class="pagebody"> 
+                           <div id="contentdiv">
+            			     <ui:insert name="body">Default Body</ui:insert>
+            		       </div>
+            		    </td>
+                    </tr>
+                    <ui:insert name="buttonbar"/>
+                </table>
+            </td>
+		  </tr>
+
+	  </table>
+
+	  <div id="wait" style="visibility:hidden; position: absolute; left: 0; top: 0; background-color: #ffffff">
+	    <iframe id="waitframe" name="waitframe" src="#{facesContext.externalContext.requestContextPath}/pages/wait.jsf"></iframe>
+	  </div>
+  </f:view>
+</body>
+</html>

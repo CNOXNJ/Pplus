@@ -1,0 +1,468 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/TemplateContractsAgreements.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          selectAllContracts(this);
+          selectContract(this);
+          selectAllAgreements(this);
+          selectAgreement(this);
+	  if(document.getElementById("ContractCustom_SelectedRows")!=null)	
+          onLoadSelect("ContractCustom");
+	  if(document.getElementById("AgreementCustom_SelectedRows")!=null)	
+          onLoadSelect("AgreementCustom");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/template/TemplateContractsAgreements_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.template.TemplateContractsAgreements" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{TemplateContractsAgreementsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="TemplateContractsAgreementsBackingBean" value="#{TemplateContractsAgreementsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{TemplateContractsAgreementsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{TemplateContractsAgreementsBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{TemplateContractsAgreementsBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="TemplateGroup"/>
+		<table  id="templateGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="templateIdLabel" forceId="true" value="#{msg.templateId}"/><t:htmlTag id="templateIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="templateId" forceId="true" value="#{TemplateContractsAgreementsBackingBean.templateId}" styleClass="text"/>
+
+					<t:message for="templateId" id="templateIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="templateNameLabel" forceId="true" value="#{msg.templateName}"/><t:htmlTag id="templateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="templateName" forceId="true" value="#{TemplateContractsAgreementsBackingBean.templateName}" styleClass="text"/>
+
+					<t:message for="templateName" id="templateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SelectAllContractsGroup"/>
+		<table  id="selectAllContractsGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="contractsSelectedLabel" forceId="true" value="#{msg.contractsSelected}"/><t:htmlTag id="contractsSelectedReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="contractsSelected" forceId="true" value="#{TemplateContractsAgreementsBackingBean.contractsSelected}"  onclick="setFieldChange(true);;selectAllContracts(this);"  />
+
+					<t:message for="contractsSelected" id="contractsSelectedMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ContractCustomDiv" width="75%">
+		<a name="Contract"/>
+        <t:inputHidden forceId="true" id="ContractCustom_SelectedRows" 
+                       value="#{TemplateContractsAgreementsBackingBean.contractCustomSelectedRows}" />
+        <t:dataTable id="ContractCustom" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{TemplateContractsAgreementsBackingBean.contractCustomTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{TemplateContractsAgreementsBackingBean.contractCustomData}"
+		   rowOnClick="selectRow(this, 'ContractCustom', true, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.contractIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="contractCustomIsSelectedHeaderText" value="#{msg.contractCustomIsSelected}" />
+					</f:facet>
+					<t:selectBooleanCheckbox id="contractCustomIsSelected" forceId="true" value="#{row.isSelected}" onclick="setFieldChange(true);selectContract(this);"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="contractCustomContractTypeHeaderText" value="#{msg.contractCustomContractType}" />
+					</f:facet>
+					<t:outputText id="contractCustomContractType" forceId="true" forceIdIndex="true" value="#{row.contractType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="contractCustomEffectiveDateHeaderText" value="#{msg.contractCustomEffectiveDate}" />
+					</f:facet>
+					<t:outputText id="contractCustomEffectiveDate" forceId="true" forceIdIndex="true" value="#{row.effectiveDate}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="contractCustomStatusCodeHeaderText" value="#{msg.contractCustomStatusCode}" />
+					</f:facet>
+					<t:outputText id="contractCustomStatusCode" forceId="true" forceIdIndex="true" value="#{row.statusCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ContractCustomScroll"
+							for="ContractCustom"
+							binding="#{TemplateContractsAgreementsBackingBean.contractCustomDataScroller}"
+							fastStep="10"
+							pageCountVar="ContractCustomPageCount"
+							pageIndexVar="ContractCustomPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{TemplateContractsAgreementsBackingBean.contractCustomClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ContractCustomScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ContractCustomScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ContractCustomScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ContractCustomScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ContractCustomScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ContractCustomScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="displayAgreements" forceId="true" styleClass="button"  action="#{TemplateContractsAgreementsBackingBean.displayAgreements}" value="#{msg.displayAgreements}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SelectAllAgreementsGroup"/>
+		<table  id="selectAllAgreementsGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agreementsSelectedLabel" forceId="true" value="#{msg.agreementsSelected}"/><t:htmlTag id="agreementsSelectedReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="agreementsSelected" forceId="true" value="#{TemplateContractsAgreementsBackingBean.agreementsSelected}"  onclick="setFieldChange(true);;selectAllAgreements(this);"  />
+
+					<t:message for="agreementsSelected" id="agreementsSelectedMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgreementCustomDiv" width="75%">
+		<a name="AgentCommission"/>
+        <t:inputHidden forceId="true" id="AgreementCustom_SelectedRows" 
+                       value="#{TemplateContractsAgreementsBackingBean.agreementCustomSelectedRows}" />
+        <t:dataTable id="AgreementCustom" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{TemplateContractsAgreementsBackingBean.agreementCustomTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{TemplateContractsAgreementsBackingBean.agreementCustomData}"
+		   rowOnClick="selectRow(this, 'AgreementCustom', true, event);"
+		   sortColumn="#{TemplateContractsAgreementsBackingBean.agreementCustomSorter.sort}"
+		   sortAscending="#{TemplateContractsAgreementsBackingBean.agreementCustomSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.agreementIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomIsSelectedHeader" onclick="clearSelection('AgreementCustom');" columnName="isSelected" arrow="true">
+					       <h:outputText id="agreementCustomIsSelectedHeaderText" value="#{msg.agreementCustomIsSelected}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:selectBooleanCheckbox id="agreementCustomIsSelected" forceId="true" value="#{row.isSelected}" onclick="setFieldChange(true);selectAgreement(this);"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomAgentProfileHeader" onclick="clearSelection('AgreementCustom');" columnName="agentProfile" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomAgentProfileHeaderText" value="#{msg.agreementCustomAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomAgentProfile" forceId="true" forceIdIndex="true" value="#{row.agentProfile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomHierarchyLevelHeader" onclick="clearSelection('AgreementCustom');" columnName="hierarchyLevel" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomHierarchyLevelHeaderText" value="#{msg.agreementCustomHierarchyLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomContractTypeCodeHeader" onclick="clearSelection('AgreementCustom');" columnName="contractTypeCode" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomContractTypeCodeHeaderText" value="#{msg.agreementCustomContractTypeCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomContractTypeCode" forceId="true" forceIdIndex="true" value="#{row.contractTypeCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomEffectiveDateHeader" onclick="clearSelection('AgreementCustom');" columnName="effectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="agreementCustomEffectiveDateHeaderText" value="#{msg.agreementCustomEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomSuperiorAgentIdHeader" onclick="clearSelection('AgreementCustom');" columnName="superiorAgentId" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomSuperiorAgentIdHeaderText" value="#{msg.agreementCustomSuperiorAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomSuperiorAgentId" forceId="true" forceIdIndex="true" value="#{row.superiorAgentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomSuperiorAgentProfileHeader" onclick="clearSelection('AgreementCustom');" columnName="superiorAgentProfile" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomSuperiorAgentProfileHeaderText" value="#{msg.agreementCustomSuperiorAgentProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomSuperiorAgentProfile" forceId="true" forceIdIndex="true" value="#{row.superiorAgentProfile}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomTerminationDateHeader" onclick="clearSelection('AgreementCustom');" columnName="terminationDate" arrow="true" immediate="false">
+					       <h:outputText id="agreementCustomTerminationDateHeaderText" value="#{msg.agreementCustomTerminationDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.terminationDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agreementCustomUserArea1Header" onclick="clearSelection('AgreementCustom');" columnName="userArea1" arrow="true" immediate="true">
+					       <h:outputText id="agreementCustomUserArea1HeaderText" value="#{msg.agreementCustomUserArea1}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agreementCustomUserArea1" forceId="true" forceIdIndex="true" value="#{row.userArea1}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgreementCustomScroll"
+							for="AgreementCustom"
+							binding="#{TemplateContractsAgreementsBackingBean.agreementCustomDataScroller}"
+							fastStep="10"
+							pageCountVar="AgreementCustomPageCount"
+							pageIndexVar="AgreementCustomPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{TemplateContractsAgreementsBackingBean.agreementCustomClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgreementCustomScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgreementCustomScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgreementCustomScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgreementCustomScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgreementCustomScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgreementCustomScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{TemplateContractsAgreementsBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{TemplateContractsAgreementsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{TemplateContractsAgreementsBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{TemplateContractsAgreementsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{TemplateContractsAgreementsBackingBean.delete}" 
+           onclick="onSubmit()" 
+           rendered="#{TemplateContractsAgreementsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

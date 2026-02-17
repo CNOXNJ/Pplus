@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ACR_HINDEX">
+	
+	<typeAlias alias="ACRHINDEX" type="com.csc.fsg.life.pplus.arch.bo.AcrHindexModelImpl" />
+	
+	<resultMap id="ACRHINDEXResult" class="ACRHINDEX">
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+		<result property="contractTypeCode" column="CONTRACT_TYPE_CODE" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="superiorAgentId" column="SUPERIOR_AGENT_ID" />
+		<result property="superiorAgtPro" column="SUPERIOR_AGT_PRO" />
+		<result property="advancePlanCode" column="ADVANCE_PLAN_CODE" />
+		<result property="terminationReason" column="TERMINATION_REASON" />
+		<!-- SHK -->
+		<result property="agentName" column="AGENT_NAME" />
+		<!-- SHK -->
+	</resultMap>
+
+	<!-- SHK -->
+	<select id="selectListFromAcrHindex" resultMap="ACRHINDEXResult" parameterClass="ACRHINDEX">
+		Select  DISTINCT
+				A.AGENT_ID as AGENT_ID, 
+				A.AGENT_PROFILE as AGENT_PROFILE, 
+				A.HIERARCHY_LEVEL as HIERARCHY_LEVEL, 
+				A.CONTRACT_TYPE_CODE as CONTRACT_TYPE_CODE, 
+				A.EFFECTIVE_DTE as EFFECTIVE_DTE, 
+				A.TERMINATION_DTE as TERMINATION_DTE, 
+				A.USER_AREA_1 as USER_AREA_1, 
+				A.ADVANCE_PLAN_CODE as ADVANCE_PLAN_CODE,
+				A.TERMINATION_REASON as TERMINATION_REASON,	
+				B.SUPERIOR_AGENT_ID as SUPERIOR_AGENT_ID, 
+				B.SUPERIOR_AGT_PRO as SUPERIOR_AGT_PRO
+				,' ' as AGENT_NAME
+		FROM ${schema}.ACR A, ${schema}.HINDEX B
+		
+		WHERE A.COMPANY_CODE = #companyCode# AND
+			  A.AGENT_ID = #agentId# AND 
+			  B.RECORD_TYPE = #recordType# AND 
+	   		  A.COMPANY_CODE = B.COMPANY_CODE AND 
+	   		  A.AGENT_ID = B.AGENT_ID AND 
+	   		  A.AGENT_PROFILE = B.AGENT_PROFILE AND 
+	   		  B.COMP_EFFECTIVE_DTE = (select MIN(COMP_EFFECTIVE_DTE) from ${schema}.HINDEX H where RECORD_TYPE = 'CX' and H.COMPANY_CODE = A.COMPANY_CODE and H.AGENT_ID = A.AGENT_ID and H.AGENT_PROFILE = A.AGENT_PROFILE and H.COMP_EFFECTIVE_DTE <![CDATA[ >= ]]> (99999999 - DECIMAL(REPLACE(CHAR(EFFECTIVE_DTE), '-', '')))) ORDER BY A.AGENT_ID,A.AGENT_PROFILE,A.EFFECTIVE_DTE 
+	</select>
+	<!-- SHK -->
+
+	<!-- SHK -->
+	<select id="heierarchyListFromAcrHindex" resultMap="ACRHINDEXResult" parameterClass="ACRHINDEX">
+		Select A.AGENT_ID as AGENT_ID,
+				A.AGENT_PROFILE as AGENT_PROFILE,
+				A.HIERARCHY_LEVEL as HIERARCHY_LEVEL,
+				A.CONTRACT_TYPE_CODE as CONTRACT_TYPE_CODE,
+				A.EFFECTIVE_DTE as EFFECTIVE_DTE,
+				A.TERMINATION_DTE as TERMINATION_DTE,
+				A.USER_AREA_1 as USER_AREA_1,
+				A.ADVANCE_PLAN_CODE as ADVANCE_PLAN_CODE,
+				A.TERMINATION_REASON as TERMINATION_REASON,
+				B.SUPERIOR_AGENT_ID as SUPERIOR_AGENT_ID,
+				B.SUPERIOR_AGT_PRO as SUPERIOR_AGT_PRO,
+				' ' as AGENT_NAME
+		FROM ${schema}.ACR A, ${schema}.HINDEX B
+		WHERE A.COMPANY_CODE = #companyCode#
+		AND A.AGENT_ID = #agentId#
+		AND A.AGENT_PROFILE = #agentProfile#
+		AND B.RECORD_TYPE = #recordType#
+		AND A.COMPANY_CODE = B.COMPANY_CODE
+		AND A.AGENT_ID = B.AGENT_ID
+		AND A.AGENT_PROFILE = B.AGENT_PROFILE
+		AND A.EFFECTIVE_DTE = (
+		  select MAX(EFFECTIVE_DTE)
+		  from ${schema}.ACR R
+		  where R.COMPANY_CODE = A.COMPANY_CODE
+		  and R.AGENT_ID = A.AGENT_ID
+		  and R.AGENT_PROFILE = A.AGENT_PROFILE
+		  and R.EFFECTIVE_DTE <![CDATA[ <= ]]> #effectiveDte#)
+		AND   B.COMP_EFFECTIVE_DTE = (
+		  select MIN(COMP_EFFECTIVE_DTE)
+		  from ${schema}.HINDEX H
+		  where RECORD_TYPE = 'CX' and H.COMPANY_CODE = A.COMPANY_CODE
+		  and H.AGENT_ID = A.AGENT_ID
+		  and H.AGENT_PROFILE = A.AGENT_PROFILE
+		  and H.COMP_EFFECTIVE_DTE <![CDATA[ >= ]]> (99999999 - DECIMAL(REPLACE(CHAR(A.EFFECTIVE_DTE), '-', ''))))
+	</select>
+	<!-- SHK -->
+</sqlMap>

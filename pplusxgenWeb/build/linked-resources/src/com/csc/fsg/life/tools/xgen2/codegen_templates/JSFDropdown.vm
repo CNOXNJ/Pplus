@@ -1,0 +1,61 @@
+## Modifications: ENH855, ENH957, T0117
+##
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($isConditionalSubmit = $field.hasCustomConditionsWithConditionalSubmit())
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#set($hasDisableAndSetValueCond = $field.hasDisableAndSetValueConditions())
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column #if($field.ConditionallyHidden)rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" forceId="true" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<h:outputText id="$id" value="#{row.$fieldLeaf}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+#else
+					<t:selectOneMenu id="$id" forceId="true" value="#{row.$fieldLeaf}" styleClass="textInput" onchange="setFieldChange(true);$generator.renderCustomConditionCall($field);#if($customCond)this.form.onsubmit();this.form.submit();#end"#if($customDisableCond) disabled="#{row.${customDisableCond.function}}"#end#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}" #end#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end>
+#if($field.rowOptionsUnique)
+						<f:selectItems id="${id}SelectItems" value="#{row.${id}Options}"/>
+#else
+						<f:selectItems id="${id}SelectItems" value="#{${backingBean}.${id}Options}"/>
+#end
+					</t:selectOneMenu>
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+					<h:outputText id="$id" value="#{${backingBean}.$value}" forceId="true" styleClass="text"#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end>
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+#else
+					<t:selectOneMenu id="$id" forceId="true" styleClass="textInput" #if($hasDisableAndSetValueCond) valueChangeListener="#{$backingBean.${field.valueChangeListenerName}}" #end #if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}" #end value="#{${backingBean}.$value}" 
+#if($field.hasHideObjectConditions())
+ rendered="#{${backingBean}.${id}Rendered}"
+#end
+#if($field.binding)
+ binding="#{${backingBean}.$field.FieldUIComponentName}"
+#end
+#if($field.hasDisableObjectConditions())
+ disabled="#{${backingBean}.${id}Disabled}"
+#end
+ #if(!${customCond.rerender})onchange="setFieldChange(true);$generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end"#end#if($customDisableCond) displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"#end#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end>
+						<f:selectItems id="${id}SelectItems" value="#{${backingBean}.${id}Options}"/>
+#if(${customCond.rerender})
+						<a4j:support id="${id}AjaxSupport" event="onchange" ajaxSingle="true"#if(${customCond.rerender.rerender}) reRender="${customCond.rerender.rerender}"#end onsubmit="onAjaxSubmit()" oncomplete="#if(${customCond.rerender.onRerenderComplete})${customCond.rerender.onRerenderComplete};#end setFieldChange(true);onAjaxComplete()" />
+#end
+					</t:selectOneMenu>
+#end
+#end

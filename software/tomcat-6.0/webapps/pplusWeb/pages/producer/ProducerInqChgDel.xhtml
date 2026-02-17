@@ -1,0 +1,1744 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerInqChgDel.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          agentPersonalAgentStatus_changed();
+          netCommissionInd_changed();
+          taxIdAgentId_changed(getCheckedRadio(document.getElementsByName("taxIdAgentId")));
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          processSsnVerifyIndChange();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AgentPersonalAgentPlan_SelectedRows")!=null)	
+          onLoadSelect("AgentPersonalAgentPlan");
+
+		  prepareIDChangeTypeGroupModalDialogControls();
+          if (isIDChangeTypeGroupModalDialogRendered())
+          	displayIDChangeTypeGroupModalDialog();
+
+		  prepareAgentPlanRecordDetailGroupModalDialogControls();
+          if (isAgentPlanRecordDetailGroupModalDialogRendered())
+          	displayAgentPlanRecordDetailGroupModalDialog();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerInqChgDel_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function agentPersonalAgentStatus_changed()
+    {
+        if (getById("agentPersonalAgentStatus") == null)
+            return;
+        var fieldValue = getById("agentPersonalAgentStatus").value
+        if (fieldValue == "T" || 
+             fieldValue == "V")
+        {
+			var obj = getById("agentPersonalTerminationDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentPersonalTerminationDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("agentPersonalTerminationDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentPersonalTerminationDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "T" || 
+             fieldValue == "V")
+        {
+			var obj = getById("agentPersonalTerminationReasonCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("agentPersonalTerminationReasonCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "T" || 
+             fieldValue == "V" || 
+             fieldValue == " ")
+        {
+            if (getById("agentPersonalInactiveBeginDate") != null) {
+                getById("agentPersonalInactiveBeginDate").value = '';
+            }
+        }
+
+        if (fieldValue == "T" || 
+             fieldValue == "V" || 
+             fieldValue == " ")
+        {
+            if (getById("agentPersonalInactiveEndDate") != null) {
+                getById("agentPersonalInactiveEndDate").value = '';
+            }
+        }
+
+        if (fieldValue == "T" || 
+             fieldValue == "V" || 
+             fieldValue == " ")
+        {
+            if (getById("agentPersonalInactiveReasonCode") != null) {
+                getById("agentPersonalInactiveReasonCode").value = ' ';
+            }
+        }
+
+        if (fieldValue == "A" || 
+             fieldValue == "I")
+        {
+			var obj = getById("agentPersonalInactiveBeginDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentPersonalInactiveBeginDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("agentPersonalInactiveBeginDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentPersonalInactiveBeginDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+			var obj = getById("agentPersonalInactiveEndDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentPersonalInactiveEndDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("agentPersonalInactiveEndDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentPersonalInactiveEndDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "I")
+        {
+			var obj = getById("agentPersonalInactiveReasonCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("agentPersonalInactiveReasonCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "I" || 
+             fieldValue == " ")
+        {
+            if (getById("agentPersonalTerminationDate") != null) {
+                getById("agentPersonalTerminationDate").value = '';
+            }
+        }
+
+        if (fieldValue == "A" || 
+             fieldValue == "I" || 
+             fieldValue == " ")
+        {
+            if (getById("agentPersonalTerminationReasonCode") != null) {
+                getById("agentPersonalTerminationReasonCode").value = ' ';
+            }
+        }
+
+    }
+
+    
+    function netCommissionInd_changed()
+    {
+        if (getById("netCommissionInd") == null)
+            return;
+        var fieldValue;
+		if (getById("netCommissionInd").checked)
+		    fieldValue = "Y";
+	    else
+		    fieldValue = "N";
+        if (fieldValue == "Y")
+        {
+			var obj = getById("agentPersonalNetCommEligibilityDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentPersonalNetCommEligibilityDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("agentPersonalNetCommEligibilityDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentPersonalNetCommEligibilityDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+    }
+
+    
+    function taxIdAgentId_changed(obj)
+    {
+        if (getById("taxIdAgentId") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "T")
+        {
+            var obj = getById("idChangeNewAgentId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("idChangeNewAgentId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+            if (getById("idChangeNewAgentId") != null) {
+                getById("idChangeNewAgentId").value = '';
+            }
+        }
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("idChangeNewTaxIdNumber19");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("idChangeNewTaxIdNumber19");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("idChangeNewTaxIdSuffix");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("idChangeNewTaxIdSuffix");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            if (getById("idChangeNewTaxIdSuffix") != null) {
+                getById("idChangeNewTaxIdSuffix").value = '';
+            }
+        }
+
+        if (fieldValue == "A")
+        {
+            if (getById("idChangeNewTaxIdNumber19") != null) {
+                getById("idChangeNewTaxIdNumber19").value = '';
+            }
+        }
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerInqChgDel" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerInqChgDelBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerInqChgDelBackingBean" value="#{ProducerInqChgDelBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerInqChgDelBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerInqChgDelBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerInqChgDelBackingBean.operation}" />
+		<t:inputHidden id="idChangeDisplay" forceId="true" value="#{ProducerInqChgDelBackingBean.idChangeDisplay}" />
+		<t:inputHidden id="commOptionsDisplayMode" forceId="true" value="#{ProducerInqChgDelBackingBean.commOptionsDisplayMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup1"/>
+		<table  id="hiddenGroup1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="90%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.keyInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="keyInfo"/>
+		<table  id="keyInfo"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalTaxNumberLabel" forceId="true" value="#{msg.agentPersonalTaxNumber}"/><t:htmlTag id="agentPersonalTaxNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalTaxNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.taxNumber}" required="false" maxlength="9" size="11"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalTaxNumber" id="agentPersonalTaxNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalTaxSuffixLabel" forceId="true" value="#{msg.agentPersonalTaxSuffix}"/><t:htmlTag id="agentPersonalTaxSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalTaxSuffix" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.taxSuffix}" required="false" maxlength="1" size="2"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalTaxSuffix" id="agentPersonalTaxSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalCorpTaxNumberLabel" forceId="true" value="#{msg.agentPersonalCorpTaxNumber}"/><t:htmlTag id="agentPersonalCorpTaxNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalCorpTaxNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.corpTaxNumber}" required="false" maxlength="9" size="11"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalCorpTaxNumber" id="agentPersonalCorpTaxNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalCorpTaxSuffixLabel" forceId="true" value="#{msg.agentPersonalCorpTaxSuffix}"/><t:htmlTag id="agentPersonalCorpTaxSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalCorpTaxSuffix" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.corpTaxSuffix}" required="false" maxlength="1" size="2"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalCorpTaxSuffix" id="agentPersonalCorpTaxSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="ssnVerifyIndLabel" forceId="true" value="#{msg.ssnVerifyInd}"/><t:htmlTag id="ssnVerifyIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="ssnVerifyInd" forceId="true" value="#{ProducerInqChgDelBackingBean.ssnVerifyInd}"  onclick="setFieldChange(true);;processSsnVerifyIndChange();"  />
+
+					<t:message for="ssnVerifyInd" id="ssnVerifyIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalNamePrefixLabel" forceId="true" value="#{msg.agentPersonalNamePrefix}"/><t:htmlTag id="agentPersonalNamePrefixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalNamePrefix" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.namePrefix}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalNamePrefix" id="agentPersonalNamePrefixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalEffectiveDateLabel" forceId="true" value="#{msg.agentPersonalEffectiveDate}"/><t:htmlTag id="agentPersonalEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalEffectiveDate" id="agentPersonalEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalFirstNameLabel" forceId="true" value="#{msg.agentPersonalFirstName}"/><t:htmlTag id="agentPersonalFirstNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalFirstName" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.firstName}" required="false" maxlength="25" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalFirstName" id="agentPersonalFirstNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalAgentStatusLabel" forceId="true" value="#{msg.agentPersonalAgentStatus}"/><t:htmlTag id="agentPersonalAgentStatusReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalAgentStatus" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.agentStatus}" 
+ onchange="setFieldChange(true);agentPersonalAgentStatus_changed();enableButton();">
+						<f:selectItems id="agentPersonalAgentStatusSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalAgentStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalAgentStatus" id="agentPersonalAgentStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMiddleNameLabel" forceId="true" value="#{msg.agentPersonalMiddleName}"/><t:htmlTag id="agentPersonalMiddleNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMiddleName" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.middleName}" required="false" maxlength="25" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalMiddleName" id="agentPersonalMiddleNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalBirthDateLabel" forceId="true" value="#{msg.agentPersonalBirthDate}"/><t:htmlTag id="agentPersonalBirthDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalBirthDate" value="#{ProducerInqChgDelBackingBean.agentPersonal.birthDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalBirthDate" id="agentPersonalBirthDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastNameLabel" forceId="true" value="#{msg.agentPersonalLastName}"/><t:htmlTag id="agentPersonalLastNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalLastName" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.lastName}" required="false" maxlength="35" size="62"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalLastName" id="agentPersonalLastNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="nationalProducerNumberLabel" forceId="true" value="#{msg.nationalProducerNumber}"/><t:htmlTag id="nationalProducerNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="nationalProducerNumber" forceId="true" value="#{ProducerInqChgDelBackingBean.nationalProducerNumber}" styleClass="text"/>
+
+					<t:message for="nationalProducerNumber" id="nationalProducerNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalNameSuffixLabel" forceId="true" value="#{msg.agentPersonalNameSuffix}"/><t:htmlTag id="agentPersonalNameSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalNameSuffix" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.nameSuffix}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalNameSuffix" id="agentPersonalNameSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="entityIdLabel" forceId="true" value="#{msg.entityId}"/><t:htmlTag id="entityIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="entityId" forceId="true" value="#{ProducerInqChgDelBackingBean.entityId}" styleClass="text"/>
+
+					<t:message for="entityId" id="entityIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalMprPayNameCodeLabel" forceId="true" value="#{msg.agentPersonalMprPayNameCode}"/><t:htmlTag id="agentPersonalMprPayNameCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalMprPayNameCode" value="#{ProducerInqChgDelBackingBean.agentPersonal.mprPayNameCode}" styleClass="text">
+					   <f:converter converterId="DisplayConverter"/>
+					</h:outputText>
+
+					<t:message for="agentPersonalMprPayNameCode" id="agentPersonalMprPayNameCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="sexCodeLabel" forceId="true" value="#{msg.sexCode}"/><t:htmlTag id="sexCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="sexCode" value="#{ProducerInqChgDelBackingBean.sexCode}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="sexCode" id="sexCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalCorporateNameLabel" forceId="true" value="#{msg.agentPersonalCorporateName}"/><t:htmlTag id="agentPersonalCorporateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalCorporateName" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.corporateName}" required="false" maxlength="46" size="81"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalCorporateName" id="agentPersonalCorporateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAgencyNumberLabel" forceId="true" value="#{msg.agentPersonalAgencyNumber}"/><t:htmlTag id="agentPersonalAgencyNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAgencyNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.agencyNumber}" required="true" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalAgencyNumber" id="agentPersonalAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalRegionCodeLabel" forceId="true" value="#{msg.agentPersonalRegionCode}"/><t:htmlTag id="agentPersonalRegionCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalRegionCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.regionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalRegionCodeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalRegionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalRegionCode" id="agentPersonalRegionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalAgentTypeLabel" forceId="true" value="#{msg.agentPersonalAgentType}"/><t:htmlTag id="agentPersonalAgentTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalAgentType" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.agentType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalAgentTypeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalAgentTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalAgentType" id="agentPersonalAgentTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalOverCtrNumberLabel" forceId="true" value="#{msg.agentPersonalOverCtrNumber}"/><t:htmlTag id="agentPersonalOverCtrNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalOverCtrNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.overCtrNumber}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalOverCtrNumber" id="agentPersonalOverCtrNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalCrdNumberLabel" forceId="true" value="#{msg.agentPersonalCrdNumber}"/><t:htmlTag id="agentPersonalCrdNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalCrdNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.crdNumber}" required="false" maxlength="9" size="11"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalCrdNumber" id="agentPersonalCrdNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalInactiveBeginDateLabel" forceId="true" value="#{msg.agentPersonalInactiveBeginDate}"/><t:htmlTag id="agentPersonalInactiveBeginDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalInactiveBeginDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.inactiveBeginDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalInactiveBeginDate" id="agentPersonalInactiveBeginDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalInactiveEndDateLabel" forceId="true" value="#{msg.agentPersonalInactiveEndDate}"/><t:htmlTag id="agentPersonalInactiveEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalInactiveEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.inactiveEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalInactiveEndDate" id="agentPersonalInactiveEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalInactiveReasonCodeLabel" forceId="true" value="#{msg.agentPersonalInactiveReasonCode}"/><t:htmlTag id="agentPersonalInactiveReasonCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalInactiveReasonCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.inactiveReasonCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalInactiveReasonCodeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalInactiveReasonCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalInactiveReasonCode" id="agentPersonalInactiveReasonCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalTerminationDateLabel" forceId="true" value="#{msg.agentPersonalTerminationDate}"/><t:htmlTag id="agentPersonalTerminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalTerminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.terminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalTerminationDate" id="agentPersonalTerminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalTerminationReasonCodeLabel" forceId="true" value="#{msg.agentPersonalTerminationReasonCode}"/><t:htmlTag id="agentPersonalTerminationReasonCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalTerminationReasonCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.terminationReasonCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalTerminationReasonCodeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalTerminationReasonCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalTerminationReasonCode" id="agentPersonalTerminationReasonCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="revertBalanceToLabel" forceId="true" value="#{msg.revertBalanceTo}"/><t:htmlTag id="revertBalanceToReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="revertBalanceTo" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.revertBalanceTo}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="revertBalanceTo" id="revertBalanceToMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="salesForceIdLabel" forceId="true" value="#{msg.salesForceId}"/><t:htmlTag id="salesForceIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="salesForceId" forceId="true" value="#{ProducerInqChgDelBackingBean.salesForceId}" styleClass="text"/>
+
+					<t:message for="salesForceId" id="salesForceIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="90%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.paymentInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="payInformationDetailGroup"/>
+		<table  id="payInformationDetailGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="paymentMethodLabel" forceId="true" value="#{msg.paymentMethod}"/><t:htmlTag id="paymentMethodReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="paymentMethod" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.paymentMethod}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="paymentMethodSelectItems" value="#{ProducerInqChgDelBackingBean.paymentMethodOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="paymentMethod" id="paymentMethodMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="statementMethodLabel" forceId="true" value="#{msg.statementMethod}"/><t:htmlTag id="statementMethodReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="statementMethod" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.statementMethod}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="statementMethodSelectItems" value="#{ProducerInqChgDelBackingBean.statementMethodOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="statementMethod" id="statementMethodMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="frequencyCodeLabel" forceId="true" value="#{msg.frequencyCode}"/><t:htmlTag id="frequencyCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="frequencyCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.frequencyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="frequencyCodeSelectItems" value="#{ProducerInqChgDelBackingBean.frequencyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="frequencyCode" id="frequencyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalAccountNumberLabel" forceId="true" value="#{msg.agentPersonalAccountNumber}"/><t:htmlTag id="agentPersonalAccountNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalAccountNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.accountNumber}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalAccountNumber" id="agentPersonalAccountNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalTransitRoutingNumberLabel" forceId="true" value="#{msg.agentPersonalTransitRoutingNumber}"/><t:htmlTag id="agentPersonalTransitRoutingNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalTransitRoutingNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.transitRoutingNumber}" required="false" maxlength="9" size="11"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalTransitRoutingNumber" id="agentPersonalTransitRoutingNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="lastPaymentDateLabel" forceId="true" value="#{msg.lastPaymentDate}"/><t:htmlTag id="lastPaymentDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="lastPaymentDate" value="#{ProducerInqChgDelBackingBean.lastPaymentDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="lastPaymentDate" id="lastPaymentDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="nextPayDateLabel" forceId="true" value="#{msg.nextPayDate}"/><t:htmlTag id="nextPayDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="nextPayDate" value="#{ProducerInqChgDelBackingBean.nextPayDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="nextPayDate" id="nextPayDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="accountTypeLabel" forceId="true" value="#{msg.accountType}"/><t:htmlTag id="accountTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="accountType" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.accountType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="accountTypeSelectItems" value="#{ProducerInqChgDelBackingBean.accountTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="accountType" id="accountTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="payAddressCodeLabel" forceId="true" value="#{msg.payAddressCode}"/><t:htmlTag id="payAddressCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="payAddressCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.payAddressCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="payAddressCodeSelectItems" value="#{ProducerInqChgDelBackingBean.payAddressCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="payAddressCode" id="payAddressCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="90%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.miscellaneousInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="misc"/>
+		<table  id="misc"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalTemplateIdLabel" forceId="true" value="#{msg.agentPersonalTemplateId}"/><t:htmlTag id="agentPersonalTemplateIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentPersonalTemplateId" forceId="true" value="#{ProducerInqChgDelBackingBean.agentPersonal.templateId}" styleClass="text"/>
+
+					<t:message for="agentPersonalTemplateId" id="agentPersonalTemplateIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="templateNameLabel" forceId="true" value="#{msg.templateName}"/><t:htmlTag id="templateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="templateName" forceId="true" value="#{ProducerInqChgDelBackingBean.templateName}" styleClass="text"/>
+
+					<t:message for="templateName" id="templateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMaximumAdvanceBalanceLabel" forceId="true" value="#{msg.agentPersonalMaximumAdvanceBalance}"/><t:htmlTag id="agentPersonalMaximumAdvanceBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMaximumAdvanceBalance" forceId="true" styleClass="textInput numberText" value="#{ProducerInqChgDelBackingBean.agentPersonal.maximumAdvanceBalance}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMaximumAdvanceBalance" id="agentPersonalMaximumAdvanceBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalAdvanceInterestRateCodeLabel" forceId="true" value="#{msg.agentPersonalAdvanceInterestRateCode}"/><t:htmlTag id="agentPersonalAdvanceInterestRateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalAdvanceInterestRateCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.advanceInterestRateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalAdvanceInterestRateCodeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalAdvanceInterestRateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalAdvanceInterestRateCode" id="agentPersonalAdvanceInterestRateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMaxPolAdvAmtLabel" forceId="true" value="#{msg.agentPersonalMaxPolAdvAmt}"/><t:htmlTag id="agentPersonalMaxPolAdvAmtReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMaxPolAdvAmt" forceId="true" styleClass="textInput numberText" value="#{ProducerInqChgDelBackingBean.agentPersonal.maxPolAdvAmt}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMaxPolAdvAmt" id="agentPersonalMaxPolAdvAmtMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="netCommissionIndLabel" forceId="true" value="#{msg.netCommissionInd}"/><t:htmlTag id="netCommissionIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="netCommissionInd" forceId="true" value="#{ProducerInqChgDelBackingBean.netCommissionInd}"  onclick="setFieldChange(true);netCommissionInd_changed();;"  />
+
+					<t:message for="netCommissionInd" id="netCommissionIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalNetCommEligibilityDateLabel" forceId="true" value="#{msg.agentPersonalNetCommEligibilityDate}"/><t:htmlTag id="agentPersonalNetCommEligibilityDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalNetCommEligibilityDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.netCommEligibilityDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalNetCommEligibilityDate" id="agentPersonalNetCommEligibilityDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalProtectedCommissionLimitLabel" forceId="true" value="#{msg.agentPersonalProtectedCommissionLimit}"/><t:htmlTag id="agentPersonalProtectedCommissionLimitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalProtectedCommissionLimit" forceId="true" styleClass="textInput numberText" value="#{ProducerInqChgDelBackingBean.agentPersonal.protectedCommissionLimit}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalProtectedCommissionLimit" id="agentPersonalProtectedCommissionLimitMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalMinCheckOverrideLabel" forceId="true" value="#{msg.agentPersonalMinCheckOverride}"/><t:htmlTag id="agentPersonalMinCheckOverrideReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalMinCheckOverride" forceId="true" styleClass="textInput numberText" value="#{ProducerInqChgDelBackingBean.agentPersonal.minCheckOverride}" maxlength="15" size="16" required="false"					             onblur="blurCurrencyControl(this,9,2);" onchange="setFieldChange(true); ;enableButton();">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="agentPersonalMinCheckOverride" id="agentPersonalMinCheckOverrideMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalHoldCodeLabel" forceId="true" value="#{msg.agentPersonalHoldCode}"/><t:htmlTag id="agentPersonalHoldCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentPersonalHoldCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.agentPersonal.holdCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalHoldCodeSelectItems" value="#{ProducerInqChgDelBackingBean.agentPersonalHoldCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalHoldCode" id="agentPersonalHoldCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="employeeInd" forceId="true" value="#{ProducerInqChgDelBackingBean.employeeInd}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="employeeInd" id="employeeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="employeeIndLabel" forceId="true" value="#{msg.employeeInd}"/><t:htmlTag id="employeeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="payeeIndLabel" forceId="true" value="#{msg.payeeInd}"/><t:htmlTag id="payeeIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="payeeInd" forceId="true" value="#{ProducerInqChgDelBackingBean.payeeInd}" styleClass="text"/>
+
+					<t:message for="payeeInd" id="payeeIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalEoPolicyNumberLabel" forceId="true" value="#{msg.agentPersonalEoPolicyNumber}"/><t:htmlTag id="agentPersonalEoPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalEoPolicyNumber" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.eoPolicyNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalEoPolicyNumber" id="agentPersonalEoPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalEoEffectiveDateLabel" forceId="true" value="#{msg.agentPersonalEoEffectiveDate}"/><t:htmlTag id="agentPersonalEoEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalEoEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.eoEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalEoEffectiveDate" id="agentPersonalEoEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalEoEndDateLabel" forceId="true" value="#{msg.agentPersonalEoEndDate}"/><t:htmlTag id="agentPersonalEoEndDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentPersonalEoEndDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerInqChgDelBackingBean.agentPersonal.eoEndDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentPersonalEoEndDate" id="agentPersonalEoEndDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalUserArea1Label" forceId="true" value="#{msg.agentPersonalUserArea1}"/><t:htmlTag id="agentPersonalUserArea1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalUserArea1" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.userArea1}" required="false" maxlength="60" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalUserArea1" id="agentPersonalUserArea1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalUserArea2Label" forceId="true" value="#{msg.agentPersonalUserArea2}"/><t:htmlTag id="agentPersonalUserArea2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentPersonalUserArea2" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.agentPersonal.userArea2}" required="false" maxlength="60" size="36"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalUserArea2" id="agentPersonalUserArea2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastChangeDateLabel" forceId="true" value="#{msg.agentPersonalLastChangeDate}"/><t:htmlTag id="agentPersonalLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalLastChangeDate" value="#{ProducerInqChgDelBackingBean.agentPersonal.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalLastChangeDate" id="agentPersonalLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastStatusChangeDateLabel" forceId="true" value="#{msg.agentPersonalLastStatusChangeDate}"/><t:htmlTag id="agentPersonalLastStatusChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="agentPersonalLastStatusChangeDate" value="#{ProducerInqChgDelBackingBean.agentPersonal.lastStatusChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="agentPersonalLastStatusChangeDate" id="agentPersonalLastStatusChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalLastChangeOperatorLabel" forceId="true" value="#{msg.agentPersonalLastChangeOperator}"/><t:htmlTag id="agentPersonalLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentPersonalLastChangeOperator" forceId="true" value="#{ProducerInqChgDelBackingBean.agentPersonal.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="agentPersonalLastChangeOperator" id="agentPersonalLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="statementIndicatorLabel" forceId="true" value="#{msg.statementIndicator}"/><t:htmlTag id="statementIndicatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="statementIndicator" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.statementIndicator}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="statementIndicatorSelectItems" value="#{ProducerInqChgDelBackingBean.statementIndicatorOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="statementIndicator" id="statementIndicatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="originalCompanyLabel" forceId="true" value="#{msg.originalCompany}"/><t:htmlTag id="originalCompanyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="originalCompany" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.originalCompany}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="originalCompanySelectItems" value="#{ProducerInqChgDelBackingBean.originalCompanyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="originalCompany" id="originalCompanyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="holdEffectiveDateLabel" forceId="true" value="#{msg.holdEffectiveDate}"/><t:htmlTag id="holdEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="holdEffectiveDate" forceId="true" value="#{ProducerInqChgDelBackingBean.holdEffectiveDate}" styleClass="text"/>
+
+					<t:message for="holdEffectiveDate" id="holdEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="AgentPersonalAgentPlanDiv" width="100%">
+		<a name="agentPlanRecord"/>
+        <t:inputHidden forceId="true" id="AgentPersonalAgentPlan_SelectedRows" 
+                       value="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanSelectedRows}" />
+        <t:dataTable id="AgentPersonalAgentPlan" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanData}"
+		   rowOnClick="selectRow(this, 'AgentPersonalAgentPlan', false, event);"
+		   sortColumn="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanSorter.sort}"
+		   sortAscending="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.commissionOptionsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanPlanCodeHeader" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="planCode" arrow="true" immediate="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanPlanCodeHeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanPlanCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalAgentPlanPlanCode" forceId="true" forceIdIndex="true" value="#{row.planCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd1Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd1" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd1HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd1}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd1" value="#{row.commissionOptInd1}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd2Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd2" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd2HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd2}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd2" value="#{row.commissionOptInd2}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd3Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd3" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd3HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd3}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd3" value="#{row.commissionOptInd3}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd4Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd4" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd4HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd4}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd4" value="#{row.commissionOptInd4}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd5Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd5" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd5HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd5}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd5" value="#{row.commissionOptInd5}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalAgentPlanCommissionOptInd6Header" onclick="clearSelection('AgentPersonalAgentPlan');" columnName="commissionOptInd6" arrow="true">
+					       <h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd6HeaderText" value="#{msg.agentPersonalAgentPersonalAgentPlanCommissionOptInd6}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText id="agentPersonalAgentPersonalAgentPlanCommissionOptInd6" value="#{row.commissionOptInd6}" forceId="true">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgentPersonalAgentPlanScroll"
+							for="AgentPersonalAgentPlan"
+							binding="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanDataScroller}"
+							fastStep="10"
+							pageCountVar="AgentPersonalAgentPlanPageCount"
+							pageIndexVar="AgentPersonalAgentPlanPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerInqChgDelBackingBean.agentPersonalAgentPlanClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgentPersonalAgentPlanScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgentPersonalAgentPlanScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgentPersonalAgentPlanScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgentPersonalAgentPlanScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgentPersonalAgentPlanScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgentPersonalAgentPlanScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="50%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="addCommOptions" forceId="true" styleClass="button"  action="#{ProducerInqChgDelBackingBean.addCommOptions}" value="#{msg.addCommOptions}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="updateCommOptions" forceId="true" styleClass="button"  action="#{ProducerInqChgDelBackingBean.updateCommOptions}" value="#{msg.updateCommOptions}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="deleteCommOptions" forceId="true" styleClass="button"  action="#{ProducerInqChgDelBackingBean.deleteCommOptions}" value="#{msg.deleteCommOptions}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="idChange" forceId="true" styleClass="button"  action="#{ProducerInqChgDelBackingBean.linkToIdChange}" value="#{msg.idChange}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerInqChgDelBackingBean.processSubmit}" 
+           rendered="#{ProducerInqChgDelBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerInqChgDelBackingBean.processCancel}" 
+           rendered="#{ProducerInqChgDelBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerInqChgDelBackingBean.processDelete}" 
+           rendered="#{ProducerInqChgDelBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+
+   <a:modalDialog backingBean="#{ProducerInqChgDelBackingBean}" dialogId="iDChangeTypeGroupModalDialog" cappedDialogId="IDChangeTypeGroupModalDialog" title="ID Change">
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerInqChgDelBackingBean.idChangeRendered}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerInqChgDelBackingBean.idChangeRendered}" >
+
+		<a name="IDChangeTypeGroup"/>
+		<table  id="iDChangeTypeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="changeTypeLabel" forceId="true" value="#{msg.changeType}"/><t:htmlTag id="changeTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="changeType" forceId="true" value="#{ProducerInqChgDelBackingBean.changeType}" styleClass="text"/>
+
+					<t:message for="changeType" id="changeTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerInqChgDelBackingBean.idChangeRendered}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerInqChgDelBackingBean.idChangeRendered}" >
+
+		<a name="IDChangeRadioGroup"/>
+		<table  id="iDChangeRadioGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="taxIdAgentIdLabel" forceId="true" value="#{msg.taxIdAgentId}"/><t:htmlTag id="taxIdAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="taxIdAgentId" forceId="true" value="#{ProducerInqChgDelBackingBean.taxIdAgentId}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); taxIdAgentId_changed(this);; "
+						>
+						<f:selectItems value="#{ProducerInqChgDelBackingBean.taxIdAgentIdOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="taxIdAgentId" id="taxIdAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerInqChgDelBackingBean.idChangeRendered}" >
+
+		<a name="newProducerChangeGroup"/>
+		<table  id="newProducerChangeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldTaxIdNumber19Label" forceId="true" value="#{msg.idChangeOldTaxIdNumber19}"/><t:htmlTag id="idChangeOldTaxIdNumber19Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldTaxIdNumber19" value="#{ProducerInqChgDelBackingBean.idChange.oldTaxIdNumber19}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="idChangeOldTaxIdNumber19" id="idChangeOldTaxIdNumber19Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldTaxIdSuffixLabel" forceId="true" value="#{msg.idChangeOldTaxIdSuffix}"/><t:htmlTag id="idChangeOldTaxIdSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldTaxIdSuffix" value="#{ProducerInqChgDelBackingBean.idChange.oldTaxIdSuffix}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="idChangeOldTaxIdSuffix" id="idChangeOldTaxIdSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewTaxIdNumber19Label" forceId="true" value="#{msg.idChangeNewTaxIdNumber19}"/><t:htmlTag id="idChangeNewTaxIdNumber19Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewTaxIdNumber19" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.idChange.newTaxIdNumber19}" required="false" maxlength="9" size="11"  onblur=";blurUnitControl(this,9,-1);" 
+ onchange="setFieldChange(true);;">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="idChangeNewTaxIdNumber19" id="idChangeNewTaxIdNumber19Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewTaxIdSuffixLabel" forceId="true" value="#{msg.idChangeNewTaxIdSuffix}"/><t:htmlTag id="idChangeNewTaxIdSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewTaxIdSuffix" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.idChange.newTaxIdSuffix}" required="false" maxlength="1" size="2"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="idChangeNewTaxIdSuffix" id="idChangeNewTaxIdSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldAgentIdLabel" forceId="true" value="#{msg.idChangeOldAgentId}"/><t:htmlTag id="idChangeOldAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldAgentId" forceId="true" value="#{ProducerInqChgDelBackingBean.idChange.oldAgentId}" styleClass="text"/>
+
+					<t:message for="idChangeOldAgentId" id="idChangeOldAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewAgentIdLabel" forceId="true" value="#{msg.idChangeNewAgentId}"/><t:htmlTag id="idChangeNewAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewAgentId" forceId="true" styleClass="textInput"  value="#{ProducerInqChgDelBackingBean.idChange.newAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="idChangeNewAgentId" id="idChangeNewAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+   </a:modalDialog>
+
+   <a:modalDialog backingBean="#{ProducerInqChgDelBackingBean}" dialogId="agentPlanRecordDetailGroupModalDialog" cappedDialogId="AgentPlanRecordDetailGroupModalDialog" title="Commission Option Information">
+
+        <t:div style="margin-top:7px;">
+
+		<a name="agentPlanRecordDetailGroup"/>
+     	<table  id="agentPlanRecordDetailGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="14"> #{msg.commissionOptionInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="planCodeLabel" forceId="true" value="#{msg.planCode}"/><t:htmlTag id="planCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="planCode" forceId="true" styleClass="textInput"   value="#{ProducerInqChgDelBackingBean.planCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="planCodeSelectItems" value="#{ProducerInqChgDelBackingBean.planCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="planCode" id="planCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd1Label" forceId="true" value="#{msg.commissionOptInd1}"/><t:htmlTag id="commissionOptInd1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd1" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd1}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd1" id="commissionOptInd1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd2Label" forceId="true" value="#{msg.commissionOptInd2}"/><t:htmlTag id="commissionOptInd2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd2" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd2}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd2" id="commissionOptInd2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd3Label" forceId="true" value="#{msg.commissionOptInd3}"/><t:htmlTag id="commissionOptInd3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd3" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd3}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd3" id="commissionOptInd3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd4Label" forceId="true" value="#{msg.commissionOptInd4}"/><t:htmlTag id="commissionOptInd4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd4" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd4}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd4" id="commissionOptInd4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd5Label" forceId="true" value="#{msg.commissionOptInd5}"/><t:htmlTag id="commissionOptInd5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd5" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd5}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd5" id="commissionOptInd5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="commissionOptInd6Label" forceId="true" value="#{msg.commissionOptInd6}"/><t:htmlTag id="commissionOptInd6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="commissionOptInd6" forceId="true" value="#{ProducerInqChgDelBackingBean.commissionOptInd6}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="commissionOptInd6" id="commissionOptInd6Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+   </a:modalDialog>
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,311 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerHistory.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/AgthistAhfs1ModelDistributionDetails_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.AgthistAhfs1ModelDistributionDetails" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerHistoryBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerHistoryBackingBean" value="#{ProducerHistoryBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerHistoryBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerHistoryBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="DistributionHistoryDetails"/>
+		<table  id="distributionHistoryDetails"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPolicyNumberLabel" forceId="true" value="#{msg.ahfs1ModelPolicyNumber}"/><t:htmlTag id="ahfs1ModelPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelPolicyNumber" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.policyNumber}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelPolicyNumber" id="ahfs1ModelPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPostingDteLabel" forceId="true" value="#{msg.ahfs1ModelPostingDte}"/><t:htmlTag id="ahfs1ModelPostingDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="ahfs1ModelPostingDte" value="#{ProducerHistoryBackingBean.ahfs1Model.postingDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="ahfs1ModelPostingDte" id="ahfs1ModelPostingDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribAmtLabel" forceId="true" value="#{msg.ahfs1ModelDistribAmt}"/><t:htmlTag id="ahfs1ModelDistribAmtReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistribAmt" value="#{ProducerHistoryBackingBean.ahfs1Model.distribAmt}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="ahfs1ModelDistribAmt" id="ahfs1ModelDistribAmtMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelAgentIdLabel" forceId="true" value="#{msg.ahfs1ModelAgentId}"/><t:htmlTag id="ahfs1ModelAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelAgentId" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.agentId}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelAgentId" id="ahfs1ModelAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribAgentIdLabel" forceId="true" value="#{msg.ahfs1ModelDistribAgentId}"/><t:htmlTag id="ahfs1ModelDistribAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistribAgentId" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.distribAgentId}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelDistribAgentId" id="ahfs1ModelDistribAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPayIndLabel" forceId="true" value="#{msg.ahfs1ModelPayInd}"/><t:htmlTag id="ahfs1ModelPayIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelPayInd" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.payInd}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelPayInd" id="ahfs1ModelPayIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribAcctIdLabel" forceId="true" value="#{msg.ahfs1ModelDistribAcctId}"/><t:htmlTag id="ahfs1ModelDistribAcctIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistribAcctId" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.distribAcctId}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelDistribAcctId" id="ahfs1ModelDistribAcctIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelNonDistAcctIdLabel" forceId="true" value="#{msg.ahfs1ModelNonDistAcctId}"/><t:htmlTag id="ahfs1ModelNonDistAcctIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelNonDistAcctId" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.nonDistAcctId}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelNonDistAcctId" id="ahfs1ModelNonDistAcctIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPostingAmtLabel" forceId="true" value="#{msg.ahfs1ModelPostingAmt}"/><t:htmlTag id="ahfs1ModelPostingAmtReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelPostingAmt" value="#{ProducerHistoryBackingBean.ahfs1Model.postingAmt}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="ahfs1ModelPostingAmt" id="ahfs1ModelPostingAmtMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPostingAmtSignLabel" forceId="true" value="#{msg.ahfs1ModelPostingAmtSign}"/><t:htmlTag id="ahfs1ModelPostingAmtSignReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelPostingAmtSign" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.postingAmtSign}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelPostingAmtSign" id="ahfs1ModelPostingAmtSignMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribSplitLabel" forceId="true" value="#{msg.ahfs1ModelDistribSplit}"/><t:htmlTag id="ahfs1ModelDistribSplitReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistribSplit" value="#{ProducerHistoryBackingBean.ahfs1Model.distribSplit}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="ahfs1ModelDistribSplit" id="ahfs1ModelDistribSplitMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribRoundIndLabel" forceId="true" value="#{msg.ahfs1ModelDistribRoundInd}"/><t:htmlTag id="ahfs1ModelDistribRoundIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistribRoundInd" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.distribRoundInd}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelDistribRoundInd" id="ahfs1ModelDistribRoundIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistTableIdLabel" forceId="true" value="#{msg.ahfs1ModelDistTableId}"/><t:htmlTag id="ahfs1ModelDistTableIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDistTableId" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.distTableId}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelDistTableId" id="ahfs1ModelDistTableIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDistribAccessDteLabel" forceId="true" value="#{msg.ahfs1ModelDistribAccessDte}"/><t:htmlTag id="ahfs1ModelDistribAccessDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="ahfs1ModelDistribAccessDte" value="#{ProducerHistoryBackingBean.ahfs1Model.distribAccessDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="ahfs1ModelDistribAccessDte" id="ahfs1ModelDistribAccessDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelCompElemntOrGrpLabel" forceId="true" value="#{msg.ahfs1ModelCompElemntOrGrp}"/><t:htmlTag id="ahfs1ModelCompElemntOrGrpReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelCompElemntOrGrp" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.compElemntOrGrp}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelCompElemntOrGrp" id="ahfs1ModelCompElemntOrGrpMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelProductOrGroupLabel" forceId="true" value="#{msg.ahfs1ModelProductOrGroup}"/><t:htmlTag id="ahfs1ModelProductOrGroupReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelProductOrGroup" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.productOrGroup}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelProductOrGroup" id="ahfs1ModelProductOrGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelDebitCreditIndLabel" forceId="true" value="#{msg.ahfs1ModelDebitCreditInd}"/><t:htmlTag id="ahfs1ModelDebitCreditIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelDebitCreditInd" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.debitCreditInd}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelDebitCreditInd" id="ahfs1ModelDebitCreditIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelPaymentAccountLabel" forceId="true" value="#{msg.ahfs1ModelPaymentAccount}"/><t:htmlTag id="ahfs1ModelPaymentAccountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelPaymentAccount" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.paymentAccount}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelPaymentAccount" id="ahfs1ModelPaymentAccountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="ahfs1ModelContraPremiumIndLabel" forceId="true" value="#{msg.ahfs1ModelContraPremiumInd}"/><t:htmlTag id="ahfs1ModelContraPremiumIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="ahfs1ModelContraPremiumInd" forceId="true" value="#{ProducerHistoryBackingBean.ahfs1Model.contraPremiumInd}" styleClass="text"/>
+
+					<t:message for="ahfs1ModelContraPremiumInd" id="ahfs1ModelContraPremiumIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="junk"/>
+		<table  id="junk"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="backToIndex2" forceId="true" styleClass="button"  action="#{ProducerHistoryBackingBean.backToIndex}" value="#{msg.backToIndex2}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerHistoryBackingBean.submit}" 
+           rendered="#{ProducerHistoryBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerHistoryBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerHistoryBackingBean.delete}" 
+           rendered="#{ProducerHistoryBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

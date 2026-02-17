@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="xgTools Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgTools.library.filename" value="${library.dir}/xgTools.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${xgTools.output}"/>
+		<uptodate property="xgTools.library.uptodate" targetfile="${xgTools.library.filename}">
+			<srcfiles dir="${xgTools.output}" />
+		</uptodate>
+		<antcall target="build.xgTools.library" />
+	</target>
+
+	<target name="build.xgTools.library" unless="xgTools.library.uptodate" depends="uptodateMessage">
+		<echo message="${xgTools Library Builder.indent}Building xgTools library..." />
+		<mkdir dir="${xgTools.output}" />
+		<jar jarfile="${xgTools.library.filename}">
+			<fileset dir="${xgTools.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="xgTools.library.uptodate">
+		<echo message="${xgTools Library Builder.indent}xgTools library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgTools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgTools Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

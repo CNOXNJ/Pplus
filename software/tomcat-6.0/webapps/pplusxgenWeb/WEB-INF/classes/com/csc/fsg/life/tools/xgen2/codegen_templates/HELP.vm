@@ -1,0 +1,28 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="/${useCase.projectPrefix}/css/cscStyle.css" type="text/css">
+  <title>Help - $pageTitle</title>
+    <script language="javascript">
+	    function selectEntry()
+	    {
+	    	var loc = document.location + "";
+	    	var index = loc.indexOf("#");
+	    	var entry = loc.substring(index+1);
+	
+	    	document.getElementById(entry).className = "sectionHighlight";
+	    }
+    </script>
+ </head>
+ <body onload="selectEntry()">
+ 	<a style="font: 8pt Verdana; display: block; text-align: center" href="javascript:window.print()">Print</a>
+#foreach($group in $groupList)
+#set($fields = $group.getAllFieldsInLayoutOrder(false, false))
+#foreach($field in $fields)
+#if(${field.hasDescription()} || ${field.hasAllowableValues()})
+$!generator.renderHelpField($field)
+#end
+#end
+#end
+	<a style="font: 8pt Verdana; display: block; text-align: center" href="#">Top</a>
+ </body>
+</html>

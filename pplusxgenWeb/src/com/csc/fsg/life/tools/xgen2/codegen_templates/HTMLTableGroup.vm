@@ -1,0 +1,55 @@
+		<div#if($group.borderWidth == "Y") class="section"#else style="margin-top:7px;"#end>
+#if($group.doHeading())
+		<a class="textTitle"#if($group.name) name="$group.name"#end>$group.label</a>
+#elseif($group.name)
+		<a name="$group.name"/>
+#end
+			<table align="center" class="list-background" cellspacing="0">
+				<thead>
+					<tr>
+#set($fields = $group.getAllFieldsInLayoutOrder(false, false))
+#foreach($field in $fields)
+#if(!$field.isHidden())
+						<th class="header"><a href="#" onclick="" id="">$field.label</a></th>
+#end
+#end
+					</tr>
+				</thead>
+				<tbody>
+#foreach( $row in [1..$group.tableRows] )
+#if(($row % 2) == 0)
+					<tr class="rowEven">
+#else
+					<tr class="rowOdd">
+#end
+#foreach($field in $fields)
+#if(!$field.isHidden())
+$generator.renderField($field)
+#end
+#end
+					</tr>
+#end
+				</tbody>
+			</table>
+#if($group.tablePageable)
+			<table border="0" class="scrollerTable">
+				<tbody>
+					<tr>
+						<td class="standardTable_ColumnCentered">
+							<table class="scroller">
+								<tr>
+									<td><a href="#" onclick=""><img	src="../../images/arrow-first.gif" border="1" /></a></td>
+									<td><a href="#" onclick=""><img src="../../images/arrow-fr.gif" border="1" /></a></td>
+									<td><a href="#" onclick=""><img	src="../../images/arrow-previous.gif" border="1" /></a></td>
+									<td></td>
+									<td><a href="#"	onclick=""><img	src="../../images/arrow-next.gif" border="1" /></a></td>
+									<td><a href="#"	onclick=""><img	src="../../images/arrow-ff.gif" border="1" /></a></td>
+									<td><a href="#"	onclick=""><img	src="../../images/arrow-last.gif" border="1" /></a></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>	
+#end
+		</div>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp2 U (http://www.altova.com) by Chris Colebourn (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menuitem="" name="Classic Search" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="search" deleteeventtype="N" generateBO="Y" id="ClassicSearchTemp" inquiryeventtype="N" updateeventtype="N" quickView="Y">
+		<custom.include name="ClassicSearch.js" type="javascript"/>
+		<business.object name="ClassicSearchRequest" package="np" type="new"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="nameSearchGroup">
+			<field label="Company" name="ClassicSearchRequest.companyCode" picsize="3" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CompanyCode"/>
+			</field>
+			<field name="ClassicSearchRequest.type" picsize="1" datatype="text" readonly="no" properties="optional" controltype="radio">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="AlphaRecordType"/>
+			</field>
+			<field label="Name" name="ClassicSearchRequest.name" picsize="25" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f />
+				<allowable.values/>
+			</field>
+			<field label="Type Of Search" name="ClassicSearchRequest.producerTypeOfSearch" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f />
+				<allowable.values ref="ProducerTypeOfSearch"/>
+			</field>
+			<field label="First Name" name="ClassicSearchRequest.firstname" picsize="25" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f />
+				<allowable.values/>
+			</field>
+			<field label="Last Name" name="ClassicSearchRequest.lastname" picsize="25" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f />
+				<allowable.values/>
+			</field>
+
+			<field label="Corporation" name="ClassicSearchRequest.corporation" picsize="25" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+			<field label="Office" name="ClassicSearchRequest.office" picsize="25" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="producerSearchGroup">
+			<field name="ClassicSearchRequest.producerType" picsize="1" datatype="text" readonly="no" properties="optional" controltype="radio">
+				<default.value>
+					<fixed.default.value value="P"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="ProducerSearchType"/>
+			</field>
+			<field label="ID/Code" name="ClassicSearchRequest.producerID" picsize="10" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+			<field label="Company" name="ClassicSearchRequest.producerCompanyCode" picsize="3" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CompanyCode"/>
+			</field>
+			<field label="Type Of Search" name="producerTypeOfSearch" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProducerTypeOfSearch"/>
+			</field>
+			<field label="State" name="ClassicSearchRequest.producerState" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="StateCode"/>
+			</field>			
+		</group>
+		
+		<group name="taxIDSearchGroup">
+			<field name="ClassicSearchRequest.taxType" picsize="1" datatype="text" readonly="no" properties="optional" controltype="radio">
+				<default.value>
+					<fixed.default.value value="T"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="TaxSearchType"/>
+			</field>
+			<field label="ID" name="ClassicSearchRequest.taxID" picsize="10" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+			<field label="Type Of Search" name="ClassicSearchRequest.taxTypeOfSearch" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="TaxTypeOfSearch"/>
+			</field>
+			<field label="State" name="ClassicSearchRequest.taxState" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="StateCode"/>
+			</field>			
+		</group>
+		
+		<group name="accountSearchGroup">
+			<field label="ID" name="ClassicSearchRequest.accountID" picsize="15" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+			<field label="Type Of Search" name="ClassicSearchRequest.accountTypeOfSearch" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="AccountCaseSearch"/>
+			</field>
+			<field label="Company" name="ClassicSearchRequest.accountCompanyCode" picsize="3" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="CompanyCode"/>
+			</field>	
+		</group>		
+		
+		<group name="officeSearchGroup">
+			<field label="ID" name="ClassicSearchRequest.officeID" picsize="6" datatype="text" readonly="no" properties="optional" controltype="text">
+				<dev.details.f/>
+				<allowable.values/>
+			</field>
+			<field label="Type Of Search" name="ClassicSearchRequest.officeTypeOfSearch" picsize="15" datatype="text" readonly="no" properties="optional" controltype="dropdown">
+				<dev.details.f/>
+				<allowable.values ref="OfficeTypeOfSearch"/>
+			</field>
+	
+		</group>				
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Classic Search">
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" name="nameSearchGroup"/>
+				</pgroup>
+				<pgroup layout="1col" name="producerSearchGroup">
+				<pfield name="ClassicSearchRequest.producerType" vertical="Y"/>
+				</pgroup>
+				<pgroup layout="1col" name="taxIDSearchGroup">
+				<pfield name="ClassicSearchRequest.taxType" vertical="Y"/>
+				</pgroup>
+				<pgroup layout="1col" name="accountSearchGroup"/>
+				<pgroup layout="1col" name="officeSearchGroup"/>
+			
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

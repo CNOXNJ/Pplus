@@ -1,0 +1,37 @@
+   CREATE TABLESPACE TAVVAL
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVVAL')
+  ;
+   CREATE TABLE AVM.AVVAL
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         ALLVAL_KEY               CHAR(25)  NOT NULL WITH DEFAULT,
+         CORE_VALUE               CHAR(25)  NOT NULL WITH DEFAULT,
+         DISPLAY_VALUE            CHAR(128) NOT NULL WITH DEFAULT,
+         ALLVAL_PROJECT           CHAR(15)  NOT NULL WITH DEFAULT,
+         ALLVAL_STATUS            CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         CACHEIND                 BIGINT    NOT NULL WITH DEFAULT -1,
+         PRIMARY KEY (FIELD_KEY,
+                      ALLVAL_KEY),
+         FOREIGN KEY RCAVVAL1
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT
+       )
+       IN TAVVAL
+  ;
+   CREATE UNIQUE INDEX AVM.IAVVAL2
+         ON AVM.AVVAL
+          (FIELD_KEY             ASC,
+           CORE_VALUE            ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVVAL3
+         ON AVM.AVVAL
+          (FIELD_KEY              ASC,
+           DISPLAY_VALUE          ASC)
+  ;
+   COMMIT
+  ;

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<project name="xgCommon Manifest Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgCommon.manifest.file" location="${xgCommon.root}/src/META-INF/MANIFEST.MF" />
+	<property name="xg.title" value="XG PPlus" />
+	<property name="xg.version" value="09.1.0" />
+
+	<target name="build" depends="ant.init">
+		<uptodate property="xgCommon.manifest.uptodate" targetfile="${xgCommon.manifest.file}">
+			<srcfiles dir="${xgCommon.root}/src" />
+		</uptodate>
+		<antcall target="build.xgCommon.manifest" />
+	</target>
+
+	<target name="build.xgCommon.manifest"  unless="xgCommon.manifest.uptodate" depends="uptodateMessage">
+		<echo message="${xgCommon Manifest Builder.indent}Building mainfest..." />
+		<tstamp />
+		<manifest file="${xgCommon.manifest.file}">
+			<attribute name="Specification-Title" value="${xg.title}"/>
+			<attribute name="Specification-Version" value="${xg.version}"/>				
+			<attribute name="Implementation-Version" value="${xg.title}${xg.version} ${TODAY}" />
+			<attribute name="Implementation-Vendor" value="CSC" />
+		</manifest>
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="uptodateMessage" if="xgCommon.manifest.uptodate">
+		<echo message="${xgCommon Manifest Builder.indent}xgCommon manifest update not required" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${xgCommon Manifest Builder.indent}Cleaning mainfest..." />
+		<delete file="${xgCommon.manifest.file}" />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${xgCommon Manifest Builder.indent}Refreshing mainfest..." />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="eclipse.refresh.meta-inf" if="eclipse.running">
+		<eclipse.refreshLocal resource="xgCommon/src/META-INF" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgCommon Manifest Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

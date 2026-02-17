@@ -1,0 +1,42 @@
+####
+#### If it is a filter condition then create the JavaScript
+#### filter object for the filter condition.
+#set($conds = $field.AbstractFieldConditions)
+#foreach($cond in $conds)
+#if($cond.isFilterAction())
+    var ${cond.getTargets().get(0).scopedId}_FilterSelect = new FilterSelect("$field.scopedId", "${cond.getTargets().get(0).scopedId}");
+
+#end
+#end
+    function $generator.renderAbstractFieldConditionCall($field)
+    {
+        if (getById("$field.scopedId") == null)
+            return;
+####
+#### if radio button field
+#if($field.controlType == 5)
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+####
+#### elseif check field.
+#elseif($field.controlType == 6)
+        var fieldValue;
+		if (getById("$field.scopedId").checked)
+		    fieldValue = "Y";
+	    else
+		    fieldValue = "N";
+####
+#### else for any other field
+#else 
+#if($field.InTable)
+        var fieldValue = getById(id).value
+#else
+        var fieldValue = getById("$field.scopedId").value
+#end
+#end
+#foreach($cond in $conds)
+$generator.renderAbstractCondition($field,$cond)
+#end
+    }

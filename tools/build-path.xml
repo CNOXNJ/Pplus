@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="tools.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="tools.root" file="${ant.file.tools.path}" />
+
+	<!-- Java build path related -->
+	<path id="tools.src">
+		<dirset dir="${tools.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="tools.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="tools.res">
+		<fileset dir="${tools.root}/src">
+			<patternset refid="tools.res.excludes" />
+		</fileset>
+	</path>
+	<property name="tools.output.dir" value="bin" />
+	<property name="tools.output" location="${tools.root}/${tools.output.dir}" />
+</project>

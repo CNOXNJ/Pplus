@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APRS2">
+	
+	<typeAlias alias="APRS2" type="com.csc.fsg.life.pplus.arch.bo.Aprs2ModelImpl" />
+	
+	<resultMap id="APRS2Result" class="APRS2">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="sequenceNumber" column="SEQUENCE_NUMBER" />
+		<result property="achievementCode" column="ACHIEVEMENT_CODE" />
+		<result property="achievementYears" column="ACHIEVEMENT_YEARS" />
+		<result property="achievementDte" column="ACHIEVEMENT_DTE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAPRS2" resultMap="APRS2Result" parameterClass="APRS2">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			SEQUENCE_NUMBER,	
+			RTRIM(ACHIEVEMENT_CODE) as ACHIEVEMENT_CODE,	
+			ACHIEVEMENT_YEARS,	
+			ACHIEVEMENT_DTE	
+		FROM ${schema}.APRS2 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			SEQUENCE_NUMBER = #sequenceNumber# AND			
+			ACHIEVEMENT_CODE = #achievementCode# AND			
+			ACHIEVEMENT_YEARS = #achievementYears# AND			
+			ACHIEVEMENT_DTE = #achievementDte#
+	</select>
+	
+	<select id="selectListFromAPRS2" resultMap="APRS2Result" parameterClass="APRS2">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			SEQUENCE_NUMBER,	
+			RTRIM(ACHIEVEMENT_CODE) as ACHIEVEMENT_CODE,	
+			ACHIEVEMENT_YEARS,	
+			ACHIEVEMENT_DTE	
+		FROM ${schema}.APRS2
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceNumber">
+				SEQUENCE_NUMBER = #sequenceNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="achievementCode">
+				ACHIEVEMENT_CODE = #achievementCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="achievementYears">
+				ACHIEVEMENT_YEARS = #achievementYears#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="achievementDte">
+				ACHIEVEMENT_DTE = #achievementDte#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOB2O">
+    <typeAlias alias="TOB2O" type="com.csc.fsg.life.pplus.arch.bo.Tob2oModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+    
+    <resultMap id="TOB2OResult" class="TOB2O">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="baseCovPlanCd" column="BASE_COV_PLAN_CD" typeHandler="HighValueStringHandler" />
+        <result property="contractType" column="CONTRACT_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="levelIndicator" column="LEVEL_INDICATOR" />
+        <result property="commOption" column="COMM_OPTION" typeHandler="HighValueStringHandler" />
+        <result property="agentRoleCode" column="AGENT_ROLE_CODE" typeHandler="HighValueStringHandler" />
+        <result property="issueState" column="ISSUE_STATE" typeHandler="HighValueStringHandler" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="commRateTbl1" column="COMM_RATE_TBL1" typeHandler="StringHandler" />
+        <result property="commRateTbl2" column="COMM_RATE_TBL2" typeHandler="StringHandler" />
+        <result property="commRateTbl3" column="COMM_RATE_TBL3" typeHandler="StringHandler" />
+        <result property="commCalcRule" column="COMM_CALC_RULE" typeHandler="StringHandler" />
+        <result property="referralFee" column="REFERRAL_FEE" typeHandler="StringHandler" />
+        <result property="commMaxDuration" column="COMM_MAX_DURATION" />
+        <result property="expAllowRule" column="EXP_ALLOW_RULE" typeHandler="StringHandler" />
+        <result property="expAllowDur" column="EXP_ALLOW_DUR" />
+        <result property="expAllowTbl" column="EXP_ALLOW_TBL" typeHandler="StringHandler" />
+        <result property="serFeeMaxDur" column="SER_FEE_MAX_DUR" />
+    </resultMap>
+
+    <select id="selectWildcardListFromTOB2O" parameterClass="TOB2O" resultMap="TOB2OResult">
+        SELECT TOB2O.COMPANY_CODE,
+               TOB2O.VARIATION_CODE_1,
+               TOB2O.VARIATION_CODE_2,
+               TOB2O.BASE_COV_PLAN_CD,
+               TOB2O.CONTRACT_TYPE,
+               TOB2O.LEVEL_INDICATOR,
+               TOB2O.COMM_OPTION,
+               TOB2O.AGENT_ROLE_CODE,
+               TOB2O.ISSUE_STATE,
+               TOB2O.EFFECTIVE_DATE,
+               TOB2O.USER_AREA,
+               TOB2O.COMM_RATE_TBL1,
+               TOB2O.COMM_RATE_TBL2,
+               TOB2O.COMM_RATE_TBL3,
+               TOB2O.COMM_CALC_RULE,
+               TOB2O.REFERRAL_FEE,
+               TOB2O.COMM_MAX_DURATION,
+               TOB2O.EXP_ALLOW_RULE,
+               TOB2O.EXP_ALLOW_DUR,
+               TOB2O.EXP_ALLOW_TBL,
+               TOB2O.SER_FEE_MAX_DUR
+               
+         FROM ${schema}.TOB2O TOB2O
+          
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOB2O.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOB2O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB2O.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOB2O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB2O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOB2O.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOB2O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="baseCovPlanCd">
+                (TOB2O.BASE_COV_PLAN_CD = #baseCovPlanCd,handler=HighValueStringHandler# 
+              OR TOB2O.BASE_COV_PLAN_CD = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="contractType">
+                (TOB2O.CONTRACT_TYPE = #contractType,handler=HighValueStringHandler# 
+              OR TOB2O.CONTRACT_TYPE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="levelIndicator">
+                (TOB2O.LEVEL_INDICATOR = #levelIndicator# 
+              OR TOB2O.LEVEL_INDICATOR = 99)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="commOption">
+                (TOB2O.COMM_OPTION = #commOption,handler=HighValueStringHandler# 
+              OR TOB2O.COMM_OPTION = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="agentRoleCode">
+                (TOB2O.AGENT_ROLE_CODE = #agentRoleCode,handler=HighValueStringHandler#
+              OR TOB2O.AGENT_ROLE_CODE = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="issueState">
+                (TOB2O.ISSUE_STATE = #issueState,handler=HighValueStringHandler#
+              OR TOB2O.ISSUE_STATE = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOB2O.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOB2O.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOB2O.VARIATION_CODE_1 ASC,
+                  TOB2O.VARIATION_CODE_2 ASC,
+                  TOB2O.BASE_COV_PLAN_CD ASC,
+                  TOB2O.CONTRACT_TYPE    ASC,
+                  TOB2O.LEVEL_INDICATOR  ASC,
+                  TOB2O.COMM_OPTION      ASC,
+                  TOB2O.AGENT_ROLE_CODE  ASC,
+                  TOB2O.ISSUE_STATE      ASC,
+                  TOB2O.EFFECTIVE_DATE   DESC,
+                  TOB2O.USER_AREA        ASC
+    </select>
+    
+    <select id="selectWildcardFromTOB2O" parameterClass="TOB2O" resultMap="TOB2OResult">
+        SELECT TOB2O.COMPANY_CODE,
+               TOB2O.VARIATION_CODE_1,
+               TOB2O.VARIATION_CODE_2,
+               TOB2O.BASE_COV_PLAN_CD,
+               TOB2O.CONTRACT_TYPE,
+               TOB2O.LEVEL_INDICATOR,
+               TOB2O.COMM_OPTION,
+               TOB2O.AGENT_ROLE_CODE,
+               TOB2O.ISSUE_STATE,
+               TOB2O.EFFECTIVE_DATE,
+               TOB2O.USER_AREA,
+               TOB2O.COMM_RATE_TBL1,
+               TOB2O.COMM_RATE_TBL2,
+               TOB2O.COMM_RATE_TBL3,
+               TOB2O.COMM_CALC_RULE,
+               TOB2O.REFERRAL_FEE,
+               TOB2O.COMM_MAX_DURATION,
+               TOB2O.EXP_ALLOW_RULE,
+               TOB2O.EXP_ALLOW_DUR,
+               TOB2O.EXP_ALLOW_TBL,
+               TOB2O.SER_FEE_MAX_DUR
+               
+         FROM ${schema}.TOB2O TOB2O
+          
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOB2O.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOB2O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB2O.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOB2O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB2O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOB2O.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOB2O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="baseCovPlanCd">
+                (TOB2O.BASE_COV_PLAN_CD = #baseCovPlanCd,handler=HighValueStringHandler# 
+              OR TOB2O.BASE_COV_PLAN_CD = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="contractType">
+                (TOB2O.CONTRACT_TYPE = #contractType,handler=HighValueStringHandler# 
+              OR TOB2O.CONTRACT_TYPE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="levelIndicator">
+                (TOB2O.LEVEL_INDICATOR = #levelIndicator# 
+              OR TOB2O.LEVEL_INDICATOR = 99)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="commOption">
+                (TOB2O.COMM_OPTION = #commOption,handler=HighValueStringHandler# 
+              OR TOB2O.COMM_OPTION = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="agentRoleCode">
+                (TOB2O.AGENT_ROLE_CODE = #agentRoleCode,handler=HighValueStringHandler#
+              OR TOB2O.AGENT_ROLE_CODE = #wildCard_2,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="issueState">
+                (TOB2O.ISSUE_STATE = #issueState,handler=HighValueStringHandler#
+              OR TOB2O.ISSUE_STATE = #wildCard_3,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOB2O.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOB2O.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOB2O.VARIATION_CODE_1 ASC,
+                  TOB2O.VARIATION_CODE_2 ASC,
+                  TOB2O.BASE_COV_PLAN_CD ASC,
+                  TOB2O.CONTRACT_TYPE    ASC,
+                  TOB2O.LEVEL_INDICATOR  ASC,
+                  TOB2O.COMM_OPTION      ASC,
+                  TOB2O.AGENT_ROLE_CODE  ASC,
+                  TOB2O.ISSUE_STATE      ASC,
+                  TOB2O.EFFECTIVE_DATE   DESC,
+                  TOB2O.USER_AREA        ASC
+                  
+            FETCH FIRST 1 ROWS ONLY
+    </select>
+</sqlMap>

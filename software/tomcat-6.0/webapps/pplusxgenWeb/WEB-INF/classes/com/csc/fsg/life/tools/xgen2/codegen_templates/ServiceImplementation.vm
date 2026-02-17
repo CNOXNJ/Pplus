@@ -1,0 +1,89 @@
+package ${useCaseSpec.bizServicePackage};
+
+$generator.renderProjectImports()
+
+public class ${generator.ServiceName}Impl extends BusinessService
+    implements ${generator.ServiceName}
+{
+#set($objects = $generator.BusinessObjects)
+#if($useCaseSpec.InquiryEvent)
+#set($objectSeparator = "")
+    
+    // Inquire
+    public Object inquire(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException
+    {
+    	// build service manager input
+        ServiceManagerInput smi = new ServiceManagerInput(param, eventId, this);
+		smi.setEventName("${generator.ServiceName}.inquire");
+#foreach($object in $objects)
+        smi.addInputObject(${generator.lowerCaseFirstChar($object)});
+#end
+
+		// invoke the event using Service Manager
+    	ServiceManagerResult result = invoke(param, smi);
+    	
+    	// verify that we have a result
+        List returnObjects = result.getReturnObjects();
+        if (returnObjects == null || returnObjects.size() == 0)
+            throw new BusinessServiceException("No record found");
+        
+        // return the first return object
+    	return returnObjects.get(0);
+    }
+#end
+#if($useCaseSpec.AddEvent)
+#set($objectSeparator = "")
+    
+    // Add
+    public void add(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException
+    {
+    	// build service manager input
+        ServiceManagerInput smi = new ServiceManagerInput(param, eventId, this);
+		smi.setEventName("${generator.ServiceName}.add");
+#foreach($object in $objects)
+        smi.addInputObject(${generator.lowerCaseFirstChar($object)});
+#end
+
+		// invoke the event using Service Manager
+    	invoke(param, smi);
+    }
+#end
+#if($useCaseSpec.UpdateEvent)
+#set($objectSeparator = "")
+    
+    // Update
+    public void update(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException
+    {
+    	// build service manager input
+        ServiceManagerInput smi = new ServiceManagerInput(param, eventId, this);
+		smi.setEventName("${generator.ServiceName}.update");
+#foreach($object in $objects)
+        smi.addInputObject(${generator.lowerCaseFirstChar($object)});
+#end
+
+		// invoke the event using Service Manager
+    	invoke(param, smi);
+    }
+#end
+#if($useCaseSpec.DeleteEvent)
+#set($objectSeparator = "")
+    
+    // Delete
+    public void delete(ServiceParam param, #foreach($object in $objects)${objectSeparator}$object ${generator.lowerCaseFirstChar($object)}#set($objectSeparator = ", ")#end)
+    	throws BusinessException, ServiceManagerException
+    {
+    	// build service manager input
+        ServiceManagerInput smi = new ServiceManagerInput(param, eventId, this);
+		smi.setEventName("${generator.ServiceName}.delete");
+#foreach($object in $objects)
+        smi.addInputObject(${generator.lowerCaseFirstChar($object)});
+#end
+		
+		// invoke the event using Service Manager
+    	invoke(param, smi);
+    }
+#end
+}

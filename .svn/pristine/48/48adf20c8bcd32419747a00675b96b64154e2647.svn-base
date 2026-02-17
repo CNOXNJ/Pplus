@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menuitem="" name="Policy History Quick Tab" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc id="PolicyHistoryQT" axPackage="policy" quickView="Y" generateBO="N" generateService="N">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<!-- SHK -->
+		<!-- custom.include type="javascript" name="hm.js"/ -->
+		<!-- SHK -->		
+		<business.object name="PolHistPremiumModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ReversalGrp">
+			<field controltype="checkbox" readonly="no" label="Show Reversals" name="showReversals" properties="optional" datatype="boolean" picsize="1">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond type="javascript" action="onchange" function="onPolicyHistoryShowReversalsChange()"/>
+					<custom.cond type="java" action="onchange" function="onShowReversalsChange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="PolHistGrp" occurrence="99">
+			<dev.details.g existingJbo="PolHistPremiumModel"/>
+			<field name="PolHistPremiumModel.processDate" label="Process Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.effectiveDate" label="Eff Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.trxCode" label="Event" controltype="text" datatype="text" picsize="4" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.reversalCode" label="Rev" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.coverageSequenceNo" label="Cov/Seq" controltype="text" datatype="text" picsize="2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.contraPremiumInd" label="Contra" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolHistPremiumModel.trxAmount" label="Amount" controltype="text" datatype="currency" picsize="9.2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Policy History">
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" name="ReversalGrp">
+						<pfield name="showReversals" flip="Y"/>
+					</pgroup>
+				</pgroup>
+				<pgroup name="PolHistGrp" width="100%" border="N" heading="Y" label="Policy History" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" sortCol="PolHistPremiumModel.processDate" sortDir="descending" selection="single" use.selection.event="N"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

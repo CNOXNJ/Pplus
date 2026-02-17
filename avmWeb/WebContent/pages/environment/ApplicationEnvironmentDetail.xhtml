@@ -1,0 +1,378 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationEnvironmentMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/environment/ApplicationEnvironmentDetail_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.environment.ApplicationEnvironmentDetail" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentMaintenanceBackingBean" value="#{ApplicationEnvironmentMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ApplicationEnvironmentMaintenanceDetail"/>
+		<table  id="applicationEnvironmentMaintenanceDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.applicationEnvironmentInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelApplKeyLabel" forceId="true" value="#{msg.avapenModelApplKey}"/><t:htmlTag id="avapenModelApplKeyReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avapenModelApplKey" forceId="true" styleClass="textInput"   value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.applKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{ApplicationEnvironmentMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avapenModelApplKeySelectItems" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModelApplKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avapenModelApplKey" id="avapenModelApplKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avapenModelEnvrnmntKeyLabel" forceId="true" value="#{msg.avapenModelEnvrnmntKey}"/><t:htmlTag id="avapenModelEnvrnmntKeyReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avapenModelEnvrnmntKey" forceId="true" styleClass="textInput"   value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.envrnmntKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{ApplicationEnvironmentMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avapenModelEnvrnmntKeySelectItems" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModelEnvrnmntKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avapenModelEnvrnmntKey" id="avapenModelEnvrnmntKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelDescriptionLabel" forceId="true" value="#{msg.avapenModelDescription}"/><t:htmlTag id="avapenModelDescriptionReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="7">
+					<t:inputText id="avapenModelDescription" forceId="true" styleClass="textInput"  value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.description}" required="true" maxlength="60" size="62"  displayValueOnly="#{ApplicationEnvironmentMaintenanceBackingBean.baseChangeAllowed}"
+ displayValueOnlyStyleClass="text"
+ onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avapenModelDescription" id="avapenModelDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelLstChangedByLabel" forceId="true" value="#{msg.avapenModelLstChangedBy}"/><t:htmlTag id="avapenModelLstChangedByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelLstChangedBy" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.lstChangedBy}" styleClass="text"/>
+
+					<t:message for="avapenModelLstChangedBy" id="avapenModelLstChangedByMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avapenModelLstChangeDateLabel" forceId="true" value="#{msg.avapenModelLstChangeDate}"/><t:htmlTag id="avapenModelLstChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapenModelLstChangeDate" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.lstChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelLstChangeDate" id="avapenModelLstChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PromotionFromInformation"/>
+     	<table  id="promotionFromInformation"  class="panelBody" cellpadding="1" cellspacing="0" align="left">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.lastPromotionFromInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromPrmtEnvrmLabel" forceId="true" value="#{msg.avapenModelFromPrmtEnvrm}"/><t:htmlTag id="avapenModelFromPrmtEnvrmReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelFromPrmtEnvrm" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtEnvrm}" styleClass="text"/>
+
+					<t:message for="avapenModelFromPrmtEnvrm" id="avapenModelFromPrmtEnvrmMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromPrmtDateLabel" forceId="true" value="#{msg.avapenModelFromPrmtDate}"/><t:htmlTag id="avapenModelFromPrmtDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapenModelFromPrmtDate" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelFromPrmtDate" id="avapenModelFromPrmtDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromPrmtByLabel" forceId="true" value="#{msg.avapenModelFromPrmtBy}"/><t:htmlTag id="avapenModelFromPrmtByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelFromPrmtBy" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtBy}" styleClass="text"/>
+
+					<t:message for="avapenModelFromPrmtBy" id="avapenModelFromPrmtByMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="avapenModelFromPrmtOptionLabel" forceId="true" value="#{msg.avapenModelFromPrmtOption}"/><t:htmlTag id="avapenModelFromPrmtOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtOption}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelFromPrmtOption" id="avapenModelFromPrmtOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromPrmtChgDateLabel" forceId="true" value="#{msg.avapenModelFromPrmtChgDate}"/><t:htmlTag id="avapenModelFromPrmtChgDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapenModelFromPrmtChgDate" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtChgDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelFromPrmtChgDate" id="avapenModelFromPrmtChgDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromPrmtChgProjLabel" forceId="true" value="#{msg.avapenModelFromPrmtChgProj}"/><t:htmlTag id="avapenModelFromPrmtChgProjReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelFromPrmtChgProj" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromPrmtChgProj}" styleClass="text"/>
+
+					<t:message for="avapenModelFromPrmtChgProj" id="avapenModelFromPrmtChgProjMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelFromExportFileLabel" forceId="true" value="#{msg.avapenModelFromExportFile}"/><t:htmlTag id="avapenModelFromExportFileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelFromExportFile" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.fromExportFile}" styleClass="text"/>
+
+					<t:message for="avapenModelFromExportFile" id="avapenModelFromExportFileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PromotionToInformation"/>
+     	<table  id="promotionToInformation"  class="panelBody" cellpadding="1" cellspacing="0" align="left">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.promotedToInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToPrmtEnvrmLabel" forceId="true" value="#{msg.avapenModelToPrmtEnvrm}"/><t:htmlTag id="avapenModelToPrmtEnvrmReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelToPrmtEnvrm" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtEnvrm}" styleClass="text"/>
+
+					<t:message for="avapenModelToPrmtEnvrm" id="avapenModelToPrmtEnvrmMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToPrmtDateLabel" forceId="true" value="#{msg.avapenModelToPrmtDate}"/><t:htmlTag id="avapenModelToPrmtDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapenModelToPrmtDate" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelToPrmtDate" id="avapenModelToPrmtDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToPrmtByLabel" forceId="true" value="#{msg.avapenModelToPrmtBy}"/><t:htmlTag id="avapenModelToPrmtByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelToPrmtBy" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtBy}" styleClass="text"/>
+
+					<t:message for="avapenModelToPrmtBy" id="avapenModelToPrmtByMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="avapenModelToPrmtOptionLabel" forceId="true" value="#{msg.avapenModelToPrmtOption}"/><t:htmlTag id="avapenModelToPrmtOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtOption}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelToPrmtOption" id="avapenModelToPrmtOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToPrmtChgDateLabel" forceId="true" value="#{msg.avapenModelToPrmtChgDate}"/><t:htmlTag id="avapenModelToPrmtChgDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avapenModelToPrmtChgDate" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtChgDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avapenModelToPrmtChgDate" id="avapenModelToPrmtChgDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToPrmtChgProjLabel" forceId="true" value="#{msg.avapenModelToPrmtChgProj}"/><t:htmlTag id="avapenModelToPrmtChgProjReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelToPrmtChgProj" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toPrmtChgProj}" styleClass="text"/>
+
+					<t:message for="avapenModelToPrmtChgProj" id="avapenModelToPrmtChgProjMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avapenModelToExportFileLabel" forceId="true" value="#{msg.avapenModelToExportFile}"/><t:htmlTag id="avapenModelToExportFileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avapenModelToExportFile" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.avapenModel.toExportFile}" styleClass="text"/>
+
+					<t:message for="avapenModelToExportFile" id="avapenModelToExportFileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdProcess" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.submit}" value="#{msg.cmdProcess}" immediate="false"  onclick="return processClicked()" disabled="#{ApplicationEnvironmentMaintenanceBackingBean.baseChangeAllowed}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdDelete" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.delete}" value="#{msg.cmdDelete}" immediate="false"  onclick="return deleteClicked()" disabled="#{ApplicationEnvironmentMaintenanceBackingBean.deleteDisable}"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

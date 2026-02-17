@@ -1,0 +1,44 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+<head>
+  <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css"/>
+
+  <script type="text/javascript" language="javascript" 
+          src="#{facesContext.externalContext.requestContextPath}/scripts/common.js"> </script>
+  <!-- Table -->
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsf_table.js"> </script>
+
+  <ui:insert name="includes"> </ui:insert>
+
+  <script language="javascript">
+      // allow access to context in javascript
+      var context = "#{facesContext.externalContext.requestContextPath}";
+
+      /** Buble event to main window **/ 
+      function bubleMouseMove(event) { top.onMouseMove(event); }
+      /** Buble event to main window **/
+      function bubleMouseUp(event)   { top.onMouseUp(event); } 
+      
+      function onBodyLoad() { onLoadMain(); }
+  </script>
+	  
+</head>
+
+<body class="quickviewbody" onmousemove="bubleMouseMove(event);" onmouseup="bubleMouseUp(event);" onload="onBodyLoad()">
+  <f:view>
+  	<ui:insert name="bundle"></ui:insert>
+	  
+	<ui:insert name="init"></ui:insert>
+	  	  
+	<ui:insert name="body">Default Body</ui:insert>
+
+	<div id="wait" style="visibility: hidden; position: absolute; top: 0; left: 0; background-color: #ffffff">
+	   <iframe id="waitframe" name="waitframe" src="#{facesContext.externalContext.requestContextPath}/pages/wait.jsf"></iframe>
+	</div>
+  </f:view>
+</body>
+	
+</html>

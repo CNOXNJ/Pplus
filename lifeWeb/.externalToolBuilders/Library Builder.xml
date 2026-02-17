@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="lifeWeb Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="lifeWeb.library.filename" value="${library.dir}/lifeWeb.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${lifeWeb.output}"/>
+		<uptodate property="lifeWeb.library.uptodate" targetfile="${lifeWeb.library.filename}">
+			<srcfiles dir="${lifeWeb.output}" />
+		</uptodate>
+		<antcall target="build.lifeWeb.library" />
+	</target>
+
+	<target name="build.lifeWeb.library" unless="lifeWeb.library.uptodate" depends="uptodateMessage">
+		<echo message="${lifeWeb Library Builder.indent}Building lifeWeb library..." />
+		<mkdir dir="${lifeWeb.output}" />
+		<jar jarfile="${lifeWeb.library.filename}">
+			<fileset dir="${lifeWeb.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="lifeWeb.library.uptodate">
+		<echo message="${lifeWeb Library Builder.indent}lifeWeb library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[lifeWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="lifeWeb Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

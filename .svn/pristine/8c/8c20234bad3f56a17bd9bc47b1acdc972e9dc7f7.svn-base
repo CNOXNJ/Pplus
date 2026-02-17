@@ -1,0 +1,822 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ContractMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          contractsStatusCode_changed();
+          contractsAbcQualifier_changed(getCheckedRadio(document.getElementsByName("contractsAbcQualifier")));
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          vestRuleChanged();
+          contractsCommissionVestingCode_changed();
+          enableButton();
+          contractsServiceFeeVestingCode_changed();
+          enableButton();
+          contractsExpAllowanceVestingCode_changed();
+          enableButton();
+          contractsAbcVestingCode_changed();
+          enableButton();
+	  if(document.getElementById("ContractModel_SelectedRows")!=null)	
+          onLoadSelect("ContractModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ContractsMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function contractsStatusCode_changed()
+    {
+        if (getById("contractsStatusCode") == null)
+            return;
+        var fieldValue = getById("contractsStatusCode").value
+        if (fieldValue == "T")
+        {
+			var obj = getById("contractsNewTermDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("contractsNewTermDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("contractsNewTermDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("contractsNewTermDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("contractsNewTermDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("contractsNewTermDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("contractsNewTermDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("contractsNewTermDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+    }
+
+    
+    function contractsAbcQualifier_changed(obj)
+    {
+        if (getById("contractsAbcQualifier") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "P")
+        {
+			var obj = getById("abcFactor");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("abcFactor");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "N" || 
+             fieldValue == "I" || 
+             fieldValue == "C")
+        {
+            var obj = getById("abcFactor");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("abcFactor");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "N" || 
+             fieldValue == "I" || 
+             fieldValue == "C")
+        {
+            if (getById("abcFactor") != null) {
+                getById("abcFactor").value = ' ';
+            }
+        }
+
+        if (fieldValue == "C")
+        {
+			var obj = getById("abcFactor1");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("abcFactor1");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "N" || 
+             fieldValue == "I" || 
+             fieldValue == "P")
+        {
+            var obj = getById("abcFactor1");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("abcFactor1");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "N" || 
+             fieldValue == "I" || 
+             fieldValue == "P")
+        {
+            if (getById("abcFactor1") != null) {
+                getById("abcFactor1").value = ' ';
+            }
+        }
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ContractsMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ContractsMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ContractsMaintenanceBackingBean" value="#{ContractsMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ContractsMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ContractsMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ContractsMaintenanceBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="displayContractLabel" forceId="true" value="#{msg.displayContract}"/><t:htmlTag id="displayContractReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="displayContract" forceId="true" styleClass="textInput"   immediate="true" valueChangeListener="#{ContractsMaintenanceBackingBean.filterContracts}"  value="#{ContractsMaintenanceBackingBean.displayContract}" 
+ onchange="setFieldChange(true);;;this.form.onsubmit();this.form.submit();">
+						<f:selectItems id="displayContractSelectItems" value="#{ContractsMaintenanceBackingBean.displayContractOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="displayContract" id="displayContractMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ContractModelDiv" width="75%">
+		<a name="Contract"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="ContractModel_SelectedRows" 
+                        value="#{ContractsMaintenanceBackingBean.contractModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ContractsMaintenanceBackingBean.contractModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="ContractModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ContractsMaintenanceBackingBean.contractModelTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'ContractModel', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.contractIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="contractModelContractTypeHeaderText" value="#{msg.contractModelContractType}" />
+					</f:facet>
+					<t:outputText id="contractModelContractType" forceId="true" forceIdIndex="true" value="#{row.contractType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+			            <h:outputText id="contractModelEffectiveDteHeaderText" value="#{msg.contractModelEffectiveDte}" />
+					</f:facet>
+					<h:outputText value="#{row.effectiveDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="contractModelStatusCodeHeaderText" value="#{msg.contractModelStatusCode}" />
+					</f:facet>
+					<t:outputText id="contractModelStatusCode" forceId="true" forceIdIndex="true" value="#{row.statusCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ContractsMaintenanceBackingBean.processAdd}" value="#{msg.add}" immediate="false"  disabled="#{ContractsMaintenanceBackingBean.addButtonDisabled}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.templateProcessingGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="contractsTemplateIdLabel" forceId="true" value="#{msg.contractsTemplateId}"/><t:htmlTag id="contractsTemplateIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="contractsTemplateId" forceId="true" value="#{ContractsMaintenanceBackingBean.contracts.templateId}" styleClass="text"/>
+
+					<t:message for="contractsTemplateId" id="contractsTemplateIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="templateNameLabel" forceId="true" value="#{msg.templateName}"/><t:htmlTag id="templateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="templateName" forceId="true" value="#{ContractsMaintenanceBackingBean.templateName}" styleClass="text"/>
+
+					<t:message for="templateName" id="templateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.contractInformationGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td colspan="6" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="80%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ContractInfo1"/>
+		<table  id="contractInfo1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="contractsContractTypeLabel" forceId="true" value="#{msg.contractsContractType}"/><t:htmlTag id="contractsContractTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="contractsContractType" forceId="true" styleClass="textInput"  value="#{ContractsMaintenanceBackingBean.contracts.contractType}" required="true" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="contractsContractType" id="contractsContractTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:outputText id="contractTypeDisplayValue" forceId="true" value="#{ContractsMaintenanceBackingBean.contractTypeDisplayValue}" styleClass="text"/>
+
+					<t:message for="contractTypeDisplayValue" id="contractTypeDisplayValueMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="contractTypeDisplayValueLabel" forceId="true" value="#{msg.contractTypeDisplayValue}"/><t:htmlTag id="contractTypeDisplayValueReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="contractsEffectiveDateLabel" forceId="true" value="#{msg.contractsEffectiveDate}"/><t:htmlTag id="contractsEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:inputCalendar id="contractsEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ContractsMaintenanceBackingBean.contracts.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="contractsEffectiveDate" id="contractsEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ContractInfo2"/>
+		<table  id="contractInfo2"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsStatusCodeLabel" forceId="true" value="#{msg.contractsStatusCode}"/><t:htmlTag id="contractsStatusCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsStatusCode" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.statusCode}" 
+ onchange="setFieldChange(true);contractsStatusCode_changed();enableButton();">
+						<f:selectItems id="contractsStatusCodeSelectItems" value="#{ContractsMaintenanceBackingBean.contractsStatusCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsStatusCode" id="contractsStatusCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="contractsNewTermDateLabel" forceId="true" value="#{msg.contractsNewTermDate}"/><t:htmlTag id="contractsNewTermDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="contractsNewTermDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ContractsMaintenanceBackingBean.contracts.newTermDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="contractsNewTermDate" id="contractsNewTermDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.assetBasedCommissionsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td colspan="6" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AssetBasedCommisionsInfo"/>
+		<table  id="assetBasedCommisionsInfo"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsAbcQualifierLabel" forceId="true" value="#{msg.contractsAbcQualifier}"/><t:htmlTag id="contractsAbcQualifierReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="contractsAbcQualifier" forceId="true" value="#{ContractsMaintenanceBackingBean.contracts.abcQualifier}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); contractsAbcQualifier_changed(this);enableButton(); "
+						>
+						<f:selectItems value="#{ContractsMaintenanceBackingBean.contractsAbcQualifierOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="contractsAbcQualifier" id="contractsAbcQualifierMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AssetBasedCommisionsInfo1"/>
+		<table  id="assetBasedCommisionsInfo1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="abcFactor1Label" forceId="true" value="#{msg.abcFactor1}"/><t:htmlTag id="abcFactor1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="abcFactor1" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.abcFactor1}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="abcFactor1SelectItems" value="#{ContractsMaintenanceBackingBean.abcFactor1Options}"/>
+					</t:selectOneMenu>
+
+					<t:message for="abcFactor1" id="abcFactor1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="abcFactorLabel" forceId="true" value="#{msg.abcFactor}"/><t:htmlTag id="abcFactorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="abcFactor" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.abcFactor}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="abcFactorSelectItems" value="#{ContractsMaintenanceBackingBean.abcFactorOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="abcFactor" id="abcFactorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.vestingDetailsGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsVestingRuleLabel" forceId="true" value="#{msg.contractsVestingRule}"/><t:htmlTag id="contractsVestingRuleReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsVestingRule" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.vestingRule}" 
+ onchange="setFieldChange(true);;vestRuleChanged();">
+						<f:selectItems id="contractsVestingRuleSelectItems" value="#{ContractsMaintenanceBackingBean.contractsVestingRuleOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsVestingRule" id="contractsVestingRuleMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="6">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.vestingOverridesGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsCommissionVestingCodeLabel" forceId="true" value="#{msg.contractsCommissionVestingCode}"/><t:htmlTag id="contractsCommissionVestingCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsCommissionVestingCode" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.commissionVestingCode}" 
+ onchange="setFieldChange(true);;contractsCommissionVestingCode_changed();">
+						<f:selectItems id="contractsCommissionVestingCodeSelectItems" value="#{ContractsMaintenanceBackingBean.contractsCommissionVestingCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsCommissionVestingCode" id="contractsCommissionVestingCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="commissionVestingDurationLabel" forceId="true" value="#{msg.commissionVestingDuration}"/><t:htmlTag id="commissionVestingDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="commissionVestingDuration" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.commissionVestingDuration}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="commissionVestingDurationSelectItems" value="#{ContractsMaintenanceBackingBean.commissionVestingDurationOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="commissionVestingDuration" id="commissionVestingDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsServiceFeeVestingCodeLabel" forceId="true" value="#{msg.contractsServiceFeeVestingCode}"/><t:htmlTag id="contractsServiceFeeVestingCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsServiceFeeVestingCode" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.serviceFeeVestingCode}" 
+ onchange="setFieldChange(true);;contractsServiceFeeVestingCode_changed();">
+						<f:selectItems id="contractsServiceFeeVestingCodeSelectItems" value="#{ContractsMaintenanceBackingBean.contractsServiceFeeVestingCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsServiceFeeVestingCode" id="contractsServiceFeeVestingCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="serviceFeeVestingDurationLabel" forceId="true" value="#{msg.serviceFeeVestingDuration}"/><t:htmlTag id="serviceFeeVestingDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="serviceFeeVestingDuration" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.serviceFeeVestingDuration}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="serviceFeeVestingDurationSelectItems" value="#{ContractsMaintenanceBackingBean.serviceFeeVestingDurationOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="serviceFeeVestingDuration" id="serviceFeeVestingDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsExpAllowanceVestingCodeLabel" forceId="true" value="#{msg.contractsExpAllowanceVestingCode}"/><t:htmlTag id="contractsExpAllowanceVestingCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsExpAllowanceVestingCode" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.expAllowanceVestingCode}" 
+ onchange="setFieldChange(true);;contractsExpAllowanceVestingCode_changed();">
+						<f:selectItems id="contractsExpAllowanceVestingCodeSelectItems" value="#{ContractsMaintenanceBackingBean.contractsExpAllowanceVestingCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsExpAllowanceVestingCode" id="contractsExpAllowanceVestingCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="expAllowanceVestingDurationLabel" forceId="true" value="#{msg.expAllowanceVestingDuration}"/><t:htmlTag id="expAllowanceVestingDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="expAllowanceVestingDuration" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.expAllowanceVestingDuration}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="expAllowanceVestingDurationSelectItems" value="#{ContractsMaintenanceBackingBean.expAllowanceVestingDurationOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="expAllowanceVestingDuration" id="expAllowanceVestingDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="contractsAbcVestingCodeLabel" forceId="true" value="#{msg.contractsAbcVestingCode}"/><t:htmlTag id="contractsAbcVestingCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="contractsAbcVestingCode" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.contracts.abcVestingCode}" 
+ onchange="setFieldChange(true);;contractsAbcVestingCode_changed();">
+						<f:selectItems id="contractsAbcVestingCodeSelectItems" value="#{ContractsMaintenanceBackingBean.contractsAbcVestingCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="contractsAbcVestingCode" id="contractsAbcVestingCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="abcVestingDurationLabel" forceId="true" value="#{msg.abcVestingDuration}"/><t:htmlTag id="abcVestingDurationReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="abcVestingDuration" forceId="true" styleClass="textInput"   value="#{ContractsMaintenanceBackingBean.abcVestingDuration}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="abcVestingDurationSelectItems" value="#{ContractsMaintenanceBackingBean.abcVestingDurationOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="abcVestingDuration" id="abcVestingDurationMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+		<rich:suggestionbox id="contractsContractTypeSuggestionBox" for="contractsContractType"
+							ajaxSingle="true" nothingLabel="No Records Found" cellpadding="2"
+							tokens="," frequency="0" ignoreDupResponses="true" rules="none" border="1"
+							first="0" minChars="1" requestDelay="0"
+							reRender="contractTypeDisplayValue"
+							width="280"
+							var="result" fetchValue="#{result.value}"
+							suggestionAction="#{ContractsMaintenanceBackingBean.getContractsContractTypeSuggestions}"
+							onselect="onAjaxSubmit();setSelectedContractsContractTypeSuggestion(suggestion.getCurrentEntry().autocompleteIndex)"
+							onsubmit="onAjaxSubmit()" oncomplete="onAjaxComplete()" eventsQueue="contractsContractTypeEventsQueue">
+			<h:column>
+				<h:outputText value="#{result.value}">
+					<f:converter converterId="DisplayConverter" />
+				</h:outputText>
+			</h:column>
+			<h:column>
+				<h:outputText value="#{result.label}">
+					<f:converter converterId="DisplayConverter" />
+				</h:outputText>
+			</h:column>
+		</rich:suggestionbox>
+		<a4j:jsFunction name="setSelectedContractsContractTypeSuggestion" ajaxSingle="true"
+						action="#{ContractsMaintenanceBackingBean.setSelectedContractsContractType}"
+						reRender="contractTypeDisplayValue"
+						oncomplete="onAjaxComplete()">  
+			<a4j:actionparam name="selectedContractsContractTypeSuggestionIndex" 
+							 assignTo="#{ContractsMaintenanceBackingBean.selectedContractsContractTypeSuggestionIndex}" />
+		</a4j:jsFunction>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ContractsMaintenanceBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ContractsMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ContractsMaintenanceBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{ContractsMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ContractsMaintenanceBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ContractsMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

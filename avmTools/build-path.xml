@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="avmTools.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="avmTools.root" file="${ant.file.avmTools.path}" />
+	<property name="workspace.root.dir" location="${avmTools.root}/.." />
+
+	<!-- Java build path related -->
+	<path id="avmTools.src">
+		<dirset dir="${avmTools.root}">
+			<include name="src" />
+			<include name="src-gen-bizspec-dtd" />
+			<include name="src-gen-config" />
+		</dirset>
+	</path>
+	<patternset id="avmTools.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="avmTools.res">
+		<fileset dir="${avmTools.root}/src">
+			<patternset refid="avmTools.res.excludes" />
+		</fileset>
+		<fileset dir="${avmTools.root}/src-gen-bizspec-dtd">
+			<patternset refid="avmTools.res.excludes" />
+		</fileset>
+		<fileset dir="${avmTools.root}/src-gen-config">
+			<patternset refid="avmTools.res.excludes" />
+		</fileset>
+	</path>
+	<property name="avmTools.output.dir" value="bin" />
+	<property name="avmTools.output" location="${avmTools.root}/${avmTools.output.dir}" />
+</project>

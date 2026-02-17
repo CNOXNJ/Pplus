@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" 
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+                        
+<sqlMap namespace="HierarchyManagement">
+  <typeAlias alias="NameSearchModel" type="com.csc.fsg.life.pplus.arch.bo.HmNameSearchModelImpl" />
+  <typeAlias alias="TaxIdSearchModel" type="com.csc.fsg.life.pplus.arch.bo.HmTaxIdSearchModelImpl" />
+  <typeAlias alias="DownlineSearchModel" type="com.csc.fsg.life.pplus.arch.bo.HmDownlineSearchModelImpl" />
+  <typeAlias alias="ReportModel" type="com.csc.fsg.life.pplus.arch.bo.HmReportModelImpl" />
+
+  <parameterMap id="TaxIdSearchParameter" class="TaxIdSearchModel">
+    <parameter property="companyCode" />
+    <parameter property="effectiveDate"  />
+    <parameter property="effectiveDate"  />
+    <parameter property="mstrAgentId" />
+  </parameterMap>
+
+  <resultMap id="TaxIdSearchResult" class="TaxIdSearchModel">
+    <result property="agentId" column="AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentProfile" column="AGENT_PROFILE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+  </resultMap>
+
+  <parameterMap id="NameSearchParameter" class="NameSearchModel">
+    <parameter property="companyCode" />
+    <parameter property="name" />
+    <parameter property="effectiveDate"  />
+    <parameter property="effectiveDate"  />
+  </parameterMap>
+
+  <resultMap id="NameSearchResult" class="NameSearchModel">
+    <result property="name" column="NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="identifier" column="IDENTIFIER" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="recordType" column="RECORD_TYPE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentProfile" column="AGENT_PROFILE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+  </resultMap>
+
+  <parameterMap id="DownlineSearchParameter" class="DownlineSearchModel">
+    <parameter property="recordType" />
+    <parameter property="companyCode" />
+    <parameter property="superiorAgentId" />
+    <parameter property="superiorAgtPro" />
+    <parameter property="compEffectiveDate" />
+    <parameter property="effectiveDate" />
+    <parameter property="terminationDate" />
+  </parameterMap>
+
+  <resultMap id="DownlineSearchResult" class="DownlineSearchModel">
+    <result property="companyCode" column="COMPANY_CODE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentId" column="AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentProfile" column="AGENT_PROFILE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="superiorAgentId" column="SUPERIOR_AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="superiorAgtPro" column="SUPERIOR_AGT_PRO" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="hindexTimeStamp" column="HINDEX_TIME_STAMP" />
+    <result property="compEffectiveDate" column="COMP_EFFECTIVE_DTE" />
+    <result property="lastName" column="LAST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="firstName" column="FIRST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="corporateName" column="CORPORATE_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="acrTimeStamp" column="ACR_TIME_STAMP" />
+    <result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+    <result property="acrTermDate" column="ACR_TERM_DATE" />
+    <result property="effectiveDate" column="EFFECTIVE_DTE"/>
+    <result property="contractTypeCode" column="CONTRACT_TYPE_CODE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+  </resultMap>
+
+  <resultMap id="ReportResult" class="ReportModel">
+    <result property="taskKey" column="TASK_KEY" />
+    <result property="superiorSeq" column="SUPERIOR_SEQ" />
+    <result property="agentId" column="AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="agentProfile" column="AGENT_PROFILE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="superiorAgentId" column="SUPERIOR_AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="superiorAgtPro" column="SUPERIOR_AGT_PRO" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="superiorHierLev" column="SUPERIOR_HIER_LEV" />
+    <result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+    <result property="lastName" column="LAST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="firstName" column="FIRST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="corporateName" column="CORPORATE_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="supLastName" column="SUP_LAST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="supFirstName" column="SUP_FIRST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="supCorporateName" column="SUP_CORPORATE_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="contractType" column="CONTRACT_TYPE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="subordAgentId" column="SUBORD_AGENT_ID" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="subordAgentPro" column="SUBORD_AGENT_PRO" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="subHierLvl" column="SUB_HIER_LVL" />
+    <result property="subLastName" column="SUB_LAST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" /> 
+    <result property="subFirstName" column="SUB_FIRST_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" /> 
+    <result property="subCorpName" column="SUB_CORP_NAME" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <result property="subordinateInd" column="SUBORDINATE_IND" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />  
+    <result property="subContractType" column="SUB_CONTRACT_TYPE" typeHandler="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+  </resultMap>
+
+  <select id="selectListHmTaxIdSearch" parameterMap="TaxIdSearchParameter" resultMap="TaxIdSearchResult">
+    <![CDATA[
+      SELECT DISTINCT APR.AGENT_ID, 
+                      ACR.AGENT_PROFILE 
+
+        FROM ${schema}.APR APR,
+             ${schema}.ACR ACR
+
+       WHERE APR.COMPANY_CODE = ?
+         AND APR.COMPANY_CODE = ACR.COMPANY_CODE 
+         AND APR.AGENT_ID=ACR.AGENT_ID 
+         AND ACR.TERMINATION_DTE > ? 
+         AND ACR.EFFECTIVE_DTE <= ? 
+         AND APR.MSTR_AGENT_ID = ?
+          
+       ORDER BY APR.AGENT_ID, ACR.AGENT_PROFILE
+    ]]>
+  </select>
+
+  <select id="selectListHmNameSearch" parameterMap="NameSearchParameter" resultMap="NameSearchResult">
+    <![CDATA[
+      SELECT ALFA.NAME, 
+             ALFA.IDENTIFIER, 
+             ALFA.RECORD_TYPE,
+             ACR.AGENT_PROFILE
+             
+        FROM ${schema}.ALFA ALFA, 
+             ${schema}.ACR ACR   
+             
+       WHERE ALFA.COMPANY_CODE = ?
+         AND ALFA.NAME LIKE ?   
+         AND ALFA.RECORD_TYPE <> 'A'
+         AND ALFA.IDENTIFIER = ACR.AGENT_ID
+         AND ALFA.COMPANY_CODE = ACR.COMPANY_CODE
+         AND ACR.EFFECTIVE_DTE <= ?
+         AND ACR.TERMINATION_DTE > ?
+    ]]>
+  </select>
+  
+  <select id="selectListHmDownlineSearch" parameterMap="DownlineSearchParameter" resultMap="DownlineSearchResult">
+    <![CDATA[
+      SELECT HINDEX.COMPANY_CODE, 
+             HINDEX.AGENT_ID, 
+             HINDEX.AGENT_PROFILE, 
+             HINDEX.SUPERIOR_AGENT_ID, 
+             HINDEX.SUPERIOR_AGT_PRO, 
+             HINDEX.TIME_STAMP HINDEX_TIME_STAMP, 
+             HINDEX.COMP_EFFECTIVE_DTE, 
+             MPR.LAST_NAME, 
+             MPR.FIRST_NAME, 
+             MPR.CORPORATE_NAME, 
+             ACR.TIME_STAMP ACR_TIME_STAMP, 
+             ACR.HIERARCHY_LEVEL, 
+             ACR.TERMINATION_DTE ACR_TERM_DATE, 
+             ACR.EFFECTIVE_DTE,
+             ACR.CONTRACT_TYPE_CODE 
+             
+        FROM ${schema}.HINDEX HINDEX, 
+             ${schema}.APR APR, 
+             ${schema}.MPR MPR, 
+             ${schema}.ACR ACR 
+             
+       WHERE HINDEX.RECORD_TYPE = ? 
+         AND HINDEX.COMPANY_CODE = ? 
+         AND HINDEX.SUPERIOR_AGENT_ID = ? 
+         AND HINDEX.SUPERIOR_AGT_PRO = ? 
+         AND HINDEX.COMP_EFFECTIVE_DTE >= ? 
+         AND APR.COMPANY_CODE = HINDEX.COMPANY_CODE 
+         AND APR.AGENT_ID = HINDEX.AGENT_ID 
+         AND MPR.MSTR_AGENT_ID = APR.MSTR_AGENT_ID 
+         AND MPR.MSTR_COMPANY_CODE = APR.MSTR_COMPANY_CODE 
+         AND ACR.COMPANY_CODE = HINDEX.COMPANY_CODE 
+         AND ACR.AGENT_ID = HINDEX.AGENT_ID 
+         AND ACR.AGENT_PROFILE = HINDEX.AGENT_PROFILE 
+         AND ACR.TERMINATION_DTE = (SELECT COALESCE(MIN(TERMINATION_DTE), '0001-01-01')  
+                                      FROM ${schema}.ACR 
+                                     WHERE COMPANY_CODE = HINDEX.COMPANY_CODE 
+                                       AND AGENT_ID = HINDEX.AGENT_ID 
+                                       AND AGENT_PROFILE = HINDEX.AGENT_PROFILE 
+                                       AND TERMINATION_DTE > ? AND EFFECTIVE_DTE <= ?)
+       ORDER BY ACR.HIERARCHY_LEVEL DESC, 
+                HINDEX.AGENT_ID, 
+                HINDEX.AGENT_PROFILE   
+    ]]>
+  </select>
+
+  <select id="selectListHmReport" resultMap="ReportResult">
+    <![CDATA[
+      SELECT PRTSP.TASK_KEY,
+             PRTSP.SUPERIOR_SEQ,
+             PRTSP.AGENT_ID,
+             PRTSP.AGENT_PROFILE,
+             PRTSP.SUPERIOR_AGENT_ID,
+             PRTSP.SUPERIOR_AGT_PRO,
+             PRTSP.SUPERIOR_HIER_LEV,
+             PRTSP.HIERARCHY_LEVEL,
+             PRTSP.LAST_NAME,
+             PRTSP.FIRST_NAME,
+             PRTSP.CORPORATE_NAME,
+             PRTSP.SUP_LAST_NAME,
+             PRTSP.SUP_FIRST_NAME,
+             PRTSP.SUP_CORPORATE_NAME,
+             PRTSP.CONTRACT_TYPE,
+             PRTSB.SUBORD_AGENT_ID,
+             PRTSB.SUBORD_AGENT_PRO,
+             PRTSB.HIERARCHY_LEVEL SUB_HIER_LVL,
+             PRTSB.LAST_NAME SUB_LAST_NAME,
+             PRTSB.FIRST_NAME SUB_FIRST_NAME,
+             PRTSB.CORPORATE_NAME SUB_CORP_NAME,
+             PRTSB.SUBORDINATE_IND,
+             PRTSB.CONTRACT_TYPE SUB_CONTRACT_TYPE
+
+        FROM ${schema}.PRTSUP PRTSP,
+             ${schema}.PRTSUB PRTSB
+
+       WHERE PRTSP.TASK_KEY = #taskKey#
+         AND PRTSP.TASK_KEY=PRTSB.TASK_KEY
+         AND PRTSP.SUPERIOR_SEQ=PRTSB.SUPERIOR_SEQ
+         AND PRTSP.AGENT_ID=PRTSB.AGENT_ID
+         AND PRTSP.AGENT_PROFILE=PRTSB.AGENT_PROFILE
+       ]]>
+  </select>
+  
+  <delete id="deleteFromPRTSUB" parameterClass="ReportModel">
+    DELETE FROM ${schema}.PRTSUB 
+     WHERE TASK_KEY = #taskKey# 
+  </delete>
+  
+  <delete id="deleteFromPRTSUP" parameterClass="ReportModel">
+    DELETE FROM ${schema}.PRTSUP 
+     WHERE TASK_KEY = #taskKey# 
+  </delete>
+</sqlMap>

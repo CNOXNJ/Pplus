@@ -1,0 +1,22 @@
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:t="http://myfaces.apache.org/tomahawk"
+                xmlns:a="http://www.csc-fsg.com/accelerator">
+    <script type="text/javascript" language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/icon.js"> </script>
+    <table border="0" cellpadding="0" width="100%" style="border-bottom: 2 solid #000000;">
+        <tr>
+            <td align="right" width="110"><span style="font-size: 7pt; font-weight: normal; color: white; font-variant: small-caps">Allowable </span><br />
+            <span style="font-size: 7pt; font-weight: normal; color: white; font-variant: small-caps">Values</span></td>
+            <td align="left" style='padding-left:2px'><span style="font-size: 10pt; font-weight: bold; font-style: italic; color: white; font-variant: small-caps"> Management</span></td>            
+            <td align="right" style="margin-left: 15px">               
+                <h:form style="margin: 0">
+                    <a:InitBean bean="#{IconBarBackingBean}"/>
+                    <t:commandButton style="margin-right: 10px" image="/images/common/iconbar/icon_main.gif" title="Main" action="MAIN"/>
+                    <t:commandButton style="margin-right: 10px" image="/images/common/iconbar/icon_exit.gif" title="Logout" action="#{IconBarBackingBean.logout}"/>
+                </h:form>
+            </td>
+        </tr>
+    </table>
+
+</ui:composition>

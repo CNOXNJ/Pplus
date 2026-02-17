@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="account" menuitem="CAJXHistory" name="CAJX History" trx=" "
+	functional.area="policy" business.function="maintenance" business.event="cajxhistory">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateService="N" id="PreCalcCompensationHistory" inquiryeventtype="N" updateeventtype="N">
+		<custom.include name="PreCalcCompensationHistory.js" type="javascript"/>
+		<business.object name="AgthistModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SearchOptions">
+			<field controltype="text" datatype="text" name="scrollInstruction" picsize="25" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="radio" datatype="text" label="" name="searchTypeOption" picsize="2" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProducerHistorySearchOptions"/>
+				<conditions>
+					<custom.cond action="onclick" function="searchTypeOption_changed(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="" name="dateSearchType" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PendingPaySearchDateOptions"/>
+				<conditions>
+					<custom.cond action="onclick" function="dateSearchType_changed(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Start Date" name="startDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="setFieldChange(false)" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="End Date" name="endDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="setFieldChange(false)" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="CAJXHistoryIndex" occurrence="99">
+			<field controltype="text" datatype="text" label="Producer ID" name="AgthistModel.agentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer Profile" name="AgthistModel.paidAgentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Level" name="AgthistModel.paidAgentLevel" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Pay Type" name="AgthistModel.transId" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="AgthistModel.effectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Amount" name="AgthistModel.amountPaid" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Processed Date" name="AgthistModel.processDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group> 
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Pre-Calculated Compensation History" topOfPage="Y">
+				<pgroup label="" layout="2col" name="SearchOptions" width="75%">
+					<pfield hide="Y" name="scrollInstruction"/>
+					<pfield name="searchTypeOption" vertical="Y"/>
+					<pfield name="dateSearchType" vertical="Y"/>
+					<blank/>
+					<pfield name="startDate"/>
+					<blank/>
+					<pfield name="endDate"/>
+				</pgroup>
+				<pgroup layout="1col">
+					<button action="processSearch()" label="Search" name="search" type="other">
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup heading="Y" label="Pre-Calculated History Index" layout="table" name="CAJXHistoryIndex" table.pageable="Y" table.rows="10" valign="top" width="75%">
+					<dev.details.pgroup selection="single" sort="Y" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup align="center" layout="1col" width="5%">
+					<button action="showProducerHistoryDetail()" label="History Detail" name="cmdShowDetail" type="other">
+						<description/>
+						<custom.cond action="hide" function="producerHistoryDetailButtonVisible" type="java"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

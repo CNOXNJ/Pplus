@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+
+    <head>
+      <title>#{msg.pageTitle}</title>
+      
+      <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css" />
+      <style type="text/css">
+        body {
+           font-family: Eras Medium ITC; 
+           font-size: 10pt; 
+           font-weight: normal; 
+           white-space: nowrap;
+        }
+
+        table {
+           border: none; 
+           border-collapse: collapse; 
+           border-top: 1.5pt; 
+           border-left: 0.75pt; 
+           border-bottom: 1.5pt; 
+           border-right: 0.75pt; 
+           border-style: solid; 
+           padding: 0in 5.4pt 0in 5.4pt;  
+           border-color: teal; 
+        }
+        
+        .headerCell {
+           font-style: italic;
+           text-align: center; 
+           border-bottom: solid black 1.0pt; 
+           border-left: 0.0pt; 
+           border-right: 0.0pt; 
+           padding: 0in 5.4pt 0in 5.4pt; 
+           background-color: #E6E6E6; 
+           color: maroon; 
+        }
+
+        .shadowBackgroundCell {
+           border-top: 0.0pt; 
+           border-bottom: 0.0pt; 
+           border-left: 0.0pt; 
+           border-right: 0.0pt; 
+           padding: 0in 5.4pt 0in 5.4pt;   
+           background-color: #E6E6E6; 
+        }
+   
+        .lightBackgroundCell {
+           border-top: 0.0pt; 
+           border-bottom: 0.0pt; 
+           border-left: 0.0pt; 
+           border-right: 0.0pt; 
+           padding: 0in 5.4pt 0in 5.4pt;
+           background-color: #FFFFFF; 
+        }
+      </style>
+    </head>
+
+    <body onload="this.focus()">
+      <f:view>
+        <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.hierarchy.HierarchyEntireReport" var="msg" />
+        <a:InitBean bean="#{HierarchyEntireReportBackingBean}" />
+        <p>
+          <rich:messages id="errorMessages" showDetail="true" showSummary="false" styleClass="globalError" />
+        </p>
+        
+        <p>
+          <h:outputText value ="#{msg.reportTitle} #{HierarchyEntireReportBackingBean.reportLabel}" 
+                        style="font-size: 12pt; font-weight: bold;" />
+        </p>
+        <table border="1" cellspacing="0" cellpadding="0">
+          <tr>
+            <td class="headerCell">#{msg.headerProducer}</td>
+            <td class="headerCell">#{msg.headerLevel}</td>
+            <td class="headerCell">#{msg.headerProducerName}</td>
+            <td class="headerCell">#{msg.headerContractType}</td>
+          </tr>
+
+          <ui:repeat value="#{HierarchyEntireReportBackingBean.report}" var="line">
+            <tr>
+              <td class="#{line.shadowLine ? 'shadowBackgroundCell' : 'lightBackgroundCell'}" style="#{line.firstLine ? 'font-weight: bold' : ''}">
+                <h:outputText value="#{line.indentedBullet}" escape="false" /> <h:outputText value="#{line.producer}" /> 
+              </td>
+              <td align="right" class="#{line.shadowLine ? 'shadowBackgroundCell' : 'lightBackgroundCell'}" style="#{line.firstLine ? 'font-weight: bold' : ''}">
+                <h:outputText value="#{line.model.subHierLvl}" />
+              </td>
+              <td class="#{line.shadowLine ? 'shadowBackgroundCell' : 'lightBackgroundCell'}" style="#{line.firstLine ? 'font-weight: bold' : ''}">
+                <h:outputText value="#{line.producerName}" /> 
+              </td>
+              <td class="#{line.shadowLine ? 'shadowBackgroundCell' : 'lightBackgroundCell'}" style="#{line.firstLine ? 'font-weight: bold' : ''}">
+                <h:outputText value="#{line.model.subContractType}" />
+              </td>
+            </tr>
+          </ui:repeat>
+
+        </table>
+      </f:view>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="pwClient Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pwClient.library.filename" value="${library.dir}/pwClient.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${pwClient.output}"/>
+		<uptodate property="pwClient.library.uptodate" targetfile="${pwClient.library.filename}">
+			<srcfiles dir="${pwClient.output}" />
+		</uptodate>
+		<antcall target="build.pwClient.library" />
+	</target>
+
+	<target name="build.pwClient.library" unless="pwClient.library.uptodate" depends="uptodateMessage">
+		<echo message="${pwClient Library Builder.indent}Building pwClient library..." />
+		<mkdir dir="${pwClient.output}" />
+		<jar jarfile="${pwClient.library.filename}">
+			<fileset dir="${pwClient.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="pwClient.library.uptodate">
+		<echo message="${pwClient Library Builder.indent}pwClient library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwClient]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pwClient Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

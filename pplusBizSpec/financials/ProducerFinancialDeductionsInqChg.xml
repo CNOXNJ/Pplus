@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase menu="producer.financials" menuitem="Deductions" name="Producer Financials Inquiry/Maintenance - Deductions" trx="N/A"
+	functional.area="producer" business.function="financial" business.event="deduction" business.event.type="INQUIRY">
+	<revision.history></revision.history>
+	<dev.details.uc axPackage="financials" generateBO="N" id="ProducerFinancialDeduction" custom.init.code="initCustom()" generateService="N" event.condition.handler="ProducerFinancialDeductionEventConditionHandler">
+		<custom.include name="ProducerFinancialDeduction.js" type="javascript"/>		
+		<business.object name="AgentPersonal" package="producer"/>
+		<business.object name="AgentPersonalMiscellaneousDeductions" package="producer"/>		
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="AgentMiscDeductions" occurrence="99">
+			<field controltype="text" datatype="text" label="Deduction Type" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.deductionType" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DeductionType"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Frequency" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.frequencyCode" picsize="14" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FrequencyCode"/>
+				<conditions/>
+			</field>			
+			<field controltype="date" datatype="date" label="Begin Date" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.beginDeductionDate" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="End Date" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.endDeductionDate" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="date" label="Next Deduction Date" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.nextDeductionDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Amount" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.deductionAmount" picsize="9.2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Deduction Description" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.deductionDescription" picsize="20" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="AgentMiscDeductionsDetail">
+	    	<field controltype="dropdown" datatype="text" label="Deduction Type" name="AgentPersonalMiscellaneousDeductions.deductionType" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DeductionType"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		     <field controltype="dropdown" datatype="text" label="Frequency" name="AgentPersonalMiscellaneousDeductions.frequencyCode" picsize="14" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FrequencyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Amount" name="AgentPersonalMiscellaneousDeductions.deductionAmount" picsize="9.2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Begin Date" name="AgentPersonalMiscellaneousDeductions.beginDeductionDate" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+				<field controltype="date" datatype="date" label="End Date" name="AgentPersonalMiscellaneousDeductions.endDeductionDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Next Deduction Date" name="AgentPersonalMiscellaneousDeductions.nextDeductionDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AgentPersonalMiscellaneousDeductions.deductionDescription" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page  title="Producer Financials - Deductions">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="mainGroup" vspace.before="1" width="75%">
+					<pfield hide="Y" name="operation"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="150" label="Deduction Index" layout="table" name="AgentMiscDeductions" width="75%" >
+					<pfield hide="Y" name="AgentPersonal.AgentPersonalMiscellaneousDeductions.deductionDescription"/>
+					<dev.details.pgroup selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" vspace.before="1" width="75%">
+						<button align="center" label="Add Deduction" name="add" type="other" action="processAdd()">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Deduction Information" layout="1col" name="AgentMiscDeductionsDetail" vspace.before="1" width="75%" />
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

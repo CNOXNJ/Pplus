@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="pplusBizSpec" default="build" basedir=".">
+	<import file="build-path.xml" />
+
+	<target name="build" />
+
+	<target name="clean" />
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${pplusBizSpec.indent}Refreshing ${ant.project.name}..." />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<target name="eclipse.refresh" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="${ant.project.name}" depth="infinite" />
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${pplusBizSpec.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/pplusBizSpec" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${pplusBizSpec.root}" />
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pplusBizSpec.indent" value="${parent.indent}  " />
+	</target>
+</project>

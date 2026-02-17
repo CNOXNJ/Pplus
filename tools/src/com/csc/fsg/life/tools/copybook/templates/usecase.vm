@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!DOCTYPE usecase SYSTEM "../usecase.dtd">
+<usecase name="${name}" trx="NA" productcode="A1" menuitem=" " top.level.menu.item="not.on.menus" actclient="account">
+	<revision.history/>
+	<dev.details.uc id="${eventName}" axPackage="${utility.lowerCaseFirstChar($eventName)}" inquiryeventtype="Y" updateeventtype="N" addeventtype="N" deleteeventtype="N">
+		<business.object name="${eventName}" alias="${name}"/>
+	</dev.details.uc>
+	<specification>
+		<business.overview>
+			<current.mainframe.processing/>
+			<ota.processing/>
+		</business.overview>
+		<ota.specific.processing>
+			<navigation/>
+			<table.lookup.fields/>
+			<disqualifying.event.processing applicable="Y"/>
+			<data.collect updateable="Y" reversal.updateable="N" applicable="Y"/>
+			<revolving.error updateable="Y" reversal.updateable="N" applicable="Y"/>
+			<trx.history reversable="Y" applicable="Y"/>
+			<reversals/>
+			<page.errors/>
+		</ota.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+#foreach($class in $classList)
+		<group name="${class.getParentClassStructure("${class.Name}")}" #if($class.IsOccursClass == "true")occurrence="99"#end>
+			<dev.details.g/>
+#foreach($field in $class.fields)
+#if($field.Name != "filler" && $field.IsNotOccursGroup == true && $field.IsNotExternalGroup == true)
+			<field name="${class.getParentClassStructure("${class.Name}")}.$field.name" label="$utility.getFieldLabel($field.name)" picsize="$field.picSize" datatype="$utility.getDataType($field.javaType)" readonly="no" properties="optional" controltype="$utility.getControlType($field.javaType)">
+				<dev.details.f/>
+				<description/>
+			</field>
+#end
+#end
+		</group>
+#end
+	</data>
+	<presentation>
+		<pages>
+			<page title="${name}" submit="Y" reset="Y" repeat="Y" remove.suspend="Y" remove.restrict="Y" realtime="Y" override="Y" inhibit.confirm="N" dynamic.title="N">
+#foreach($class in $classList)
+#if($class.IsOccursClass == "true")
+				<pgroup name="${class.getParentClassStructure("${class.Name}")}" layout="table"/>
+#else
+				<pgroup name="${class.getParentClassStructure("${class.Name}")}" layout="2col"/>
+#end
+#end
+			</page>
+		</pages>
+	</presentation>
+</usecase>

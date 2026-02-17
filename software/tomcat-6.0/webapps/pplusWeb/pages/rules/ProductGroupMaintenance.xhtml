@@ -1,0 +1,282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProductGroupIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initDetailSection();
+			
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/rules/ProductGroupMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.rules.ProductGroupMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProductGroupIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProductGroupIndexBackingBean" value="#{ProductGroupIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProductGroupIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProductGroupIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProductGroupIndexBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageFields"/>
+		<table  id="pageFields"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.productGroupDetailsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="productOrGroupLabel" forceId="true" value="#{msg.productOrGroup}"/><t:htmlTag id="productOrGroupReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="productOrGroup" forceId="true" styleClass="textInput"   value="#{ProductGroupIndexBackingBean.productOrGroup}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="productOrGroupSelectItems" value="#{ProductGroupIndexBackingBean.productOrGroupOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="productOrGroup" id="productOrGroupMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="CompElementShuttleBox"/>
+		<table  id="compElementShuttleBox"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.compensationElementsGroupsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="compElemntOrGrpLabel" forceId="true" value="#{msg.compElemntOrGrp}"/><t:htmlTag id="compElemntOrGrpReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="center">
+				<rich:listShuttle id="compElemntOrGrp" sourceValue="#{ProductGroupIndexBackingBean.compElemntOrGrpOptions}"
+            		targetValue="#{ProductGroupIndexBackingBean.compElemntOrGrp}" var="item" listHeight="300" listWidth="300" 
+            		fastOrderControlsVisible="false" orderControlsVisible="false" targetRequired="true" onlistchanged="setFieldChange(true);enableButton();">
+            
+            		<rich:column>
+    						<h:outputText value="#{item}"/>
+  					</rich:column>
+            
+        		</rich:listShuttle>	
+
+					<t:message for="compElemntOrGrp" id="compElemntOrGrpMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="GeneralGroup"/>
+		<table  id="generalGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.lastChangedDetailsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChangeOperatorLabel" forceId="true" value="#{msg.lastChangeOperator}"/><t:htmlTag id="lastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="lastChangeOperator" forceId="true" value="#{ProductGroupIndexBackingBean.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="lastChangeOperator" id="lastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="lastChangeDateLabel" forceId="true" value="#{msg.lastChangeDate}"/><t:htmlTag id="lastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="lastChangeDate" forceId="true" value="#{ProductGroupIndexBackingBean.lastChangeDate}" styleClass="text"/>
+
+					<t:message for="lastChangeDate" id="lastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="back_to_index" forceId="true" styleClass="button"  action="#{ProductGroupIndexBackingBean.viewBackBtnClick}" value="#{msg.back_to_index}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProductGroupIndexBackingBean.processSubmit}" 
+           rendered="#{ProductGroupIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProductGroupIndexBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{ProductGroupIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProductGroupIndexBackingBean.processDelete}" 
+           onclick="onCancel()" 
+           rendered="#{ProductGroupIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

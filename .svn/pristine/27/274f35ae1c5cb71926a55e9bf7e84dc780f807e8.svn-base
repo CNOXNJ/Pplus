@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp2 U (http://www.altova.com) by Chris Colebourn (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menuitem="Detailed Search" name="Detailed Search" menu="not.on.menus" trx="N/A"
+	functional.area="mainSearch" business.function="search" business.event="DetailedSearch">
+	<revision.history/>
+	<dev.details.uc axPackage="search" generateBO="Y" id="DetailedSearch" event.condition.handler="DetailedSearchEventConditionHandler">
+		<custom.include name="DetailedSearch.js" type="javascript"/>
+		<business.object name="SearchRequest" package="np" type="new"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="CompCodeGroup">
+			<field name="SearchRequest.companyCode" picsize="3" datatype="text" readonly="no" properties="required" controltype="dropdown" label="Company Code">
+				<dev.details.f/>
+				<allowable.values ref="CompanyCode"/>
+			</field>
+		</group>
+		<group name="IdFields">
+			<field controltype="text" datatype="text" label="Producer ID" name="SearchRequest.producerId" picsize="10" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Policy Number" name="SearchRequest.accountId" picsize="15" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Tax ID" name="SearchRequest.socialSecurityNumber" picsize="10" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Office ID" name="SearchRequest.officeId" picsize="6" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+			
+			<field controltype="text" datatype="text" label="Case ID" name="SearchRequest.caseId" picsize="15" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="NameFields">
+			<field controltype="radio" datatype="text" label="" name="SearchRequest.nameType" picsize="1" properties="optional" readonly="no">
+				<dev.details.f/>
+				<allowable.values ref="AlphaRecordType"/>
+				<conditions>
+					<cond value="A,C,X" action="disable" field="SearchRequest.firstName"/>
+					<custom.cond function="nameTypeChange()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Name" name="SearchRequest.name" picsize="80" properties="optional" readonly="no">
+				<dev.details.f />
+			</field>
+			<field controltype="text" datatype="text" label="First Name" name="SearchRequest.firstName" picsize="25" properties="optional" readonly="no">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Detailed Search">
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" name="CompCodeGroup" />
+					<pgroup border="Y" heading="Y" label="Search By Identifier" layout="1col" name="IdFields">
+						<pfield name="SearchRequest.socialSecurityNumber" visible.picsize="10"/>
+					</pgroup>	
+					<pgroup border="Y" heading="Y" label="Search By Name" layout="1col" name="NameFields">
+						<pfield name="SearchRequest.name" visible.picsize="25"/>
+						<pfield name="SearchRequest.firstName" visible.picsize="25"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="1col">
+					<button action="search()" label="Search" name="Search" type="other">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.1 U (http://www.xmlspy.com) by Katherine Huit (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase name="CE/Training" business.event.type="INQUIRY" menu="producer" menuitem="CE/Training" trx="N/A"
+	functional.area="producer" business.function="maintenance" business.event="Authorization">
+	<revision.history>
+		<mod.comment reference="ENH905B" author="dbehki" type="add" source="BASE.ENHANCEMENT" change.date="4/24/2009" comment="Enhanced License and Appointment Online Process"/>
+	</revision.history>
+	<dev.details.uc axPackage="producer" generateBO="N" generateService="Y" id="ProducerAuthorizationContEducation" addeventtype="N" deleteeventtype="N" inquiryeventtype="N" updateeventtype="N" custom.init.code="init()">
+		<custom.include name="ProducerAuthorizationContEducation.js" type="javascript" />
+		<business.object name="ProducerEducation" package="np"/>
+		<business.object name="ProducerContEducationSegment" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview></business.process.overview>
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" updateable="N" />
+			<error.events applicable="N" updateable="N" />
+			<history reversable="N" type="None" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations></special.technical.considerations>
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hideGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="tableGroup" occurrence="99">
+			<field controltype="text" readonly="yes" label="State" name="ProducerEducation.state" properties="optional" datatype="text"
+					picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="StateCode"/>
+					<conditions/>
+				</field>
+			<field controltype="text" readonly="yes" label="Product Training" name="ProducerEducation.productTraining" properties="optional" datatype="text"
+				picsize="6">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="ProductTraining"/>
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Hours" name="ProducerEducation.hours" properties="optional" datatype="number"
+					picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="FINRASeriesCode" /><!-- TrainingHours -->
+					<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Eff Date" name="ProducerEducation.effDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="yes" label="Expiration Date" name="ProducerEducation.termDate" properties="optional" datatype="date"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+		<group name="caseGroup">
+			<field controltype="dropdown" readonly="no" label="State" name="ProducerContEducationSegment.stateCode" properties="required" datatype="text" picsize="3">
+					<default.value>
+						<fixed.default.value value="" />
+					</default.value>
+					<dev.details.f />
+					<description />
+					<error.codes />
+					<allowable.values ref="StateCode" /><!--This needs to be given a valid AVM reference  -->
+					<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="ProductTraining" name="ProducerContEducationSegment.productTraining" properties="required" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="ProductTraining" /><!--This needs to be given a valid AVM reference  -->
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="no" label="Number of Hours" name="ProducerContEducationSegment.courseHours" properties="required" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f/>
+				<description />
+				<error.codes />
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" readonly="no" label="Course Number" name="ProducerContEducationSegment.courseNumber" properties="optional" datatype="text" picsize="20">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f/>
+				<description />
+				<error.codes />
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="date" readonly="no" label="Effective Date" name="ProducerContEducationSegment.ceuEffectiveDate" properties="required" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="no" label="Expiration Date" name="ProducerContEducationSegment.ceuExpirationDate" properties="optional" datatype="date" picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			
+		</group>
+		<group name="lastChange">
+			<field controltype="text" readonly="yes" label="Lic Last Changed By" name="ProducerContEducationSegment.lastChangeOperator" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="yes" label="Lic Last Changed Date" name="ProducerContEducationSegment.lastChangeDate" properties="optional" datatype="text"
+				picsize="8">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" reset="Y" submit="Y" title="Producer Authorizations - CE/Training" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()" />
+					<cancel action="processCancel()" onclick="onCancel()" />
+					<delete action="processDelete()" onclick="onDelete()" />
+				</standard.buttons>
+				<pgroup name="hideGroup" layout="1col">
+					<pfield name="operation" hide="Y"></pfield>
+					<pfield name="confirm" hide="Y"></pfield>
+				</pgroup>
+				<pgroup  name="tableGroup" label="" align="center" layout="table" width="75%" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup use.selection.event="Y" selection="single" postSelectionCallback="loadComponents"/>
+				</pgroup>
+				<pgroup layout="1col" >
+					<blank/>
+				</pgroup>
+				<pgroup  name="caseGroup" align="center" layout="2col" label="Key Information" heading="Y" width="75%">
+						<blank row.col="1.1"/>
+						<blank row.col="1.2"/>
+						<pfield name="ProducerContEducationSegment.stateCode"  row.col="2.1"/>
+						<pfield name="ProducerContEducationSegment.productTraining" row.col="2.2" />
+						<pfield name="ProducerContEducationSegment.courseHours" row.col="3.1" />
+						<!-- SHK -->
+						<!-- blank row.col="3.2" / -->
+						<!-- SHK -->
+						<pfield name="ProducerContEducationSegment.ceuEffectiveDate" row.col="4.1" />
+						<pfield name="ProducerContEducationSegment.ceuExpirationDate"  row.col="4.2"  />
+				</pgroup>
+				<pgroup name="lastChange" layout="1col" align="center" >
+					<next.field/>
+					<next.field/>
+				</pgroup>
+				<pgroup layout="1col" align="center">
+					<button name="add" type="other" label="Add Training Record" action="processAdd()" onclick="onAdd()">
+						 	<description/>
+					</button>	
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>
+	

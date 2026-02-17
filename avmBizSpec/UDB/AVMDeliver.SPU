@@ -1,0 +1,378 @@
+   DROP TABLESPACE TAVVAL;
+   DROP TABLESPACE TAVRNG;
+   DROP TABLESPACE TAVPFLD;
+   DROP TABLESPACE TAVALFLD;
+   DROP TABLESPACE TAVAEP;
+   DROP TABLESPACE TAVPROJ;
+   DROP TABLESPACE TAVPAGE;
+   DROP TABLESPACE TAVFLD; 
+   DROP TABLESPACE TAVAPEN;
+   DROP TABLESPACE TAVENV;
+   DROP TABLESPACE TAVAPPL;
+   DROP TABLESPACE TAVSECR;
+
+   CREATE TABLESPACE TAVSECR
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVSECR')
+  ;
+   CREATE TABLE AVM.AVSECR
+       (
+         SECR_USER_ID             CHAR(10)  NOT NULL WITH DEFAULT,
+         SECR_FIRST_NAME          CHAR(20)  NOT NULL WITH DEFAULT,
+         SECR_LAST_NAME           CHAR(30)  NOT NULL WITH DEFAULT,
+         SECR_MIDDLE_INIT         CHAR(01)  ,
+         SECR_PASSWORD            CHAR(60)  NOT NULL WITH DEFAULT,
+         SECR_SETUP_TYPE          CHAR(01)  NOT NULL WITH DEFAULT,
+         SECR_AVM_PAGE_TYPE       CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (SECR_USER_ID)
+       ) 
+       IN TAVSECR
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVAPPL
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVAPPL')
+  ;
+   CREATE TABLE AVM.AVAPPL
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         APPL_ID                  CHAR(15)  NOT NULL WITH DEFAULT,
+         APPL_DESC                CHAR(60)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY)
+       ) 
+       IN TAVAPPL
+  ;
+   CREATE UNIQUE INDEX AVM.IAVAPPL2
+         ON AVM.AVAPPL
+          (APPL_ID            ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVAPPL3
+         ON AVM.AVAPPL
+          (APPL_DESC          ASC)
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVENV
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVENV')
+  ;
+   CREATE TABLE AVM.AVENV
+       (
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_ID              CHAR(15)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_DESC            CHAR(60)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (ENVRNMNT_KEY)
+       )
+       IN TAVENV
+  ;
+   CREATE UNIQUE INDEX AVM.IAVENV2
+         ON AVM.AVENV
+          (ENVRNMNT_ID         ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVENV3
+         ON AVM.AVENV
+          (ENVRNMNT_DESC       ASC)
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVAPEN
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVAPEN')
+  ;
+   CREATE TABLE AVM.AVAPEN
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         DESCRIPTION              CHAR(60)  NOT NULL WITH DEFAULT,
+         SUBSYSTEM                CHAR(10)  ,
+         SCHEMA                   CHAR(10)  ,
+         FROM_PRMT_ENVRM          CHAR(25)  ,
+         FROM_PRMT_DATE           DATE      ,
+         FROM_PRMT_TIMESTAMP      TIMESTAMP ,
+         FROM_PRMT_BY             CHAR(10)  ,
+         FROM_PRMT_OPTION         CHAR(01)  ,
+         FROM_PRMT_CHG_DATE       DATE      ,
+         FROM_PRMT_CHG_PROJ       CHAR(10)  ,
+         FROM_EXPORT_FILE         CHAR(35)  ,
+         TO_PRMT_ENVRM            CHAR(25)  ,
+         TO_PRMT_DATE             DATE      ,
+         TO_PRMT_TIMESTAMP        TIMESTAMP ,
+         TO_PRMT_BY               CHAR(10)  ,
+         TO_PRMT_OPTION           CHAR(01)  ,
+         TO_PRMT_CHG_DATE         DATE      ,
+         TO_PRMT_CHG_PROJ         CHAR(10)  ,
+         TO_EXPORT_FILE           CHAR(35)  ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY,
+     		          ENVRNMNT_KEY),
+         FOREIGN KEY RCAVAPN1
+                     (APPL_KEY
+                     ) REFERENCES AVM.AVAPPL
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCAVAPN2
+                     (ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVENV
+                     ON DELETE RESTRICT
+       ) 
+       IN TAVAPEN
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVFLD
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVFLD')
+  ;
+   CREATE TABLE AVM.AVFLD
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_NAME               CHAR(80)  NOT NULL WITH DEFAULT,
+         FIELD_DESC               CHAR(60)  NOT NULL WITH DEFAULT,
+         FIELD_TYPE               CHAR(01)  NOT NULL WITH DEFAULT,
+         LIST_DEFAULT             CHAR(25)  ,
+         RANGE_DEFAULT            DEC(12,3) ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (FIELD_KEY)
+       )
+       IN TAVFLD
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVPAGE
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVPAGE')
+  ;
+   CREATE TABLE AVM.AVPAGE
+       (
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_ID                  CHAR(100)  NOT NULL WITH DEFAULT,
+         PAGE_DESC                CHAR(70)  NOT NULL WITH DEFAULT,
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (PAGE_KEY),
+         FOREIGN KEY RCAVPGE1
+                     (APPL_KEY
+                     ) REFERENCES AVM.AVAPPL
+                     ON DELETE RESTRICT
+       ) 
+       IN TAVPAGE
+  ;
+   CREATE UNIQUE INDEX AVM.IAVPAGE2
+         ON AVM.AVPAGE
+          (PAGE_ID            ASC,
+           APPL_KEY           ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVPAGE3
+         ON AVM.AVPAGE
+          (PAGE_DESC          ASC,
+           APPL_KEY           ASC)
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVPROJ
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVPROJ')
+  ;
+   CREATE TABLE AVM.AVPROJ
+       (
+         PROJECT_ID               CHAR(15)  NOT NULL WITH DEFAULT,
+         PROJECT_DESC             CHAR(60)  NOT NULL WITH DEFAULT,
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         STATUS_IND               CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (PROJECT_ID,
+                      APPL_KEY),
+         FOREIGN KEY RCAVPRJ1
+                     (APPL_KEY
+                     ) REFERENCES AVM.AVAPPL
+                     ON DELETE RESTRICT
+       )
+       IN TAVPROJ
+  ;
+   CREATE UNIQUE INDEX AVM.IAVPROJ2
+         ON AVM.AVPROJ
+          (PROJECT_DESC        ASC,
+           APPL_KEY            ASC)
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVAEP
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVAEP')
+  ;
+   CREATE TABLE AVM.AVAEP
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY,
+                      ENVRNMNT_KEY,
+                      PAGE_KEY),
+         FOREIGN KEY RCAVAEP1
+                     (APPL_KEY,
+                      ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVAPEN
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCAVAEP2
+                     (PAGE_KEY
+                     ) REFERENCES AVM.AVPAGE
+                     ON DELETE RESTRICT
+       ) 
+       IN TAVAEP
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVALFLD
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVALFLD')
+  ;
+   CREATE TABLE AVM.AVALFLD
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         COMPANY_KEY              CHAR(25)  NOT NULL WITH DEFAULT,
+         PRODUCT                  CHAR(25)  NOT NULL WITH DEFAULT,
+         TRX_CODE                 CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_STATUS             CHAR(01)  NOT NULL WITH DEFAULT,
+         FIELD_PROJECT            CHAR(15)  ,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY,
+                      ENVRNMNT_KEY,
+                      FIELD_KEY),
+         FOREIGN KEY RCVLFLD1
+                     (APPL_KEY,
+                      ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVAPEN
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCVLFLD2
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCVLFLD3
+                     (PAGE_KEY
+                     ) REFERENCES AVM.AVPAGE
+                     ON DELETE RESTRICT
+       )
+       IN TAVALFLD
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVPFLD
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVPFLD')
+  ;
+   CREATE TABLE AVM.AVPFLD
+       (
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         FIELD_NAME               CHAR(80)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (PAGE_KEY,
+                      FIELD_NAME,
+                      ENVRNMNT_KEY),
+         FOREIGN KEY RCAVRFL1
+                    (PAGE_KEY
+                    ) REFERENCES AVM.AVPAGE
+                    ON DELETE RESTRICT,
+         FOREIGN KEY RCAVRFL2
+                     (ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVENV
+                     ON DELETE RESTRICT
+       ) IN TAVPFLD
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVRNG
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVRNG')
+  ;
+   CREATE TABLE AVM.AVRNG
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         ALLRNG_KEY               CHAR(25)  NOT NULL WITH DEFAULT,
+         MIN_VALUE                DEC(12,3) NOT NULL WITH DEFAULT,
+         MAX_VALUE                DEC(12,3) NOT NULL WITH DEFAULT,
+         ALLRNG_PROJECT           CHAR(15)  NOT NULL WITH DEFAULT,
+         ALLRNG_STATUS            CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (FIELD_KEY,
+                      ALLRNG_KEY),
+         FOREIGN KEY RCAVRNG
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT
+       )
+       IN TAVRNG
+  ;
+   CREATE UNIQUE INDEX AVM.IAVRNG2
+         ON AVM.AVRNG
+          (FIELD_KEY            ASC,
+           MIN_VALUE            ASC,
+           MAX_VALUE            ASC)
+  ;
+   COMMIT
+  ;
+   CREATE TABLESPACE TAVVAL
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVMOTA\AVVAL')
+  ;
+   CREATE TABLE AVM.AVVAL
+       (
+         FIELD_KEY                CHAR(25)  NOT NULL WITH DEFAULT,
+         ALLVAL_KEY               CHAR(25)  NOT NULL WITH DEFAULT,
+         CORE_VALUE               CHAR(25)  NOT NULL WITH DEFAULT,
+         DISPLAY_VALUE            CHAR(128) NOT NULL WITH DEFAULT,
+         ALLVAL_PROJECT           CHAR(15)  NOT NULL WITH DEFAULT,
+         ALLVAL_STATUS            CHAR(01)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (FIELD_KEY,
+                      ALLVAL_KEY),
+         FOREIGN KEY RCAVVAL1
+                     (FIELD_KEY
+                     ) REFERENCES AVM.AVFLD
+                     ON DELETE RESTRICT
+       )
+       IN TAVVAL
+  ;
+   CREATE UNIQUE INDEX AVM.IAVVAL2
+         ON AVM.AVVAL
+          (FIELD_KEY           ASC,
+           CORE_VALUE          ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVVAL3
+         ON AVM.AVVAL
+          (FIELD_KEY            ASC,
+           DISPLAY_VALUE        ASC)
+  ;
+   COMMIT
+  ;

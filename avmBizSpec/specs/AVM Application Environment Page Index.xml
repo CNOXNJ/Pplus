@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="ApplEnvPage Index" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="page" custom.init.code="initCustom();" deleteeventtype="N" id="ApplEnvPageIndex" inquiryeventtype="Y" jboSuperClass="ApplEnvPageIndexBOCustom" jboType="DB2BO" updateeventtype="Y">
+		<custom.include name="ApplEnvPageIndex_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ApplEnvPageIndexSelectedCriteria">
+			<field controltype="text" datatype="text" label="Search Option" name="searchOption" picsize="10" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Previous Rows" name="prevRowsInd" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Next Rows" name="nextRowsInd" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="number" label="Last Row Number" name="lastRowNumber" picsize="4" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Search Text" name="SearchText" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<tech.notes/>
+			</field>
+			<field controltype="radio" datatype="text" label="Search By:" name="PageSearchOption" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values>
+					<code id="I">Page Id</code>
+					<code id="D">Description</code>
+				</allowable.values>
+			</field>
+			<field controltype="text" datatype="text" label="Application" name="applicationKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="environmentKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page" name="pageKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="ApplEnvPageIndexTable" occurrence="100">
+			<dev.details.g viewTable="AppEnvPageIndex"/>
+			<field controltype="text" datatype="text" label="Page Id" name="AVPAGE.PAGE_ID" picsize="100" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ALL"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AVPAGE.PAGE_DESC" picsize="70" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="AVENV.ENVRNMNT_ID" picsize="33" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Page Key" name="AVPAGE.PAGE_KEY" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment Key" name="AVAEP.ENVRNMNT_KEY" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Page Index">
+				<pgroup border="N" heading="Y" label="Page Filter Criteria" layout="3col" name="ApplEnvPageIndexSelectedCriteria">
+						<pfield hide="Y" name="searchOption"/>
+						<pfield hide="Y" name="prevRowsInd"/>
+						<pfield hide="Y" name="nextRowsInd"/>
+						<pfield hide="Y" name="lastRowNumber"/>
+						<pfield hide="Y" name="applicationKey"/>
+						<pfield hide="Y" name="environmentKey"/>
+						<pfield hide="Y" name="pageKey"/>
+						<button align="left" label="View Results" name="viewResults" row.col="3.1" type="other">
+							<description>Fetch all Pagess the meet the search criteria</description>
+						</button>
+						<button align="right" label="Previous" name="previous" row.col="3.2" type="other">
+							<description>When this button is clicked, the previous group of items in the table will be returned.</description>
+						</button>
+						<button align="left" label="Next" name="next" row.col="3.3" type="other">
+							<description>When this button is clicked, the next group of items in the table will be returned.</description>
+						</button>
+						<blank row.col="1.3"/>
+					</pgroup><pgroup heading="Y" height="223" label="Attached Pages" layout="table" name="ApplEnvPageIndexTable">
+						<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" table.dblclick="Y"/>
+						<pfield name="AVPAGE.PAGE_ID" width="300"/>
+						<pfield name="AVPAGE.PAGE_DESC" width="300"/>
+						<pfield name="AVENV.ENVRNMNT_ID" width="150"/>
+						<pfield hide="Y" name="AVPAGE.PAGE_KEY"/>
+						<pfield hide="Y" name="AVAEP.ENVRNMNT_KEY"/>
+					</pgroup><pgroup layout="4col">
+						<button label="View Fields" name="viewfields" type="other">
+							<description>Redirects user to the Page Field Index Page</description>
+						</button>
+						<button label="Attach Page" name="attach" type="other">
+							<description>Redirects user to the Attach Page to App/Env Page</description>
+						</button>
+						<button label="Back" name="back" type="other">
+							<description>Redirects user back to the Application/ Environment Index Page</description>
+						</button>
+						<button label="Delete" name="delete" type="other">
+							<description>Deletes page from App/Env</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

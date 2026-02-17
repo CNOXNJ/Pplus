@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="DIST">
+	
+	<typeAlias alias="DIST" type="com.csc.fsg.life.pplus.arch.bo.DistModelImpl" />
+	
+	<resultMap id="DISTResult" class="DIST">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="distTableId" column="DIST_TABLE_ID" />
+		<result property="serialKeyNo" column="SERIAL_KEY_NO" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="createDte" column="CREATE_DTE" />
+		<result property="validationDte" column="VALIDATION_DTE" />
+		<result property="authorInd" column="AUTHOR_IND" />
+		<result property="authorOperator" column="AUTHOR_OPERATOR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+		<result property="templateId" column="TEMPLATE_ID" />
+		<result property="templateName" column="TEMPLATE_NAME" />
+	</resultMap>
+
+	<resultMap id="DISTResult1" class="DIST">
+		<result property="agentId" column="AGENT_ID" />
+		<result property="templateName" column="TEMPLATE_NAME" />
+	</resultMap>
+	
+	<select id="selectByPrimaryKeyFromDIST" resultMap="DISTResult" parameterClass="DIST">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			CREATE_DTE,	
+			VALIDATION_DTE,	
+			AUTHOR_IND,	
+			RTRIM(AUTHOR_OPERATOR) as AUTHOR_OPERATOR,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME	
+		FROM ${schema}.DIST WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo#
+	</select>
+	
+	<select id="selectListFromDIST" resultMap="DISTResult" parameterClass="DIST">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			CREATE_DTE,	
+			VALIDATION_DTE,	
+			AUTHOR_IND,	
+			RTRIM(AUTHOR_OPERATOR) as AUTHOR_OPERATOR,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME	
+		FROM ${schema}.DIST
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distTableId">
+				DIST_TABLE_ID = #distTableId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serialKeyNo">
+				SERIAL_KEY_NO = #serialKeyNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="createDte">
+				CREATE_DTE = #createDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="validationDte">
+				VALIDATION_DTE = #validationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="authorInd">
+				AUTHOR_IND = #authorInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="authorOperator">
+				AUTHOR_OPERATOR = #authorOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateId">
+				TEMPLATE_ID = #templateId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateName">
+				TEMPLATE_NAME = #templateName#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<select id="selectDistIDFromDIST" resultMap="DISTResult" parameterClass="DIST">
+		SELECT DISTINCT
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,		 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			SERIAL_KEY_NO,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			CREATE_DTE,	
+			VALIDATION_DTE,	
+			AUTHOR_IND,	
+			RTRIM(AUTHOR_OPERATOR) as AUTHOR_OPERATOR,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME	
+		FROM ${schema}.DIST WHERE
+			COMPANY_CODE = #companyCode# AND 
+			AGENT_ID = #agentId# AND			
+			TEMPLATE_IND IN ('N','P')
+	</select>
+	<insert id="insertDIST" parameterClass="DIST">
+		INSERT into ${schema}.DIST(
+			COMPANY_CODE,	
+			AGENT_ID,	
+			DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			TERMINATION_DTE,
+			LAST_CHG_OPERATOR,
+			LAST_CHANGE_DTE,	
+			CREATE_DTE,	
+			VALIDATION_DTE,	
+			TEMPLATE_IND,	
+			TEMPLATE_ID,	
+			TEMPLATE_NAME	
+		) VALUES (
+			#companyCode#,
+			#agentId#,
+			#distTableId#,
+			#serialKeyNo#,
+			#terminationDte#,
+			#lastChgOperator#,
+			#lastChangeDte#,
+			#createDte#,
+			#validationDte#,
+			#templateInd#,
+			#templateId#,
+			#templateName#
+		)
+	</insert>
+	<delete id="deleteDIST" parameterClass="DIST">
+		DELETE FROM ${schema}.DIST
+		WHERE 
+		COMPANY_CODE =#companyCode#    
+		AND AGENT_ID = #agentId#
+		AND SERIAL_KEY_NO = #serialKeyNo# 
+		AND DIST_TABLE_ID = #distTableId#
+	</delete>
+	<update id="updateTermDIST" parameterClass="DIST">
+		UPDATE ${schema}.DIST SET 
+			TERMINATION_DTE = #terminationDte#,
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#
+		WHERE
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo#
+	</update>
+	<select id="selectTemplatesFromDIST" resultMap="DISTResult1" parameterClass="DIST">
+		SELECT DISTINCT 
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME	
+		FROM ${schema}.DIST
+		WHERE 
+			COMPANY_CODE = #companyCode#
+   		AND TEMPLATE_IND= #templateInd#
+	</select>
+	<select id="selectTemplateFromDIST" resultMap="DISTResult1" parameterClass="DIST">
+		SELECT DISTINCT 
+			RTRIM(AGENT_ID) as AGENT_ID,
+			RTRIM(TEMPLATE_NAME) as TEMPLATE_NAME	
+		FROM ${schema}.DIST
+		WHERE 
+			COMPANY_CODE = #companyCode#
+   		AND TEMPLATE_IND= #templateInd#
+   		AND AGENT_ID = #agentId#
+	</select>
+	<update id="updateDIST" parameterClass="DIST">
+		UPDATE ${schema}.DIST SET 			
+			TERMINATION_DTE = #terminationDte#,
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#,
+			CREATE_DTE = #createDte#,
+			VALIDATION_DTE = #validationDte#,
+			AUTHOR_IND = #authorInd#,	
+			AUTHOR_OPERATOR = #authorOperator#,	
+			TEMPLATE_IND = #templateInd#,	
+			TEMPLATE_ID = #templateId#,	
+			TEMPLATE_NAME = #templateName#	
+		WHERE
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo#
+	</update>
+</sqlMap>

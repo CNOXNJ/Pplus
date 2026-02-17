@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PAYEE">
+	
+	<typeAlias alias="PAYEE" type="com.csc.fsg.life.pplus.arch.bo.PayeeModelImpl" />
+	
+	<resultMap id="PAYEEResult" class="PAYEE">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="payeeTaxId" column="PAYEE_TAX_ID" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="lastStatChgDte" column="LAST_STAT_CHG_DTE" />
+		<result property="payeeStatus" column="PAYEE_STATUS" />
+		<result property="payeePayMethod" column="PAYEE_PAY_METHOD" />
+		<result property="payeeTransRoute" column="PAYEE_TRANS_ROUTE" />
+		<result property="payeeAcctNumber" column="PAYEE_ACCT_NUMBER" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="namePrefix" column="NAME_PREFIX" />
+		<result property="nameSuffix" column="NAME_SUFFIX" />
+		<result property="addressLine1" column="ADDRESS_LINE_1" />
+		<result property="addressLine2" column="ADDRESS_LINE_2" />
+		<result property="addressLine3" column="ADDRESS_LINE_3" />
+		<result property="addressLine4" column="ADDRESS_LINE_4" />
+		<result property="cityCode" column="CITY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="zipPostalCode" column="ZIP_POSTAL_CODE" />
+		<result property="countryCode" column="COUNTRY_CODE" />
+		<result property="payeeDefCode" column="PAYEE_DEF_CODE" />
+		<result property="firstYrRenCode" column="FIRST_YR_REN_CODE" />
+		<result property="payeeAmount" column="PAYEE_AMOUNT" />
+		<result property="taxableInd" column="TAXABLE_IND" />
+		<result property="corpName" column="CORP_NAME" />
+		<result property="payCode" column="PAY_CODE" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="ssnVerifyInd" column="SSN_VERIFY_IND" />
+		<result property="assgPriorityNum" column="ASSG_PRIORITY_NUM" />
+		<result property="assgHoldInd" column="ASSG_HOLD_IND" />
+		<result property="assgPayFrequency" column="ASSG_PAY_FREQUENCY" />
+		<result property="assgBalance" column="ASSG_BALANCE" />
+		<result property="assgMinAmtOvr" column="ASSG_MIN_AMT_OVR" />
+		<result property="assgNextPayDte" column="ASSG_NEXT_PAY_DTE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPAYEE" resultMap="PAYEEResult" parameterClass="PAYEE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(PAYEE_TAX_ID) as PAYEE_TAX_ID,	
+			EFFECTIVE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			LAST_STAT_CHG_DTE,	
+			PAYEE_STATUS,	
+			PAYEE_PAY_METHOD,	
+			PAYEE_TRANS_ROUTE,	
+			RTRIM(PAYEE_ACCT_NUMBER) as PAYEE_ACCT_NUMBER,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			RTRIM(ADDRESS_LINE_1) as ADDRESS_LINE_1,	
+			RTRIM(ADDRESS_LINE_2) as ADDRESS_LINE_2,	
+			RTRIM(ADDRESS_LINE_3) as ADDRESS_LINE_3,	
+			RTRIM(ADDRESS_LINE_4) as ADDRESS_LINE_4,	
+			RTRIM(CITY_CODE) as CITY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(ZIP_POSTAL_CODE) as ZIP_POSTAL_CODE,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			PAYEE_DEF_CODE,	
+			FIRST_YR_REN_CODE,	
+			PAYEE_AMOUNT,	
+			TAXABLE_IND,	
+			RTRIM(CORP_NAME) as CORP_NAME,	
+			PAY_CODE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			TIME_STAMP,	
+			SSN_VERIFY_IND,	
+			ASSG_PRIORITY_NUM,	
+			ASSG_HOLD_IND,	
+			ASSG_PAY_FREQUENCY,	
+			ASSG_BALANCE,	
+			ASSG_MIN_AMT_OVR,	
+			ASSG_NEXT_PAY_DTE	
+		FROM ${schema}.PAYEE WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			PAYEE_TAX_ID = #payeeTaxId#
+	</select>
+	
+	<select id="selectListFromPAYEE" resultMap="PAYEEResult" parameterClass="PAYEE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(PAYEE_TAX_ID) as PAYEE_TAX_ID,	
+			EFFECTIVE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			LAST_STAT_CHG_DTE,	
+			PAYEE_STATUS,	
+			PAYEE_PAY_METHOD,	
+			PAYEE_TRANS_ROUTE,	
+			RTRIM(PAYEE_ACCT_NUMBER) as PAYEE_ACCT_NUMBER,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			RTRIM(ADDRESS_LINE_1) as ADDRESS_LINE_1,	
+			RTRIM(ADDRESS_LINE_2) as ADDRESS_LINE_2,	
+			RTRIM(ADDRESS_LINE_3) as ADDRESS_LINE_3,	
+			RTRIM(ADDRESS_LINE_4) as ADDRESS_LINE_4,	
+			RTRIM(CITY_CODE) as CITY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(ZIP_POSTAL_CODE) as ZIP_POSTAL_CODE,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			PAYEE_DEF_CODE,	
+			FIRST_YR_REN_CODE,	
+			PAYEE_AMOUNT,	
+			TAXABLE_IND,	
+			RTRIM(CORP_NAME) as CORP_NAME,	
+			PAY_CODE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			TIME_STAMP,	
+			SSN_VERIFY_IND,	
+			ASSG_PRIORITY_NUM,	
+			ASSG_HOLD_IND,	
+			ASSG_PAY_FREQUENCY,	
+			ASSG_BALANCE,	
+			ASSG_MIN_AMT_OVR,	
+			ASSG_NEXT_PAY_DTE	
+		FROM ${schema}.PAYEE
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeTaxId">
+				PAYEE_TAX_ID = #payeeTaxId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastStatChgDte">
+				LAST_STAT_CHG_DTE = #lastStatChgDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeStatus">
+				PAYEE_STATUS = #payeeStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeePayMethod">
+				PAYEE_PAY_METHOD = #payeePayMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeTransRoute">
+				PAYEE_TRANS_ROUTE = #payeeTransRoute#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeAcctNumber">
+				PAYEE_ACCT_NUMBER = #payeeAcctNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastName">
+				LAST_NAME = #lastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="firstName">
+				FIRST_NAME = #firstName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="namePrefix">
+				NAME_PREFIX = #namePrefix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nameSuffix">
+				NAME_SUFFIX = #nameSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine1">
+				ADDRESS_LINE_1 = #addressLine1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine2">
+				ADDRESS_LINE_2 = #addressLine2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine3">
+				ADDRESS_LINE_3 = #addressLine3#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="addressLine4">
+				ADDRESS_LINE_4 = #addressLine4#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cityCode">
+				CITY_CODE = #cityCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="zipPostalCode">
+				ZIP_POSTAL_CODE = #zipPostalCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="countryCode">
+				COUNTRY_CODE = #countryCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeDefCode">
+				PAYEE_DEF_CODE = #payeeDefCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="firstYrRenCode">
+				FIRST_YR_REN_CODE = #firstYrRenCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payeeAmount">
+				PAYEE_AMOUNT = #payeeAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxableInd">
+				TAXABLE_IND = #taxableInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corpName">
+				CORP_NAME = #corpName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="payCode">
+				PAY_CODE = #payCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ssnVerifyInd">
+				SSN_VERIFY_IND = #ssnVerifyInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgPriorityNum">
+				ASSG_PRIORITY_NUM = #assgPriorityNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgHoldInd">
+				ASSG_HOLD_IND = #assgHoldInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgPayFrequency">
+				ASSG_PAY_FREQUENCY = #assgPayFrequency#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgBalance">
+				ASSG_BALANCE = #assgBalance#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgMinAmtOvr">
+				ASSG_MIN_AMT_OVR = #assgMinAmtOvr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="assgNextPayDte">
+				ASSG_NEXT_PAY_DTE = #assgNextPayDte#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

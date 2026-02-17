@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<project name="avmService Manifest Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="avmService.manifest.file" location="${avmService.root}/src/META-INF/MANIFEST.MF" />
+	<property name="avmService.version" value="Base AVM" />
+
+	<target name="build" depends="ant.init">
+		<uptodate property="avmService.manifest.uptodate" targetfile="${avmService.manifest.file}">
+			<srcfiles dir="${avmService.root}/src" />
+			<srcfiles dir="${avmService.root}/src-gen" />
+		</uptodate>
+		<antcall target="build.avmService.manifest" />
+	</target>
+
+	<target name="build.avmService.manifest"  unless="avmService.manifest.uptodate" depends="uptodateMessage">
+		<echo message="${avmService Manifest Builder.indent}Building mainfest..." />
+		<tstamp />
+		<manifest file="${avmService.manifest.file}">
+			<attribute name="Specification-Title" value="AVM Services Framework"/>
+			<attribute name="Specification-Version" value="09.1.0"/>				
+			<attribute name="Implementation-Version" value="${avmService.version} ${TODAY} @ ${TSTAMP}" />
+			<attribute name="Implementation-Vendor" value="CSC" />
+		</manifest>
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="uptodateMessage" if="avmService.manifest.uptodate">
+		<echo message="${avmService Manifest Builder.indent}avmService manifest update not required" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${avmService Manifest Builder.indent}Cleaning mainfest..." />
+		<delete file="${avmService.manifest.file}" />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${avmService Manifest Builder.indent}Refreshing mainfest..." />
+		<antcall target="eclipse.refresh.meta-inf" />
+	</target>
+	<target name="eclipse.refresh.meta-inf" if="eclipse.running">
+		<eclipse.refreshLocal resource="avmService/src/META-INF" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[avmService]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="avmService Manifest Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

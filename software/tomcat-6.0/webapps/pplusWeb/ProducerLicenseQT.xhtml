@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/QuickTab.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+    	document.mainform.target = "_top";
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerLicenseQT_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerLicenseQT" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerLicenseQTBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerLicenseQTBackingBean" value="#{ProducerLicenseQTBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerLicenseQTBackingBean.scrollOffset}" />
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+        <t:div style="margin-top:7px;">
+
+		<table style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr class="textTitleBar">
+				<td colspan="4"> #{msg.producerLicensesGroup} </td>
+			</tr>
+		</table>
+		<br/>
+		<h:outputText id="processMessage" value="#{ProducerLicenseQTBackingBean.processMessage}" style="font: 10pt 'Verdana';color: red; text-align:center"/>
+		<br/>
+		<a name="LineOfAuthority"/>
+       	</t:div>
+         <rich:tree style="width:90%" switchType="client" value="#{simpleTreeBean.treeNode}" var="item"
+         ajaxKeys="#{null}" nodeFace="#{item.nodeFace}" adviseNodeOpened="#{ProducerLicenseQTBackingBean.adviseNodeOpened}">
+		    <rich:treeNode type="STATE_CODE" reRender="processMessage"
+		                   icon="/images/blue-folder-open.gif" 
+		                   iconLeaf="/images/blue-folder-open.gif"
+		                   nodeClass="textTreeClickableNode">
+				<b><h:outputText value="#{item.value}"/></b>
+		      	<rich:contextMenu attached="true" submitMode="ajax" style="width: 30%; padding: 0px;">
+			             <b><rich:menuItem value="#{item.value}" styleClass="popupTextTableTitle" style="white-space: nowrap" disabled="true"/></b>
+			             <rich:menuItem value="Revalidate" styleClass="popupTextTable" style="white-space: nowrap" reRender="processMessage"
+			              actionListener="#{ProducerLicenseQTBackingBean.revalidate}" onclick="document.mainform.target = '_self'" oncomplete="document.mainform.target = '_top'"/>
+				</rich:contextMenu>
+		    </rich:treeNode>
+		    <rich:treeNode type="CHILD_RECORD" 
+		                   nodeClass="textTreeClickableNode">
+				<h:outputText id="#{item.value}_child" value="#{item.value}"/>
+		      	<rich:contextMenu attached="true" submitMode="server" style="width: 30%; padding: 0px;">
+			             <b><rich:menuItem value="#{item.value}" styleClass="popupTextTableTitle" style="white-space: nowrap" disabled="true"/></b>
+			              <rich:menuItem value="View Detail" styleClass="popupTextTable" style="white-space: nowrap"
+			              actionListener="#{ProducerLicenseQTBackingBean.viewDetail}" onclick="wait();"/>
+				</rich:contextMenu>
+		    </rich:treeNode>
+         </rich:tree>
+         <br/>
+     </h:form>
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

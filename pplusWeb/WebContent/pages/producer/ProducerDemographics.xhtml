@@ -1,0 +1,933 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerDemographics.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          processSexCodeChange();
+          masterRecordChangePayNameCode_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          physicalRefInd_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AgentPersonalClientCentricData_SelectedRows")!=null)	
+          onLoadSelect("AgentPersonalClientCentricData");
+	  if(document.getElementById("AddressMainAgentAddress_SelectedRows")!=null)	
+          onLoadSelect("AddressMainAgentAddress");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerDemographics_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerDemographics" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerDemographicsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerDemographicsBackingBean" value="#{ProducerDemographicsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerDemographicsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerDemographicsBackingBean.scrollOffset}" />
+		<t:inputHidden id="selectedPanel" forceId="true" value="#{ProducerDemographicsBackingBean.selectedPanel}" />
+
+		<t:inputHidden id="operationMasterRecCh" forceId="true" value="#{ProducerDemographicsBackingBean.operationMasterRecCh}" />
+		<t:inputHidden id="operationCommNum" forceId="true" value="#{ProducerDemographicsBackingBean.operationCommNum}" />
+		<t:inputHidden id="operationAddress" forceId="true" value="#{ProducerDemographicsBackingBean.operationAddress}" />
+		<t:inputHidden id="addressDelete" forceId="true" value="#{ProducerDemographicsBackingBean.addressDelete}" />
+		<t:inputHidden id="commNumDelete" forceId="true" value="#{ProducerDemographicsBackingBean.commNumDelete}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		<tr>
+			<td>
+			<rich:panelBar  width="100%" selectedPanel="#{ProducerDemographicsBackingBean.selectedPanel}"  height="100%" onclick="return leavePanelBarItem()">
+		    <rich:panelBarItem label=" #{msg.masterRecordChangeGroup} " id="masterRecordChange"  onenter="masterRecordChangePanelBarItem()">
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="mainGroupMasterRecordChange"/>
+		<table  id="mainGroupMasterRecordChange"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="masterRecordChangeSexCodeLabel" forceId="true" value="#{msg.masterRecordChangeSexCode}"/><t:htmlTag id="masterRecordChangeSexCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="masterRecordChangeSexCode" forceId="true" value="#{ProducerDemographicsBackingBean.masterRecordChange.sexCode}" styleClass="radioLabel"
+												onclick="setFieldChange(true); processSexCodeChange(); "
+						>
+						<f:selectItems value="#{ProducerDemographicsBackingBean.masterRecordChangeSexCodeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="masterRecordChangeSexCode" id="masterRecordChangeSexCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="taxDataGroup"/>
+		<table  id="taxDataGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeTaxNumberLabel" forceId="true" value="#{msg.masterRecordChangeTaxNumber}"/><t:htmlTag id="masterRecordChangeTaxNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="masterRecordChangeTaxNumber" value="#{ProducerDemographicsBackingBean.masterRecordChange.taxNumber}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="masterRecordChangeTaxNumber" id="masterRecordChangeTaxNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:outputText id="masterRecordChangeTaxSuffix" value="#{ProducerDemographicsBackingBean.masterRecordChange.taxSuffix}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="masterRecordChangeTaxSuffix" id="masterRecordChangeTaxSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="masterRecordChangeTaxSuffixLabel" forceId="true" value="#{msg.masterRecordChangeTaxSuffix}"/><t:htmlTag id="masterRecordChangeTaxSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeCorptaxnumLabel" forceId="true" value="#{msg.masterRecordChangeCorptaxnum}"/><t:htmlTag id="masterRecordChangeCorptaxnumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="masterRecordChangeCorptaxnum" value="#{ProducerDemographicsBackingBean.masterRecordChange.corptaxnum}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="masterRecordChangeCorptaxnum" id="masterRecordChangeCorptaxnumMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:outputText id="masterRecordChangeCorpTaxSuf" value="#{ProducerDemographicsBackingBean.masterRecordChange.corpTaxSuf}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="masterRecordChangeCorpTaxSuf" id="masterRecordChangeCorpTaxSufMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="masterRecordChangeCorpTaxSufLabel" forceId="true" value="#{msg.masterRecordChangeCorpTaxSuf}"/><t:htmlTag id="masterRecordChangeCorpTaxSufReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="masterRecordChangePayNameCodeLabel" forceId="true" value="#{msg.masterRecordChangePayNameCode}"/><t:htmlTag id="masterRecordChangePayNameCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="masterRecordChangePayNameCode" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.masterRecordChange.payNameCode}" 
+ onchange="setFieldChange(true);;masterRecordChangePayNameCode_changed();">
+						<f:selectItems id="masterRecordChangePayNameCodeSelectItems" value="#{ProducerDemographicsBackingBean.masterRecordChangePayNameCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="masterRecordChangePayNameCode" id="masterRecordChangePayNameCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeNationalProducerNumberLabel" forceId="true" value="#{msg.masterRecordChangeNationalProducerNumber}"/><t:htmlTag id="masterRecordChangeNationalProducerNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeNationalProducerNumber" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.nationalProducerNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeNationalProducerNumber" id="masterRecordChangeNationalProducerNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeEntityIdLabel" forceId="true" value="#{msg.masterRecordChangeEntityId}"/><t:htmlTag id="masterRecordChangeEntityIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeEntityId" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.entityId}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeEntityId" id="masterRecordChangeEntityIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeNamePrefixLabel" forceId="true" value="#{msg.masterRecordChangeNamePrefix}"/><t:htmlTag id="masterRecordChangeNamePrefixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeNamePrefix" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.namePrefix}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeNamePrefix" id="masterRecordChangeNamePrefixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeFirstNameLabel" forceId="true" value="#{msg.masterRecordChangeFirstName}"/><t:htmlTag id="masterRecordChangeFirstNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeFirstName" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.firstName}" required="false" maxlength="25" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeFirstName" id="masterRecordChangeFirstNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeMiddleNameLabel" forceId="true" value="#{msg.masterRecordChangeMiddleName}"/><t:htmlTag id="masterRecordChangeMiddleNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeMiddleName" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.middleName}" required="false" maxlength="25" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeMiddleName" id="masterRecordChangeMiddleNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeLastNameLabel" forceId="true" value="#{msg.masterRecordChangeLastName}"/><t:htmlTag id="masterRecordChangeLastNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeLastName" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.lastName}" required="false" maxlength="35" size="62"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeLastName" id="masterRecordChangeLastNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeNameSuffixLabel" forceId="true" value="#{msg.masterRecordChangeNameSuffix}"/><t:htmlTag id="masterRecordChangeNameSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeNameSuffix" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.nameSuffix}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeNameSuffix" id="masterRecordChangeNameSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeCorporateNameLabel" forceId="true" value="#{msg.masterRecordChangeCorporateName}"/><t:htmlTag id="masterRecordChangeCorporateNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="masterRecordChangeCorporateName" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.masterRecordChange.corporateName}" required="false" maxlength="80" size="62"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="masterRecordChangeCorporateName" id="masterRecordChangeCorporateNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="masterRecordChangeBirthDateLabel" forceId="true" value="#{msg.masterRecordChangeBirthDate}"/><t:htmlTag id="masterRecordChangeBirthDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="masterRecordChangeBirthDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerDemographicsBackingBean.masterRecordChange.birthDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="masterRecordChangeBirthDate" id="masterRecordChangeBirthDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.communicationNumberGroup} " id="communicationNumber"  onenter="communicationNumberPanelBarItem()">
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="AgentPersonalClientCentricDataDiv" width="75%">
+		<a name="clientCentricData"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgentPersonalClientCentricData_SelectedRows" 
+                        value="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgentPersonalClientCentricData" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataData}"
+		   rowOnClick="selectRow(this, 'AgentPersonalClientCentricData', false, event);"
+		   sortColumn="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataSorter.sort}"
+		   sortAscending="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalClientCentricDataCommunicationTypeHeader" onclick="clearSelection('AgentPersonalClientCentricData');" columnName="communicationType" arrow="true" immediate="true">
+					       <h:outputText id="agentPersonalAgentPersonalClientCentricDataCommunicationTypeHeaderText" value="#{msg.agentPersonalAgentPersonalClientCentricDataCommunicationType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalClientCentricDataCommunicationType" forceId="true" forceIdIndex="true" value="#{row.communicationType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agentPersonalAgentPersonalClientCentricDataCommunicationNumHeader" onclick="clearSelection('AgentPersonalClientCentricData');" columnName="communicationNum" arrow="true" immediate="true">
+					       <h:outputText id="agentPersonalAgentPersonalClientCentricDataCommunicationNumHeaderText" value="#{msg.agentPersonalAgentPersonalClientCentricDataCommunicationNum}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agentPersonalAgentPersonalClientCentricDataCommunicationNum" forceId="true" forceIdIndex="true" value="#{row.communicationNum}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgentPersonalClientCentricDataScroll"
+							for="AgentPersonalClientCentricData"
+							binding="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataDataScroller}"
+							fastStep="10"
+							pageCountVar="AgentPersonalClientCentricDataPageCount"
+							pageIndexVar="AgentPersonalClientCentricDataPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgentPersonalClientCentricDataScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgentPersonalClientCentricDataScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgentPersonalClientCentricDataScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgentPersonalClientCentricDataScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgentPersonalClientCentricDataScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgentPersonalClientCentricDataScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerDemographicsBackingBean.addCommNum}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentPersonalClientCentricDataCommunicationTypeLabel" forceId="true" value="#{msg.agentPersonalClientCentricDataCommunicationType}"/><t:htmlTag id="agentPersonalClientCentricDataCommunicationTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+					<t:selectOneMenu id="agentPersonalClientCentricDataCommunicationType" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.agentPersonalClientCentricData.communicationType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentPersonalClientCentricDataCommunicationTypeSelectItems" value="#{ProducerDemographicsBackingBean.agentPersonalClientCentricDataCommunicationTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentPersonalClientCentricDataCommunicationType" id="agentPersonalClientCentricDataCommunicationTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentPersonalClientCentricDataCommunicationNumLabel" forceId="true" value="#{msg.agentPersonalClientCentricDataCommunicationNum}"/><t:htmlTag id="agentPersonalClientCentricDataCommunicationNumReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+					<t:inputText id="agentPersonalClientCentricDataCommunicationNum" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.agentPersonalClientCentricData.communicationNum}" required="false" maxlength="50" size="32"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentPersonalClientCentricDataCommunicationNum" id="agentPersonalClientCentricDataCommunicationNumMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+		    <rich:panelBarItem label=" #{msg.addressGroup} " id="address"  onenter="addressPanelBarItem()">
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="AddressMainAgentAddressDiv" width="75%">
+		<a name="address"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AddressMainAgentAddress_SelectedRows" 
+                        value="#{ProducerDemographicsBackingBean.addressMainAgentAddressSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerDemographicsBackingBean.addressMainAgentAddressSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AddressMainAgentAddress" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerDemographicsBackingBean.addressMainAgentAddressTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerDemographicsBackingBean.addressMainAgentAddressData}"
+		   rowOnClick="selectRow(this, 'AddressMainAgentAddress', false, event);"
+           sortable="false">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.addressesIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressAddressTypeRHeaderText" value="#{msg.addressMainAddressMainAgentAddressAddressTypeR}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressAddressTypeR" forceId="true" forceIdIndex="true" value="#{row.addressTypeR}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressReferRecordTypeRHeaderText" value="#{msg.addressMainAddressMainAgentAddressReferRecordTypeR}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressReferRecordTypeR" forceId="true" forceIdIndex="true" value="#{row.referRecordTypeR}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="addressMainAddressMainAgentAddressReferAddressIdHeaderText" value="#{msg.addressMainAddressMainAgentAddressReferAddressId}" />
+					</f:facet>
+					<t:outputText id="addressMainAddressMainAgentAddressReferAddressId" forceId="true" forceIdIndex="true" value="#{row.referAddressId}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AddressMainAgentAddressScroll"
+							for="AddressMainAgentAddress"
+							binding="#{ProducerDemographicsBackingBean.addressMainAgentAddressDataScroller}"
+							fastStep="10"
+							pageCountVar="AddressMainAgentAddressPageCount"
+							pageIndexVar="AddressMainAgentAddressPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerDemographicsBackingBean.addressMainAgentAddressClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AddressMainAgentAddressScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AddressMainAgentAddressScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AddressMainAgentAddressScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AddressMainAgentAddressScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AddressMainAgentAddressScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AddressMainAgentAddressScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="addBtn" forceId="true" styleClass="button"  action="#{ProducerDemographicsBackingBean.addAddress}" value="#{msg.addBtn}" immediate="false" />
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.addressDetailGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addressTypeLabel" forceId="true" value="#{msg.addressType}"/><t:htmlTag id="addressTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="addressType" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.addressType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="addressTypeSelectItems" value="#{ProducerDemographicsBackingBean.addressTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="addressType" id="addressTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="physicalReferLabel" forceId="true" value="#{msg.physicalRefer}"/><t:htmlTag id="physicalReferReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="physicalRefer" forceId="true" value="#{ProducerDemographicsBackingBean.physicalRefer}" styleClass="radioLabel"
+												onclick="setFieldChange(true); physicalRefInd_changed(); "
+						>
+						<f:selectItems value="#{ProducerDemographicsBackingBean.physicalReferOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="physicalRefer" id="physicalReferMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="referRecordTypeLabel" forceId="true" value="#{msg.referRecordType}"/><t:htmlTag id="referRecordTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="referRecordType" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.referRecordType}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="referRecordTypeSelectItems" value="#{ProducerDemographicsBackingBean.referRecordTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="referRecordType" id="referRecordTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="referAddressIdLabel" forceId="true" value="#{msg.referAddressId}"/><t:htmlTag id="referAddressIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="referAddressId" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.referAddressId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="referAddressId" id="referAddressIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="getAddressBtn" forceId="true" styleClass="button"  action="#{ProducerDemographicsBackingBean.getAddress}" value="#{msg.getAddressBtn}" immediate="false"  onclick="return inquireAddress()"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.addressGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine1Label" forceId="true" value="#{msg.addressLine1}"/><t:htmlTag id="addressLine1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine1" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.addressLine1}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine1" id="addressLine1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine2Label" forceId="true" value="#{msg.addressLine2}"/><t:htmlTag id="addressLine2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine2" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.addressLine2}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine2" id="addressLine2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine3Label" forceId="true" value="#{msg.addressLine3}"/><t:htmlTag id="addressLine3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine3" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.addressLine3}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine3" id="addressLine3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressLine4Label" forceId="true" value="#{msg.addressLine4}"/><t:htmlTag id="addressLine4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressLine4" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.addressLine4}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressLine4" id="addressLine4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="cityCodeLabel" forceId="true" value="#{msg.cityCode}"/><t:htmlTag id="cityCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="cityCode" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.cityCode}" required="false" maxlength="30" size="44"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="cityCode" id="cityCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="stateCodeLabel" forceId="true" value="#{msg.stateCode}"/><t:htmlTag id="stateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="stateCode" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="stateCodeSelectItems" value="#{ProducerDemographicsBackingBean.stateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="stateCode" id="stateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="zipCodeGroup"/>
+		<table  id="zipCodeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="zipPrefixLabel" forceId="true" value="#{msg.zipPrefix}"/><t:htmlTag id="zipPrefixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="zipPrefix" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.zipPrefix}" required="false" maxlength="5" size="7"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="zipPrefix" id="zipPrefixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="zipSuffix" forceId="true" styleClass="textInput"  value="#{ProducerDemographicsBackingBean.zipSuffix}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="zipSuffix" id="zipSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="zipSuffixLabel" forceId="true" value="#{msg.zipSuffix}"/><t:htmlTag id="zipSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="countryCodeLabel" forceId="true" value="#{msg.countryCode}"/><t:htmlTag id="countryCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="countryCode" forceId="true" styleClass="textInput"   value="#{ProducerDemographicsBackingBean.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="countryCodeSelectItems" value="#{ProducerDemographicsBackingBean.countryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="countryCode" id="countryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="doNotMailLabel" forceId="true" value="#{msg.doNotMail}"/><t:htmlTag id="doNotMailReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="doNotMail" forceId="true" value="#{ProducerDemographicsBackingBean.doNotMail}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="doNotMail" id="doNotMailMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		    </rich:panelBarItem>
+			</rich:panelBar>
+			</td>
+		</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerDemographicsBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerDemographicsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerDemographicsBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{ProducerDemographicsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerDemographicsBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProducerDemographicsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,845 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/AuthorizationAppointment.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          producerAppointmentLoaSegmentAppointmentType_changed();
+          producerAppointmentLoaSegmentAloaApptStatus_changed();
+          enableActionfields();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          disableModalFields();
+	  if(document.getElementById("AppointmentAuthorization_SelectedRows")!=null)	
+          onLoadSelect("AppointmentAuthorization");
+
+		  prepareAppointmentLOBDetailModalDialogControls();
+          if (isAppointmentLOBDetailModalDialogRendered())
+          	displayAppointmentLOBDetailModalDialog();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/AuthorizationAppointment_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function producerAppointmentLoaSegmentAppointmentType_changed()
+    {
+        if (getById("producerAppointmentLoaSegmentAppointmentType") == null)
+            return;
+        var fieldValue = getById("producerAppointmentLoaSegmentAppointmentType").value
+        if (fieldValue == "S")
+        {
+			var obj = getById("appointmentRecordCorporateAgentId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("appointmentRecordCorporateAgentId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+    }
+
+    
+    function producerAppointmentLoaSegmentAloaApptStatus_changed()
+    {
+        if (getById("producerAppointmentLoaSegmentAloaApptStatus") == null)
+            return;
+        var fieldValue = getById("producerAppointmentLoaSegmentAloaApptStatus").value
+        if (fieldValue == "A")
+        {
+            var obj = getById("producerAppointmentLoaSegmentAloaTerminationDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("producerAppointmentLoaSegmentAloaTerminationDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("producerAppointmentLoaSegmentAloaTerminationDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("producerAppointmentLoaSegmentAloaTerminationDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("producerAppointmentLoaSegmentAloaTerminationReason");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("producerAppointmentLoaSegmentAloaTerminationReason");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+			var obj = getById("producerAppointmentLoaSegmentAloaTerminationDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("producerAppointmentLoaSegmentAloaTerminationDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("producerAppointmentLoaSegmentAloaTerminationDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("producerAppointmentLoaSegmentAloaTerminationDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+			var obj = getById("producerAppointmentLoaSegmentAloaTerminationReason");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("producerAppointmentLoaSegmentAloaTerminationReason");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.AuthorizationAppointment" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AuthorizationAppointmentBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AuthorizationAppointmentBackingBean" value="#{AuthorizationAppointmentBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AuthorizationAppointmentBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AuthorizationAppointmentBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{AuthorizationAppointmentBackingBean.operation}" />
+		<t:inputHidden id="confirm" forceId="true" value="#{AuthorizationAppointmentBackingBean.confirm}" />
+		<t:inputHidden id="ans" forceId="true" value="#{AuthorizationAppointmentBackingBean.ans}" />
+		<t:inputHidden id="loaStatus" forceId="true" value="#{AuthorizationAppointmentBackingBean.loaStatus}" />
+		<t:inputHidden id="caFcStatus" forceId="true" value="#{AuthorizationAppointmentBackingBean.caFcStatus}" />
+		<t:inputHidden id="terminatedCaFc" forceId="true" value="#{AuthorizationAppointmentBackingBean.terminatedCaFc}" />
+		<t:inputHidden id="submitStatus" forceId="true" value="#{AuthorizationAppointmentBackingBean.submitStatus}" />
+		<t:inputHidden id="updateCaFc" forceId="true" value="#{AuthorizationAppointmentBackingBean.updateCaFc}" />
+		<t:inputHidden id="validateStatus" forceId="true" value="#{AuthorizationAppointmentBackingBean.validateStatus}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Support_Group"/>
+		<table  id="support_Group"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Active"/>
+		<table  id="active"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="checkActiveLabel" forceId="true" value="#{msg.checkActive}"/><t:htmlTag id="checkActiveReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="checkActive" forceId="true" value="#{AuthorizationAppointmentBackingBean.checkActive}"  immediate="true" valueChangeListener="#{AuthorizationAppointmentBackingBean.onCheckActiveChange}"  onclick="setFieldChange(true);;;this.form.onsubmit();this.form.submit();"  />
+
+					<t:message for="checkActive" id="checkActiveMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AppointmentAuthorizationDiv" width="75%">
+		<a name="appointmentIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AppointmentAuthorization_SelectedRows" 
+                        value="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AppointmentAuthorization" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationData}"
+		   rowOnClick="selectRow(this, 'AppointmentAuthorization', false, event);"
+		   sortColumn="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationSorter.sort}"
+		   sortAscending="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.appointmentIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationStateCodeHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="stateCode" arrow="true" immediate="true">
+					       <h:outputText id="appointmentAuthorizationStateCodeHeaderText" value="#{msg.appointmentAuthorizationStateCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="appointmentAuthorizationStateCode" forceId="true" forceIdIndex="true" value="#{row.stateCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationStatutoryCompanyCodeHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="statutoryCompanyCode" arrow="true" immediate="true">
+					       <h:outputText id="appointmentAuthorizationStatutoryCompanyCodeHeaderText" value="#{msg.appointmentAuthorizationStatutoryCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="appointmentAuthorizationStatutoryCompanyCode" forceId="true" forceIdIndex="true" value="#{row.statutoryCompanyCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationAppointmentTypeHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="appointmentType" arrow="true" immediate="true">
+					       <h:outputText id="appointmentAuthorizationAppointmentTypeHeaderText" value="#{msg.appointmentAuthorizationAppointmentType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="appointmentAuthorizationAppointmentType" forceId="true" forceIdIndex="true" value="#{row.appointmentType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationLOAHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="LOA" arrow="true" immediate="true">
+					       <h:outputText id="appointmentAuthorizationLOAHeaderText" value="#{msg.appointmentAuthorizationLOA}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="appointmentAuthorizationLOA" forceId="true" forceIdIndex="true" value="#{row.LOA}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationApptStatusHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="apptStatus" arrow="true" immediate="true">
+					       <h:outputText id="appointmentAuthorizationApptStatusHeaderText" value="#{msg.appointmentAuthorizationApptStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="appointmentAuthorizationApptStatus" forceId="true" forceIdIndex="true" value="#{row.apptStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationApptEffectiveDateHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="apptEffectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="appointmentAuthorizationApptEffectiveDateHeaderText" value="#{msg.appointmentAuthorizationApptEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.apptEffectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="appointmentAuthorizationApptTermDateHeader" onclick="clearSelection('AppointmentAuthorization');" columnName="apptTermDate" arrow="true" immediate="false">
+					       <h:outputText id="appointmentAuthorizationApptTermDateHeaderText" value="#{msg.appointmentAuthorizationApptTermDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.apptTermDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AppointmentAuthorizationScroll"
+							for="AppointmentAuthorization"
+							binding="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationDataScroller}"
+							fastStep="10"
+							pageCountVar="AppointmentAuthorizationPageCount"
+							pageIndexVar="AppointmentAuthorizationPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{AuthorizationAppointmentBackingBean.appointmentAuthorizationClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AppointmentAuthorizationScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AppointmentAuthorizationScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AppointmentAuthorizationScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AppointmentAuthorizationScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AppointmentAuthorizationScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AppointmentAuthorizationScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="actionLabel" forceId="true" value="#{msg.action}"/><t:htmlTag id="actionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="action" forceId="true" styleClass="textInput"   immediate="true" valueChangeListener="#{AuthorizationAppointmentBackingBean.onActionChange}"  value="#{AuthorizationAppointmentBackingBean.action}" 
+ onchange="setFieldChange(true);;enableActionfields();this.form.onsubmit();this.form.submit();">
+						<f:selectItems id="actionSelectItems" value="#{AuthorizationAppointmentBackingBean.actionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="action" id="actionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.keyInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Appointment_Group"/>
+		<table  id="appointment_Group"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentStateCodeLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentStateCode}"/><t:htmlTag id="producerAppointmentLoaSegmentStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentStateCode" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentStateCodeSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentStateCode" id="producerAppointmentLoaSegmentStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentStatutoryCompanyCodeLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentStatutoryCompanyCode}"/><t:htmlTag id="producerAppointmentLoaSegmentStatutoryCompanyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentStatutoryCompanyCode" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.statutoryCompanyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentStatutoryCompanyCodeSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentStatutoryCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentStatutoryCompanyCode" id="producerAppointmentLoaSegmentStatutoryCompanyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentAppointmentTypeLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAppointmentType}"/><t:htmlTag id="producerAppointmentLoaSegmentAppointmentTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentAppointmentType" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.appointmentType}" 
+ onchange="setFieldChange(true);producerAppointmentLoaSegmentAppointmentType_changed();enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentAppointmentTypeSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentAppointmentTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentAppointmentType" id="producerAppointmentLoaSegmentAppointmentTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentAloaCodeLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAloaCode}"/><t:htmlTag id="producerAppointmentLoaSegmentAloaCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentAloaCode" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.aloaCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentAloaCodeSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentAloaCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentAloaCode" id="producerAppointmentLoaSegmentAloaCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentAloaEffectiveDateLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAloaEffectiveDate}"/><t:htmlTag id="producerAppointmentLoaSegmentAloaEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerAppointmentLoaSegmentAloaEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.aloaEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="producerAppointmentLoaSegmentAloaEffectiveDate" id="producerAppointmentLoaSegmentAloaEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentAloaApptStatusLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAloaApptStatus}"/><t:htmlTag id="producerAppointmentLoaSegmentAloaApptStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentAloaApptStatus" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.aloaApptStatus}" 
+ onchange="setFieldChange(true);producerAppointmentLoaSegmentAloaApptStatus_changed();enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentAloaApptStatusSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentAloaApptStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentAloaApptStatus" id="producerAppointmentLoaSegmentAloaApptStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentLoaRenewalDtLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentLoaRenewalDt}"/><t:htmlTag id="producerAppointmentLoaSegmentLoaRenewalDtReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerAppointmentLoaSegmentLoaRenewalDt" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.loaRenewalDt}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="producerAppointmentLoaSegmentLoaRenewalDt" id="producerAppointmentLoaSegmentLoaRenewalDtMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="appointmentRecordCorporateAgentIdLabel" forceId="true" value="#{msg.appointmentRecordCorporateAgentId}"/><t:htmlTag id="appointmentRecordCorporateAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="appointmentRecordCorporateAgentId" forceId="true" styleClass="textInput"  value="#{AuthorizationAppointmentBackingBean.appointmentRecord.corporateAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="appointmentRecordCorporateAgentId" id="appointmentRecordCorporateAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentAloaTerminationDateLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAloaTerminationDate}"/><t:htmlTag id="producerAppointmentLoaSegmentAloaTerminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerAppointmentLoaSegmentAloaTerminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.aloaTerminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="producerAppointmentLoaSegmentAloaTerminationDate" id="producerAppointmentLoaSegmentAloaTerminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerAppointmentLoaSegmentAloaTerminationReasonLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentAloaTerminationReason}"/><t:htmlTag id="producerAppointmentLoaSegmentAloaTerminationReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerAppointmentLoaSegmentAloaTerminationReason" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.aloaTerminationReason}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerAppointmentLoaSegmentAloaTerminationReasonSelectItems" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegmentAloaTerminationReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerAppointmentLoaSegmentAloaTerminationReason" id="producerAppointmentLoaSegmentAloaTerminationReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="appointmentRecordCorporateAgentLicenseNoLabel" forceId="true" value="#{msg.appointmentRecordCorporateAgentLicenseNo}"/><t:htmlTag id="appointmentRecordCorporateAgentLicenseNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="appointmentRecordCorporateAgentLicenseNo" forceId="true" value="#{AuthorizationAppointmentBackingBean.appointmentRecord.corporateAgentLicenseNo}" styleClass="text"/>
+
+					<t:message for="appointmentRecordCorporateAgentLicenseNo" id="appointmentRecordCorporateAgentLicenseNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="residentLabel" forceId="true" value="#{msg.resident}"/><t:htmlTag id="residentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="resident" forceId="true" value="#{AuthorizationAppointmentBackingBean.resident}" styleClass="text"/>
+
+					<t:message for="resident" id="residentMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="appointmentRecordUserAreaLabel" forceId="true" value="#{msg.appointmentRecordUserArea}"/><t:htmlTag id="appointmentRecordUserAreaReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="appointmentRecordUserArea" forceId="true" styleClass="textInput"  value="#{AuthorizationAppointmentBackingBean.appointmentRecord.userArea}" required="false" maxlength="60" size="106"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="appointmentRecordUserArea" id="appointmentRecordUserAreaMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentUserAreaLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentUserArea}"/><t:htmlTag id="producerAppointmentLoaSegmentUserAreaReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="9">
+					<t:inputText id="producerAppointmentLoaSegmentUserArea" forceId="true" styleClass="textInput"  value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.userArea}" required="false" maxlength="60" size="106"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="producerAppointmentLoaSegmentUserArea" id="producerAppointmentLoaSegmentUserAreaMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="appointmentRecordLastChangeOperatorLabel" forceId="true" value="#{msg.appointmentRecordLastChangeOperator}"/><t:htmlTag id="appointmentRecordLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="appointmentRecordLastChangeOperator" forceId="true" value="#{AuthorizationAppointmentBackingBean.appointmentRecord.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="appointmentRecordLastChangeOperator" id="appointmentRecordLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentLastChangeOperatorLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentLastChangeOperator}"/><t:htmlTag id="producerAppointmentLoaSegmentLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerAppointmentLoaSegmentLastChangeOperator" forceId="true" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="producerAppointmentLoaSegmentLastChangeOperator" id="producerAppointmentLoaSegmentLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="appointmentRecordLastChangeDateLabel" forceId="true" value="#{msg.appointmentRecordLastChangeDate}"/><t:htmlTag id="appointmentRecordLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="appointmentRecordLastChangeDate" value="#{AuthorizationAppointmentBackingBean.appointmentRecord.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="appointmentRecordLastChangeDate" id="appointmentRecordLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerAppointmentLoaSegmentLastChangeDateLabel" forceId="true" value="#{msg.producerAppointmentLoaSegmentLastChangeDate}"/><t:htmlTag id="producerAppointmentLoaSegmentLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="producerAppointmentLoaSegmentLastChangeDate" value="#{AuthorizationAppointmentBackingBean.producerAppointmentLoaSegment.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="producerAppointmentLoaSegmentLastChangeDate" id="producerAppointmentLoaSegmentLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="70%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{AuthorizationAppointmentBackingBean.processAdd}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AuthorizationAppointmentBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{AuthorizationAppointmentBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{AuthorizationAppointmentBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{AuthorizationAppointmentBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AuthorizationAppointmentBackingBean.processDelete}" 
+           onclick="onSubmit()" 
+           rendered="#{AuthorizationAppointmentBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+
+   <a:modalDialog backingBean="#{AuthorizationAppointmentBackingBean}" dialogId="appointmentLOBDetailModalDialog" cappedDialogId="AppointmentLOBDetailModalDialog" title="Appointment Detail">
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.appointmentDetailGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AppointmentLOBDetail"/>
+		<table  id="appointmentLOBDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="loaCodeLabel" forceId="true" value="#{msg.loaCode}"/><t:htmlTag id="loaCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="loaCode" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.loaCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="loaCodeSelectItems" value="#{AuthorizationAppointmentBackingBean.loaCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="loaCode" id="loaCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="effectiveDateLabel" forceId="true" value="#{msg.effectiveDate}"/><t:htmlTag id="effectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="effectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="effectiveDate" id="effectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="statusLabel" forceId="true" value="#{msg.status}"/><t:htmlTag id="statusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="status" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.status}" 
+ onchange="setFieldChange(true);;disableModalFields();">
+						<f:selectItems id="statusSelectItems" value="#{AuthorizationAppointmentBackingBean.statusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="status" id="statusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="renewalDateLabel" forceId="true" value="#{msg.renewalDate}"/><t:htmlTag id="renewalDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="renewalDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.renewalDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="renewalDate" id="renewalDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="terminationDateLabel" forceId="true" value="#{msg.terminationDate}"/><t:htmlTag id="terminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="terminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{AuthorizationAppointmentBackingBean.terminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="terminationDate" id="terminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="terminationReasonLabel" forceId="true" value="#{msg.terminationReason}"/><t:htmlTag id="terminationReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="terminationReason" forceId="true" styleClass="textInput"   value="#{AuthorizationAppointmentBackingBean.terminationReason}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="terminationReasonSelectItems" value="#{AuthorizationAppointmentBackingBean.terminationReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="terminationReason" id="terminationReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="loaComments"/>
+		<table  id="loaComments"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="commentsLabel" forceId="true" value="#{msg.comments}"/><t:htmlTag id="commentsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:inputText id="comments" forceId="true" styleClass="textInput"  value="#{AuthorizationAppointmentBackingBean.comments}" required="false" maxlength="60" size="36"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="comments" id="commentsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+   </a:modalDialog>
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,391 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerAuthorizationContEducation.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+	  if(document.getElementById("ProducerEducation_SelectedRows")!=null)	
+          onLoadSelect("ProducerEducation");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerAuthorizationContEducation_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerAuthorizationContEducation" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerAuthorizationContEducationBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerAuthorizationContEducationBackingBean" value="#{ProducerAuthorizationContEducationBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.operation}" />
+		<t:inputHidden id="confirm" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.confirm}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hideGroup"/>
+		<table  id="hideGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="ProducerEducationDiv" width="75%">
+		<a name="tableGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="ProducerEducation_SelectedRows" 
+                        value="#{ProducerAuthorizationContEducationBackingBean.producerEducationSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerAuthorizationContEducationBackingBean.producerEducationSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="ProducerEducation" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerAuthorizationContEducationBackingBean.producerEducationTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerAuthorizationContEducationBackingBean.producerEducationData}"
+		   rowOnClick="selectRow(this, 'ProducerEducation', false, event);"
+		   sortColumn="#{ProducerAuthorizationContEducationBackingBean.producerEducationSorter.sort}"
+		   sortAscending="#{ProducerAuthorizationContEducationBackingBean.producerEducationSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerEducationStateHeader" onclick="clearSelection('ProducerEducation');" columnName="state" arrow="true" immediate="true">
+					       <h:outputText id="producerEducationStateHeaderText" value="#{msg.producerEducationState}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerEducationState" forceId="true" forceIdIndex="true" value="#{row.state}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerEducationProductTrainingHeader" onclick="clearSelection('ProducerEducation');" columnName="productTraining" arrow="true" immediate="true">
+					       <h:outputText id="producerEducationProductTrainingHeaderText" value="#{msg.producerEducationProductTraining}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerEducationProductTraining" forceId="true" forceIdIndex="true" value="#{row.productTraining}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerEducationHoursHeader" onclick="clearSelection('ProducerEducation');" columnName="hours" arrow="true" immediate="true">
+					       <h:outputText id="producerEducationHoursHeaderText" value="#{msg.producerEducationHours}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="producerEducationHours" forceId="true" forceIdIndex="true" value="#{row.hours}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerEducationEffDateHeader" onclick="clearSelection('ProducerEducation');" columnName="effDate" arrow="true" immediate="false">
+					       <h:outputText id="producerEducationEffDateHeaderText" value="#{msg.producerEducationEffDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="producerEducationTermDateHeader" onclick="clearSelection('ProducerEducation');" columnName="termDate" arrow="true" immediate="false">
+					       <h:outputText id="producerEducationTermDateHeaderText" value="#{msg.producerEducationTermDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.termDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="ProducerEducationScroll"
+							for="ProducerEducation"
+							binding="#{ProducerAuthorizationContEducationBackingBean.producerEducationDataScroller}"
+							fastStep="10"
+							pageCountVar="ProducerEducationPageCount"
+							pageIndexVar="ProducerEducationPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerAuthorizationContEducationBackingBean.producerEducationClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="ProducerEducationScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="ProducerEducationScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="ProducerEducationScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="ProducerEducationScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="ProducerEducationScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="ProducerEducationScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="caseGroup"/>
+		<table  id="caseGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.keyInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerContEducationSegmentStateCodeLabel" forceId="true" value="#{msg.producerContEducationSegmentStateCode}"/><t:htmlTag id="producerContEducationSegmentStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerContEducationSegmentStateCode" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.stateCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerContEducationSegmentStateCodeSelectItems" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegmentStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerContEducationSegmentStateCode" id="producerContEducationSegmentStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="producerContEducationSegmentProductTrainingLabel" forceId="true" value="#{msg.producerContEducationSegmentProductTraining}"/><t:htmlTag id="producerContEducationSegmentProductTrainingReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerContEducationSegmentProductTraining" forceId="true" styleClass="textInput"   value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.productTraining}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="producerContEducationSegmentProductTrainingSelectItems" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegmentProductTrainingOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerContEducationSegmentProductTraining" id="producerContEducationSegmentProductTrainingMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentCourseHoursLabel" forceId="true" value="#{msg.producerContEducationSegmentCourseHours}"/><t:htmlTag id="producerContEducationSegmentCourseHoursReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerContEducationSegmentCourseHours" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.courseHours}" required="true" maxlength="2" size="3"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerContEducationSegmentCourseHours" id="producerContEducationSegmentCourseHoursMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentCourseNumberLabel" forceId="true" value="#{msg.producerContEducationSegmentCourseNumber}"/><t:htmlTag id="producerContEducationSegmentCourseNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="producerContEducationSegmentCourseNumber" forceId="true" styleClass="textInput"  value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.courseNumber}" required="false" maxlength="20" size="36"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="producerContEducationSegmentCourseNumber" id="producerContEducationSegmentCourseNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentCeuEffectiveDateLabel" forceId="true" value="#{msg.producerContEducationSegmentCeuEffectiveDate}"/><t:htmlTag id="producerContEducationSegmentCeuEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerContEducationSegmentCeuEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.ceuEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="producerContEducationSegmentCeuEffectiveDate" id="producerContEducationSegmentCeuEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentCeuExpirationDateLabel" forceId="true" value="#{msg.producerContEducationSegmentCeuExpirationDate}"/><t:htmlTag id="producerContEducationSegmentCeuExpirationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="producerContEducationSegmentCeuExpirationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.ceuExpirationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="producerContEducationSegmentCeuExpirationDate" id="producerContEducationSegmentCeuExpirationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="lastChange"/>
+		<table  id="lastChange"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentLastChangeOperatorLabel" forceId="true" value="#{msg.producerContEducationSegmentLastChangeOperator}"/><t:htmlTag id="producerContEducationSegmentLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerContEducationSegmentLastChangeOperator" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="producerContEducationSegmentLastChangeOperator" id="producerContEducationSegmentLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerContEducationSegmentLastChangeDateLabel" forceId="true" value="#{msg.producerContEducationSegmentLastChangeDate}"/><t:htmlTag id="producerContEducationSegmentLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerContEducationSegmentLastChangeDate" forceId="true" value="#{ProducerAuthorizationContEducationBackingBean.producerContEducationSegment.lastChangeDate}" styleClass="text"/>
+
+					<t:message for="producerContEducationSegmentLastChangeDate" id="producerContEducationSegmentLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProducerAuthorizationContEducationBackingBean.processAdd}" value="#{msg.add}" immediate="false"  onclick="return onAdd()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerAuthorizationContEducationBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{ProducerAuthorizationContEducationBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{ProducerAuthorizationContEducationBackingBean.processCancel}" 
+           onclick="onCancel()" 
+           rendered="#{ProducerAuthorizationContEducationBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerAuthorizationContEducationBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{ProducerAuthorizationContEducationBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

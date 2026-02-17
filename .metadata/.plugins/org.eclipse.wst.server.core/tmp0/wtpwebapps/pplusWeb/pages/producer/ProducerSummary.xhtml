@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerSummary_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerSummary" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerSummaryBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerSummaryBackingBean" value="#{ProducerSummaryBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerSummaryBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerSummaryBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="90%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="producerNameLabel" forceId="true" value="#{msg.producerName}"/><t:htmlTag id="producerNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="producerName" forceId="true" value="#{ProducerSummaryBackingBean.producerName}" styleClass="text"/>
+
+					<t:message for="producerName" id="producerNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="taxIDLabel" forceId="true" value="#{msg.taxID}"/><t:htmlTag id="taxIDReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="taxID" forceId="true" value="#{ProducerSummaryBackingBean.taxID}" styleClass="text"/>
+
+					<t:message for="taxID" id="taxIDMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="currentYearEarningsLabel" forceId="true" value="#{msg.currentYearEarnings}"/><t:htmlTag id="currentYearEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="currentYearEarnings" forceId="true" value="#{ProducerSummaryBackingBean.currentYearEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="currentYearEarnings" id="currentYearEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="priorYearEarningsLabel" forceId="true" value="#{msg.priorYearEarnings}"/><t:htmlTag id="priorYearEarningsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="priorYearEarnings" forceId="true" value="#{ProducerSummaryBackingBean.priorYearEarnings}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="priorYearEarnings" id="priorYearEarningsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="primAccountBalanceLabel" forceId="true" value="#{msg.primAccountBalance}"/><t:htmlTag id="primAccountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="primAccountBalance" forceId="true" value="#{ProducerSummaryBackingBean.primAccountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="primAccountBalance" id="primAccountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="pendingAdjustmentsLabel" forceId="true" value="#{msg.pendingAdjustments}"/><t:htmlTag id="pendingAdjustmentsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="pendingAdjustments" forceId="true" value="#{ProducerSummaryBackingBean.pendingAdjustments}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pendingAdjustments" id="pendingAdjustmentsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pendingPayBalanceLabel" forceId="true" value="#{msg.pendingPayBalance}"/><t:htmlTag id="pendingPayBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="pendingPayBalance" forceId="true" value="#{ProducerSummaryBackingBean.pendingPayBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="pendingPayBalance" id="pendingPayBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="outstandingAdvanceBalanceLabel" forceId="true" value="#{msg.outstandingAdvanceBalance}"/><t:htmlTag id="outstandingAdvanceBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="outstandingAdvanceBalance" forceId="true" value="#{ProducerSummaryBackingBean.outstandingAdvanceBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="outstandingAdvanceBalance" id="outstandingAdvanceBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="deferredAccountBalanceLabel" forceId="true" value="#{msg.deferredAccountBalance}"/><t:htmlTag id="deferredAccountBalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="deferredAccountBalance" forceId="true" value="#{ProducerSummaryBackingBean.deferredAccountBalance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="deferredAccountBalance" id="deferredAccountBalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="deficitAccount1BalanceLabel" forceId="true" value="#{msg.deficitAccount1Balance}"/><t:htmlTag id="deficitAccount1BalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="deficitAccount1Balance" forceId="true" value="#{ProducerSummaryBackingBean.deficitAccount1Balance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="deficitAccount1Balance" id="deficitAccount1BalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="deficitAccount2BalanceLabel" forceId="true" value="#{msg.deficitAccount2Balance}"/><t:htmlTag id="deficitAccount2BalanceReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="deficitAccount2Balance" forceId="true" value="#{ProducerSummaryBackingBean.deficitAccount2Balance}" displayValueOnly="true" styleClass="text">
+                         <a:currencyConverter displayZeroes="true"/>
+               		</t:inputText>
+
+					<t:message for="deficitAccount2Balance" id="deficitAccount2BalanceMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="deductionsIndLabel" forceId="true" value="#{msg.deductionsInd}"/><t:htmlTag id="deductionsIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="deductionsInd" forceId="true" value="#{ProducerSummaryBackingBean.deductionsInd}" styleClass="text"/>
+
+					<t:message for="deductionsInd" id="deductionsIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="achievementsIndLabel" forceId="true" value="#{msg.achievementsInd}"/><t:htmlTag id="achievementsIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="achievementsInd" forceId="true" value="#{ProducerSummaryBackingBean.achievementsInd}" styleClass="text"/>
+
+					<t:message for="achievementsInd" id="achievementsIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="distProcessingUsageIndLabel" forceId="true" value="#{msg.distProcessingUsageInd}"/><t:htmlTag id="distProcessingUsageIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="distProcessingUsageInd" forceId="true" value="#{ProducerSummaryBackingBean.distProcessingUsageInd}" styleClass="text"/>
+
+					<t:message for="distProcessingUsageInd" id="distProcessingUsageIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="assignmentsIndLabel" forceId="true" value="#{msg.assignmentsInd}"/><t:htmlTag id="assignmentsIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="assignmentsInd" forceId="true" value="#{ProducerSummaryBackingBean.assignmentsInd}" styleClass="text"/>
+
+					<t:message for="assignmentsInd" id="assignmentsIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="notesIndLabel" forceId="true" value="#{msg.notesInd}"/><t:htmlTag id="notesIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="notesInd" forceId="true" value="#{ProducerSummaryBackingBean.notesInd}" styleClass="text"/>
+
+					<t:message for="notesInd" id="notesIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerSummaryBackingBean.submit}" 
+           rendered="#{ProducerSummaryBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerSummaryBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerSummaryBackingBean.delete}" 
+           rendered="#{ProducerSummaryBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

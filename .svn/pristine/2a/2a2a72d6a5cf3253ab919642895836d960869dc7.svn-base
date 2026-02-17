@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 rel. 3 sp1 (http://www.altova.com) by NY (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menuitem="" name="Policy Advances Quick Tab" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="Y" id="PolicyAdvancesQT" inquiryeventtype="N" updateeventtype="N" quickView="Y">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<!-- SHK -->
+		<!-- custom.include type="javascript" name="hm.js"/ -->
+		<!-- SHK -->
+		<business.object name="PolicyAdvancesOverview" package="np" type="new"/>
+		<business.object name="AdvancesDetail" package="np" type="new"/>
+	</dev.details.uc>
+	<!-- quickView="Y" -->
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PolAdvGrp" occurrence="99">
+			<field name="PolicyAdvancesOverview.AdvancesDetail.prodID" label="Producer ID" controltype="text" datatype="text" picsize="10" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolicyAdvancesOverview.AdvancesDetail.profile" label="Profile" controltype="text" datatype="text" picsize="3" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="PolicyAdvancesOverview.AdvancesDetail.advanceAmt" label="Outstanding Advance" controltype="text" datatype="real.number" picsize="9.2" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Policy Advances">
+				<pgroup name="PolAdvGrp" width="100%" border="N" heading="Y" label="Outstanding Advances" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="N"/>
+				</pgroup>
+				<pgroup layout="2col" width="100%"/>
+				<pgroup layout="2col" width="100%"/>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

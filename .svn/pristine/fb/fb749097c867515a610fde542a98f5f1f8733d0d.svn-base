@@ -1,0 +1,196 @@
+##
+##  Macro used to upshift the first character of the given string
+##
+#macro( capitalize $string)
+#set($firstChar=$string.substring(0,1).toUpperCase())
+#set($remainingCharacters=$string.substring(1))
+${firstChar}${remainingCharacters}#end
+##
+## Macro used to render fields of a group.
+##
+#macro( renderfields $fields $thisGroup $groupColSpan)
+#set($fieldCount = 0)
+#set($openRow = false)
+#foreach($field in $fields)
+#set($fieldCount = $fieldCount + 1)
+#if($openRow == false)
+			<tr>
+#set($openRow = true)
+#set($rowFieldCount = 0)
+#end
+#if ($generator.isPresentationGroupSpec($field))
+				<td colspan="$groupColSpan" #if($field.valign)valign="$field.valign"#end>
+$generator.renderGroup($field)
+				</td>
+#else
+#if (! $field.flip)
+				<td class="textLabel">
+$generator.renderLabel($field)
+				</td>
+#end
+				<td#if($generator.getColSpan($field) > 1) colspan="$generator.getColSpan($field)"#end#if($field.htmlAlign) align="$field.htmlAlign"#elseif($field.flip) align="right"#end>
+$generator.renderField($field)
+$generator.renderErrorMessage($field)
+				</td>
+#if ($field.flip)
+				<td class="textLabelLeft">
+$generator.renderLabel($field)
+				</td>
+#end
+#end
+#if($field.colSpan)
+#set($rowFieldCount = $rowFieldCount + $field.colSpan)
+#else
+#set($rowFieldCount = $rowFieldCount + 1)
+#end
+#if($fieldCount == $fields.size())
+#if($rowFieldCount < $thisGroup.layout.numColumns)
+#set($colspan = ($thisGroup.layout.numColumns - $rowFieldCount)+1)
+				<td colspan="$colspan">
+					
+				</td>
+#end
+			</tr>
+#elseif($rowFieldCount >= $thisGroup.layout.numColumns)
+#set($openRow = false)
+			</tr>
+#end
+#end
+
+#end
+##
+## Macro used to render a dynamic table group start
+##
+#macro( rendergroupstart $subgrp )
+#if($generator.templatePrefix == "JSF")
+#set( $groupcond = $subgrp.CustomHideJavaCondition )
+#set( $id = $subgrp.nameToId($subgrp.name) )
+        <t:htmlTag value="tbody"#if($subgrp.CustomHideJavaCondition) rendered="#{${backingBean}.${groupcond.function}}"#elseif($subgrp.dataGroup.hasHideObjectConditions()) rendered="#{${backingBean}.${id}Rendered}" #elseif($subgrp.dataGroup.hasDisableObjectConditions()) disabled="#{${backingBean}.${id}Disabled}"#end>
+#end
+#end
+##
+## Macro used to render a dynamic table group end
+##
+#macro( rendergroupend )
+#if($generator.templatePrefix == "JSF")
+        </t:htmlTag>
+#end
+#end
+
+##
+##  Start of template
+##
+#if($generator.templatePrefix == "JSF")
+#set($rendered = $group.hasRendered(false))
+#set($onenter = $group.hasOnEnter(false))
+#set($customCond = $group.CustomHideJavaCondition)
+#set( $id = $group.nameToId($group.name) )
+        <t:div style="margin-top:7px;"#if($group.dataGroup.hasHideObjectConditions()) rendered="#{${backingBean}.${id}Rendered}"#elseif($customCond) rendered="#{${backingBean}.${customCond.function}}" #elseif($group.dataGroup.hasDisableObjectConditions()) disabled="#{${backingBean}.${id}Disabled}"#end>
+#else
+        <div align="left" style="margin-top:7px;">
+#end
+
+#if($group.name)
+		<a name="$group.name"/>
+#end
+#if ($group.link)
+		<a href="${group.link}.jsf"><img style="vertical-align: bottom;" border="0" src="/wma/images/link.gif"/></a>
+#end
+#if($group.borderWidth == "Y")
+     	<table #if($group.name) id="$generator.lowerCaseFirstChar($group.name)" #end class="panelBody" cellpadding="1" cellspacing="0" align="${group.align}"#if($group.width) width="$group.width"#end>
+#else
+		<table #if($group.name) id="$generator.lowerCaseFirstChar($group.name)" #end style="margin: 5px;" cellpadding="1" cellspacing="0"  align="${group.align}"#if($group.width) width="$group.width"#end >
+#end
+#if($group.doHeading())
+#set( $totalColumns = $group.layout.numColumns * 2 )
+		  <tr class="textTitleBar">
+				<td colspan="${totalColumns}">${generator.renderGroupHeading($group)}</td>
+		  </tr>
+#end
+##
+## Use macro to render fields in the group.
+##
+#if( $group.layoutDesc == "composite.group" )
+#set($onGroupClick = $group.hasOnClick(false))
+##			
+## Loop over children groups to make composite (all in one table with separators)
+##			
+#set( $subgroups = $group.getAllFieldsInLayoutOrder(false, false) )
+#set( $totalColumns = $group.numCompositeColumns * 2 )			
+#set( $groupCount = 0 )
+#foreach( $subgrp in $subgroups )
+#set($rendered = $subgrp.hasRendered(false))
+#set($onenter = $subgrp.hasOnEnter(false))
+#set($onclick = $subgrp.hasOnClick(false))
+#rendergroupstart( $subgrp )
+#set($groupCount = $groupCount + 1)
+#if ($groupCount > 1)
+        	<tr>
+        		<td colspan="$totalColumns">
+        			<div class="rulediv"><hr class="rule"/></div>
+#if ($subgrp.doHeading())
+					<div class="compositeGroupTitle">${generator.renderGroupHeading($subgrp)}</div>
+#end
+				</td>
+			</tr>			
+#end
+#renderfields( $subgrp.getAllFieldsInLayoutOrder(false, false) $subgrp $totalColumns )
+#rendergroupend()
+#end
+	
+#elseif( $group.layoutDesc == "panel.bar" )
+##			
+## Loop over children groups to club them in a single panel 
+##			
+#set( $subgroups = $group.getAllFieldsInLayoutOrder(false, false) )
+#set( $totalColumns = $group.numCompositeColumns * 2 )			
+#set( $groupCount = 0 )
+		<tr>
+			<td>
+#if($generator.templatePrefix == "JSF")
+			<rich:panelBar #if($group.width) width="$group.width"#end selectedPanel="#{${backingBean}.selectedPanel}" #if($group.height) height="$group.height"#end #if($group.hasOnClick(true))onclick="return $group.OnClick"#end>
+#else
+			<table>
+#end
+#foreach( $subgrp in $subgroups )
+#if($generator.templatePrefix == "JSF")
+#set($onclick = $subgrp.hasOnClick(false))
+#set($groupCount = $groupCount + 1)
+#set($id = $generator.getFieldNameAsId($subgrp.label))
+		    <rich:panelBarItem #if ($subgrp.doHeading())label="${generator.renderGroupHeading($subgrp)}" id="$id"#end #if($subgrp.hasRendered(true))rendered="#{${backingBean}.$subgrp.Rendered}"#end #if($subgrp.hasOnEnter(true))onenter="$subgrp.OnEnter"#end>
+#else
+#if($subgrp.doHeading())
+			<tr class="textTitleBar">
+				<td>${generator.renderGroupHeading($subgrp)}</td>
+			</tr>
+#end
+			<tr>
+				<td>
+#end
+#renderfields( $subgrp.getAllFieldsInLayoutOrder(false, false) $subgrp $totalColumns )
+#if($generator.templatePrefix == "JSF")
+		    </rich:panelBarItem>
+#else
+				</td>
+			</tr>
+#end
+#end
+#if($generator.templatePrefix == "JSF")
+			</rich:panelBar>
+#else
+			</table>
+#end
+			</td>
+		</tr>
+
+#else
+#set($onclick = $group.hasOnClick(false))
+#renderfields( $group.getAllFieldsInLayoutOrder(false, false) $group 2 )
+#end
+		</table>
+
+#if($generator.TemplatePrefix == "JSF")
+       </t:div>
+#else
+		</div>
+#end

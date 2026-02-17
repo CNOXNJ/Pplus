@@ -1,0 +1,15 @@
+#if($field.InTable)
+						<td class="list-column-left">
+#if($field.ReadOnly)
+							
+#else
+							<input type="text" id="$id" class="textInput numberText" value="" maxlength="$field.maxLength"#if($field.width) size="$field.width"#end/>
+#end
+						</td>
+#else
+#if($field.ReadOnly)
+					<span class="text">Read Only</span>
+#else
+					<input type="text" id="$id" class="textInput numberText" value="" required="${field.isRequired()}" maxlength="$field.maxLength" onchange="$generator.renderAbstractFieldConditionCall($field)"#if($field.width) size="$field.width"#end/>
+#end
+#end

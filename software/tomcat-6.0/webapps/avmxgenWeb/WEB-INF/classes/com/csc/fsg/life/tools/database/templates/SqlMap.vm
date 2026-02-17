@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="$tableName">
+	
+	<typeAlias alias="$alias" type="$fullyQualifiedClassNameForModel" />
+	
+	<resultMap id="${tableName}Result" class="$alias">
+#foreach($columnData in $ColumnDataList)
+		<result property="$columnData.modelColumnName" column="$columnData.columnName" #if($td.hasColumnDescriptor($columnData.columnName))
+#set( $cd = $td.getColumnDescriptor($columnData.columnName) )
+#if($cd.hasTypeHandler())
+typeHandler="$cd.getTypeHandler()"
+#end	
+#end	
+/>
+#end
+	</resultMap>
+
+## Insert sql
+#if($td.genInsert)
+	<insert id="insert${tableName}" parameterClass="$alias">
+		INSERT into ${schema}.${tableName}(
+#foreach($columnData in $ColumnDataList)
+				${columnData.columnName}#if($velocityCount < ${ColumnDataList.size()}),#end
+
+#end 
+			) VALUES (
+#foreach($columnData in $ColumnDataList)
+                #${columnData.modelColumnName}#if(${columnData.isDate()}):DATE#elseif(${columnData.isInt()}):INT#elseif(${columnData.isDouble()}):DOUBLE#end# #if($velocityCount < ${ColumnDataList.size()}),#end 
+
+#end 
+			)
+	</insert>
+
+#end
+## update SQL
+#if($td.genUpdate)
+	<update id="update${tableName}" parameterClass="$alias">
+		UPDATE ${schema}.${tableName} SET 
+#foreach($columnData in $NonPrimaryKeyList)
+			${columnData.columnName} = #${columnData.modelColumnName}#if(${columnData.isDate()}):DATE#elseif(${columnData.isInt()}):INT#elseif(${columnData.isDouble()}):DOUBLE#end# #if($velocityCount < ${NonPrimaryKeyList.size()}),#end 
+
+#end 
+		WHERE 
+#foreach($columnData in $PrimaryKeyList)
+#if($velocityCount == ${PrimaryKeyList.size()})
+			${columnData.columnName} = #${columnData.modelColumnName}#
+#else
+			${columnData.columnName} = #${columnData.modelColumnName}# AND			
+#end
+#end
+	</update>
+
+#end
+## delete SQL
+#if($td.genDelete)
+	<delete id="delete${tableName}" parameterClass="$alias">
+		DELETE FROM ${schema}.${tableName} WHERE 
+#foreach($columnData in $PrimaryKeyList)
+#if($velocityCount == ${PrimaryKeyList.size()})
+			${columnData.columnName} = #${columnData.modelColumnName}#
+#else
+			${columnData.columnName} = #${columnData.modelColumnName}# AND			
+#end
+#end
+	</delete>
+##
+## Macro used to render fields of a group.
+##
+#macro( selectcolumns )
+#foreach($columnData in $ColumnDataList)
+#if($columnData.trimColumn)
+			RTRIM(${columnData.columnName}) as ${columnData.columnName}#if($velocityCount != $ColumnDataList.size()),#end 
+#else			
+			${columnData.columnName}#if($velocityCount != $ColumnDataList.size()),#end 
+#end
+	
+#end
+#end
+#end			
+
+## select SQL based on primaryKey
+	<select id="selectByPrimaryKeyFrom${tableName}" resultMap="${tableName}Result" parameterClass="$alias">
+		SELECT 
+#selectcolumns()
+		FROM ${schema}.${tableName} WHERE 
+#foreach($columnData in $PrimaryKeyList)
+#if($velocityCount == ${PrimaryKeyList.size()})
+			${columnData.columnName} = #${columnData.modelColumnName}#
+#else
+			${columnData.columnName} = #${columnData.modelColumnName}# AND			
+#end
+#end
+	</select>
+	
+#if($td.genSelectAll)
+	<select id="selectAllFrom${tableName}" resultMap="${tableName}Result">
+		SELECT 
+#selectcolumns()
+		FROM ${schema}.${tableName} WHERE 1=1
+	</select>
+
+#end
+	<select id="selectListFrom${tableName}" resultMap="${tableName}Result" parameterClass="$alias">
+		SELECT 
+#selectcolumns()
+		FROM ${schema}.${tableName}
+		<dynamic prepend="where">
+#foreach($columnData in $ColumnDataList)
+			<isNotEmpty prepend="AND" property="${columnData.modelColumnName}">
+				${columnData.columnName} = #${columnData.modelColumnName}#
+			</isNotEmpty>
+#end
+		</dynamic>
+	</select>
+</sqlMap>

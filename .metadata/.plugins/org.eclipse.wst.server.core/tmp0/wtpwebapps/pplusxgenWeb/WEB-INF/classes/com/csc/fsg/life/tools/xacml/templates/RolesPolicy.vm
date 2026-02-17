@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE PolicySet [
+<!ENTITY xacml "urn:oasis:names:tc:xacml:2.0:">
+<!ENTITY xml "http://www.w3.org/2001/XMLSchema#">
+<!ENTITY rule-combine "urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:">
+<!ENTITY policy-combine "urn:oasis:names:tc:xacml:1.0:policy-combining-algorithm:">
+<!ENTITY function "urn:oasis:names:tc:xacml:1.0:function:">
+<!ENTITY subject-category "urn:oasis:names:tc:xacml:1.0:subject-category:">
+<!ENTITY subject "urn:oasis:names:tc:xacml:1.0:subject:">
+<!ENTITY resource "urn:oasis:names:tc:xacml:1.0:resource:">
+<!ENTITY action "urn:oasis:names:tc:xacml:1.0:action:">
+<!ENTITY environment "urn:oasis:names:tc:xacml:1.0:environment:">
+]>
+<PolicySet PolicyCombiningAlgId="&policy-combine;permit-overrides"
+	PolicySetId="Root:RPS:$app"
+	xmlns="urn:oasis:names:tc:xacml:2.0:policy:schema:os"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Target/>
+#foreach( $key in $role.keySet() )
+	<PolicySet PolicyCombiningAlgId="&policy-combine;permit-overrides" PolicySetId="RPS:$role.get($key)">
+		<Target>
+			<Subjects>
+				<Subject>
+					<SubjectMatch MatchId="&function;string-equal">
+						<AttributeValue DataType="&xml;string">$role.get($key)</AttributeValue>
+						<SubjectAttributeDesignator AttributeId="&subject;role" DataType="&xml;string" MustBePresent="false"/>
+					</SubjectMatch>
+				</Subject>
+			</Subjects>
+		</Target>
+		<PolicySetIdReference>PPS:$role.get($key)</PolicySetIdReference>
+	</PolicySet>
+#end
+</PolicySet>

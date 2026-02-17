@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ENTITY % ppluscommon SYSTEM "ppluscommon.dtd">
+%ppluscommon;
+<!ENTITY % common SYSTEM "common.dtd">
+%common;
+
+
+<!ELEMENT pplususecase (revision.history,
+                   docdescription?,
+                   dev.details.uc,
+                   specification,
+                   data?, 
+                   conv.errors?,
+                   presentation?)>
+<!ATTLIST pplususecase
+	name        CDATA #REQUIRED
+	menu (producer | producer.inquirymaintenance | producer.financials | producer.performance | producer.template | organization | organization.setprocessingcompany | organization.relationshipsaggregate | account | reports | rules | rules.compensation | rules.distribution | information | not.on.menus) #REQUIRED
+    menuitem    CDATA #REQUIRED
+	trx         CDATA #REQUIRED
+	functional.area CDATA #IMPLIED
+	business.event CDATA #IMPLIED
+	business.function CDATA #IMPLIED
+	business.event.type (ADD | INQUIRY | INQUIRY.UPDATE | UPDATE) #IMPLIED
+>
+
+
+<!-- Developer details for the whole use case -->
+<!ELEMENT dev.details.uc (custom.include*, custom.import*, business.object*)>
+<!ATTLIST dev.details.uc
+	eventid               	CDATA             #IMPLIED
+	id                    	CDATA             #IMPLIED
+	inquiryeventtype        (Y|N)             #IMPLIED
+	updateeventtype         (Y|N)             #IMPLIED
+	addeventtype            (Y|N)             #IMPLIED
+	deleteeventtype         (Y|N)             #IMPLIED
+	quickView				(Y|N)			  #IMPLIED
+	generateBO				(Y|N)			  #IMPLIED
+	generateService 		(Y | N) 		  #IMPLIED
+	event.condition.handler CDATA #IMPLIED
+	jboEditClass          	CDATA             #IMPLIED
+	jboSuperClass         	CDATA             #IMPLIED
+	existingJbo         	CDATA             #IMPLIED
+	jboType                 (JBO|DB2BO)       #IMPLIED
+	jboInterface         	CDATA             #IMPLIED
+	axPackage             	CDATA             #IMPLIED
+	jboPackage            	CDATA             #IMPLIED
+	dcrcReturnClass       	CDATA             #IMPLIED
+	dcrcReturnClassPackage	CDATA	          #IMPLIED
+	returnMultiple          (Y|N)             #IMPLIED	
+	custom.init.code        CDATA             #IMPLIED
+	custom.submit.code      (Y|N)             #IMPLIED
+	custom.jbo.creaet.code  CDATA             #IMPLIED
+	custom.dc               (Y|N)             #IMPLIED
+	custom.wizard.builder 	(Y|N)             #IMPLIED
+	adopt.handler           CDATA             #IMPLIED
+	custom.dq.trx           (Y|N)             #IMPLIED
+>
+
+<!ELEMENT business.object EMPTY>
+<!ATTLIST business.object 
+	name            CDATA            			 #REQUIRED
+	alias			CDATA		  	 			 #IMPLIED
+	package 		(producer|office|policy|template|np)  #IMPLIED
+	type 			(fsconnect|new)  			 #IMPLIED
+>
+<!ELEMENT custom.include EMPTY>
+<!ATTLIST custom.include
+	name CDATA             #REQUIRED
+	type (jsp|javascript) #REQUIRED
+>
+
+<!ELEMENT custom.import EMPTY>
+<!ATTLIST custom.import
+	name CDATA #REQUIRED
+>
+<!ELEMENT business.process.overview %description.element;>
+<!-- Specification -->
+<!ELEMENT specification (business.process.overview, pplus.specific.processing, related.documents, special.considerations)>
+<!ELEMENT pplus.specific.processing (navigation, pending.events, error.events, history, page.errors, preserve.page.state*)>
+<!ELEMENT pending.events %description.element;>
+<!ATTLIST pending.events
+	applicable (Y | N) #REQUIRED
+      updateable          (Y|N) #IMPLIED
+      return.navigation (Y | N) #IMPLIED
+>
+<!ELEMENT error.events %description.element;>
+<!ATTLIST error.events
+	applicable (Y | N) #REQUIRED
+      updateable          (Y|N) #IMPLIED
+      return.navigation (Y | N) #IMPLIED
+>
+<!ELEMENT history %description.element;>
+<!ATTLIST history
+	type (Account | Producer | Maintenance | None) #IMPLIED
+      reversable           (Y|N) #IMPLIED
+>
+<!ELEMENT preserve.page.state EMPTY>
+<!ATTLIST preserve.page.state
+	page (producer.history|policy.history|precalc.comp.history) #REQUIRED
+>
+<!ELEMENT navigation (#PCDATA)>
+<!-- Description from doc. -->
+<!ELEMENT docdescription %description.element; >
+<!-- conversion errors or warnings -->
+<!ELEMENT conv.errors (P*)>
+<!-- Presentation section -->
+<!ELEMENT presentation (shortcuts?, pages)>
+<!ATTLIST presentation 
+     num.shortcuts.in.row CDATA #IMPLIED
+>
+
+<!ELEMENT shortcuts (stab*)>
+<!ATTLIST shortcuts
+     dynamic.file CDATA #IMPLIED
+>
+<!ELEMENT stab (custom.cond?)>
+<!ATTLIST stab
+     name     CDATA #REQUIRED
+     menuitem CDATA #IMPLIED 
+     top.level.menu.item %top.level.menu.item; #IMPLIED
+     action   CDATA #IMPLIED
+     enableAttr (EnableActive|EnableInactive|Disabled) #IMPLIED
+     numLines (1|2) #IMPLIED
+>
+
+<!ELEMENT pages (page+)>
+<!ATTLIST pages
+	style (default|wizard1|popup) #IMPLIED
+	wizard.template     CDATA #IMPLIED
+>
+
+<!ELEMENT page (standard.buttons?, dev.details.page?,(pgroup|pcomponent)+)>
+<!ATTLIST page
+	title           CDATA  #REQUIRED
+	dynamic.title   (Y|N)  "N"
+	submit          (Y|N)  "Y"
+	reset           (Y|N)  "Y"
+	delete (Y | N) "Y"
+	topOfPage (Y | N) "Y"
+	width   		CDATA  #IMPLIED
+	id 				ID 	   #IMPLIED
+	wizard.level    (0|1|2|3|4|summary) #IMPLIED
+	mnemonic CDATA            #IMPLIED
+	custom.init.code CDATA    #IMPLIED
+>
+<!ELEMENT standard.buttons (submit?, cancel?, next?, previous?, finish?, delete?)>
+<!ELEMENT submit EMPTY>
+<!ATTLIST submit
+        available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT delete EMPTY>
+<!ATTLIST delete
+	available (Y | N) "Y"
+	action CDATA #IMPLIED
+	onclick CDATA #IMPLIED
+>
+<!ELEMENT cancel EMPTY>
+<!ATTLIST cancel
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT next EMPTY>
+<!ATTLIST next
+        available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT previous EMPTY>
+<!ATTLIST previous
+        available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT finish EMPTY>
+<!ATTLIST finish
+        available  (Y|N)  "Y"
+	action     CDATA  #IMPLIED
+	onclick    CDATA  #IMPLIED
+>
+<!ELEMENT dev.details.page (iframes*, ajax.features?)>
+<!ELEMENT iframes EMPTY>
+<!ATTLIST iframes
+	name ID #REQUIRED
+>
+<!ELEMENT ajax.features (poll*, js.function*)>
+<!ELEMENT poll (rerender.mainform?, rerender.messages?, rerender.element*)>
+<!ATTLIST poll
+	name ID #REQUIRED
+	interval CDATA #IMPLIED
+	enabled CDATA #IMPLIED
+	action CDATA #IMPLIED
+	oncomplete CDATA #IMPLIED
+>
+<!ELEMENT js.function (rerender.mainform?, rerender.messages?, rerender.element*)>
+<!ATTLIST js.function
+	name CDATA #REQUIRED
+	action CDATA #REQUIRED
+	oncomplete CDATA #IMPLIED
+>

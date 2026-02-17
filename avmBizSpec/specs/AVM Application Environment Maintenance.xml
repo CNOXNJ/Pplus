@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC Financial Services Group (CSC Financial Services Group) -->
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Application Environment Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="ApplicationEnvironmentMaintenance" axPackage="environment" inquiryeventtype="N" addeventtype="N" updateeventtype="N" deleteeventtype="N" jboType="DB2BO" custom.init.code="init()">
+		<custom.include type="javascript" name="ApplicationEnvironmentMaintenance.js"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="ApplicationEnvironmentIndexTable" occurrence="99">
+			<dev.details.g existingJbo="ApplicationEnvironmentIndexModel"/>
+			<field controltype="text" datatype="text" label="Application" name="avAppEnvList.applId" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment" name="avAppEnvList.envrnmntId" picsize="33" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="avAppEnvList.description" picsize="60" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="ApplicationEnvironmentMaintenanceDetail">
+			<field controltype="dropdown" datatype="text" label="Application" name="AvapenModel.applKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Environment" name="AvapenModel.envrnmntKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="updateMode" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AvapenModel.description" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<conditions>
+					<custom.cond function="baseChangeAllowed" type="java" action="disable"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AvapenModel.lstChangedBy" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="AvapenModel.lstChangeDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="PromotionFromInformation">
+			<field controltype="text" datatype="text" label="From Environment" name="AvapenModel.fromPrmtEnvrm" picsize="25" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Promotion Date" name="AvapenModel.fromPrmtDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Promotion Operator" name="AvapenModel.fromPrmtBy" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Option Used" name="AvapenModel.fromPrmtOption" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="PromoteOption"/>
+			</field>
+			<field controltype="date" datatype="date" label="Change Date Used" name="AvapenModel.fromPrmtChgDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Project Used" name="AvapenModel.fromPrmtChgProj" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Import File" name="AvapenModel.fromExportFile" picsize="30" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="PromotionToInformation">
+			<field controltype="text" datatype="text" label="To Environment" name="AvapenModel.toPrmtEnvrm" picsize="25" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Promoted On Date" name="AvapenModel.toPrmtDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Promoted By Operator" name="AvapenModel.toPrmtBy" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Option Used" name="AvapenModel.toPrmtOption" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="PromoteOption"/>
+			</field>
+			<field controltype="date" datatype="date" label="Change Date Used" name="AvapenModel.toPrmtChgDate" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Project Used" name="AvapenModel.toPrmtChgProj" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Export File" name="AvapenModel.toExportFile" picsize="30" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Index" id="ApplicationEnvironmentIndex">
+				<pgroup name="ApplicationEnvironmentIndexTable" label="Available Application/Environments" heading="Y" layout="table" table.pageable="Y" table.rows="18">
+					<dev.details.pgroup selection="single" sort="Y"/>
+				</pgroup>
+				<pgroup layout="5col">
+					<button name="cmdViewPages" label="View Pages" type="other" action="viewPages()" onclick="viewPagesClicked()">
+						<description>Brings user to application environment page index</description>
+					</button>
+					<button name="cmdAdd" label="Add" type="other" action="addApplicationEnvironment()">
+						<description>Brings user to maintenance page to attach an application to a environment</description>
+					</button>
+					<button name="cmdMaintain" label="Maintain" type="other" action="maintainApplicationEnvironment()" onclick="maintainClicked()">
+						<description>Brings user to maintenance page to view and make changes on the selected row</description>
+					</button>
+					<button name="cmdPromote" label="Promote / Export" type="other" action="exportFields()" onclick="exportClicked()">
+						<description>Brings user to promotion page to promote Fields to another environment</description>
+					</button>
+					<button name="cmdImport" label="Import" type="other" action="importFields()" onclick="importClicked()">
+						<description>Brings user to import page to import Fields from an export file</description>
+					</button>
+				</pgroup>
+			</page>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Maintenance" id="ApplicationEnvironmentDetail">
+				<pgroup name="ApplicationEnvironmentMaintenanceDetail" label="Application/Environment Information" heading="Y" layout="2col">
+					<pfield name="AvapenModel.description" colspan="4" visible.picsize="35"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<pgroup name="PromotionFromInformation" label="Last Promotion From Information" layout="1col" border="Y" heading="Y" align="left"/>
+					<pgroup name="PromotionToInformation" label="Promoted To Information" layout="1col" border="Y" heading="Y" align="left"/>
+				</pgroup>
+				<pgroup layout="3col">
+					<button name="cmdProcess" label="Process" type="other" action="submit()" onclick="processClicked()">
+						<description>Processes Insert/Update</description>
+						<custom.cond type="java" action="disable" function="baseChangeAllowed"/>
+					</button>
+					<button name="cancel" label="Cancel" type="cancel" action="cancel()">
+						<description>Cancels any chages and redirects user back to Index Page</description>
+					</button>
+					<button name="cmdDelete" label="Delete" type="other" action="delete()" onclick="deleteClicked()">
+						<description>Removes the application\environment from the AVAPEN Table</description>
+						<custom.cond type="java" action="disable" function="deleteDisable"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

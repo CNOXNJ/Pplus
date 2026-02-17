@@ -1,0 +1,877 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/MassProducerOfficeChange.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          reversalCode_changed();
+          typeOfChngOnChange();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/organization/MassProducerOfficeChange_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function reversalCode_changed()
+    {
+        if (getById("reversalCode") == null)
+            return;
+        var fieldValue;
+		if (getById("reversalCode").checked)
+		    fieldValue = "Y";
+	    else
+		    fieldValue = "N";
+        if (fieldValue == "N")
+        {
+            var obj = getById("agentMassChangeAgentMassChangeTransactionInformationProcessDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("agentMassChangeAgentMassChangeTransactionInformationProcessDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("agentMassChangeAgentMassChangeTransactionInformationProcessDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("agentMassChangeAgentMassChangeTransactionInformationProcessDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "N")
+        {
+            var obj = getById("agentMassChangeAgentMassChangeTransactionInformationCpmCounter");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("agentMassChangeAgentMassChangeTransactionInformationCpmCounter");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.organization.MassProducerOfficeChange" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{MassProducerOfficeChangeBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="MassProducerOfficeChangeBackingBean" value="#{MassProducerOfficeChangeBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{MassProducerOfficeChangeBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{MassProducerOfficeChangeBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{MassProducerOfficeChangeBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.typeOfChange}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="originatorLabel" forceId="true" value="#{msg.originator}"/><t:htmlTag id="originatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="originator" forceId="true" value="#{MassProducerOfficeChangeBackingBean.originator}" styleClass="text"/>
+
+					<t:message for="originator" id="originatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="originationDateLabel" forceId="true" value="#{msg.originationDate}"/><t:htmlTag id="originationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="originationDate" forceId="true" value="#{MassProducerOfficeChangeBackingBean.originationDate}" styleClass="text"/>
+
+					<t:message for="originationDate" id="originationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="typeOfChngLabel" forceId="true" value="#{msg.typeOfChng}"/><t:htmlTag id="typeOfChngReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="typeOfChng" forceId="true" value="#{MassProducerOfficeChangeBackingBean.typeOfChng}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						immediate="true" valueChangeListener="#{MassProducerOfficeChangeBackingBean.resetFields}"						onclick="setFieldChange(true); typeOfChngOnChange();this.form.onsubmit();this.form.submit(); "
+						>
+						<f:selectItems value="#{MassProducerOfficeChangeBackingBean.typeOfChngOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="typeOfChng" id="typeOfChngMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeEffectiveDateLabel" forceId="true" value="#{msg.agentMassChangeEffectiveDate}"/><t:htmlTag id="agentMassChangeEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentMassChangeEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassProducerOfficeChangeBackingBean.agentMassChange.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentMassChangeEffectiveDate" id="agentMassChangeEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ProducerAgreementsGroup"/>
+		<table  id="producerAgreementsGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="8"> #{msg.producerAgreementsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationOldAgentIdLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationOldAgentId}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationOldAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationOldAgentId" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.oldAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationOldAgentId" id="agentMassChangeAgentMassChangeTransactionInformationOldAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationOldAgentProfileLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationOldAgentProfile}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationOldAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationOldAgentProfile" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.oldAgentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationOldAgentProfile" id="agentMassChangeAgentMassChangeTransactionInformationOldAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationNewAgentIdLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationNewAgentId}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationNewAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationNewAgentId" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.newAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationNewAgentId" id="agentMassChangeAgentMassChangeTransactionInformationNewAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationNewAgentProfileLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationNewAgentProfile}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationNewAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationNewAgentProfile" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.newAgentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationNewAgentProfile" id="agentMassChangeAgentMassChangeTransactionInformationNewAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="oldAgentNameLabel" forceId="true" value="#{msg.oldAgentName}"/><t:htmlTag id="oldAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:outputText id="oldAgentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.oldAgentName}" styleClass="text"/>
+
+					<t:message for="oldAgentName" id="oldAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="newAgentNameLabel" forceId="true" value="#{msg.newAgentName}"/><t:htmlTag id="newAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:outputText id="newAgentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.newAgentName}" styleClass="text"/>
+
+					<t:message for="newAgentName" id="newAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="replacementHierIndLabel" forceId="true" value="#{msg.replacementHierInd}"/><t:htmlTag id="replacementHierIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="replacementHierInd" forceId="true" value="#{MassProducerOfficeChangeBackingBean.replacementHierInd}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="replacementHierInd" id="replacementHierIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="4">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ServicingProducersGroup"/>
+		<table  id="servicingProducersGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.servicingProducersGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentIdLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentId}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentId" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.oldServicingAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentId" id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="oldServicingAgentNameLabel" forceId="true" value="#{msg.oldServicingAgentName}"/><t:htmlTag id="oldServicingAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="oldServicingAgentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.oldServicingAgentName}" styleClass="text"/>
+
+					<t:message for="oldServicingAgentName" id="oldServicingAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentIdLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentId}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentId" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.newServicingAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentId" id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="newServicingAgentNameLabel" forceId="true" value="#{msg.newServicingAgentName}"/><t:htmlTag id="newServicingAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="newServicingAgentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.newServicingAgentName}" styleClass="text"/>
+
+					<t:message for="newServicingAgentName" id="newServicingAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ServicingOfficesGroup"/>
+		<table  id="servicingOfficesGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.servicingOfficesGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgencyLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationOldServicingAgency}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgencyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgency" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.oldServicingAgency}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgency" id="agentMassChangeAgentMassChangeTransactionInformationOldServicingAgencyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="oldServicingAgencyNameLabel" forceId="true" value="#{msg.oldServicingAgencyName}"/><t:htmlTag id="oldServicingAgencyNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="oldServicingAgencyName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.oldServicingAgencyName}" styleClass="text"/>
+
+					<t:message for="oldServicingAgencyName" id="oldServicingAgencyNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgencyLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationNewServicingAgency}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgencyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgency" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.newServicingAgency}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgency" id="agentMassChangeAgentMassChangeTransactionInformationNewServicingAgencyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="newServicingAgencyNameLabel" forceId="true" value="#{msg.newServicingAgencyName}"/><t:htmlTag id="newServicingAgencyNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="newServicingAgencyName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.newServicingAgencyName}" styleClass="text"/>
+
+					<t:message for="newServicingAgencyName" id="newServicingAgencyNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="verifyButton" forceId="true" styleClass="button"  action="#{MassProducerOfficeChangeBackingBean.verify_1}" value="#{msg.verifyButton}" immediate="false"  onclick="return onClickVerify()"/>
+
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.selectionCriteriaOptionalGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SelectionCriteria1"/>
+		<table  id="selectionCriteria1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.policyNumberRange}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="verifySelectionCriteria" forceId="true" styleClass="button"  action="#{MassProducerOfficeChangeBackingBean.verify_2}" value="#{msg.verifySelectionCriteria}" immediate="false"  onclick="return onClickVerify()"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationAgentIdLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationAgentId}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationAgentId" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.agentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationAgentId" id="agentMassChangeAgentMassChangeTransactionInformationAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationAgentProfileLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationAgentProfile}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationAgentProfile" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.agentProfile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationAgentProfile" id="agentMassChangeAgentMassChangeTransactionInformationAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumberLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumber}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumber" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.policyFromNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumber" id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentNameLabel" forceId="true" value="#{msg.agentName}"/><t:htmlTag id="agentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.agentName}" styleClass="text"/>
+
+					<t:message for="agentName" id="agentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumberLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumber}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumber" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.policyThruNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumber" id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SelectionCriteria2"/>
+		<table  id="selectionCriteria2"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentMassChangeAgentMassChangeTransactionInformationPolicyStatusLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationPolicyStatus}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationPolicyStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="agentMassChangeAgentMassChangeTransactionInformationPolicyStatus" forceId="true" value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.policyStatus}" styleClass="radioLabel"
+												onclick="setFieldChange(true); enableButton(); "
+						>
+						<f:selectItems value="#{MassProducerOfficeChangeBackingBean.agentMassChangeAgentMassChangeTransactionInformationPolicyStatusOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationPolicyStatus" id="agentMassChangeAgentMassChangeTransactionInformationPolicyStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationServicingAgentLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationServicingAgent}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationServicingAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationServicingAgent" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.servicingAgent}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationServicingAgent" id="agentMassChangeAgentMassChangeTransactionInformationServicingAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.policyDateRange}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="servicingAgentNameLabel" forceId="true" value="#{msg.servicingAgentName}"/><t:htmlTag id="servicingAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="servicingAgentName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.servicingAgentName}" styleClass="text"/>
+
+					<t:message for="servicingAgentName" id="servicingAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromDateLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationPolicyFromDate}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.policyFromDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationPolicyFromDate" id="agentMassChangeAgentMassChangeTransactionInformationPolicyFromDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCodeLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationAgentRoleCode}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCode" forceId="true" styleClass="textInput"   value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.agentRoleCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCodeSelectItems" value="#{MassProducerOfficeChangeBackingBean.agentMassChangeAgentMassChangeTransactionInformationAgentRoleCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCode" id="agentMassChangeAgentMassChangeTransactionInformationAgentRoleCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruDateLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationPolicyThruDate}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.policyThruDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationPolicyThruDate" id="agentMassChangeAgentMassChangeTransactionInformationPolicyThruDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationServicingAgencyLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationServicingAgency}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationServicingAgencyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationServicingAgency" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.servicingAgency}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationServicingAgency" id="agentMassChangeAgentMassChangeTransactionInformationServicingAgencyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="servicingAgencyNameLabel" forceId="true" value="#{msg.servicingAgencyName}"/><t:htmlTag id="servicingAgencyNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="servicingAgencyName" forceId="true" value="#{MassProducerOfficeChangeBackingBean.servicingAgencyName}" styleClass="text"/>
+
+					<t:message for="servicingAgencyName" id="servicingAgencyNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentMassChangeAgentMassChangeTransactionInformationProductCodeLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationProductCode}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationProductCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentMassChangeAgentMassChangeTransactionInformationProductCode" forceId="true" styleClass="textInput"   value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.productCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentMassChangeAgentMassChangeTransactionInformationProductCodeSelectItems" value="#{MassProducerOfficeChangeBackingBean.agentMassChangeAgentMassChangeTransactionInformationProductCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationProductCode" id="agentMassChangeAgentMassChangeTransactionInformationProductCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCodeLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCode}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCode" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.coveragePlanCode}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCode" id="agentMassChangeAgentMassChangeTransactionInformationCoveragePlanCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="agentMassChangeAgentMassChangeTransactionInformationIssueStateLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationIssueState}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationIssueStateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentMassChangeAgentMassChangeTransactionInformationIssueState" forceId="true" styleClass="textInput"   value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.issueState}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentMassChangeAgentMassChangeTransactionInformationIssueStateSelectItems" value="#{MassProducerOfficeChangeBackingBean.agentMassChangeAgentMassChangeTransactionInformationIssueStateOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationIssueState" id="agentMassChangeAgentMassChangeTransactionInformationIssueStateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="4">
+        			<div class="rulediv"><hr class="rule"/></div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationCommentLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationComment}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationCommentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationComment" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.comment}" required="false" maxlength="50" size="88"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationComment" id="agentMassChangeAgentMassChangeTransactionInformationCommentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationCpmCounterLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationCpmCounter}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationCpmCounterReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="agentMassChangeAgentMassChangeTransactionInformationCpmCounter" forceId="true" styleClass="textInput"  value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.cpmCounter}" required="false" maxlength="8" size="10"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationCpmCounter" id="agentMassChangeAgentMassChangeTransactionInformationCpmCounterMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="reversalCodeLabel" forceId="true" value="#{msg.reversalCode}"/><t:htmlTag id="reversalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="reversalCode" forceId="true" value="#{MassProducerOfficeChangeBackingBean.reversalCode}"  onclick="setFieldChange(true);reversalCode_changed();enableButton();"  />
+
+					<t:message for="reversalCode" id="reversalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="agentMassChangeAgentMassChangeTransactionInformationProcessDateLabel" forceId="true" value="#{msg.agentMassChangeAgentMassChangeTransactionInformationProcessDate}"/><t:htmlTag id="agentMassChangeAgentMassChangeTransactionInformationProcessDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="agentMassChangeAgentMassChangeTransactionInformationProcessDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{MassProducerOfficeChangeBackingBean.agentMassChange.agentMassChangeTransactionInformation.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="agentMassChangeAgentMassChangeTransactionInformationProcessDate" id="agentMassChangeAgentMassChangeTransactionInformationProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{MassProducerOfficeChangeBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{MassProducerOfficeChangeBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{MassProducerOfficeChangeBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{MassProducerOfficeChangeBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{MassProducerOfficeChangeBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{MassProducerOfficeChangeBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

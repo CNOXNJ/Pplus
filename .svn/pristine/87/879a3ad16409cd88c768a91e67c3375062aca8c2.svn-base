@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ACR_HINDEX">
+	
+	<typeAlias alias="LICENCELOA" type="com.csc.fsg.life.pplus.arch.bo.LicenseLoaModelImpl" />
+	
+	<resultMap id="LICENCELOAResult" class="LICENCELOA">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="licenseType" column="LICENSE_TYPE" />
+		<result property="licenseNumber" column="LICENSE_NUMBER" />
+		<result property="corporateAgentId" column="CORPORATE_AGENT_ID" />
+		<result property="countryCode" column="COUNTRY_CODE" />
+		<result property="residentInd" column="RESIDENT_IND" />
+		<result property="licExpirationDte" column="LIC_EXPIRATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="licLoaEffDt" column="LIC_LOA_EFF_DT" />
+		<result property="licenseLoa" column="LICENSE_LOA" />
+		<result property="licLoaTermDt" column="LIC_LOA_TERM_DT" />
+		<result property="lastChangeOper" column="LAST_CHANGE_OPER" />
+		<result property="loaLastChangeDte" column="LAST_CHANGE_DTE_1" />
+		<result property="licenseLoaStatus" column="LICENSE_LOA_STATUS" />
+		<result property="termLoaReason" column="TERM_LOA_REASON" />
+		<result property="loaUserArea" column="USER_AREA_1" />
+		<result property="loaTimeStamp" column="TIME_STAMP_1" />
+	</resultMap>
+
+	<select id="selectListFromLicenseLoa" resultMap="LICENCELOAResult" parameterClass="LICENCELOA">
+		Select 
+			RTRIM(A.MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(A.MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(A.STATE_CODE) as STATE_CODE,	
+			A.LICENSE_TYPE,	
+			RTRIM(A.LICENSE_NUMBER) as LICENSE_NUMBER,	
+			RTRIM(A.CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(A.COUNTRY_CODE) as COUNTRY_CODE,	
+			A.RESIDENT_IND,	
+			A.LIC_EXPIRATION_DTE,	
+			RTRIM(A.LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			A.LAST_CHANGE_DTE,	
+			RTRIM(A.USER_AREA) as USER_AREA,	
+			A.TIME_STAMP as TIME_STAMP,
+			B.LIC_LOA_EFF_DT,	
+			RTRIM(B.LICENSE_LOA) as LICENSE_LOA,	
+			LIC_LOA_TERM_DT,	
+			RTRIM(B.LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			B.LAST_CHANGE_DTE as LAST_CHANGE_DTE_1,	
+			B.LICENSE_LOA_STATUS,	
+			RTRIM(B.TERM_LOA_REASON) as TERM_LOA_REASON,	
+			RTRIM(B.USER_AREA) as USER_AREA_1,	
+			B.TIME_STAMP as TIME_STAMP_1  
+		from ${schema}.LICENSE A, ${schema}.LICLOA B 
+		WHERE A.MSTR_COMPANY_CODE = B.MSTR_COMPANY_CODE 
+			  AND 
+			  A.MSTR_AGENT_ID = B.MSTR_AGENT_ID 
+			  AND 
+			  A.STATE_CODE = B.STATE_CODE 
+			  AND 
+			  A.LICENSE_TYPE = B.LICENSE_TYPE 
+			  AND 
+			  A.MSTR_AGENT_Id  = #mstrAgentId#
+
+		UNION
+
+		Select  
+			RTRIM(A.MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(A.MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(A.STATE_CODE) as STATE_CODE,	
+			A.LICENSE_TYPE,	
+			RTRIM(A.LICENSE_NUMBER) as LICENSE_NUMBER,	
+			RTRIM(A.CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(A.COUNTRY_CODE) as COUNTRY_CODE,	
+			A.RESIDENT_IND,	
+			A.LIC_EXPIRATION_DTE,	
+			RTRIM(A.LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			A.LAST_CHANGE_DTE,	
+			RTRIM(A.USER_AREA) as USER_AREA,	
+			A.TIME_STAMP as TIME_STAMP,
+			B.LIC_LOA_EFF_DT,	
+			RTRIM(B.LICENSE_LOA) as LICENSE_LOA,	
+			LIC_LOA_TERM_DT,	
+			RTRIM(B.LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			B.LAST_CHANGE_DTE as LAST_CHANGE_DTE_1,	
+			B.LICENSE_LOA_STATUS,	
+			RTRIM(B.TERM_LOA_REASON) as TERM_LOA_REASON,	
+			RTRIM(B.USER_AREA) as USER_AREA_1,	
+			B.TIME_STAMP as TIME_STAMP_1
+		from ${schema}.LICENSE A, ${schema}.LICLOA B 
+		WHERE A.MSTR_COMPANY_CODE = B.MSTR_COMPANY_CODE 
+		      AND 
+		      A.STATE_CODE = B.STATE_CODE 
+		      AND 
+		      A.LICENSE_TYPE = 'S' 
+		      AND 
+		      B.LICENSE_TYPE = 'F' 
+		      AND 
+		      A.CORPORATE_AGENT_ID = B.MSTR_AGENT_ID 
+		      AND 
+		      A.MSTR_AGENT_Id  = #mstrAgentId#
+		      
+		ORDER BY 3,4,15
+		 
+	</select>
+</sqlMap>

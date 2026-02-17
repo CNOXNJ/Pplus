@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase menu="reports" menuitem="Real Time Events Index" name="Real Time Events Index" trx=" "
+business.event.type="INQUIRY"
+functional.area="reports" business.function="import" business.event="index">
+	<revision.history/>
+	<dev.details.uc id="BatchEventsIndex" axPackage="batchevent" generateBO="N" addeventtype="N" deleteeventtype="N" inquiryeventtype="N" updateeventtype="N" custom.init.code="init()">
+		<custom.include type="javascript" name="BatchEventsIndex.js"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="batchEvents" occurrence="99">
+			<field name="BatchEventsIndexPresentation.batchId" label="Batch ID" controltype="text" datatype="text" picsize="9" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="BatchEventsIndexPresentation.percentComplete" label="Percent Complete" controltype="text" datatype="percent" picsize="3.0" readonly="yes" properties="optional" displayZeroes="yes">
+				<dev.details.f/>
+			</field>
+			<field name="BatchEventsIndexPresentation.timeStamp" label="Time Submitted" controltype="text" datatype="timestamp" picsize="10" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Real Time Events Index">
+				<pgroup name="batchEvents" layout="table" heading="N" table.pageable="Y" width="60%" table.rows="10">
+					<dev.details.pgroup selection="single" sort="N"/>
+				</pgroup>
+				<pgroup layout="4col">
+					<button name="cmdViewDetails" label="View Details" type="other" onclick="onCmdViewDetailsClick()" action="viewBatchEventDetails()">
+						<description/>
+					</button>
+					<button name="cmdCancelEvent" label="Cancel Event" type="other" onclick="onCmdCancelEventClick()" action="cancelBatchEvent()">
+						<description/>
+					</button>
+					<button name="cmdMarkAsReceived" label="Mark as Received" type="other" onclick="onCmdMarkAsReceivedClick()" action="markBatchEventAsReceived()">
+						<description/>
+					</button>
+					<button name="cmdRefresh" label="Refresh" type="other" onclick="" action="refreshBatchEventList()">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

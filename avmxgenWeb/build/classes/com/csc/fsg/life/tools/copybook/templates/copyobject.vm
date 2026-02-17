@@ -1,0 +1,553 @@
+package $packageInfo;
+
+import java.util.*;
+import com.csc.fsg.life.biz.copyobject.*;
+import com.csc.fsg.life.biz.bo.*;
+import com.csc.fsg.life.biz.service.ServiceValidationException;
+import com.csc.fsg.life.common.util.*;
+import com.csc.fsg.life.context.*;
+import com.csc.fsg.life.convert.Converter;
+
+#if ($pkg && $pkg != "arch")
+import com.csc.fsg.life.${project}.arch.bo.*;
+import com.csc.fsg.life.${project}.${pkg}.bo.*;
+import com.csc.fsg.life.${project}.arch.copyobject.*;
+#else
+import com.csc.fsg.life.${project}.arch.bo.*;
+#end
+
+/* $#(c)
+ * This software contains trade secrets and confidential information,
+ * which are proprietary to Computer Sciences Corporation. The use,
+ * reproduction, distribution, or disclosure of this software, in whole
+ * or in part, without the express written permission of Computer
+ * Sciences Corporation is prohibited. This software is also an
+ * unpublished work protected under the copyright laws of the United
+ * States of America and other countries. If this software becomes
+ * published, the following notice shall apply:
+ * 
+ * Copyright (c) 1994 - 2009 Computer Sciences Corporation,
+ * all rights reserved.
+ * 
+ * This software may be modified only in accordance with the terms of the
+ * applicable license agreement.  Any modifications may result in the 
+ * voiding of applicable warranties and support services.
+ */
+ 
+/**
+ *  Copy Object class that represents copybook ${copybook}.
+ */
+public class ${name}CopyObject
+    extends CopyObject 
+    implements ${name} 
+{
+#set($hasOccursGroup = false)    
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.IsOccursGroup)
+#set($hasOccursGroup = true)
+  
+    /** List to support $capitalizedName occurs. */
+    private List<$capitalizedName> $field.Name;
+#elseif($field.IsExternalGroup)
+    
+    /** Object to support $capitalizedName external group. */
+    private ${capitalizedName}CopyObject ${field.Name}CopyObject;
+#end
+#end
+#end
+
+    /**
+	 * Default ${name}CopyObject constructor.  Creates this object and initializes all fields
+	 * and sub-objects with default values.  
+	 * @throws CopyObjectException If there is an initialization problem.
+	 */
+    public ${name}CopyObject()
+        throws CopyObjectException 
+    {
+        bytes = new byte[${stringCopyObjectLength}];
+
+#foreach($field in $fieldList)
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.Name == "filler" && $field.RedefineOccurrenceNbr < 2)
+        replaceBytes($field.Offset, $field.EndOffset, convertToHost(Converter.$field.CobolType, $field.length, $field.scale, ""));
+#elseif($field.IsRedefinesGroup)
+        //Start of redefined group, redefines are bypassed
+#elseif($field.IsOccursGroup)
+        $field.Name = new FixedSizeArrayList<$capitalizedName>($field.NumberOfOccurs);
+        ${capitalizedName}CopyObject ${field.Name}CopyObject = new ${capitalizedName}CopyObject();
+        for (int i=0; i<$field.NumberOfOccurs; i++) {
+            int start = $field.Offset + (i * $field.Length);
+            int end = start + $field.Length;
+            replaceBytes(start, end, ${field.Name}CopyObject.toBytes());
+        }
+#elseif($field.IsExternalGroup)
+        ${field.Name}CopyObject = new ${capitalizedName}CopyObject();
+        replaceBytes($field.Offset, $field.EndOffset, ${field.Name}CopyObject.toBytes());
+#elseif($field.RedefineOccurrenceNbr < 2)
+#if($field.IsDate8)
+#if($field.hasDefaultValue())
+        try {
+        	set$capitalizedName(DateHelper.parseDate9s("$field.defaultValue", "yyyyMMdd"));
+        } catch(Exception e) { 
+            throw new CopyObjectException(e.getMessage()); 
+        }
+#else
+        set$capitalizedName(null);
+#end
+#elseif($field.IsDate10)
+        set$capitalizedName(null);
+#elseif($field.IsBoolean)
+        set$capitalizedName(false);
+#elseif($field.IsBinary)
+        set$capitalizedName(new byte[$field.length]);
+#elseif($field.IsString)
+#if($field.hasDefaultValue())
+        set$capitalizedName("$field.defaultValue");
+#else
+        set$capitalizedName("");
+#end
+#elseif($field.IsLong)
+#if($field.hasDefaultValue())
+        set$capitalizedName(new Long("$field.defaultValue"));
+#else
+        set$capitalizedName(new Long(0));
+#end
+#elseif($field.IsDouble)
+        set$capitalizedName(new Double(0.0));
+#end
+#end
+#end
+    }
+    
+    /**
+	 * Creates this object and initializes all fields and sub-objects 
+	 * with default values.   In addition, initializes the user context.
+	 * @param userContext the user context.
+	 * @throws CopyObjectException If there is an initialization problem.
+	 */
+	@Override
+    public void init(UserContext userContext) 
+        throws CopyObjectException
+    {
+        if (initialized)
+        	return;
+        	
+        setUserContext(userContext);
+
+#foreach($field in $fieldList)
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.Name != "filler" || $field.RedefineOccurrenceNbr < 2)
+#if($field.IsOccursGroup)
+        //bypass occurs group ${field.Name}
+#elseif($field.IsExternalGroup)
+        ${field.Name}CopyObject.init(userContext);
+        replaceBytes($field.Offset, $field.EndOffset, ${field.Name}CopyObject.toBytes());
+#elseif($field.RedefineOccurrenceNbr < 2)
+#if($field.IsString)
+#if($field.avref != "")
+        set$capitalizedName(getDefaultString("$field.Name", ${name}.class));
+#end
+#elseif($field.IsLong)
+#if($field.avref != "")
+        set$capitalizedName(getDefaultLong("$field.Name", ${name}.class));
+#end
+#end
+#end
+#end
+#end
+
+        initialized = true;
+    }
+
+    /**
+	 * Create a ${name}CopyObject from the specified byte array.
+	 * @param userContext The user context.
+	 * @param copybookData The byte array to initialize to.
+	 * @throws CopyObjectException If initialization fails.
+	 */
+    public ${name}CopyObject(UserContext userContext, byte[] copybookData) 
+        throws CopyObjectException
+    {
+        this();
+    	init(userContext, copybookData);
+    }
+    
+    /**
+	 * Initialization method for this copy object.  This initializes the copy object 
+	 * using the data contained in the given byte array.
+	 * @param userContext The user context.
+	 * @param copybookData The byte array to initialize to.
+	 * @throws CopyObjectException If initialization fails.
+	 */
+    public void init(UserContext userContext, byte[] copybookData)
+    	throws CopyObjectException
+    {
+        if (copybookData.length > ${stringCopyObjectLength})
+            throw new CopyObjectException("Invalid length for ${name} copybook, length must be less than ${stringCopyObjectLength} but length is " + copybookData.length);
+               
+        // initialize byte array
+        init(userContext);
+        
+        // copy the given copybook data into byte array
+        System.arraycopy(copybookData, 0, bytes, 0, copybookData.length);
+        
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.IsOccursGroup)
+        $field.Name = new FixedSizeArrayList<$capitalizedName>($field.NumberOfOccurs);
+        for (int i=0; i<$field.NumberOfOccurs; i++) {
+            int start = $field.Offset + (i * $field.Length);
+            int end = start + $field.Length;
+            ${capitalizedName}CopyObject ${field.Name}CopyObject = new ${capitalizedName}CopyObject(userContext, getBytes(start, end));
+            if (${field.Name}CopyObject.is${capitalizedName}Populated())
+                ${field.Name}.add(${field.Name}CopyObject);
+            else
+                break;
+        }
+#elseif($field.IsExternalGroup)
+        ${field.Name}CopyObject = new ${capitalizedName}CopyObject(userContext, getBytes($field.Offset, $field.EndOffset));
+#end
+#end
+#end
+    }
+
+	/**
+	 * Returns the copybook name.
+	 * @return the copybook name.
+	 */
+	@Override
+	public String getCopybookName()
+	{
+		return "$copybook";
+	}
+
+	/**
+	 * Returns a byte array that represents the copybook.  This byte array is
+	 * already converted to the appropriate format (ASCII, EBCIDIC, etc.) 
+	 * as defined by the converter.
+	 * @return a byte array that represents the copybook. 
+	 * @throws CopyObjectException If conversion fails.
+	 */
+	@Override
+    public byte[] toBytes()
+        throws CopyObjectException
+    {
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.IsOccursGroup)
+        for (int i=0; i<${field.Name}.size(); i++) {
+            int start = $field.Offset + (i * $field.Length);
+            int end = start + $field.Length;
+            replaceBytes(start, end, ((${capitalizedName}CopyObject)${field.Name}.get(i)).toBytes());
+        }
+        
+        ${capitalizedName}CopyObject ${field.Name}CopyObject = new ${capitalizedName}CopyObject();
+        for (int i=${field.Name}.size(); i<$field.NumberOfOccurs; i++) {
+            int start = $field.Offset + (i * $field.Length);
+            int end = start + $field.Length;
+            replaceBytes(start, end, ${field.Name}CopyObject.toBytes());
+        }
+#elseif($field.IsExternalGroup)
+        replaceBytes($field.Offset, $field.EndOffset, ${field.Name}CopyObject.toBytes());
+#end
+#end
+#end
+        return bytes;
+    }
+#if(${isOccursClass} == "true")
+
+    /**
+	 * Returns true if this object is populated with data other than default values.
+	 * @return true if this object is populated.
+	 * @throws CopyObjectException if there is a data access problem.
+	 */
+    public boolean is${name}Populated()
+        throws CopyObjectException
+    {
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#if($field.IsOccursGroup)
+        for (int i=0; i<${field.Name}.size(); i++) {
+            ${capitalizedName}CopyObject ${field.Name}CopyObject = (${capitalizedName}CopyObject)${field.Name}.get(i); 
+            if (${field.Name}CopyObject.is${capitalizedName}Populated())
+                return true;
+        }
+#elseif($field.IsExternalGroup)
+        if (get$capitalizedName() != null)
+        	return true;
+#elseif($field.RedefineOccurrenceNbr < 2)
+#if($field.IsString)
+#if($field.hasDefaultValue())
+        if (get$capitalizedName().equalsIgnoreCase("$field.defaultValue"))
+#else
+        if (get$capitalizedName().trim().length() != 0)
+#end
+            return true;
+#elseif($field.IsBoolean)
+        if (get$capitalizedName())
+            return true;
+#elseif($field.IsLong)
+#if($field.hasDefaultValue())
+		if (get$capitalizedName().longValue() != $field.defaultValue)
+#else
+        if (get$capitalizedName().longValue() != 0)
+#end
+            return true;
+#elseif($field.IsDouble)
+        if (get$capitalizedName().doubleValue() != 0.0)
+            return true;
+#elseif($field.IsDate)
+#if($field.hasDefaultValue())
+        try {
+            if (get$capitalizedName() == null || 
+        		    !get$capitalizedName().equals(DateHelper.parseDate9s("$field.defaultValue", "yyyyMMdd")))
+        	    return true;
+        } catch(Exception e) { 
+            throw new CopyObjectException(e.getMessage()); 
+        }
+#else
+        if (get$capitalizedName() != null)
+            return true;
+#end
+#end
+#end
+#end
+#end
+        return false;
+    }
+#end
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#set($baseCapitalizedName = $utility.capitalizeFirstChar($field.BaseName))
+#if($field.IsOccursGroup)
+    
+    /**
+     * Get List supporting $field.Name occurs.
+	 * @return the list supporting $field.Name occurs.
+	 */
+    public List<${baseCapitalizedName}> get${baseCapitalizedName}() {
+        return ${field.Name};
+    }
+    
+    /**
+     * Create an new instance of ${capitalizedName}CopyObject.
+	 * @return the new instance.
+	 * @throws CopyObjectException If conversion fails.
+	 */
+    public ${baseCapitalizedName} create${baseCapitalizedName}() 
+        throws CopyObjectException
+    {
+        ${capitalizedName}CopyObject obj = new ${capitalizedName}CopyObject();
+        obj.init(getUserContext());
+        return obj;
+    }
+    
+    /**
+     *  Remove an instance of ${capitalizedName}CopyObject from List supporting $field.Name occurs.
+	 *  @param value The object to remove.
+	 *  @return true if the object was removed.
+     */
+    public boolean remove${baseCapitalizedName}(${baseCapitalizedName} value) {
+        return ${field.Name}.remove(value);
+    }
+#elseif($field.IsExternalGroup)
+    
+    /**
+     *  Get Object to support $baseCapitalizedName external group.
+	 *  @return the Object to support $baseCapitalizedName external group.
+	 *  @see #set${baseCapitalizedName}
+     */
+    public ${baseCapitalizedName} get${baseCapitalizedName}() {
+        return ${field.Name}CopyObject;
+    }
+    
+    /**
+     *  Set Object to support $baseCapitalizedName external group.
+	 *  @param value The new value for the support object.
+	 *  @see #get${baseCapitalizedName}
+     */
+    public void set${baseCapitalizedName}(${baseCapitalizedName} value) {
+        ${field.Name}CopyObject = (${capitalizedName}CopyObject)value;
+    }
+#else
+    
+    /**
+     * Get the value of ${field.Name}.
+	 * @return the value of ${field.Name}.
+	 * @see #set$capitalizedName
+     */
+    public $field.JavaType get$capitalizedName()
+    {
+#if($field.IsDate8)
+        return getDate($field.Offset, $field.EndOffset);
+#elseif($field.IsDate10)
+        Date date = null;
+        String date10 = convertFromHost(Converter.$field.CobolType, $field.length, $field.scale, getBytes($field.Offset, $field.EndOffset));
+        if (date10.equals("0001/01/01"))
+            return date;
+            
+        try {
+            date = DateHelper.parseDate9s(date10, "yyyy/MM/dd");
+        } catch(Exception e) {
+            log.error(e);
+        }
+        return date;
+#elseif($field.IsBoolean)
+#set($trueValue = "Y")
+#if($field.StringValueOfTrue)
+#set($trueValue = $field.StringValueOfTrue)
+#end
+		return getBoolean($field.Offset, $field.EndOffset, $field.scale, "$trueValue", Converter.$field.CobolType);
+#elseif($field.IsBinary)
+        return getBytes($field.Offset, $field.EndOffset);
+#elseif($field.IsString)
+        return convertFromHost(Converter.$field.CobolType, $field.length, $field.scale, getBytes($field.Offset, $field.EndOffset)).trim();
+#elseif($field.IsLong)
+        return new Long(convertFromHost(Converter.$field.CobolType, $field.length, $field.scale, getBytes($field.Offset, $field.EndOffset)));
+#elseif($field.IsDouble)
+        return new Double(convertFromHost(Converter.$field.CobolType, $field.length, $field.scale, getBytes($field.Offset, $field.EndOffset)));
+#end
+    }
+    	
+    /**
+     * Set the value of ${field.Name}.
+	 * @param value the new value of ${field.Name}.
+	 * @throws CopyObjectException If conversion fails.
+	 * @see #get$capitalizedName
+     */
+    public void set$capitalizedName($field.JavaType value)
+        throws CopyObjectException
+    {
+#if($field.IsDate8)
+        setDate("$field.Name", $field.Offset, $field.EndOffset, value);
+#elseif($field.IsDate10)
+        String date10String = "0001/01/01";
+        if (value != null) {
+            validateDate("$field.Name", $field.length, value);
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(value);
+            int year = cal.get(Calendar.YEAR);
+            int month = cal.get(Calendar.MONTH) + 1;
+            int day = cal.get(Calendar.DAY_OF_MONTH);
+            String yearString = String.valueOf(year);
+            if (year == 1)
+                yearString = "000" + year;
+            String monthString = String.valueOf(month);
+            if (month < 10)
+                monthString = "0" + month;
+            String dayString = String.valueOf(day);
+            if (day < 10)
+                dayString = "0" + day;
+            date10String = yearString + "/"
+                        + monthString + "/"
+                        + dayString;
+        }
+        replaceBytes($field.Offset, $field.EndOffset, convertToHost(Converter.$field.CobolType, $field.length, $field.scale, date10String));
+#elseif($field.IsBinary)
+            replaceBytes($field.Offset, $field.EndOffset, value);
+#elseif($field.IsBoolean)
+#set($trueValue = "Y")
+#set($falseValue = "N")
+#if($field.StringValueOfTrue)
+#set($trueValue = $field.StringValueOfTrue)
+#end
+#if($field.StringValueOfFalse)
+#set($falseValue = $field.StringValueOfFalse)
+#end
+		setBoolean("$field.Name", $field.Offset, $field.EndOffset, $field.scale, value, "$trueValue", "$falseValue", Converter.$field.CobolType);
+#elseif($field.IsString)
+#if($field.rightJustified)
+		value = rightJustify(value, $field.length);
+#end
+		setString("$field.Name", $field.Offset, $field.EndOffset, value, Converter.$field.CobolType);
+#elseif($field.IsLong)
+		setLong("$field.Name", $field.Offset, $field.EndOffset, $field.scale, value, Converter.$field.CobolType);
+#elseif($field.IsDouble)
+        setDouble("$field.Name", $field.Offset, $field.EndOffset, $field.scale, value, Converter.$field.CobolType);
+#end
+    }
+#end
+#end
+#end
+    /**
+	 * Validate this copy object.
+	 * @throws ServiceValidationException If there is invalid data.
+	 */
+    public void validate()
+		throws ServiceValidationException
+    {
+		ServiceValidationException e = new ServiceValidationException();
+
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#set($baseCapitalizedName = $utility.capitalizeFirstChar($field.BaseName))
+#if($field.IsOccursGroup)
+        validate(get$baseCapitalizedName(), e);
+#elseif($field.IsExternalGroup)
+        validate((CopyObject)get$baseCapitalizedName(), e);
+#else
+#if( ($field.avref != "") &&  ( ! $field.IsBoolean ) )
+		validateField("$field.Name", get$capitalizedName(), e);
+#end
+#end
+#end
+#end
+
+		// If there were any invalid allowable values throw exception.
+		if (e.hasMessages())
+			throw e;
+    }
+
+    /**
+	 * Returns a list of detail objects.  Each object in the list represents one field 
+	 * in the copybook.
+	 * @param prefix A string to prefix field names with.
+	 * @return a list of detail objects.
+	 */
+	@Override
+    public List<HistoryDetailItem> toDetailList(String prefix)
+    {
+	    List<HistoryDetailItem> detailList = new ArrayList<HistoryDetailItem>();
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#set($baseCapitalizedName = $utility.capitalizeFirstChar($field.BaseName))
+#if($field.IsOccursGroup)
+		detailList.addAll(HistoryDetailItem.buildList(prefix + "$capitalizedName", get$baseCapitalizedName()));
+#elseif($field.IsExternalGroup)
+        if (get$baseCapitalizedName() != null)
+		    detailList.addAll(((CopyObject)get$baseCapitalizedName()).toDetailList(prefix + "${capitalizedName}."));
+#elseif($field.RedefineOccurrenceNbr < 2 && !$field.IsRedefinesGroup)
+        addDetail(prefix, "$capitalizedName", detailList);
+#end
+#end
+#end
+        return detailList;
+	}
+	
+    /**
+     * Return a string that contains the name and value of each property
+     * contained on this CopyObject.
+	 */
+    public String toString()
+    {
+		ToStringBuilder builder = new ToStringBuilder(this);
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.Name))
+#set($baseCapitalizedName = $utility.capitalizeFirstChar($field.BaseName))
+#if(!$field.IsBinary)
+        builder.append("$capitalizedName", get$baseCapitalizedName());
+#end
+#end
+#end
+        return builder.toString();
+	}
+}

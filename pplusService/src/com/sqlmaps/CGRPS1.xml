@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="CGRPS1">
+	
+	<typeAlias alias="CGRPS1" type="com.csc.fsg.life.pplus.arch.bo.Cgrps1ModelImpl" />
+	
+	<resultMap id="CGRPS1Result" class="CGRPS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="compElement" column="COMP_ELEMENT" />
+		<result property="groupPriority" column="GROUP_PRIORITY" />
+		<result property="distGroup" column="DIST_GROUP" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromCGRPS1" resultMap="CGRPS1Result" parameterClass="CGRPS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(COMP_ELEMENT) as COMP_ELEMENT,	
+			GROUP_PRIORITY,	
+			RTRIM(DIST_GROUP) as DIST_GROUP,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.CGRPS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			COMP_ELEMENT = #compElement# AND			
+			GROUP_PRIORITY = #groupPriority#
+	</select>
+	
+	<select id="selectListFromCGRPS1" resultMap="CGRPS1Result" parameterClass="CGRPS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(COMP_ELEMENT) as COMP_ELEMENT,	
+			GROUP_PRIORITY,	
+			RTRIM(DIST_GROUP) as DIST_GROUP,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.CGRPS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compElement">
+				COMP_ELEMENT = #compElement#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupPriority">
+				GROUP_PRIORITY = #groupPriority#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distGroup">
+				DIST_GROUP = #distGroup#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<insert id="insertCGRPS1" parameterClass="CGRPS1">
+		INSERT into ${schema}.CGRPS1(
+		COMPANY_CODE,	
+		COMP_ELEMENT,	
+		GROUP_PRIORITY,	
+		DIST_GROUP,	
+		LAST_CHANGE_DTE,	
+		LAST_CHG_OPERATOR
+		)VALUES (
+			#companyCode#,
+			#compElement#,
+			#groupPriority#,
+			#distGroup#,
+			#lastChangeDte#,
+			#lastChgOperator#			
+		)
+	</insert>
+	<update id="updateCGRPS1" parameterClass="CGRPS1">
+		UPDATE ${schema}.CGRPS1 SET 
+			DIST_GROUP = #distGroup#,
+			LAST_CHANGE_DTE = #lastChangeDte#,
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			GROUP_PRIORITY = #groupPriority#
+		WHERE
+			COMPANY_CODE = #companyCode# AND			
+			COMP_ELEMENT = #compElement# AND
+			TIME_STAMP = #timeStamp#
+			
+	</update>
+	<delete id="deleteCGRPS1" parameterClass="CGRPS1">
+		DELETE FROM ${schema}.CGRPS1 
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			COMP_ELEMENT = #compElement# AND			
+			GROUP_PRIORITY = #groupPriority#
+	</delete>
+</sqlMap>

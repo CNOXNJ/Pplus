@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/EnvironmentMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/environment/EnvironmentDetail_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.environment.EnvironmentDetail" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{EnvironmentMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="EnvironmentMaintenanceBackingBean" value="#{EnvironmentMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{EnvironmentMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{EnvironmentMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{EnvironmentMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{EnvironmentMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="EnvironmentMaintenanceDetail"/>
+		<table  id="environmentMaintenanceDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.environmentInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avenvModelEnvrnmntIdLabel" forceId="true" value="#{msg.avenvModelEnvrnmntId}"/><t:htmlTag id="avenvModelEnvrnmntIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avenvModelEnvrnmntId" forceId="true" styleClass="textInput"  value="#{EnvironmentMaintenanceBackingBean.avenvModel.envrnmntId}" required="true" maxlength="33" size="58"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avenvModelEnvrnmntId" id="avenvModelEnvrnmntIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avenvModelEnvrnmntDescLabel" forceId="true" value="#{msg.avenvModelEnvrnmntDesc}"/><t:htmlTag id="avenvModelEnvrnmntDescReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avenvModelEnvrnmntDesc" forceId="true" styleClass="textInput"  value="#{EnvironmentMaintenanceBackingBean.avenvModel.envrnmntDesc}" required="true" maxlength="60" size="71"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avenvModelEnvrnmntDesc" id="avenvModelEnvrnmntDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avenvModelLstChangedByLabel" forceId="true" value="#{msg.avenvModelLstChangedBy}"/><t:htmlTag id="avenvModelLstChangedByReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avenvModelLstChangedBy" forceId="true" value="#{EnvironmentMaintenanceBackingBean.avenvModel.lstChangedBy}" styleClass="text"/>
+
+					<t:message for="avenvModelLstChangedBy" id="avenvModelLstChangedByMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avenvModelLstChangeDateLabel" forceId="true" value="#{msg.avenvModelLstChangeDate}"/><t:htmlTag id="avenvModelLstChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="avenvModelLstChangeDate" value="#{EnvironmentMaintenanceBackingBean.avenvModel.lstChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="avenvModelLstChangeDate" id="avenvModelLstChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="process" forceId="true" styleClass="button"  action="#{EnvironmentMaintenanceBackingBean.process}" value="#{msg.process}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{EnvironmentMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="delete" forceId="true" styleClass="button"  action="#{EnvironmentMaintenanceBackingBean.delete}" value="#{msg.delete}" immediate="false"  onclick="return confirmDelete()" disabled="#{EnvironmentMaintenanceBackingBean.addMode}"/>
+
+
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{EnvironmentMaintenanceBackingBean.submit}" 
+           rendered="#{EnvironmentMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{EnvironmentMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<project name="XacmlPolicyGenerator" default="xacmlPolicyGenerator" basedir="../..">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<target name="xacmlPolicyGenerator" description="Runs XacmlPolicyGenerator">
+		<echo message="Starting the utility ..." />
+		<echo message="" />
+		<echo message="" />
+		<java classname="com.csc.fsg.life.tools.xacml.GenerateXACMLPolicies" failonerror="true">
+			<classpath>
+				<pathelement location="${basedir}/tools/bin" />								
+				<path refid="POI 3.5" />
+				<path refid="Velocity 1.6.1" />
+				<path refid="Log4j 1.2.15" />
+			</classpath>
+			<arg value="${basedir}/tools/config" />
+			<arg value="c:/wmasecurity/repository" />
+		</java>
+	</target>
+</project>

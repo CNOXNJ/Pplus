@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="jetsAdapterConfig" class="com.csc.fsg.life.xg.translation.jets.JetsAdapterConfig" scope="singleton" lazy-init="true">
+		<property name="systemName" value="Jets"/>
+		<property name="dbSource" ref="JETSEnvironment"/>
+	</bean>
+	<bean id="JETSEnvironment" class="com.csc.fsg.life.xg.db.EnvironmentBean" lazy-init="true">
+		<property name="dbSchema" value="VCSTST21"/>
+		<property name="jndiDataSource" ref="JETSDataSource"/>
+	</bean>
+</beans>

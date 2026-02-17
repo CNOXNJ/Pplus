@@ -1,0 +1,186 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+
+  <!-- Modifications: ENH855 -->
+  
+  <ui:composition>
+  
+  <t:div id="#{dialogId}GlassPane" forceId="true" style="display:none; position:absolute; z-index: 9999; background:url(/images/clearpixel.gif) repeat;" />
+  
+  <t:div id="#{dialogId}ModalPane" forceId="true" style="display:none; position:absolute; z-index: 10000; filter:progid:DXImageTransform.Microsoft.Shadow(color='#666666',direction=135,strength=8);">
+    <h:form id="#{dialogId}ModalDialogForm" forceId="true" onsubmit="wait()">
+    <table class="modalDialogBody">
+      <tr>
+        <td width="100%">
+          <table border="0" width="100%" cellspacing="0" cellpadding="0">
+          
+            <!-- Modal Dialog title bar -->
+            <tr>
+              <td id="#{dialogId}TitleBar" class="modalDialogTitleBar" width="100%">
+                <b>#{title}</b>
+              </td>
+              <td class="modalDialogCloseButton">
+                <t:commandButton immediate="true" image="/images/close.gif" title="Close"
+                  onclick="hide#{cappedDialogId}();" action="#{backingBean.cancelModalDialog}" />
+              </td>
+            </tr>
+            
+            <!-- Modal Dialog contents -->
+            <tr>
+              <td width="100%" colspan="2" style="padding:4px">
+                <t:messages id="#{dialogId}ErrorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError" />                
+                <ui:insert />
+              </td>
+            </tr>
+            
+            <!-- Modal Dialog OK and Cancel buttons -->
+            <tr>
+              <td align="center">
+                <table cellpadding="5" cellspacing="0">
+                  <tr>
+                    <td>
+                      <t:commandButton id="#{dialogId}CancelButton" styleClass="button" value="Cancel" immediate="true"
+                        onclick="hide#{cappedDialogId}();"
+                        action="#{backingBean.cancelModalDialog}" />
+                    </td>
+                    <td>
+                      <t:commandButton id="#{dialogId}SubmitButton" styleClass="button" value="OK" immediate="false" 
+                        onclick="on#{cappedDialogId}Submit();"
+                        action="#{backingBean.submitModalDialog}" />
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            
+          </table> 
+        </td>
+      </tr>
+    </table>
+  </h:form>
+  </t:div>
+      
+  <script language="javascript">
+  <!--
+  
+    var #{dialogId}CurrentX = 0;
+    var #{dialogId}CurrentY = 0;
+    var #{dialogId}prevClientX = 0;
+    var #{dialogId}prevClientY = 0;
+    var is#{cappedDialogId}Draggable = false;
+
+    /**
+     * Display the modal dialog along with the supporting glass pane.
+     */
+    function display#{cappedDialogId}()
+    {
+    	// Make the glass pane child of the <body> element,
+    	// in order to get unrestricted positioning capability. 
+	    var glassPane = getById("#{dialogId}GlassPane");
+	    glassPane.parentNode.removeChild(glassPane);
+	    document.body.appendChild(glassPane);
+	    
+	    // Set display attributes of the glass pane.
+	    glassPane.style.display = "block";
+	    glassPane.style.left = 0;
+	    glassPane.style.top = 0;
+	    glassPane.style.height = 32000;
+	    glassPane.style.width = 32000;
+    
+    	// Make the modal dialog child of the <body> element, 
+    	// in order to get unrestricted positioning capability.
+    	// Make all elements other than the modal dialog,
+    	// partially opaque.
+	    var modalPane = getById("#{dialogId}ModalPane");
+	    modalPane.parentNode.removeChild(modalPane);
+		hideAllDropdowns();
+	    getById("pageContents").style.filter = "progid:DXImageTransform.Microsoft.Gradient(GradientType=0,StartColorStr='azure',EndColorStr='azure') alpha(opacity=15)";
+	    document.body.appendChild(modalPane);
+	    
+	    // Set display attributes of the modal dialog, 
+	    // and position it in the center of the window.
+	    modalPane.style.display = "block";
+	    modalPane.style.left = (document.body.offsetWidth - modalPane.offsetWidth) / 2;
+        modalPane.style.top = (document.body.offsetHeight - modalPane.offsetHeight) / 2;
+
+		document.attachEvent("onmousedown", enable#{cappedDialogId}Drag);
+    	document.attachEvent("onmouseup", disable#{cappedDialogId}Drag);
+    }
+    
+    /**
+     * Hide the modal dialog and the glass pane; restore 
+     * the original appearance of the page window contents. 
+     */
+    function hide#{cappedDialogId}()
+    {
+    	var modalPane = getById("#{dialogId}ModalPane");
+    	modalPane.parentNode.removeChild(modalPane);
+        getById("pageContents").style.filter = "alpha(opacity=100)";
+		showAllDropdowns();
+    	document.body.appendChild(modalPane);
+    
+    	getById("#{dialogId}GlassPane").style.visibility = "hidden";
+    	getById("#{dialogId}ModalPane").style.visibility = "hidden";
+    	
+		document.detachEvent("onmousedown", enable#{cappedDialogId}Drag);
+    
+    	on#{cappedDialogId}Close();
+    	return false;
+    }
+        
+	/**
+	 * Initialize variables used to support dragging of the modal dialog, 
+	 * and attach the required event handlers.
+	 */    
+    function enable#{cappedDialogId}Drag()
+    {
+    	var eventSource = event.srcElement;
+      	while (eventSource.id && eventSource.id != "#{dialogId}TitleBar" && eventSource.tagName != "BODY")
+        	eventSource = eventSource.parentElement;
+        
+      	if (eventSource.id == "#{dialogId}TitleBar")
+      	{
+      		var modalPane = getById("#{dialogId}ModalPane");  
+        	#{dialogId}prevClientX = event.clientX;
+        	#{dialogId}prevClientY = event.clientY;
+        	#{dialogId}CurrentX = parseInt(modalPane.style.left);
+        	#{dialogId}CurrentY = parseInt(modalPane.style.top);
+        	
+        	is#{cappedDialogId}Draggable = true;
+        	document.attachEvent("onmousemove", process#{cappedDialogId}MouseMove);
+      	}
+    }
+    
+    /**
+     * Disable dragging of the modal dialog, 
+     * and release the applicable event handlers.  
+     */
+    function disable#{cappedDialogId}Drag()
+    {
+		is#{cappedDialogId}Draggable = false;
+    	document.detachEvent("onmousemove", process#{cappedDialogId}MouseMove);
+    }
+    
+    /**
+     * Respond to movement of the mouse cursor, while dragging the modal dialog.
+     */
+    function process#{cappedDialogId}MouseMove(e)
+    {
+		if (is#{cappedDialogId}Draggable) 
+		{			
+      		var modalPane = getById("#{dialogId}ModalPane");  
+			modalPane.style.left = #{dialogId}CurrentX + event.clientX - #{dialogId}prevClientX; 
+			modalPane.style.top = #{dialogId}CurrentY + event.clientY - #{dialogId}prevClientY;
+			return false;  
+		}
+    }
+        
+  -->
+  </script>
+
+  </ui:composition>
+  
+</html>

@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.1 U (http://www.xmlspy.com) by Kenneth Sirois (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Compensation Elements" name="Compensation Element Table Add-Maintenance Index" trx="N/A" >
+	<revision.history />
+	<dev.details.uc axPackage="rules" id="CompensationElementTableIndex" custom.init.code="initCustom()" generateService="Y" event.condition.handler="CompensationElementTableIndexEventConditionHandler">
+		<custom.include name="CompensationElementTableIndex.js" type="javascript" />
+		<business.object name="CgrpModel" package="np"/>
+		<business.object name="Cgrps1Model" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>
+				A new table (Compensation Element Distribution Table) will support the company defined business rules for the distribution, reporting and posting of the Compensation Elements. The
+				access to the table is: Company Code, Compensation Element, Generating Event, Duration, Role, Producer Level, Premium Category and Effective Date.
+			</P>
+			<P>The following 3 pages support the Compensation Element table:</P>
+			<TABLE border="1">
+				<TR>
+					<TD>Use Case Number</TD>
+					<TD>Name of Page</TD>
+					<TD>Purpose of Page</TD>
+				</TR>
+				<TR>
+					<TD>1056A</TD>
+					<TD>Compensation Element Table Add-Maintenance Index</TD>
+					<TD>Index page of Compensation Elements - used to access the Detail page to add a new Compensation Element or maintain an existing Compensation Element.</TD>
+				</TR>
+				<TR>
+					<TD>1056B</TD>
+					<TD>Compensation Element Table Add-Maintenance Detail</TD>
+					<TD>
+						Detail page which displays the Compensation Element and the details associated with it - also used to access the Compensation Element Table Distribution Group Detail page to
+						either add or maintain Distribution Group Details
+					</TD>
+				</TR>
+				<TR>
+					<TD>1056C</TD>
+					<TD>Compensation Element Table Distribution Group Detail</TD>
+					<TD>Selection page which is used to either add or maintain Distribution Group Names and the process priority associated with them.</TD>
+				</TR>
+			</TABLE>
+			<P>This Use Case describes the Compensation Element Table Add-Maintenance Index page (1056A).</P>
+			<P>
+				When the User accesses this page and there are no Compensation Elements defined on the Compensation Element table , the index displayed will be empty. The User's only choice at this
+				point is to add a new Compensation Element by clicking on the Add button and the Compensation Element Table Add-Maintenance Detail page (1056B) will display. The Maintain button will
+				be disabled.
+			</P>
+			<P>
+				When this page is accessed and there are Compensation Elements defined in the Compensation Element table, the Compensation Element(s) will be displayed in the table. To view and/or
+				maintain an existing row in the table, the user can double click on the row. Alternatively, the User may highlight the row and click on the Maintain button. In either case, the details
+				for the row will display in the Compensation Element Table Add-Maintenance Detail page (Use Case 1056B).
+			</P>
+			<P>To delete a row, the User may highlight the row to be deleted and click on the static "Delete" button located on the lower lefthand corner of the application.</P>
+			<P>The Reset button located on the lower lefthand side of the application will be enabled on this page to provide the ability to clear data if needed.</P>
+			<P>The Process button located on the lower lefthand side of the application will be disabled on this page.</P>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history reversable="N" type="None" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1056B-Mod9-Compensation Element Table Add-Maintenance Detail" src="1056B-Mod9-Compensation Element Table Add-Maintenance Detail.xml" />
+			<LINK name="1056C-Mod9-Compensation Element Table Distribution Group Detail" src="1056C-Mod9-Compensation Element Table Distribution Group Detail.xml" />
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations>
+				<P>
+					A warning edit will display when the User attempts to delete a row in the Index. This edit will be a warning popup message requiring the User to select either "Yes" or "Cancel".
+					Selecting "Yes" will finalize the delete and close the popup message, "Cancel" will cancel the delete and close the popup message.
+				</P>
+			</special.technical.considerations>
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<!-- Compensation Element Table Add-Maintenance Index -->
+	<data>
+		<group name="PageNavigation">
+			<field controltype="text" readonly="yes" name="page" properties="conditional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="CompanyCompensationEventKeys">
+			<field controltype="text" datatype="text" name="ProcessMessage" picsize="80" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<allowable.values />
+			</field>
+			<field controltype="text" datatype="text" label="Company Code" name="CompanyCode" picsize="10" properties="required" readonly="no">
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Comp Element or Group" name="CompElement" picsize="6" properties="required" readonly="no">
+				<dev.details.f presentation.only="Y" />
+				<description>This field identifies the transaction code.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="CompanyCompensationElementEventTable" occurrence="99">
+			<dev.details.g existingJbo="CgrpModel" />
+			<field controltype="text" datatype="text" label="Company Code" name="CgrpModel.companyCode" picsize="3" properties="required" readonly="yes">
+				<dev.details.f />
+				<description>The identifier for the Processing Company</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Compensation Element" name="CgrpModel.compElement" picsize="6" properties="required" readonly="yes">
+				<dev.details.f />
+				<description>The identifier for the Detail Compensation Element.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Compensation Element Name" name="CgrpModel.compElementDesc" picsize="30" properties="required" readonly="yes">
+				<dev.details.f />
+				<description>A literal describing the Detail Compensation Element.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Short Name" name="CgrpModel.compEleShrtDesc" picsize="6" properties="required" readonly="yes">
+				<dev.details.f />
+				<description>A short description describing the Detail Compensation Element.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<!-- Compensation Element Table Add-Maintenance Detail -->
+		<group name="CompanyCompensationElementMaintenanceKeys">
+			<field controltype="text" datatype="text" name="detailMode" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" name="tableModelEmpty" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Compensation Code" name="compCode" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>This field identifies the compensation code.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="CompanyCompensationElementMaintenanceDetailCompensationdata2" occurrence="">
+			<field controltype="dropdown" datatype="text" label="Compensation Element" name="compElement2" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>The User defined Compensation Code.</description>
+				<error.codes />
+				<allowable.values ref="CompensationElement" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Comp Element Short Name" name="compEleShrtDesc" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>A short description describing the Detail Compensation Element.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="compElementDesc" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>The incoming business event (source transaction).</description>
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>This field will be disabled in Maintenance Mode.</tech.notes>
+			</field>
+			<field controltype="radio" datatype="text" name="detailGroupInd" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="D" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>Indicates if this is a Group Compensation Element or a Detail Compensation Element. The Valid Values are: D – Detail or G – Group.</description>
+				<error.codes>
+					<code id="CF78" type="JBO">Detail Group Indicator must be D or G.</code>
+				</error.codes>
+				<allowable.values ref="DetailGroupInd"></allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Distributable?" name="distributableInd" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>Indicates if the Comp element is distributable. This is a yes/no indicator.</description>
+				<error.codes>
+					<code id="CF68" type="JBO">Distributable Flag Values must be "Y" or "N"</code>
+				</error.codes>
+				<conditions>
+					<cond action="set-value" field="nonDistAcctId" value="Y" />
+					<cond action="disable" field="nonDistAcctId" value="Y" />
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Non-Distribution Account ID?" name="nonDistAcctId" picsize="6" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>Indicates the Account number updated as a result of of the non-distributable event.</description>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>The values for the dropdown box come from the Company Financial Accounts Table. Spaces/Blanks must al be allowed as a value.</tech.notes>
+			</field>
+		</group>
+		<group name="CompanyCompensationElementMaintenanceTable" occurrence="99">
+			<dev.details.g existingJbo="Cgrps1Model" />
+			<field controltype="text" datatype="text" label="Compensation Element Group" name="Cgrps1Model.distGroup" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description>The identifier for the Compensation Element Distribution Group.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="number" label="Process Priority" name="Cgrps1Model.groupPriority" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description>This field defines the Process Priority sort order for the Distribution Group(s) that may be attached to a Compensation Element</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="LastChangedData">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="lastChgOperator" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>The operator ID of the person responsible for the last change this distribution table.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="lastChangeDte" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>System identifier for the last User to change the record.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<!-- Compensation Element Table Distribution Group Detail  -->
+		<group name="PageFields">
+			<field controltype="text" datatype="text" name="mainDetailMode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="CGRPS1KeyInfo">
+			<field controltype="text" datatype="text" label="Compensation Element" name="compElement1" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>The User defined Compensation Code.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+				<tech.notes>Disable this field when Maintaining from the index, only enable this field when adding new.</tech.notes>
+			</field>
+			<field controltype="text" datatype="text" label="Comp Element Short Name" name="compEleShrtDesc1" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>A short description describing the Detail Compensation Element.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="CGRPS1DetailInfo">
+			<field controltype="dropdown" datatype="text" label="Compensation Element Group" name="distGroup" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>The identifier for the Compensation Element Distribution Group.</description>
+				<error.codes>
+					<code id="CF85" type="JBO">Invalid Distribution Group</code>
+					<code id="CF86" type="Regular">Duplicate Distribution Group Entered</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>The allowable values for this field will be accesed from a DB2 table.</tech.notes>
+			</field>
+			<field controltype="text" datatype="number" label="Process Priority" name="groupPriority" picsize="2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>This field defines the Process Priority sort order for the Distribution Group(s) that may be attached to a Compensation Element</description>
+				<error.codes>
+					<code id="CF87" type="JBO">Invalid Process Priority</code>
+					<code id="CF88" type="Regular">Duplicate Process Priority Entered</code>
+				</error.codes>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="LastChangedData1">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="lastChgOperator1" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>This is the operator id of the User responsible for the last change to this table.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="lastChangeDte1" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>This is the last date on which the table was changed.</description>
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="N" submit="N" id="CompensationElementTableIndex" title="Compensation Element Table Index" topOfPage="Y">
+				<standard.buttons>
+					<delete available="Y" action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="2col" name="CompanyCompensationEventKeys">
+					<pfield hide="Y" name="ProcessMessage" />
+					<pfield hide="Y" name="CompanyCode" />
+					<pfield hide="Y" name="CompElement" />
+					<blank row.col="1.1" />
+				</pgroup>
+				<pgroup border="N" heading="Y" height="150" label="Detail Compensation Element Index" layout="table" name="CompanyCompensationElementEventTable" table.pageable="Y" table.rows="10">
+					<pfield hide="Y" name="CgrpModel.companyCode" />
+					<pfield name="CgrpModel.compElement" width="250" />
+					<pfield name="CgrpModel.compElementDesc" width="220" />
+					<pfield name="CgrpModel.compEleShrtDesc" width="100" />
+					<dev.details.pgroup selection="single" sort="N" simple="Y" />
+				</pgroup>
+				<pgroup layout="2col" width="500">
+					<button align="center" label="Add" name="add" type="other" action="processAdd()">
+						<description>Clicking this button will initialize display the Comp Element Detail page in add mode.</description>
+					</button>
+					<button align="center" label="Maintain" name="maintain" type="other" action="processMaintain()">
+						<description>Clicking this button will initialize display the Comp Element Detail page in update mode.</description>
+					</button>
+				</pgroup>
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+			</page>
+			<page delete="Y" id="CompensationElementTableIndexMaintenance" dynamic.title="N" reset="N" submit="N" title="Compensation Element Table Detail" topOfPage="Y">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" onclick="onSubmit()"/>
+					<cancel onclick="onCancel()" action="processCancel()"/>
+					<delete available="Y" action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="CompanyCompensationElementMaintenanceKeys">
+					<pfield name="detailMode" hide="Y"/>
+					<pfield name="tableModelEmpty" hide="Y" />
+					<pfield name="compCode" hide="Y"/>
+				</pgroup>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup border="Y" heading="Y" label="Compensation Element Details" layout="1col" name="CompanyCompensationElementMaintenanceDetailCompensationdata2">
+					<pfield name="compElement2" />
+					<pfield name="compEleShrtDesc" />
+					<!--<pfield name="CgrpModel.CAREER_PENSION_IND" flip="Y"/>
+						<pfield name="CgrpModel.DEBIT_ENTRY_IND" flip="Y"/>-->
+					<!-- 		<pfield flip="Y" name="CgrpModel.distributableInd"/>   -->
+					<!--<pfield name="CgrpModel.FIRST_YEAR_IND" flip="Y"/>
+						<pfield name="CgrpModel.REPORTABLE_IND" flip="Y"/>
+						<pfield name="CgrpModel.TAXABLE_IND" flip="Y"/>
+						<pfield name="CgrpModel.ACCT_UPDT_OVER_IND" flip="Y"/>-->
+					<pfield name="compElementDesc" visible.picsize="18" />
+					<blank row.col="1.1" />
+				</pgroup>
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+				<pgroup height="150" layout="table" name="CompanyCompensationElementMaintenanceTable">
+					<pfield name="Cgrps1Model.distGroup" width="300" />
+					<pfield name="Cgrps1Model.groupPriority" width="100" />
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" />
+				</pgroup>
+				<pgroup layout="3col" width="500">
+					<button align="center" label="Add" name="add1" type="other" action="processAdd()">
+						<description>Clicking this button will initialize display the Comp Code Detail page in add mode.</description>
+					</button>
+					<button align="center" label="Back To Index" name="backToIndex" type="other" action="backBtnClick()" onclick="onBackBtnClick()">
+						<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+					</button>
+					<button align="center" label="Maintain" name="maintain1" type="other" action="processMaintain()">
+						<description>Clicking this button will initialize display the Comp Code Detail page in update mode.</description>
+					</button>
+				</pgroup>
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+				<pgroup border="Y" heading="Y" label="Last Changed Details" layout="5col" name="LastChangedData" width="650" />
+			</page>
+			<page delete="Y" id="CompensationElementTableIndexMaintenanceGroup" dynamic.title="N" reset="Y" submit="Y" title="Compensation Element Table Distribution Group Detail" topOfPage="Y">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" />
+					<cancel onclick="onCancel()" action="processCancel()"/>
+					<delete available="Y" action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="PageNavigation">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="1col" name="PageFields">
+					<pfield hide="Y" name="mainDetailMode" />
+				</pgroup>
+				<pgroup border="Y" heading="N" label="" layout="2col" name="CGRPS1KeyInfo" />
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+				<pgroup border="Y" heading="Y" label="Distribution Group Details" layout="1col" name="CGRPS1DetailInfo" />
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+				<pgroup border="Y" heading="Y" label="Last Changed Details" layout="2col" name="LastChangedData" width="600" />
+				<pgroup layout="1col">
+					<blank />
+				</pgroup>
+				<pgroup layout="1col">
+					<button label="Back To Index" name="backToIndex1" row.col="1.1" type="other" action="backBtnClick()" onclick="onBackBtnClick()">
+						<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+					</button>
+					<blank />
+					<blank />
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

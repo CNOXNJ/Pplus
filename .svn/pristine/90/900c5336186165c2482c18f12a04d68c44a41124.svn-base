@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="organization" menuitem="Addresses" name="082B Office Maintenance- Multiple Address" trx=" "
+	functional.area="office" business.function="maintenance" business.event="officeaddress">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="organization" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" id="OfficeMaintenanceMultiAddress" inquiryeventtype="Y" updateeventtype="N">
+		<custom.include name="OfficeMaintenanceMultiAddress.js" type="javascript"/>
+		<business.object name="AddressMain" package="producer"/>
+		<business.object name="AddressMainAgentAddress" package="producer"/>
+		<business.object name="AddressDetail" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="HiddenGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="7" properties="conditional" readonly="yes">
+			<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="address" occurrence="99">
+			<dev.details.g submitTableModel="N"/>
+			<field controltype="text" datatype="text" label="Address Type" name="AddressMain.AddressMainAgentAddress.addressTypeR" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				
+				<allowable.values ref="AddressType"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Refer Record Type" name="AddressMain.AddressMainAgentAddress.referRecordTypeR" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				
+				<allowable.values ref="AddressRecordType"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Refers To  ID" name="AddressMain.AddressMainAgentAddress.referAddressId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="addressInfoDetail">
+			<field controltype="dropdown" datatype="text" label="Type" name="addressType" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values ref="AddressType"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" name="physicalRefer" picsize="16" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value="P"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="PhysicalReferential">
+					
+					
+				</allowable.values>
+				<conditions>
+					<custom.cond action="onchange" function="physicalRefInd_changed()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Refer Record Type" name="referRecordType" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="01"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values ref="AddressRecordType"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Refers To  ID" name="referAddressId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="addressGroup">
+			<field controltype="text" datatype="text" label="Line 1" name="addressLine1" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 2" name="addressLine2" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 3" name="addressLine3" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Line 4" name="addressLine4" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="City" name="cityCode" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="State" name="stateCode" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Country Code" name="countryCode" picsize="13" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="Us"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="zipCodeGroup">
+			<field controltype="text" datatype="text" label="Zip/Postal Code" name="zipPrefix" picsize="5" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" " name="zipSuffix" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="enableButton()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Office Maintenance - Addresses" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" available="Y" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="HiddenGroup">
+					<pfield hide="Y" name="operation"/>
+				</pgroup>
+				<pgroup height="108" layout="table" name="address" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+					<pfield align="left" name="AddressMain.AddressMainAgentAddress.addressTypeR" width="40%"/>
+					<pfield align="left" name="AddressMain.AddressMainAgentAddress.referRecordTypeR" width="30%"/>
+					<pfield align="left" name="AddressMain.AddressMainAgentAddress.referAddressId" width="30%"/>
+				</pgroup>
+				<pgroup layout="3col" vspace.after="1" width="75%">
+					<button action="processAdd()" align="center" label="Add An Address" name="cmdAdd" type="other">
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" heading="Y" label="Address Detail" layout="2col" name="addressInfoDetail">
+						<blank row.col="1.2"/>
+						<blank row.col="2.2"/>
+						<blank row.col="3.2"/>
+						<button action="referAddress()" align="left" label="Get Address" name="cmdGetAddress" row.col="4.2" type="other" onclick="referAddressOnClick()">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Address" layout="1col" name="addressGroup" width="560">
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<pgroup align="left" layout="2col" name="zipCodeGroup" width="300">
+							<pfield flip="Y" name="zipSuffix"/>
+						</pgroup>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

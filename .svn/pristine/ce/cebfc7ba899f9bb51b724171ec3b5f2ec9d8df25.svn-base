@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XMLSpy v2006 rel. 3 sp1 (http://www.altova.com) by NY (CSC FINANCIAL SERVICES GROUP) --><!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="not.on.menus" menuitem="" name="Policy Producer Quick Tab" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="Y" id="PolicyProducerQT" inquiryeventtype="N" quickView="Y" updateeventtype="N">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<!-- SHK -->
+		<!-- custom.include name="hm.js" type="javascript"/ -->
+		<!-- SHK -->
+		<business.object name="PolicyProducerOverview" package="np" type="new"/>
+		<business.object name="PolicyProducerDetails" package="np" type="new"/>
+	</dev.details.uc>
+	<!-- quickView="Y" -->
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PolProdGrp" occurrence="99">
+			<field controltype="text" datatype="text" label="Prod Grp" name="PolicyProducerOverview.PolicyProducerDetails.producerGroup" picsize="2" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Role" name="PolicyProducerOverview.PolicyProducerDetails.role" picsize="2" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="WA Prod ID" name="PolicyProducerOverview.PolicyProducerDetails.waProducerID" picsize="10" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="WA Profile" name="PolicyProducerOverview.PolicyProducerDetails.waProfile" picsize="3" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="number" label="FY % Split" name="PolicyProducerOverview.PolicyProducerDetails.fySplit" picsize="11" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="number" label="Ren % Split" name="PolicyProducerOverview.PolicyProducerDetails.renSplit" picsize="11" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Prod ID" name="PolicyProducerOverview.PolicyProducerDetails.producerID" picsize="10" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="PolicyProducerOverview.PolicyProducerDetails.profile" picsize="3" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Level" name="PolicyProducerOverview.PolicyProducerDetails.level" picsize="2" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="PolProdDetail">
+			<field controltype="text" datatype="currency" label="First Year Commissions" name="PolicyProducerDetails.fyCommissions" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Renewal Commissions" name="PolicyProducerDetails.renCommissions" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Expense Allowances" name="PolicyProducerDetails.expenseAllowance" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Service Fees" name="PolicyProducerDetails.serviceFees" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Asset Based Commissions" name="PolicyProducerDetails.abcCommisions" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="COI Commissions" name="PolicyProducerDetails.coiCommissions" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Surrendered Commissions" name="PolicyProducerDetails.surrenderedCommissions" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="currency" label="Surrendered Exp Allow" name="PolicyProducerDetails.surrenderedExpAllowance" picsize="9.2" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Comm Rate O/R" name="PolicyProducerDetails.commRateOverride" picsize="3" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Table Entry O/R" name="PolicyProducerDetails.tableEntryOverride" picsize="3" properties="conditional" readonly="yes">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="N" title="Policy Producer" topOfPage="Y">
+				<pgroup border="N" heading="Y" label="Producers" layout="table" name="PolProdGrp" table.pageable="Y" table.rows="5" width="100%">
+					<dev.details.pgroup selection="single" sort="Y" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" label="Compensation" layout="2col" name="PolProdDetail" width="100%">
+					<pfield name="PolicyProducerDetails.fyCommissions" row.col="1.1"/>
+					<pfield name="PolicyProducerDetails.renCommissions" row.col="1.2"/>
+					<pfield name="PolicyProducerDetails.expenseAllowance" row.col="2.1"/>
+					<pfield name="PolicyProducerDetails.serviceFees" row.col="2.2"/>
+					<pfield name="PolicyProducerDetails.abcCommisions" row.col="3.1"/>
+					<pfield name="PolicyProducerDetails.coiCommissions" row.col="3.2"/>
+					<pfield name="PolicyProducerDetails.surrenderedCommissions" row.col="4.1"/>
+					<pfield name="PolicyProducerDetails.surrenderedExpAllowance" row.col="4.2"/>
+					<pfield name="PolicyProducerDetails.commRateOverride" row.col="5.1"/>
+					<pfield name="PolicyProducerDetails.tableEntryOverride" row.col="5.2"/>
+				</pgroup>
+				<pgroup layout="2col" width="100%"/>
+				<pgroup layout="2col" width="100%"/>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

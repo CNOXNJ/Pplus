@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PRODFA_COMPFA">
+
+	<typeAlias alias="Prodfacompfa" type="com.csc.fsg.life.pplus.arch.bo.ProdfacompfaModelImpl" />
+
+	<resultMap id="ProdfacompfaResult" class="Prodfacompfa">
+		<result property="agentAccountId" column="AGT_ACCT_ID" />
+		<result property="accountDescription" column="ACCT_DESCRIP"/>
+		<result property="accountAbbrDescription" column="ACCT_ABREV_DESCRIP" />
+		<result property="statusCode" column="STATUS_CD" />
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="producerID" column="PRODUCER_ID" />
+	</resultMap>
+	
+	<resultMap id="ProdfacompfaResultSet" class="Prodfacompfa">
+		<result property="agentAccountId" column="AGT_ACCT_ID" />
+		<result property="accountAbbrDescription" column="ACCT_ABREV_DESCRIP" />
+		<result property="statusCode" column="STATUS_CD" />
+		<result property="templateIndicator" column="TEMPLATE_IND" />
+		<result property="previousAccountBalance" column="ACCT_BAL_PREV" />
+		<result property="pendingAccountBalance" column="ACCT_BAL_PEND" />
+		<result property="currentAccountBalance" column="ACCT_BAL_CURR" />
+		<result property="accountDescription" column="ACCT_DESCRIP"/>
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="producerID" column="PRODUCER_ID" />
+	</resultMap>
+
+   <select id="selectListFromProdfacompfa" resultMap="ProdfacompfaResult" parameterClass="Prodfacompfa">
+      Select distinct
+         P.AGT_ACCT_ID, C.ACCT_ABREV_DESCRIP, C.ACCT_DESCRIP, P.STATUS_CD, P.COMPANY_CODE, P.PRODUCER_ID
+      FROM
+         ${schema}.PRODFA as P,
+         ${schema}.COMPFA as C
+      where
+         P.COMPANY_CODE = C.COMPANY_CODE and
+         P.COMPANY_CODE = #companyCode# and
+         P.PRODUCER_ID = #producerID# and
+         P.AGT_ACCT_ID = C.AGT_ACCT_ID and
+         P.TEMPLATE_IND = 'Y'
+   </select>
+   
+   <select id="selectProdFinancialAccAddIndexValues" resultMap="ProdfacompfaResultSet" parameterClass="Prodfacompfa">
+      Select P.AGT_ACCT_ID, C.ACCT_ABREV_DESCRIP, 
+      		 P.TEMPLATE_IND, P.STATUS_CD, P.ACCT_BAL_PREV, 
+      		 P.ACCT_BAL_PEND, P.ACCT_BAL_CURR,
+      		 C.ACCT_DESCRIP,  P.COMPANY_CODE, P.PRODUCER_ID 
+      FROM 
+      	${schema}.PRODFA AS P,
+        ${schema}.COMPFA AS C 
+      where
+      	P.AGT_ACCT_ID = C.AGT_ACCT_ID and 
+      	P.COMPANY_CODE = C.COMPANY_CODE and 
+      	P.COMPANY_CODE = #companyCode# and 
+      	P.PRODUCER_ID = #producerID#
+   </select>
+
+</sqlMap>

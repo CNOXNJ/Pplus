@@ -1,0 +1,17 @@
+#if($field.InTable)
+#if($field.ReadOnly)
+						<td class="list-column-left">
+							<span class="text">$generator.getDisplayCurrency($field)</span>
+						</td>
+#else
+						<td class="list-column-left">
+							<input type="text" id="$id" class="textInput numberText" value="" maxlength="$field.maxLength"#if($size) size="$size"#end/>
+						</td>
+#end
+#else
+#if($field.ReadOnly)
+					<span class="text">$generator.getDisplayCurrency($field)</span>
+#else
+					<input type="text" id="$id" class="textInput numberText" value="" required="${field.isRequired()}" maxlength="$field.maxLength" onchange="$generator.renderAbstractFieldConditionCall($field)"#if($size) size="$size"#end/>
+#end
+#end

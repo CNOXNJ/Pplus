@@ -1,0 +1,1 @@
+print "Configuring WebSphere Data Sources for AVM..."

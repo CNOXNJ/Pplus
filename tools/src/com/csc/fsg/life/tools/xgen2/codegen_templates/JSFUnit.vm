@@ -1,0 +1,69 @@
+## Modifications: ENH855
+##
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column #if($field.ConditionallyHidden)rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header" #if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<t:inputText id="$id" value="#{row.$fieldLeaf}" displayValueOnly="true">
+						<a:unitConverter scale="$field.picSizePrecision"/>
+					</t:inputText>
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput numberText" value="#{row.$fieldLeaf}" maxlength="$field.maxLength"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if($customDisableCond) displayValueOnly="#{row.${customDisableCond.function}}"#end
+#if($field.width) 
+                        size="$field.width"
+#end 
+						onchange="blurUnitControl(this,$field.picSizeLength,$field.picSizePrecision); setFieldChange(true); #if($field.hasAbstractFieldConditions())${field.getScopedId()}_changed(this);#end $generator.renderCustomConditionCall($field); #if($field.hasTotal()) setTotal('$id', 3, $field.total, $field.picSizeLength, $field.picSizePrecision#if(${field.parent.tablePageable} && ${field.total} == 0), ${generator.buildFieldId(${field})}FirstRowIdxNum, ${generator.buildFieldId(${field})}InitialTotalNum#end);#end"#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end>
+						<a:unitConverter scale="$field.picSizePrecision"/>
+					</t:inputText>
+#if ($field.hasTotal())
+					<f:facet name="footer">
+						<h:panelGroup>
+#if($field.total == 1)
+							<t:outputText value="Count: "/>
+#elseif($field.total == 2)
+							<t:outputText value="Remaining: "/>
+#else
+							<t:outputText value="Total: "/>
+#end
+							<t:outputText forceId="true" id="${id}Total" value="" />
+#if($group.targetTotalRow >= 0)
+							<t:inputHidden forceId="true" id="${id}TotalRow" value="$group.targetTotalRow" />
+#end
+						</h:panelGroup>
+				    </f:facet>
+#end
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+					<t:inputText id="$id" forceId="true" value="#{${backingBean}.$value}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="$field.picSizePrecision"/>
+               		</t:inputText>
+#else
+					<t:inputText id="$id" forceId="true" styleClass="textInput numberText" value="#{${backingBean}.$value}" required="${field.isRequired()}" maxlength="$field.maxLength"#if($field.width) size="$field.width"#end#if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}"#end 
+#if($customDisableCond)
+ 						
+ 						         displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"
+#end
+						         onchange="blurUnitControl(this,$field.picSizeLength,$field.picSizePrecision);setFieldChange(true);$generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);#if($customCond)this.form.onsubmit();this.form.submit();#end"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end>
+						<a:unitConverter scale="$field.picSizePrecision"/>
+					</t:inputText>
+#end
+#end

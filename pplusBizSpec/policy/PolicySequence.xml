@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="account" menuitem="Sequence" name="Policy Sequence" trx=" "
+		functional.area="policy" business.function="maintenance" business.event="policysequence">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" generateService="N" id="PolicySequence" inquiryeventtype="N" updateeventtype="N" event.condition.handler="PolicySequenceEventConditionHandler">
+			<custom.include name="PolicySequence.js" type="javascript"/>
+			<business.object name="PolicySequenceCustom" package="np"/> 
+			<business.object name="PolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums" package="policy"/>
+			<business.object name="PolicyCommissionSequenceCapLimitsInfoArea" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SequenceIndex" occurrence="40">
+			<field controltype="text" datatype="number" label="Sequence" name="PolicySequenceCustom.sequence" picsize="5" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Maximum Seq. Amount" name="PolicySequenceCustom.sequenceCapAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="PolicySequenceCustom.sequenceEffectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="number" label="Duration" name="PolicySequenceCustom.sequenceDuration" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer Group" name="PolicySequenceCustom.producerGroupCode" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="SequenceDetail">
+			<field controltype="text" datatype="number" label="Sequence" name="sequence" picsize="5" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceEffectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="number" label="Duration" name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceDuration" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Maximum Sequence Amount" name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceCapAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="First Year Deposits" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.firstYearPremiumsPaid" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.firstYearPremiumsPaid" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Renewal Deposits" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.renewalPremiumsPaid" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.renewalPremiumsPaid" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Policy Details - Sequences" topOfPage="Y">
+				<pgroup heading="Y" label="Sequence Index" layout="table" name="SequenceIndex" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="2col">
+						<button action="processProducerInfo()" align="right" label="View Producer Information" name="viewProducerInformation" type="other">
+							<description/>
+						</button>
+						<button action="processAdvanceInfo()" align="right" label="View Advance Information" name="viewAdvanceInformation" type="other">
+							<description/>
+						</button>
+					</pgroup>
+					<pgroup heading="Y" label="Sequence Detail" layout="2col" name="SequenceDetail" width="75%">
+						<blank/>
+						<blank/>
+						<pfield name="sequence" row.col="1.1"/>
+						<pfield name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceEffectiveDate" row.col="1.2"/>
+						<pfield name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceDuration" row.col="2.1"/>
+						<pfield name="PolicyCommissionSequenceCapLimitsInfoArea.sequenceCapAmount" row.col="2.2"/>
+						<label align="right" row.col="3.1">Current Year</label>
+						<label align="right" row.col="4.1">Deposits</label>
+						<label align="right" row.col="3.2">Prior Year</label>
+						<label align="right" row.col="4.2">Deposits</label>
+						<pfield align="right" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.firstYearPremiumsPaid" row.col="5.1"/>
+						<pfield align="right" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.firstYearPremiumsPaid" row.col="5.2"/>
+						<pfield align="right" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaCurrentYearPremiums.renewalPremiumsPaid" row.col="6.1"/>
+						<pfield align="right" name="PolicyCommissionSequenceCapLimitsInfoArea.PolicyCommissionSequenceCapLimitsInfoAreaPreviousYearPremiums.renewalPremiumsPaid" row.col="6.2"/>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

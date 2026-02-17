@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="avmxgenEAR" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../avmxgenWeb/build-path.xml" />
+
+	<target name="build" />
+
+	<target name="clean" depends="ant.init">
+		<echo message="${avmxgenEAR.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${avmxgenEAR.indent}  Cleaning build output..." />
+		<delete dir="${avmxgenEAR.root}/build" />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${avmxgenEAR.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${avmxgenEAR.indent}  Refreshing build output..." />
+		<delete dir="${avmxgenEAR.root}/build" />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${avmxgenEAR.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="expapp" depends="ant.init">
+		<echo message="${avmxgenEAR.indent}Exporting application ${ant.project.name}..." />
+		<property name="build.version.suffix" value=""/>    
+		<property name="export.dir" location="${avmxgenEAR.root}/build"/>    
+		<mkdir dir="${export.dir}" />
+		<ear earfile="${export.dir}/avmxgen${build.version.suffix}.ear" appxml="${avmxgenEAR.ear.content}/META-INF/application.xml">
+			<fileset dir="${avmxgenEAR.ear.content}" includes="META-INF/ibmconfig/" />
+			<fileset file="${avmxgenWeb.war}" />
+		</ear>
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${avmxgenEAR.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/avmxgenEAR" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${avmxgenEAR.root}">
+				<exclude name="build/" />
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+	
+	<target name="publish" />
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="avmxgenEAR.indent" value="${parent.indent}  " />
+	</target>
+</project>

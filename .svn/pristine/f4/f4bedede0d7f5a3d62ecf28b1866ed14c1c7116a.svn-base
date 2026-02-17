@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="HINDEX">
+	
+	<typeAlias alias="HINDEX" type="com.csc.fsg.life.pplus.arch.bo.HindexModelImpl" />
+	
+	<resultMap id="HINDEXResult" class="HINDEX">
+		<result property="recordType" column="RECORD_TYPE" />
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="compEffectiveDte" column="COMP_EFFECTIVE_DTE" typeHandler="com.csc.fsg.life.dbutils.ibatis.DoubleDateTypeHandler"
+/>
+		<result property="superiorAgentId" column="SUPERIOR_AGENT_ID" />
+		<result property="superiorAgtPro" column="SUPERIOR_AGT_PRO" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromHINDEX" resultMap="HINDEXResult" parameterClass="HINDEX">
+		SELECT 
+			RTRIM(RECORD_TYPE) as RECORD_TYPE,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			COMP_EFFECTIVE_DTE,	
+			RTRIM(SUPERIOR_AGENT_ID) as SUPERIOR_AGENT_ID,	
+			RTRIM(SUPERIOR_AGT_PRO) as SUPERIOR_AGT_PRO,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			TIME_STAMP	
+		FROM ${schema}.HINDEX WHERE 
+			RECORD_TYPE = #recordType# AND			
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			COMP_EFFECTIVE_DTE = #compEffectiveDte# AND			
+			SUPERIOR_AGENT_ID = #superiorAgentId# AND			
+			SUPERIOR_AGT_PRO = #superiorAgtPro# AND			
+			LAST_CHG_OPERATOR = #lastChgOperator# AND			
+			LAST_CHANGE_DTE = #lastChangeDte# AND			
+			TIME_STAMP = #timeStamp#
+	</select>
+	
+	<select id="selectListFromHINDEX" resultMap="HINDEXResult" parameterClass="HINDEX">
+		SELECT 
+			RTRIM(RECORD_TYPE) as RECORD_TYPE,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			COMP_EFFECTIVE_DTE,	
+			RTRIM(SUPERIOR_AGENT_ID) as SUPERIOR_AGENT_ID,	
+			RTRIM(SUPERIOR_AGT_PRO) as SUPERIOR_AGT_PRO,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			TIME_STAMP	
+		FROM ${schema}.HINDEX
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="recordType">
+				RECORD_TYPE = #recordType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compEffectiveDte">
+				COMP_EFFECTIVE_DTE = #compEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="superiorAgentId">
+				SUPERIOR_AGENT_ID = #superiorAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="superiorAgtPro">
+				SUPERIOR_AGT_PRO = #superiorAgtPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+	
+	<select id="getSuperiorAgentInfo" resultMap="HINDEXResult" parameterClass="HINDEX">
+		SELECT 
+			RTRIM(RECORD_TYPE) as RECORD_TYPE,	
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			COMP_EFFECTIVE_DTE,	
+			RTRIM(SUPERIOR_AGENT_ID) as SUPERIOR_AGENT_ID,	
+			RTRIM(SUPERIOR_AGT_PRO) as SUPERIOR_AGT_PRO,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			TIME_STAMP	
+		FROM ${schema}.HINDEX WHERE 
+			RECORD_TYPE = #recordType# AND			
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# 
+		ORDER BY COMP_EFFECTIVE_DTE ASC
+	</select>
+</sqlMap>

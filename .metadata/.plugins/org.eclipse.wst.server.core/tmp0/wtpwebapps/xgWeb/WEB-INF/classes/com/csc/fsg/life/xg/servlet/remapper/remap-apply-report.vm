@@ -1,0 +1,117 @@
+<html>
+    <body>
+        <center>
+            <h2>XMLGateway Remap Confirmation Report</h2>
+        </center>
+        <b><i><font color="blue">Executed By : </b></font></i>$remapResults.getUserId()
+        <br/>
+        <b><i><font color="blue">Date : </b></font></i>$reportDate
+        <br/>
+        <b><i><font color="blue">Type of compare : </b></font></i>$remapResults.getRemapType()
+        <br/>
+        <b><i><font color="blue">Source : </b></font></i>$remapResults.getSrcIdentifier()
+        <br/>
+        <b><i><font color="blue">Target : </b></font></i>$remapResults.getTgtIdentifier()
+        <br/>
+        <br/>
+        <hr/>
+        #set($maps = $remapResults.getChangesByMap().keySet())
+        <b>I. CHANGES BY MAP NAME ($maps.size())</b>
+        <hr/>
+        <br/>
+        <table width="100%" border="0">
+            <tr>
+                <td>
+                    <b>
+                        <i><font color="blue">Map</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Node</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Old Path/New Path</font></i>
+                    </b>
+                </td>
+            </tr>
+    		#foreach($map in $maps)
+    		<tr>
+				<td>$map</td>
+				#set ($nodes = $remapResults.getChangesByMap().get($map))
+				#set ($iteration = 0)
+				#foreach( $node in $nodes.keySet() )
+				#set ($delimIndex = $node.lastIndexOf("/") +1 )
+				#if( $iteration > 0 ) 
+					<td></td>
+				#end
+    			<td>$node.substring($delimIndex)</td>
+    			<td>$node</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td></td>
+				<td>$nodes.get($node)</td>
+				#set( $iteration = $iteration + 1)
+    		</tr>
+				#end
+    		#end
+        </table>
+        <br/>
+        <hr/>
+        <br/>
+		<!-- SECTION FOR RULE FUNCTION UPDATES -->
+        <br/>
+        <br/>
+        <hr/>
+        #set($ruleFuncs = $remapResults.getChangesByRuleFunction().keySet())
+        <b>II. CHANGES BY RULE/FUNCTION ($ruleFuncs.size())</b>
+        <hr/>
+        <br/>
+        <table width="100%" border="0">
+            <tr>
+                <td>
+                    <b>
+                        <i><font color="blue">Rule/Function</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Node</font></i>
+                    </b>
+                </td>
+                <td>
+                    <b>
+                        <i><font color="blue">Old Path/New Path</font></i>
+                    </b>
+                </td>
+            </tr>
+    		#foreach($ruleFunc in $ruleFuncs)
+    		<tr>
+				<td>$ruleFunc</td>
+				#set ($nodes = $remapResults.getChangesByRuleFunction().get($ruleFunc))
+				#set ($iteration = 0)
+				#foreach( $node in $nodes.keySet() )
+				#set ($delimIndex = $node.lastIndexOf("/") +1 )
+				#if( $iteration > 0 ) 
+					<td></td>
+				#end
+    			<td>$node.substring($delimIndex)</td>
+    			<td>$node</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td></td>
+				<td>$nodes.get($node)</td>
+				#set( $iteration = $iteration + 1)
+    		</tr>
+				#end
+    		#end
+        </table>
+        <br/>
+        <hr/>
+        <br/>		
+    </body>
+</html>

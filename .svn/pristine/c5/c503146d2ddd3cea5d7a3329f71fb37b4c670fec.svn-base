@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.template" menuitem="Agreements" name="Producer Template Inquiry/ Maintenance - Agreements" trx="N/A"
+	functional.area="producer" business.function="template" business.event="agreementtemplate">
+	<revision.history />
+	<dev.details.uc generateBO="N" axPackage="template" custom.init.code="initCustom()" id="AgreementTemplateMaintenance" inquiryeventtype="Y" event.condition.handler="AgreementTemplateMaintenanceEventConditionHandler">
+		<custom.include name="AgreementTemplateMaintenance.js" type="javascript" />
+		<business.object name="AgentCommissionTemplates" package="producer" />
+		<business.object name="AgentCommissionTemplatesAcrData" package="producer" />
+		<business.object name="AgentCommissionTemplate" package="producer" />
+		<business.object name="AgentCommissionTemplatePlanTableOverrideData" package="producer" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Template Agreement Maintenance General Information</BOLD>
+			<P>
+				In some situations the Producer may be part of an organization that requires a large number of producers, with similar characteristics, to be added. In these situations a "Template" of
+				the common data may first be built and may be referred to in this Producer Add process. The Template could include one or more Agreement templates. At various times during a
+				Distributors relationship with its producers it will be necessary to add new agreements or update existing information contained on an agreement. These changes will need to be
+				reflected on a template so that when a Distributor is bringing on a large volume of new producers or making changes to an existing producer the most current template can be used.
+			</P>
+			<P>
+				<BOLD>Primary Scenario</BOLD>
+			</P>
+			<OL>
+				<LI>
+					The Template Inquiry/ Maintenance-Agreements page is displayed. The Agreements (if any exist) that are initially displayed in the list box are only those agreements 'active' as of
+					the current date. The records are sorted by profile.
+				</LI>
+				<LI>The user wishes to add an Agreement.</LI>
+				<LI>The user selects" Add Agreement".</LI>
+				<LI>The user enters the appropriate data.</LI>
+				<LI>The user selects "Process".</LI>
+			</OL>
+			<P>
+				<BOLD>Post Scenario - Template Agreement Maintenance</BOLD>
+			</P>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The database is updated with the agreement information.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Agreements page is re-displayed with the updated agreement information</LI>
+				<LI>The newly added Agreement is displayed in the list box.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation>Producer/Template/Inquiry/Maintenance</navigation>
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors>
+				<error.codes>
+					<code id="C416" type="Regular">The level specified is invalid for superior producer.</code>
+					<code id="C307" type="Regular">ACR does not exist for Producer/profile entered.</code>
+					<code id="C126" type="Regular">Agreement already exists.</code>
+					<code id="Cxxx" type="Regular">Delete cannot process, other profiles point to this record in their hierarchy</code>
+				</error.codes>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations>
+				<P>
+					When the Agreements page is displayed, no entry in the Display List Box will be highlighted and the data entry fields will be disabled. The Add Agreement push button will be
+					enabled, if the User wants to add another agreement. The User will also be able to highlight a row in the table so that they can update/replace an agreement. When they click on a
+					row, the fields below will enable with the information for that agreement.
+				</P>
+				<P>
+					One agreement will be processed at a time. In other words, a user will select a record in the Display List Box (the information for that selection will be displayed in the
+					subsequent fields), add or change information and select “Process” for editing and updating to be invoked. The page will be re-displayed with the updated information and the user
+					can select and change another agreement or add an agreement, by clicking Add Agreement.
+				</P>
+				<P>
+					To Delete an agreement, the User will highlight the row they want to delete, then click Delete. A popup will appear asking them if they are sure they want to delete the agreement.
+					They can click yes or cancel. If they click Yes, the agreement is deleted from the index and database. All fields are initialized and disabled when Yes is clicked.
+				</P>
+				<P>Persistency for this requires that Option 1 in the Standards document be instituted.</P>
+				<P>
+					Template Agreements will NOT be ‘date sensitive’ records. That is, there will only be a current version of the record. As such, there will be no “Change” function available for
+					this record as there is for the Producer Agreement record. Only the “Replace” function will be available.
+				</P>
+				<P>
+					Where “Domain” edits are being loosened, the domain values must be expanded ‘programmatically’ to include ‘blank’, so that no value will be required. This does not apply to
+					“Required” fields.
+				</P>
+				<P>The Agreement Index table is sorted by profile and effective date.</P>
+			</special.technical.considerations>
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<cond action="enable" value="UPDATE,ADD" field="cmdRateOverrideAdd"></cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="AgentCommissionGroup">
+			<dev.details.g />
+			<field controltype="text" datatype="text" label="Profile" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.agentProfile" picsize="3" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="C059" type="Regular">Profile must be entered</code>
+					<code id="Cxxx" type="Regular">Profile entered that does not exist for the Template ID.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="number" label="Level" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.hierarchyLevel" picsize="2" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="C305" type="JBO">Level must be 01-20</code>
+				</error.codes>
+				<allowable.values ref="HierarchyLevel" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Contract" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.contractTypeCode" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="C293" type="Regular">Enter valid contract</code>
+					<code id="C404" type="JBO">Contract does not exist for producer</code>
+				</error.codes>
+				<allowable.values ref="ContractTypeCode" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.effectiveDate" picsize="8" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="A002" type="JBO">invalid date entered</code>
+				</error.codes>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Advance Rule " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.advancePlanCode" picsize="21" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes>
+					<code id="C366" type="JBO">Invalid Advance Rule Value</code>
+				</error.codes>
+				<allowable.values ref="AdvancePlanCode" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="No Superior Producer" name="templateInd" picsize="8"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="noSuperiorAgent_changed" type="javascript" action="onclick"/>	
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Producer ID" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.templateSupId" picsize="10" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="C308" type="Regular">Invalid Superior Producer ID</code>
+				</error.codes>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.templateSupPro" picsize="3" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="GeneralInformationGroup1">
+			<dev.details.g />
+			<field controltype="checkbox" datatype="boolean" label="Referral Fee " name="referralFeeInd" picsize="27"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values ref="ReferralFeeInd" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Expense Allowance " name="expenseAllowanceInd" picsize="44"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values ref="ExpenseAllowanceInd" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Service Fees " name="serviceFeeInd" picsize="26"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=" " />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values ref="ServiceFeeInd" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Net Commissions " name="netCommissionInd" picsize="23"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values ref="NetCommissionInd" />
+				<conditions>
+					<cond action="enable" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.netCommEligibilityDate" value="Y" />
+					<cond action="set-value" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.netCommEligibilityDate" target.value="" value="N" />
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Net Commissions Can Begin " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.netCommEligibilityDate" picsize="8"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes>
+					<code id="C491" type="JBO">Invalid net commission eligibility date</code>
+					<code id="C478" type="Regular">Net Commission Eligibility Date less than agreement effective date</code>
+					<code id="C479" type="Regular">Net commission eligibility date must be entered when Net Commission Eligibility is Yes</code>
+				</error.codes>
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="GeneralInformationGroup2">
+			<dev.details.g />
+			<field controltype="dropdown" datatype="text" label="Generate Downstream Extract" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.waccIndicator" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes>
+					<code id="CC65" type="JBO">invalid generate downstream extract</code>
+				</error.codes>
+				<allowable.values ref="WaccIndicator" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="date" datatype="date" label="Service Date" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.serviceDate" picsize="8" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="date" datatype="date" label="Access Effective Date " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.dartEffectiveDate" picsize="8"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="date" datatype="date" label="Access Termination Date " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.dartTerminDate" picsize="8"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="dropdown" datatype="text" label="Compensation Reverts To " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.reversionCode" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description>This field is required when the user enters a termination date.</description>
+				<error.codes>
+					<code id="C234" type="IE">Please select reversion.</code>
+				</error.codes>
+				<allowable.values ref="ReversionCode" />
+				<conditions>
+					<cond action="enable" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertLevel" value="L" />
+					<cond action="enable" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertAgentId" value="O" />
+					<cond action="enable" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertAgentPro" value="O" />
+					<cond action="set-value" field="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertLevel" target.value="" value="H,S,N, " />
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Level" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertLevel" picsize="2" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description>This field is required when the Reversion Code is equal to L (Revert to level indicated).</description>
+				<error.codes>
+					<code id="C092" type="IE">Please enter a reversion level.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" label="Revert to Producer ID" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertAgentId" picsize="10"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.revertAgentPro" picsize="3"
+				properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="AgentProfile" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" label="Agreements Used For " name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.userArea1" picsize="60"
+				properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" label="Comments" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.userArea2" picsize="60" properties="optional"
+				readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="modifiedUserInfoGroup">
+			<dev.details.g />
+			<field controltype="text" datatype="text" label="Last Changed By" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.lastChangeOperator" picsize="8"
+				properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="date" label="Last Changed Date" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.lastChangeDate" picsize="8"
+				properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+			<field controltype="text" datatype="text" name="statusMessage" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>	
+			</field>
+		</group>
+		<group name="AgreementIndexGroup" occurrence="99">
+			<dev.details.g />
+			<field controltype="text" datatype="text" label="Profile" name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.agentProfile" picsize="26" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="AgentProfile" />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Level" name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.hierarchyLevel" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values/>
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Contract" name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.contractTypeCode" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="ContractTypeCode" />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Superior Producer ID" name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.templateSupId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Superior Profile" name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.templateSupPro" picsize="26" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values ref="AgentProfile" />
+				<conditions />
+			</field>
+			<field controltype="text" datatype="text" label="Agreements Used For " name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.userArea1" picsize="60" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+		</group>
+		<group name="rateOverRideIndex" occurrence="99">
+			<field controltype="text" label="Coverage Plan Code" readonly="yes" name="AgentCommissionTemplate.AgentCommissionTemplatePlanTableOverrideData.coveragePlanCode" properties="conditional" datatype="text" picsize="6">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" label="Product Code" readonly="yes" name="AgentCommissionTemplate.AgentCommissionTemplatePlanTableOverrideData.productCode" properties="conditional" datatype="text" picsize="2">
+				<dev.details.f/>
+				<allowable.values ref="ProductCode"></allowable.values>
+			</field>
+			<field controltype="text" label="Commission Rate Override" readonly="yes" name="AgentCommissionTemplate.AgentCommissionTemplatePlanTableOverrideData.commissionRateOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" label="Table Entry Override" readonly="yes" name="AgentCommissionTemplate.AgentCommissionTemplatePlanTableOverrideData.tableEntryOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="rateOverRideDetail">
+			<field controltype="text" readonly="no" name="rateOverrideDisplayMode" properties="conditional" datatype="text" picsize="1">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" label="Coverage Plan Code" readonly="no" name="coveragePlanCode" properties="conditional" datatype="text" picsize="6">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="dropdown" label="Product Code" readonly="no" name="productCode" properties="conditional" datatype="text" picsize="2">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="ProductCode"></allowable.values>
+			</field>
+			<field controltype="text" label="Commission Rate Override" readonly="no" name="commissionRateOverride" properties="conditional" datatype="real.number" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" label="Table Entry Override" readonly="no" name="tableEntryOverride" properties="conditional" datatype="text" picsize="3">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Template Maintenance-Agreements" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="100" label="Agreement Index" layout="table" name="AgreementIndexGroup" width="75%">
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.agentProfile" width="50" />
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.hierarchyLevel" width="40" />
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.contractTypeCode" />
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.templateSupId" width="80" />
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.templateSupPro" width="40" />
+					<pfield name="AgentCommissionTemplates.AgentCommissionTemplatesAcrData.userArea1" width="150" />
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" width="75%">
+					<button align="center" label="Add Agreements" name="addAgreements" type="other" action="processAdd()">
+						<description>Displays the page with all fields initialized per defaults and enabled for entry.</description>
+					</button>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="3col" name="AgentCommissionGroup" width="75%">
+						<pfield row.col="1.1" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.agentProfile"/>
+						<pfield row.col="1.2" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.hierarchyLevel"/>
+						<blank row.col="1.3"/>      
+						<pfield row.col="2.1" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.contractTypeCode"/>
+						<blank row.col="2.2"/>      
+						<blank row.col="2.3"/>      
+						<pfield row.col="3.1" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.effectiveDate"/>
+						<blank row.col="3.2"/>      
+						<pfield row.col="3.3" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.advancePlanCode"/>
+						<pfield row.col="4.1" name="templateInd" flip="Y"/>
+						<pfield row.col="4.2" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.templateSupId"/>
+						<pfield row.col="4.3" name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.templateSupPro"/>
+						<bookmark label="Agreement Index" name="agreementIndex" target="AgentCommissionGroup" />
+						<bookmark label="General information" name="generalInformation" target="GeneralInformationGroup1" />
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="General Information" layout="composite.group"  vspace.before="1">
+						<pgroup border="Y" heading="Y" label="Eligible For" layout="2col" name="GeneralInformationGroup1" width="75%">
+							<next.field />
+							<blank />
+							<next.field />
+							<blank />
+							<next.field />
+							<blank />
+						</pgroup>
+						<pgroup layout="1col" name="GeneralInformationGroup2" width="75%">
+							<pfield name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.userArea1" visible.picsize="20" />
+							<pfield name="AgentCommissionTemplate.AgentCommissionTemplateAgentCommissionData.userArea2" visible.picsize="20" />
+						</pgroup>
+						<pgroup layout="2col" name="modifiedUserInfoGroup" width="75%">
+							<!--<pfield name="trxMessage" hide="Y"/>-->
+							<pfield hide="Y" name="statusMessage" />
+							<next.field />
+							<next.field />
+							<bookmark align="center" label="Agreement Index" name="agreementIndex1" target="AgentCommissionGroup" />
+							<!--  <button label="Rate Overrides" name="CommissionRateOverrides" type="other">
+								<description>The Rate Override Popup window is displayed.</description>
+							</button>-->
+						</pgroup>
+					</pgroup>
+				</pgroup>
+				<pgroup border="N" heading="N" label="Rate Override Information" layout="1col" width="75%" >
+						<pgroup border="N" heading="Y" label="Rate Override Index" layout="table" name="rateOverRideIndex" width="75%">
+							<dev.details.pgroup selection="single" use.selection.event="N" />
+						</pgroup>
+						<pgroup layout="3col" width="75%">
+							<button type="other" name="cmdRateOverrideAdd" label="Add" action="addRateOverride()">
+								<description/>
+							</button>
+							 <button type="other" name="cmdRateOverrideUpdate" label="Update" action="updateRateOverride()">
+								<description/>
+							</button>
+							 <button type="other" name="cmdRateOverrideDelete" label="Delete" action="deleteRateOverride()">
+								<description/>
+							</button>				
+						</pgroup>
+				</pgroup>
+				<pgroup layout="2col" label="Rate Overrides" name="rateOverRideDetail" modal.dialog="Y">
+					<pfield name="rateOverrideDisplayMode" hide="Y"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

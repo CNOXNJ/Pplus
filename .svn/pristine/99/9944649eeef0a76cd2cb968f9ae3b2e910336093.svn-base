@@ -1,0 +1,29 @@
+   CREATE TABLESPACE TAVAEP
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVAEP')
+  ;
+   CREATE TABLE AVM.AVAEP
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         ENVRNMNT_KEY             CHAR(25)  NOT NULL WITH DEFAULT,
+         PAGE_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY,
+                      ENVRNMNT_KEY,
+                      PAGE_KEY),
+         FOREIGN KEY RCAVAEP1
+                     (APPL_KEY,
+                      ENVRNMNT_KEY
+                     ) REFERENCES AVM.AVAPEN
+                     ON DELETE RESTRICT,
+         FOREIGN KEY RCAVAEP2
+                     (PAGE_KEY
+                     ) REFERENCES AVM.AVPAGE
+                     ON DELETE RESTRICT
+       ) 
+       IN TAVAEP
+  ;
+   COMMIT
+  ;

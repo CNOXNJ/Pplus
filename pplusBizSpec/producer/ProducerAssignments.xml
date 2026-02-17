@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by sheetal anand (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Assignments" name="Producer Assignments" trx=" "
+	functional.area="producer" business.function="maintenance" business.event="assignments">
+	<revision.history>
+	<mod.comment reference="SPR 94" author="VA" type="modified" source="SPR" change.date="7/29/2008" comment="modified the payeePayeePaymentMethod_changed method"></mod.comment>
+	<mod.comment reference="SPR 90" author="VA" type="modified" source="SPR" change.date="7/30/2008" comment="Marked Status, Effective Date, Address Line 1,City, State, Assignment Amount/Percent, Types of Earnings to Use as mandatory fields"></mod.comment>
+	</revision.history>
+	<dev.details.uc axPackage="producer" addeventtype="N" inquiryeventtype="N" updateeventtype="N" deleteeventtype="N" id="ProducerAssignments" generateBO="N" custom.init.code="initCustom()" event.condition.handler="ProducerAssignmentsEventConditionHandler">
+		<custom.include name="ProducerAssignments.js" type="javascript"/>
+		<business.object name="PayeeMain" package="producer"/>
+		<business.object name="PayeeMainPayeeArea" package="producer"/>
+		<business.object name="Payee" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Producer Maintenance-Assignments</BOLD>
+			<P>For various business reasons, a producer's income might be subject to PayeeMain.PayeeMainPayeeArea.  Assignments redirect a producer's income to another entity for purposes such as alimony, child support or IRS liens.</P>
+			<UL>
+				<LI>A Customer Services Representative (CSR) or a member of the Compensation are may view or update a producer's assignments.  </LI>
+			</UL>
+			<BOLD>Scenario 1 - Add an Assignment</BOLD>
+			<OL>
+				<LI>The Assignments page is displayed.</LI>
+				<LI>If assignment records exists for the producer, they are displayed in the list box.</LI>
+				<LI>The user wishes to add an assignment.</LI>
+				<LI>The user clicks “Add Assignment".</LI>
+				<LI>The user enters the appropriate data.</LI>
+				<LI>The user clicks “Process”.</LI>
+			</OL>
+			<BOLD>Scenario Post-Conditions</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The database is updated with the assignment  information</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Assignments page is re-displayed with the updated information.</LI>
+				<LI>The newly added assignment is displayed in the list box.</LI>
+			</OL>
+			<BOLD>Scenario 2 - Change an Assignment</BOLD>
+			<OL>
+				<LI>The Assignments page is displayed.</LI>
+				<LI>If assignment records exists for the producer, they are displayed in the list box.</LI>
+				<LI>The user wishes to change an assignment.</LI>
+				<LI>The user clicks the appropriate record in the list box.</LI>
+				<LI>The data entry fields are populated with the data from the record.</LI>
+				<LI>The user changes the record.  For example, the user can change the assignee, the assignment rules, the status  and the address.</LI>
+				<LI>The user clicks “Process”.</LI>
+			</OL>
+			<BOLD>Scenario Post-Conditions</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The database is updated with the revised assignment information.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Assignments page is re-displayed with the updated information.</LI>
+				<LI>The changed assignment is displayed in the list box.</LI>
+			</OL>
+			<BOLD>Scenario 3 - Delete an assignment</BOLD>
+			<OL>
+				<LI>The Assignments page is displayed.</LI>
+				<LI>If assignment records exists for the producer, they are displayed in the list box.</LI>
+				<LI>The user wishes to delete an assignment.</LI>
+				<LI>The user clicks the appropriate record in the list box.</LI>
+				<LI>The data entry fields are populated with the data from the record.</LI>
+				<LI>The user clicks "Delete".</LI>
+			</OL>
+			<BOLD>Scenario Post-Conditions</BOLD>
+			<OL>
+				<LI>Editing is invoked.</LI>
+				<LI>The Assignment record is removed from the database.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Assignments page is re-displayed with the updated information.</LI>
+				<LI>The deleted assignment no longer displays in the list box.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="Maintenance"/>
+			<page.errors>
+				<error.codes>
+					<code id="C409" type="IE">Assignee Last name must be entered when the Assignee Type is Individual</code>
+					<code id="C408" type="Regular">Assignee Last name must be entered when the Assignee Type is Individual</code>
+					<code id="C126" type="JBO">You may only have one Active Assignment at any one time</code>
+					<code id="C112" type="Regular">Routing Number is required when the Payment method is electronic funds transfer</code>
+				</error.codes>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>On page load, all data entry fields should be disabled.</LI>
+					<LI>When the user clicks "Add Assignment", all data entry fields should be cleared or populated with the default values.  All data entry fields should be enabled. </LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="Payee" occurrence="99">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="Assignee Name" name="PayeeMain.PayeeMainPayeeArea.firstName" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="number" label="Priority" name="PayeeMain.PayeeMainPayeeArea.assgPriorityNumber" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Payee Status" name="PayeeMain.PayeeMainPayeeArea.payeeStatus" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayeeStatus"/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="PayeeMain.PayeeMainPayeeArea.effectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+		<group name="UserInfoGroup">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="" name="taxid" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Change Date" name="Payee.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Change Operator" name="Payee.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Last Status Change Date" name="Payee.lastStatusChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" name="operation" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="flag" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	
+		<group name="payeeEarningsGroup">
+			<dev.details.g/>
+			<field controltype="text" datatype="currency" label="" name="Payee.taxableEarnings1" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>							<!-- Current Year -->
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="  " name="Payee.taxableEarnings2" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>							<!-- Previous Year -->
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label=" " name="Payee.nontaxableEarnings1" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>						<!-- Current Year -->
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		<field controltype="text" datatype="currency" label=" " name="Payee.nontaxableEarnings2" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>					<!-- Previous Year -->
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="Payee.assgBalance" picsize="9.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="X" type="IE">Min Payment must be zero or greater</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+				
+		<group name="StatusGroup">
+			<dev.details.g/>
+			<field controltype="dropdown" datatype="text" label="" name="Payee.payeeStatus" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayeeStatus">
+				</allowable.values>
+				<conditions>
+					<custom.cond function="payeePayeeStatus_changed()" type="javascript" action="onchange"/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="AssignGroup">
+			<dev.details.g/>
+			<field controltype="dropdown" datatype="text" label="Type of Assignee " name="Payee.payCode" picsize="16" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayNameCodeField" />
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="payeePayCode_changed(this)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="TaxGroup">
+			<dev.details.g/>
+			<field controltype="text" datatype="number" label="Priority" name="Payee.assgPriorityNumber" picsize="2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="X" type="IE">Priority is required</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="SSN # / Tax ID" name="Payee.taxNumber" picsize="9" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="SSN # / Tax ID Verified ?" name="ssnVerifyInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="SsnVerifyInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="NameGroup">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="Name Prefix" name="Payee.namePrefix" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="First Name" name="Payee.firstName" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Last Name" name="Payee.lastName" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Name Suffix" name="Payee.nameSuffix" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Corporate Name" name="Payee.corpName" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="Payee.effectiveDate" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address" name="Payee.addressLine1" picsize="35" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address Cont." name="Payee.addressLine2" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address Cont." name="Payee.addressLine3" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Address Cont." name="Payee.addressLine4" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="City" name="Payee.cityCode" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="State" name="Payee.stateCode" picsize="20" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Country" name="Payee.countryCode" picsize="13" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="Us"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="" name="Payee.payeeDefinitionCode" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PayeeDefinitionCode">
+					<code id="A">Assignment Amount</code>
+					<code id="P">Assignment Percent</code>
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="percent.currency" controller="Payee.payeeDefinitionCode" label="Assignment Amount/Percent" name="Payee.payeeAmount" picsize="9.2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>			<!-- datatype="percent.currency"-->
+				</default.value>
+				<dev.details.f amount.picsize="9.2" percent.picsize="3.2"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="Types of  Earnings to Use  " name="Payee.firstYrRenewCode" picsize="15" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FirstYearRenewCode">
+					<code id="F">First Year Commissions Only</code>
+					<code id="R">Renewal Commissions Only</code>
+					<code id="A">All Commissions</code>
+					<!-- SHK -->
+					<code id="P">All Commissions Plus</code>
+					<!-- SHK -->
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Are payments taxable to Assignee?" name="taxableInd" picsize="24" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="TaxableInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Comments" name="Payee.userArea1" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ZipCodeGroup">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="Zip / Postal" name="Payee.zipPrefix" picsize="5" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="Payee.zipSuffix" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="PayementRules">	
+			<field controltype="dropdown" datatype="text" label="Payment Frequency" name="Payee.assgPaymentFrequency" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>use existing Frequency Code domain</description>
+				<error.codes>
+					<code id="X" type="IE">Payment Frequency is required</code>
+				</error.codes>
+				<allowable.values ref="AssigneeFrequencyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Next Payment Date" name="Payee.assgNextPaymentDate" picsize="8" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="X" type="IE">Next Payment Date is required</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			
+			<field controltype="text" datatype="currency" label="Minimum Payment Override Amount" name="Payee.assgMinAmountOverride" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Hold Payment ?" name="assgHoldIndicator" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>Checked move 'Y' unchecked move 'N'</description>
+				<allowable.values ref="AssigneeHoldIndicator"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" label="Payment Method" name="Payee.payeePaymentMethod" picsize="16" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="C"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PaymentMethod">
+					<code id="C">Cheque</code>
+					<code id="E">EFT</code>
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="payeePayeePaymentMethod_changed()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Account Number" name="Payee.payeeAccountNumber" picsize="20" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="text" label="Routing Number" name="Payee.payeeTransitRouting" picsize="9" properties="conditional" readonly="no">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Account Type" name="accountType" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description/>
+				<allowable.values ref="AccountType"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+		</group>
+	</data>
+	<presentation>	
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Maintenance -  Assignments" topOfPage="Y">
+				
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>			
+	 			
+	 			<pgroup layout="table" name="Payee" width="80%" table.pageable="Y" table.rows="10">
+					<pfield hide="N" name="PayeeMain.PayeeMainPayeeArea.firstName" width="30%"/>
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" use.selection.event="Y"/>
+				</pgroup> 
+				
+				<pgroup layout="2col" width="70%" vspace.after="1">
+					<button label="Add Assignment" name="addAssignment" align="center" type="other" action="processAdd()" onclick="onAdd()">
+						<description/>
+					</button>
+				</pgroup>
+				
+				<pgroup name="payeeEarningsGroup" layout="3col" width="70%">
+					<blank row.col="1.1"/>
+					<label row.col="1.2" align="center">Current Year</label>
+					<label row.col="1.3" align="center">Previous Year</label>
+					<label row.col="2.1" align="left">Taxable</label>
+					<label row.col="3.1" align="left">Non-Taxable</label>
+					<label row.col="4.1" align="left">Assignee Balance Amount</label>		  				
+					<pfield align="center" name="Payee.taxableEarnings1" row.col="2.2"/>
+					<pfield align="center" name="Payee.taxableEarnings2" row.col="2.3"/>
+					<pfield align="center" name="Payee.nontaxableEarnings1" row.col="3.2"/>
+					<pfield align="center" name="Payee.nontaxableEarnings2" row.col="3.3"/>
+					<pfield align="center" name="Payee.assgBalance" row.col="4.2"/>
+				</pgroup>
+	  			
+	  			
+					<pgroup  heading="Y" label="Key Information" layout="1col" height="100%" width="85%">
+						<pgroup layout="4col" width="80%" align="center">
+							<label row.col="1.1" align="center">Status:</label>
+							<pgroup layout="1col" name="StatusGroup" width="40%"/>							
+							<pgroup layout="1col" name="AssignGroup" width="30%">
+							</pgroup>
+						</pgroup>
+						<pgroup layout="3col" name="TaxGroup"/>
+						<pgroup layout="2col" name="NameGroup" vspace.before="1">
+							<pfield row.col="1.1" name="Payee.namePrefix" />
+							<pfield row.col="2.1" name="Payee.firstName" visible.picsize="20"/>
+							<pfield row.col="3.1" name="Payee.lastName" visible.picsize="20"/>
+							<pfield row.col="4.1" name="Payee.nameSuffix" />
+							<pfield row.col="5.1" name="Payee.corpName" visible.picsize="20"/>
+							<pfield row.col="6.1" name="Payee.effectiveDate" />
+							<blank row.col="7.1"/>
+							<blank row.col="8.1"/>
+							<pfield row.col="1.2" name="Payee.addressLine1" visible.picsize="20"/>
+							<pfield row.col="2.2" name="Payee.addressLine2" visible.picsize="20"/>
+							<pfield row.col="3.2" name="Payee.addressLine3" visible.picsize="20"/>
+							<pfield row.col="4.2" name="Payee.addressLine4" visible.picsize="20"/>
+							<pfield row.col="5.2" name="Payee.cityCode" visible.picsize="20"/>
+							<pfield row.col="6.2" name="Payee.stateCode"/>
+							<pgroup align="center" border="N" layout="2col" name="ZipCodeGroup" width="40%">
+								<pfield flip="Y" name="Payee.zipSuffix"/>
+							</pgroup>
+							<pfield row.col="8.2" name="Payee.countryCode" />
+							<pfield name="Payee.payeeDefinitionCode" vertical="Y"/>
+							<pfield name="Payee.firstYrRenewCode" vertical="Y"/>
+							<pfield name="Payee.userArea1" visible.picsize="20"/>
+						</pgroup>
+					</pgroup>					
+					
+					<pgroup  heading="Y" label="Payment Rules" layout="1col" height="100%" width="85%">
+						<pgroup layout="1col" name="PayementRules" width="80%" align="center">
+							<pfield name="Payee.payeePaymentMethod" vertical="Y"/>
+						</pgroup>
+					</pgroup>
+					
+					<pgroup heading="Y" label="Miscellaneous Information" layout="1col" height="100%" width="85%">
+						<pgroup layout="2col" name="UserInfoGroup" width="80%">
+							<pfield hide="Y" name="operation"/>
+							<pfield hide="Y" name="taxid"/>
+							<pfield hide="Y" name="flag"/>
+						</pgroup>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

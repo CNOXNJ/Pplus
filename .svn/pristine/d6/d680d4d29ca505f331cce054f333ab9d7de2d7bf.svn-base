@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APRS1">
+	
+	<typeAlias alias="APRS1" type="com.csc.fsg.life.pplus.arch.bo.Aprs1ModelImpl" />
+	
+	<resultMap id="APRS1Result" class="APRS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="sequenceNum" column="SEQUENCE_NUM" />
+		<result property="deductionType" column="DEDUCTION_TYPE" />
+		<result property="deductDescript" column="DEDUCT_DESCRIPT" />
+		<result property="frequencyCode" column="FREQUENCY_CODE" />
+		<result property="deductionAmount" column="DEDUCTION_AMOUNT" />
+		<result property="beginDeductDte" column="BEGIN_DEDUCT_DTE" />
+		<result property="endDeductionDte" column="END_DEDUCTION_DTE" />
+		<result property="nextDeductDte" column="NEXT_DEDUCT_DTE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAPRS1" resultMap="APRS1Result" parameterClass="APRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			SEQUENCE_NUM,	
+			RTRIM(DEDUCTION_TYPE) as DEDUCTION_TYPE,	
+			RTRIM(DEDUCT_DESCRIPT) as DEDUCT_DESCRIPT,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			DEDUCTION_AMOUNT,	
+			BEGIN_DEDUCT_DTE,	
+			END_DEDUCTION_DTE,	
+			NEXT_DEDUCT_DTE	
+		FROM ${schema}.APRS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			SEQUENCE_NUM = #sequenceNum# AND			
+			DEDUCTION_TYPE = #deductionType# AND			
+			DEDUCT_DESCRIPT = #deductDescript# AND			
+			FREQUENCY_CODE = #frequencyCode# AND			
+			DEDUCTION_AMOUNT = #deductionAmount# AND			
+			BEGIN_DEDUCT_DTE = #beginDeductDte# AND			
+			END_DEDUCTION_DTE = #endDeductionDte# AND			
+			NEXT_DEDUCT_DTE = #nextDeductDte#
+	</select>
+	
+	<select id="selectListFromAPRS1" resultMap="APRS1Result" parameterClass="APRS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			SEQUENCE_NUM,	
+			RTRIM(DEDUCTION_TYPE) as DEDUCTION_TYPE,	
+			RTRIM(DEDUCT_DESCRIPT) as DEDUCT_DESCRIPT,	
+			RTRIM(FREQUENCY_CODE) as FREQUENCY_CODE,	
+			DEDUCTION_AMOUNT,	
+			BEGIN_DEDUCT_DTE,	
+			END_DEDUCTION_DTE,	
+			NEXT_DEDUCT_DTE	
+		FROM ${schema}.APRS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sequenceNum">
+				SEQUENCE_NUM = #sequenceNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deductionType">
+				DEDUCTION_TYPE = #deductionType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deductDescript">
+				DEDUCT_DESCRIPT = #deductDescript#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="frequencyCode">
+				FREQUENCY_CODE = #frequencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deductionAmount">
+				DEDUCTION_AMOUNT = #deductionAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="beginDeductDte">
+				BEGIN_DEDUCT_DTE = #beginDeductDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="endDeductionDte">
+				END_DEDUCTION_DTE = #endDeductionDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextDeductDte">
+				NEXT_DEDUCT_DTE = #nextDeductDte#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

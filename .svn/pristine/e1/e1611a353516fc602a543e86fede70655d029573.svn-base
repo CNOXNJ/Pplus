@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerDistributionTableIndex.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+	  if(document.getElementById("AprModel_SelectedRows")!=null)	
+          onLoadSelect("AprModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/financials/TemplateSelection_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.financials.TemplateSelection" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerDistributionTableIndexBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerDistributionTableIndexBackingBean" value="#{ProducerDistributionTableIndexBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="page" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.page}" />
+		<t:inputHidden id="indexSerialKeyNo" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.indexSerialKeyNo}" />
+		<t:inputHidden id="indMainDetailMode" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.indMainDetailMode}" />
+		<t:inputHidden id="mainDetailMode" forceId="true" value="#{ProducerDistributionTableIndexBackingBean.mainDetailMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="TemplateType"/>
+     	<table  id="templateType"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.templateInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="templateTypeLabel" forceId="true" value="#{msg.templateType}"/><t:htmlTag id="templateTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="templateType" value="#{ProducerDistributionTableIndexBackingBean.templateType}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="templateType" id="templateTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AprModelDiv" width="75%">
+		<a name="TemplateTable"/>
+        <t:inputHidden forceId="true" id="AprModel_SelectedRows" 
+                       value="#{ProducerDistributionTableIndexBackingBean.aprModelSelectedRows}" />
+        <t:dataTable id="AprModel" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerDistributionTableIndexBackingBean.aprModelTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'AprModel', false, event);"
+           sortable="false">
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="aprModelAgentIdHeaderText" value="#{msg.aprModelAgentId}" />
+					</f:facet>
+					<t:outputText id="aprModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+			            <h:outputText id="aprModelCorporateNameHeaderText" value="#{msg.aprModelCorporateName}" />
+					</f:facet>
+					<t:outputText id="aprModelCorporateName" forceId="true" forceIdIndex="true" value="#{row.corporateName}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="50%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="select" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.processSelect}" value="#{msg.select}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{ProducerDistributionTableIndexBackingBean.cancelTemplate}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerDistributionTableIndexBackingBean.submit}" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerDistributionTableIndexBackingBean.delete}" 
+           rendered="#{ProducerDistributionTableIndexBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

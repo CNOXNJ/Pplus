@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="CONTRACT">
+	
+	<typeAlias alias="CONTRACT" type="com.csc.fsg.life.pplus.arch.bo.ContractModelImpl" />
+	
+	<resultMap id="CONTRACTResult" class="CONTRACT">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="contractType" column="CONTRACT_TYPE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="statusCode" column="STATUS_CODE" />
+		<result property="repContractType" column="REP_CONTRACT_TYPE" />
+		<result property="commVestingCode" column="COMM_VESTING_CODE" />
+		<result property="commVestingDur" column="COMM_VESTING_DUR" />
+		<result property="abcQualifier" column="ABC_QUALIFIER" />
+		<result property="abcFactor" column="ABC_FACTOR" />
+		<result property="prevContrType" column="PREV_CONTR_TYPE" />
+		<result property="servFeeVestCde" column="SERV_FEE_VEST_CDE" />
+		<result property="servFeeVestDur" column="SERV_FEE_VEST_DUR" />
+		<result property="expAllowVestCde" column="EXP_ALLOW_VEST_CDE" />
+		<result property="expAllowVestDur" column="EXP_ALLOW_VEST_DUR" />
+		<result property="abcVestingCode" column="ABC_VESTING_CODE" />
+		<result property="abcVestingDur" column="ABC_VESTING_DUR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+		<result property="templateId" column="TEMPLATE_ID" />
+		<result property="vestingRule" column="VESTING_RULE" />
+		<result property="durationCalcRule" column="DURATION_CALC_RULE" />
+		<result property="replacementContractType" column="REP_CONTRACT_TYPE" /><!-- C55964 -->
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromCONTRACT" resultMap="CONTRACTResult" parameterClass="CONTRACT">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(CONTRACT_TYPE) as CONTRACT_TYPE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			STATUS_CODE,	
+			RTRIM(REP_CONTRACT_TYPE) as REP_CONTRACT_TYPE,	
+			COMM_VESTING_CODE,	
+			COMM_VESTING_DUR,	
+			ABC_QUALIFIER,	
+			ABC_FACTOR,	
+			RTRIM(PREV_CONTR_TYPE) as PREV_CONTR_TYPE,	
+			SERV_FEE_VEST_CDE,	
+			SERV_FEE_VEST_DUR,	
+			EXP_ALLOW_VEST_CDE,	
+			EXP_ALLOW_VEST_DUR,	
+			ABC_VESTING_CODE,	
+			ABC_VESTING_DUR,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			VESTING_RULE,	
+			DURATION_CALC_RULE,
+			REP_CONTRACT_TYPE	
+		FROM ${schema}.CONTRACT WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			CONTRACT_TYPE = #contractType# AND			
+			TERMINATION_DTE = #terminationDte# AND			
+			LAST_CHG_OPERATOR = #lastChgOperator# AND			
+			LAST_CHANGE_DTE = #lastChangeDte# AND			
+			EFFECTIVE_DTE = #effectiveDte# AND			
+			STATUS_CODE = #statusCode# AND			
+			REP_CONTRACT_TYPE = #repContractType# AND			
+			COMM_VESTING_CODE = #commVestingCode# AND			
+			COMM_VESTING_DUR = #commVestingDur# AND			
+			ABC_QUALIFIER = #abcQualifier# AND			
+			ABC_FACTOR = #abcFactor# AND			
+			PREV_CONTR_TYPE = #prevContrType# AND			
+			SERV_FEE_VEST_CDE = #servFeeVestCde# AND			
+			SERV_FEE_VEST_DUR = #servFeeVestDur# AND			
+			EXP_ALLOW_VEST_CDE = #expAllowVestCde# AND			
+			EXP_ALLOW_VEST_DUR = #expAllowVestDur# AND			
+			ABC_VESTING_CODE = #abcVestingCode# AND			
+			ABC_VESTING_DUR = #abcVestingDur# AND			
+			TIME_STAMP = #timeStamp# AND			
+			TEMPLATE_IND = #templateInd# AND			
+			TEMPLATE_ID = #templateId# AND			
+			VESTING_RULE = #vestingRule# AND			
+			DURATION_CALC_RULE = #durationCalcRule# AND
+			REP_CONTRACT_TYPE = #replacementContractType#
+	</select>
+	
+	<select id="selectListFromCONTRACT" resultMap="CONTRACTResult" parameterClass="CONTRACT">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(CONTRACT_TYPE) as CONTRACT_TYPE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			STATUS_CODE,	
+			RTRIM(REP_CONTRACT_TYPE) as REP_CONTRACT_TYPE,	
+			COMM_VESTING_CODE,	
+			COMM_VESTING_DUR,	
+			ABC_QUALIFIER,	
+			ABC_FACTOR,	
+			RTRIM(PREV_CONTR_TYPE) as PREV_CONTR_TYPE,	
+			SERV_FEE_VEST_CDE,	
+			SERV_FEE_VEST_DUR,	
+			EXP_ALLOW_VEST_CDE,	
+			EXP_ALLOW_VEST_DUR,	
+			ABC_VESTING_CODE,	
+			ABC_VESTING_DUR,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			VESTING_RULE,	
+			DURATION_CALC_RULE,
+			REP_CONTRACT_TYPE	
+		FROM ${schema}.CONTRACT
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="contractType">
+				CONTRACT_TYPE = #contractType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusCode">
+				STATUS_CODE = #statusCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="repContractType">
+				REP_CONTRACT_TYPE = #repContractType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commVestingCode">
+				COMM_VESTING_CODE = #commVestingCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commVestingDur">
+				COMM_VESTING_DUR = #commVestingDur#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcQualifier">
+				ABC_QUALIFIER = #abcQualifier#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcFactor">
+				ABC_FACTOR = #abcFactor#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prevContrType">
+				PREV_CONTR_TYPE = #prevContrType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servFeeVestCde">
+				SERV_FEE_VEST_CDE = #servFeeVestCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servFeeVestDur">
+				SERV_FEE_VEST_DUR = #servFeeVestDur#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="expAllowVestCde">
+				EXP_ALLOW_VEST_CDE = #expAllowVestCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="expAllowVestDur">
+				EXP_ALLOW_VEST_DUR = #expAllowVestDur#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcVestingCode">
+				ABC_VESTING_CODE = #abcVestingCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcVestingDur">
+				ABC_VESTING_DUR = #abcVestingDur#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateId">
+				TEMPLATE_ID = #templateId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="vestingRule">
+				VESTING_RULE = #vestingRule#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="durationCalcRule">
+				DURATION_CALC_RULE = #durationCalcRule#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="replacementContractType">
+				REP_CONTRACT_TYPE = #replacementContractType#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/CsvImport.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onUploadComplete(this);
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/csvimport/CsvImport_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.csvimport.CsvImport" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{CsvImportBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="CsvImportBackingBean" value="#{CsvImportBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{CsvImportBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{CsvImportBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="inputSelectorGroup"/>
+		<table  id="inputSelectorGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.inputFiles}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="uploadFilesLabel" forceId="true" value="#{msg.uploadFiles}"/><t:htmlTag id="uploadFilesReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<rich:fileUpload id="uploadFiles"
+									 required="false"
+									 uploadData="#{CsvImportBackingBean.uploadFiles}"
+									 onadd="setFieldChange(true)"
+									 onuploadcomplete="onUploadComplete(this)"
+									 onerror="alert('Error has occurred during upload of file ' + event.memo.entry.fileName)"
+									 onsizerejected="alert('Unable to upload file ' + event.memo.entry.fileName + ';\nFile size exceeds the supported maximum.')"
+									 acceptedTypes="csv"
+									 disabled="#{CsvImportBackingBean.uploadDisabled}"
+									 listHeight="300"
+									 listWidth="475"
+									 noDuplicate="true"
+									 maxFilesQuantity="99"
+									 immediateUpload="false"
+									 autoClear="false"
+									 allowFlash="auto"
+									 addControlLabel="Add File..."
+									 uploadControlLabel="Upload Files"
+									 clearControlLabel="Clear"
+									 clearAllControlLabel="Clear All"
+									 stopControlLabel="Abort Upload"
+									 cancelEntryControlLabel="Cancel"
+									 stopEntryControlLabel="Stop Upload"
+									 sizeErrorLabel="File size exceeds the allowed maximum."
+									 doneLabel="File has been uploaded, and is ready to be submitted for processing."
+									 transferErrorLabel="Unable to Upload the selected File.">
+						<f:facet name="label">
+							<h:outputText value="{_KB}kB from {KB}kB uploaded --- {mm}:{ss}" />
+						</f:facet>
+					</rich:fileUpload>
+
+					<t:message for="uploadFiles" id="uploadFilesMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{CsvImportBackingBean.uploadAndAdd}" 
+           rendered="#{CsvImportBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{CsvImportBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

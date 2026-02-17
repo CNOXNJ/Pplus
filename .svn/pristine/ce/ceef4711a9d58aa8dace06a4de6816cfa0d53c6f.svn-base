@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase menu="reports" menuitem="Real Time Events Submit" name="Real Time Events Submit" trx=" "
+business.event.type="INQUIRY"
+functional.area="reports" business.function="import" business.event="csvimport">
+	<revision.history/>
+	<dev.details.uc id="CsvImport" axPackage="csvimport" generateBO="N" addeventtype="N" deleteeventtype="N" inquiryeventtype="N" updateeventtype="N" custom.init.code="init()">
+		<custom.include name="CsvImport.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="inputSelectorGroup">
+			<field name="uploadFiles" controltype="file.upload" datatype="file" picsize="255" readonly="no" properties="conditional">
+				<dev.details.f presentation.only="Y" upload.file.types="csv"/>
+				<conditions>
+					<custom.cond type="java" action="disable" function="uploadDisabled"/>
+					<custom.cond type="javascript" action="onuploadcomplete" function="onUploadComplete(this)"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="importStatusGroup">
+			<field name="importPercentageComplete" label="Processing Completed" controltype="text" datatype="percent" picsize="3.0" readonly="yes" properties="optional" displayZeroes="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="outputReportGroup" occurrence="99">
+			<dev.details.g existingJbo="CsvImportReportPresentation"/>
+			<group.conditions>
+				<custom.cond type="java" function="notProcessingByServiceManager" action="hide"/>
+			</group.conditions>
+			<field name="OutputSummary.entityTypeText" controltype="dropdown" datatype="text" picsize="30" readonly="yes" properties="optional" label="Input Type">
+				<dev.details.f/>
+			</field>
+			<field name="OutputSummary.validCount" controltype="text" datatype="text" picsize="5" readonly="yes" properties="optional" label="Valid Records">
+				<dev.details.f/>
+			</field>
+			<field name="OutputSummary.invalidCount" controltype="text" datatype="text" picsize="5" readonly="yes" properties="optional" label="Invalid Records">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="outputNotification">
+			<group.conditions>
+				<custom.cond type="java" function="processingByServiceManager" action="hide"/>
+			</group.conditions>
+		</group>
+		<group name="outputDownloadControls">
+			<group.conditions>
+				<custom.cond type="java" function="notProcessingByServiceManager" action="hide"/>
+			</group.conditions>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="CsvImport" title="Real Time Events Submit">
+				<standard.buttons>
+					<submit action="uploadAndAdd()"/>
+					<delete available="N"/>
+				</standard.buttons>
+				<pgroup name="inputSelectorGroup" layout="1col">
+					<label row.col="1.1">Input Files</label>
+				</pgroup>
+			</page>
+			<page id="CsvImportReport" title="Real Time Events Output">
+				<dev.details.page>
+					<ajax.features>
+						<poll name="csvImportPoll" interval="15000" action="checkImportCompletion" enabled="processingByServiceManager" oncomplete="init()">
+							<rerender.mainform/>
+							<rerender.messages/>
+							<rerender.element name="csvImportPoll"/>
+						</poll>
+					</ajax.features>
+				</dev.details.page>
+				<pgroup name="importStatusGroup" layout="2col" width="60%">
+					<button name="cmdMarkAsReceived" type="other" row.col="1.2" label="Mark as Received" onclick="onMarkAsReceivedClick()" action="markAsReceived()">
+						<description/>
+						<custom.cond type="java" function="markAsReceivedDisabled" action="disable"/>
+					</button>
+				</pgroup>
+				<pgroup name="outputReportGroup" layout="table" width="50%" heading="N" table.pageable="Y" table.rows="10">
+					<pfield name="OutputSummary.validCount" align="right"/>
+					<pfield name="OutputSummary.invalidCount" align="right"/>
+					<dev.details.pgroup selection="single" sort="N"/>
+				</pgroup>
+				<pgroup name="outputNotification" layout="1col">
+					<blank/>
+					<blank/>
+					<label>The above information will be periodically refreshed.</label>
+				</pgroup>
+				<pgroup name="outputDownloadControls" layout="1col">
+					<button name="cmdDownload" type="other" label="Download..." onclick="onCmdDownloadClick()" action="downloadReport()">
+						<description/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="xgCommon" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="xgCommon.classpath">
+		<pathelement location="${xgCommon.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="Xerces-J XML APIs 2.9.1" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${xgCommon.indent}Building ${ant.project.name}..." />
+		<xgCommon.externalToolBuilder file="Manifest Builder.xml" />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${xgCommon.indent}Cleaning ${ant.project.name}..." />
+		<xgCommon.externalToolBuilder file="Manifest Builder.xml" target="clean" />
+		<echo message="${xgCommon.indent}  Cleaning compiler output..." />
+		<delete dir="${xgCommon.output}" />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${xgCommon.indent}Refreshing ${ant.project.name}..." />
+		<xgCommon.externalToolBuilder file="Manifest Builder.xml" target="refresh" />
+		<echo message="${xgCommon.indent}  Refreshing compiler output..." />
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${xgCommon.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/xgCommon" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${xgCommon.root}">
+				<patternset>
+					<exclude name="${xgCommon.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${xgCommon.indent}  Compiling..." />
+		<mkdir dir="${xgCommon.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${xgCommon.output}">
+			<path refid="xgCommon.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${xgCommon.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="xgCommon.src" />
+			<classpath refid="xgCommon.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+		<antcall target="eclipse.refresh.output.dir" />
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${xgCommon.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="xgCommon.externalToolBuilder">
+		<attribute name="project.root" default="${xgCommon.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${xgCommon.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgCommon.indent" value="${parent.indent}  " />
+	</target>
+</project>

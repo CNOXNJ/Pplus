@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="LICENSE">
+	
+	<typeAlias alias="LICENSE" type="com.csc.fsg.life.pplus.arch.bo.LicenseModelImpl" />
+	
+	<resultMap id="LICENSEResult" class="LICENSE">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="licenseType" column="LICENSE_TYPE" />
+		<result property="licenseNumber" column="LICENSE_NUMBER" />
+		<result property="corporateAgentId" column="CORPORATE_AGENT_ID" />
+		<result property="countryCode" column="COUNTRY_CODE" />
+		<result property="residentInd" column="RESIDENT_IND" />
+		<result property="licExpirationDte" column="LIC_EXPIRATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromLICENSE" resultMap="LICENSEResult" parameterClass="LICENSE">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			LICENSE_TYPE,	
+			RTRIM(LICENSE_NUMBER) as LICENSE_NUMBER,	
+			RTRIM(CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			RESIDENT_IND,	
+			LIC_EXPIRATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.LICENSE WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND			
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode# AND			
+			LICENSE_TYPE = #licenseType#
+	</select>
+	
+	<select id="selectListFromLICENSE" resultMap="LICENSEResult" parameterClass="LICENSE">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			LICENSE_TYPE,	
+			RTRIM(LICENSE_NUMBER) as LICENSE_NUMBER,	
+			RTRIM(CORPORATE_AGENT_ID) as CORPORATE_AGENT_ID,	
+			RTRIM(COUNTRY_CODE) as COUNTRY_CODE,	
+			RESIDENT_IND,	
+			LIC_EXPIRATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+		FROM ${schema}.LICENSE
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseType">
+				LICENSE_TYPE = #licenseType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseNumber">
+				LICENSE_NUMBER = #licenseNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corporateAgentId">
+				CORPORATE_AGENT_ID = #corporateAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="countryCode">
+				COUNTRY_CODE = #countryCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="residentInd">
+				RESIDENT_IND = #residentInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licExpirationDte">
+				LIC_EXPIRATION_DTE = #licExpirationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

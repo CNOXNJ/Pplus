@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:t="http://myfaces.apache.org/tomahawk">
+
+   <!-- Include common button bar -->
+   <tr>
+      <td id="controlstd" width="100%" align="center" class="commonbuttonbar">
+        <table cellpadding="0" cellspacing="0" border="0" width="50%" height="100%" align="left">
+          <tr>
+            <td style="padding-left: 15">
+              <t:commandButton value="Return" styleClass="buttonTiny"
+                               onclick="returnToPendingEvents()"
+                               rendered="#{NavigationHistory.returnToPendingEventsApplicable}" />
+              <t:commandButton value="Return" styleClass="buttonTiny" 
+                               onclick="returnToErrorEvents()"
+                               rendered="#{NavigationHistory.returnToErrorEventsApplicable}" />
+              <t:inputHidden id="isReturnNavigationToTopFrame" forceId="true" 
+                             value="#{PPlusNavigationHistory.returnNavigationToTopFrame}" />                               
+            </td>
+          </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0" border="0" width="50%" height="100%" align="right">
+        <tr>
+          <td style="padding-left: 15;">
+             <input class="buttonTiny" type="button" name="cancelbutton" id="cancelbutton" value="Cancel" onClick="cancel()"/>
+          </td>
+          <td width="33%" align="center">
+            <table  cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td style="padding-right: 25px;">
+                <input class="buttonTiny" type="button"
+		name="deletebutton" id="deletebutton" value="Delete" 
+                onclick="deleteOnClick()"/>
+              </td>
+            </tr>
+            </table>
+          </td>          
+          <td width="33%" align="right">
+            <table  cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td style="padding-right: 25px;">
+                <input class="buttonTiny" type="button"
+		name="submitbutton" id="submitbutton" value="Submit" 
+                onClick="submitOnClick()"/>
+              </td>
+            </tr>
+            </table>
+          </td>
+        </tr>
+        </table>
+      </td>
+   </tr>
+
+<script language="javascript">
+
+function cancel()
+{
+    var fieldChanged = document.getElementById("fieldChangeInd").value;
+    
+    if (fieldChanged == "false")
+        document.getElementById('Cancel').click();
+    else if (confirm("Are you sure you want to cancel your changes?"))
+        document.getElementById('Cancel').click();
+}
+
+function submitOnClick(){
+   	document.getElementById('Submit').click();
+}
+
+function deleteOnClick(){
+	var conf = confirm("Are you sure you want to delete this record?");
+    if (conf== true){
+    	document.getElementById('Delete').click();
+    	return true;
+    }
+    else
+    	return false;
+}
+
+function returnToPendingEvents()
+{
+    if (document.getElementById("fieldChangeInd").value == "false"
+     || confirm("Are you sure you want to cancel your changes,\nand return to Pending Events?"))
+    {
+        if (getById("isReturnNavigationToTopFrame").value == "true")
+        {
+            var form = getById("mainform");
+            form.target = "_top";
+        }
+
+        getById("isAllInputDiscarded").value = "true";
+        getById("cmdReturnToPending").click();
+    } 
+}
+
+function returnToErrorEvents()
+{
+    if (document.getElementById("fieldChangeInd").value == "false"
+     || confirm("Are you sure you want to cancel your changes,\nand return to Error Events?"))
+    {
+        if (getById("isReturnNavigationToTopFrame").value == "true")
+        {
+            var form = getById("mainform");
+            form.target = "_top";
+        }
+        
+        getById("isAllInputDiscarded").value = "true";
+        getById("cmdReturnToError").click();
+    } 
+}
+
+/**
+   Set the initial button state when the page displays.
+**/
+function setButtonState()
+{
+   if (document.getElementById('Submit') == null)
+     document.getElementById('submitbutton').disabled = true;
+   if (document.getElementById('Cancel') == null)
+     document.getElementById('cancelbutton').disabled = true;
+}
+
+window.attachEvent("onload", setButtonState);
+
+</script>
+</ui:composition>

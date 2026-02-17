@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Bhaskar (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="rules.compensation" menuitem="Product Groups" name="1058A-Mod9-Product Hierarchy Add-Maintenance Index" trx="N/A">
+	<revision.history/>
+	<dev.details.uc  axPackage="rules" custom.init.code="initCustom()"  id="ProductHierarchyIndex" jboType="DB2BO" generateService="Y" event.condition.handler="ProductHierarchyIndexEventConditionHandler">		
+		<custom.include name="ProductHierarchyIndex.js" type="javascript"/>
+		<business.object name="PrhiModel" package="np"/>
+		<business.object name="PrhiTableModel" package="np"/>
+		<business.object name="Prhis1Model" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<P>The Product Hierarchy table is used in conjunction with Compensation Element Group Tables to allow for grouping of Product/Plan information.  All Plans Codes is must be added to this table, even if they are not associated with a superior group.</P>
+			<P>The following 3 pages support the Product Hierarchy table:</P>
+			<TABLE border="1">
+				<TR>
+					<TD>Use Case Number</TD>
+					<TD>Name of Page</TD>
+					<TD>Purpose of Page</TD>
+				</TR>
+				<TR>
+					<TD>1058A</TD>
+					<TD>Product Hierarchy Add-Maintenance Index</TD>
+					<TD>Index page of Product and Plan Codes - used to access the Detail page to either add a Product/Plan Code or maintain a selected Product/Plan Code.</TD>
+				</TR>
+				<TR>
+					<TD>1058B</TD>
+					<TD>Product Hierarchy Add-Maintenance Detail</TD>
+					<TD>Detail page which displays Product Codes and Plan Codes and the Index for the Product Groups associated with them - used to access the Product Hierarchy Product Group Detail page to either add or maintain Product Groups.</TD>
+				</TR>
+				<TR>
+					<TD>1058C</TD>
+					<TD>Product Hierarchy Product Group Detail</TD>
+					<TD>Selection page which is used to either add or maintain Product Groups and the process priority  associated with them.</TD>
+				</TR>
+			</TABLE>
+			<P>This Use Case describes the Product Hierarchy Add-Maintenance Index page (1058A).  </P>
+			<P>When the User accesses this page and there are no Product and Plan Codes defined on the Product Hierarchy Table , the index displayed will be empty.  The User's only choice at this point is to add a new Product/Plan Code by clicking on the Add button and the Product Hierarchy Add-Maintenance Detail page (1058B) will display.  The Maintain button will be disabled.  </P>
+			<P>When this page is accessed and there are Product and Plan Codes defined in the Product Hierarchy Table, the Product and Plan Codes will be displayed in the table.  To view and/or maintain an existing row in the table, the user can double click on the row.  Alternatively, the User may highlight the row and click on the Maintain button.  In either case, the details for the row will display in the Product Hierarchy Add-Maintenance Detail page (Use Case 1058B).  </P>
+			<P>To delete a row, the User may highlight the row to be deleted and click on the static "Delete" button located on the lower left-hand corner of the application.</P>
+			<P>The Reset button located on the lower left-hand side of the application will be enabled on this page to provide the ability to clear data if needed.</P>
+			<P>The Process button located on the lower left-hand side of the application will be disabled on this page.  </P>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<LINK name="1058B-Mod9-Product Hierarchy Add-Maintenance Detail" src="1058B-Mod9-Product Hierarchy Add-Maintenance Detail.xml"/>
+			<LINK name="1058C-Mod9-Product Hierarchy Product Group Detail" src="1058C-Mod9-Product Hierarchy Product Group Detail.xml"/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<P>A warning edit will display when the User attempts to delete a row in the Index.  This edit will be a warning popup message requiring the User to select either "Yes" or "Cancel".  Selecting "Yes" will finalize the delete and close the popup message,  "Cancel" will cancel the delete and close the popup message.</P>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageNavigation">
+			<field controltype="text" datatype="text" name="page" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>	
+		</group>
+	<!-- ProductHierarchyIndex -->
+		<group name="ProductHierarchyIndexGroup">
+			<field controltype="text" datatype="text" name="prhiOperation" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>	
+		</group>
+		<group name="ProductHierarchyIndexTable" occurrence="99">
+			<field controltype="text" datatype="text" label="Product Code" name="PrhiTableModel.PrhiModel.productOrGroup" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The Product Code for the Plan</description>
+				<error.codes/>
+				<allowable.values ref="ProductCodes"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Plan Code" name="PrhiTableModel.PrhiModel.planCode" picsize="6" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The Plan Code</description>
+				<error.codes/>
+				<allowable.values ref="PlanCodes"/>
+			</field>
+			<field controltype="text" datatype="text" label="Product Group Description" name="PrhiTableModel.PrhiModel.prodOrGrpDsc" picsize="30" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>A literal describing the Plan Code</description>
+				<error.codes>
+					<code id="CF95" type="JBO">Plan Code Description is Required</code>
+				</error.codes>
+				<allowable.values ref="PRHIS1Prod_Group"/>
+				<conditions/>
+				<tech.notes>This field is required if the detail indicator is set.  If it is a group, then this field is optional</tech.notes>
+			</field>
+		</group>
+		
+	<!-- ProductHierarchyMaintenance -->
+		<group name="ProductHierarchyMaintenanceDetailSection1">
+			<field controltype="text" datatype="text" name="prhis1Operation" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product" name="productCode" picsize="2" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Product Code for the Plan</description>
+				<error.codes/>
+				<allowable.values ref="ProductCodes"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Plan" name="PrhiModel.planCode" picsize="6" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description>The Plan Code</description>
+				<error.codes/>
+				<allowable.values ref="PlanCodes"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product Group" name="groupCode" picsize="6" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Product Group</description>
+				<error.codes/>
+				<allowable.values ref="PRHIS1Prod_Group"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="radio" datatype="text" name="detailGroupInd" picsize="1" properties="conditional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<description>The identifier for the product group the plan belongs to. </description>
+				<error.codes/>
+				<allowable.values ref="DetailGroupInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond action="onclick" function="detailGroupInd_changed()" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ProductHierarchyMaintenanceDetailSection2">
+			<field controltype="text" datatype="text" label="Product Group Description" name="PrhiModel.prodOrGrpDsc" picsize="30" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description>A literal describing the Plan Code</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>This field is required if the detail ind is set.  If it is a grjoup, then this field is opional</tech.notes>
+			</field>
+		</group>
+		<group name="ProductHierarchyMaintenanceDetailTable" occurrence="99">
+			<dev.details.g existingJbo="Prhis1Model"/>
+			<field controltype="text" datatype="text" label="Product Group" name="Prhis1Model.prodGroup" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The identifier for the product group the plan belongs to. </description>
+				<error.codes/>
+				<allowable.values ref="PRHIS1Prod_Group"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="number" label="Processing Priority" name="Prhis1Model.groupPriority" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description>The identifier for the product group the plan belongs to. </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="LastChangedData">
+			<field controltype="text" datatype="text" label="Last Changed Operator ID" name="PrhiModel.lastChgOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description>The operator ID of the person responsible for the last change this distribution table.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="PrhiModel.lastChangeDte" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description>System identifier for the last User to change the record.</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		
+		
+	<!-- ProductHierarchyGroupMaintenance -->
+		<group name="PRHIS1KeyInfo">
+			<field controltype="text" datatype="text" label="Product" name="prhis1ProductOrGroup" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Product Code for the Plan</description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Plan" name="prhis1PlanCode" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The Plan Code</description>
+				<error.codes/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="PRHIS1DetailInfo">
+			<field controltype="dropdown" datatype="text" label="Product Group" name="prhis1ProdGroup" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The identifier for the product group the plan belongs to. </description>
+				<error.codes/>
+				<allowable.values ref="PRHIS1Prod_Group"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>Need to display an Edit if the user selects a Product Group Code that already exists.</tech.notes>
+			</field>
+			<field controltype="text" datatype="number" label="Processing Priority" name="prhis1GroupPriority" picsize="2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description>The identifier for the product group the plan belongs to. </description>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes>Need to display an Edit if the user selects a Process Priority that already exists.</tech.notes>
+			</field>
+		</group>
+	</data>
+	
+	<presentation>
+		<pages>
+			<page id="ProductHierarchyIndex" delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Product Hierarchy Table Index" topOfPage="Y">
+				<standard.buttons>
+					<submit/>
+					<cancel/>
+					<delete action="processDelete()"/>
+				</standard.buttons>
+				<pgroup name="PageNavigation" layout="1col">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="2col" name="ProductHierarchyIndexGroup">						
+					<pfield hide="Y" name="prhiOperation"/>						
+					<blank row.col="1.1"/>
+				</pgroup>
+				<pgroup border="N" heading="Y" height="150" width="75%" label="Product Hierarchy Table" layout="table" name="ProductHierarchyIndexTable" table.pageable="Y" table.rows="10">
+					<pfield name="PrhiTableModel.PrhiModel.productOrGroup" width="25%"/>
+					<pfield name="PrhiTableModel.PrhiModel.planCode" width="25%"/>
+					<pfield name="PrhiTableModel.PrhiModel.prodOrGrpDsc" width="50%"/>
+					<dev.details.pgroup  selection="single" sort="N" />
+				</pgroup>
+				<pgroup layout="2col" width="75%">
+					<button align="center" label="Add" name="indexAdd" type="other" action="processAdd()">
+						<description>Clicking this button will display the Product Hierarchy Details page in add mode.</description>
+					</button>
+					<button align="center" label="Maintain" name="indexMaintain" type="other" action="processMaintain()">
+						<description>Clicking this button will display the Product Hierarchy Details page in maintenance mode.</description>
+					</button>
+				</pgroup>
+			</page>
+			
+			<page id="ProductHierarchyMaintenance" delete="Y" dynamic.title="N" reset="N" submit="N" title="Product Hierarchy Table Detail" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" onclick="onSubmit()"/>
+				</standard.buttons>
+				<pgroup name="PageNavigation" layout="1col">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="Y" heading="N" label="" layout="2col" name="ProductHierarchyMaintenanceDetailSection1">
+						<pfield name="prhis1Operation" hide="Y"/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<next.field/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Product Hierarchy Details" layout="1col" name="ProductHierarchyMaintenanceDetailSection2" width="75%"/>
+				</pgroup>
+				<pgroup height="150" layout="table" name="ProductHierarchyMaintenanceDetailTable" width="75%" table.pageable="Y" table.rows="10">
+					<pfield name="Prhis1Model.prodGroup" width="55%"/>
+					<pfield name="Prhis1Model.groupPriority" width="45%"/>
+					<dev.details.pgroup selection="single" sort="N"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="2col" width="75%">
+						<button align="center" label="Add" name="mainAdd" type="other" action="processAdd()" onclick="viewProcessClick()">
+							<description>Clicking this button will initialize display the Comp Code Detail page in add mode.</description>
+						</button>
+						<button align="center" label="Maintain" name="mainMaintain" type="other" action="processMaintain()" onclick="viewProcessClick()">
+							<description>Clicking this button will initialize display the Comp Code Detail page in update mode.</description>
+						</button>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Last Changed Details" layout="5col" name="LastChangedData" width="65%"/>
+					<pgroup layout="2col">
+						<button label="Back To Index" name="mainBack" row.col="1.1" type="cancel" action="processBackButton()" onclick="onBackToIndex()">
+							<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+						</button>
+						<blank/>
+					</pgroup>
+				</pgroup>
+			</page>
+			
+			<page  id="ProductHierarchyGroupMaintenance" delete="N" dynamic.title="N" reset="N" submit="N" title="Product Hierarchy Product Group Detail" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" onclick="onSubmit()"/>
+				</standard.buttons>
+				<pgroup name="PageNavigation" layout="1col">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup border="N" heading="N" label="" layout="2col" name="PRHIS1KeyInfo" width="75%"/>
+					<pgroup border="N" heading="Y" label="Product Group Details" layout="1col" name="PRHIS1DetailInfo" width="75%"/>
+					<pgroup border="N" heading="Y" label="Last Changed Details" layout="2col" name="LastChangedData" width="75%"/>
+					<pgroup layout="1col">
+						<button label="Back To Index" name="back" row.col="1.1" type="cancel" action="processBackButton()">
+							<description>Clicking this button closes this page and displays the Index page without saving any changes.</description>
+						</button>
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

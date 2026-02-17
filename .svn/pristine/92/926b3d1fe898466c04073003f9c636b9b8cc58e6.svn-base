@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="account" menuitem=" " name="Compensation Accumulators" trx=" ">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="policy" deleteeventtype="N" generateBO="N" generateService="N" id="CompensationAccumulators" inquiryeventtype="N" jboType="DB2BO" updateeventtype="N" >
+		<business.object package="np" name="PolhierModel"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="Y"/>
+			<error.events applicable="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="AccountDetailProducerTable" occurrence="99">
+			<dev.details.g existingJbo="PolhierModel"/>
+			<field controltype="text" datatype="text" label="Prod Grp Cd" name="PolhierModel.producerGrpCode" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" datatype="text" label="Lvl1 Agent Role Cd" name="PolhierModel.lvl1AgentRoleCd" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="date" datatype="date-mmdd" label="Termination Date" name="PolhierModel.terminationDte" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" datatype="text" label="Hier level" name="PolhierModel.hierarchyLevel" picsize="2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" datatype="text" label="Agent Id" name="PolhierModel.agentId" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" datatype="text" label="Agent Profile" name="PolhierModel.agentProfile" picsize="3" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="date" datatype="date-mmdd" label="Hier Eff Date" name="PolhierModel.hierEffectDte" picsize="8" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" datatype="currency" label="Total FirstYr Reg Comm" name="PolhierModel.advanceBalance" picsize="9.2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Total Renewal Reg Comm" name="PolhierModel.surrenderedComm" picsize="9.2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="Total Reg Commissions" name="PolhierModel.surrExpAllowance" picsize="9.2" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="SelectedProdCommAccumulators">
+			<field controltype="text" datatype="currency" label="" name="regCommDetail" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="renewRegCommDetail" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="regSfeeCommDetail" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="dumpInComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="renewDumpinComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="sfeeDumpInComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalFirstYr" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totRenewal" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="cat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="renewCat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="sfeeCat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="cat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="renewCat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="sfeeCat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="cat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="renewCat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="sfeeCat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalFirstYrCat" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalRenewalCat" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="totalCommCat" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+			<field controltype="text" datatype="currency" label="" name="coiCommissions" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="assetBasedComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>			
+			<field controltype="text" datatype="currency" label="" name="expenseAllowances" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="GrandTotalCommAccumulators">
+			<field controltype="text" datatype="currency" label="" name="gtRegComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRenewRegComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRegSfeeComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtDumpInComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRenewDumpInComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtSfeeDumpInComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotal1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotal2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotal3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtCat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRenewCat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtSfeeCat1Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtCat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRenewCat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtSfeeCat2Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtCat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtRenewCat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtSfeeCat3Comm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotalCatComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotalRenewCatComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtTotalSfeeCatComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtCoiCommissions" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtAssetbasedComm" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="currency" label="" name="gtExpenseAllow" picsize="11" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Compenstion Accumulators" topOfPage="Y">			
+			<pgroup layout="1col">
+					<button action="backToPage()" label="Back" name="backButton" type="other"><description/></button>
+				</pgroup>			
+				<pgroup heading="Y" height="25%" label="Producer Group Index" layout="table" name="AccountDetailProducerTable" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup selection="single" sort="Y" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup align="center" heading="Y" label="Selected Producer Compensation Accumulators" layout="4col" name="SelectedProdCommAccumulators" width="75%">
+					<label row.col="1.1">Commissions and Fees</label>
+					<label row.col="1.2" align="right">Total First Year</label>
+					<label row.col="1.3" align="right">Total Renewal</label>
+					<label row.col="1.4" align="right">Total Commissions</label>
+					<blank row.col="2.1"/>
+					<label row.col="2.2" align="right">Commissions </label>
+					<label row.col="2.3" align="right">Commissions </label>
+					<label row.col="2.4" align="right">and Service Fees </label>
+					<label row.col="3.1">Regular</label>
+					
+					<pfield name="regCommDetail" align="right" />
+				    <pfield name="renewRegCommDetail" align="right" />
+				    <pfield name="regSfeeCommDetail" align="right" />
+				    
+					<label row.col="4.1">Dump-In</label>
+					
+					<pfield name="dumpInComm" align="right" />
+				    <pfield name="renewDumpinComm" align="right" />
+				    <pfield name="sfeeDumpInComm" align="right" />					
+					
+					<label row.col="5.1">Total</label>
+					
+					<pfield name="totalFirstYr" align="right" />
+				    <pfield name="totRenewal" align="right" />
+				    <pfield name="totalComm" align="right" />				
+					
+					<blank row.col="6.1"/>
+					<blank row.col="6.2"/>
+					<blank row.col="6.3"/>
+					<blank row.col="6.4"/>
+					<label row.col="7.1">Category 1</label>
+					
+					<pfield name="cat1Comm" align="right" />
+				    <pfield name="renewCat1Comm" align="right" />
+				    <pfield name="sfeeCat1Comm" align="right" />				
+					
+					<label row.col="8.1">Category 2</label>
+					
+					<pfield name="cat2Comm" align="right" />
+				    <pfield name="renewCat2Comm" align="right" />
+				    <pfield name="sfeeCat2Comm" align="right" />			
+					
+					
+					<label row.col="9.1">Category 3</label>
+					
+					<pfield name="cat3Comm" align="right" />
+				    <pfield name="renewCat3Comm" align="right" />
+				    <pfield name="sfeeCat3Comm" align="right" />		
+					
+					
+					<label row.col="10.1">Total</label>
+					
+					<pfield name="totalFirstYrCat" align="right" />
+				    <pfield name="totalRenewalCat" align="right" />
+				    <pfield name="totalCommCat" align="right" />					
+					
+					<blank row.col="11.1"/>
+					<blank row.col="11.2"/>
+					<blank row.col="11.3"/>
+					<blank row.col="11.4"/>
+					<label row.col="12.1">Cost of Insurance</label>
+					<blank row.col="12.2"/>
+					
+					<pfield name="coiCommissions" align="right" />
+					
+					<blank row.col="12.4"/>
+					<label row.col="13.1">Asset Based</label>
+					<blank row.col="13.2"/>
+					
+					<pfield name="assetBasedComm" align="right" />
+					
+					<blank row.col="13.4"/>
+					<label row.col="14.1">Expense Allowance</label>
+					<blank row.col="14.2"/>
+					
+					<pfield name="expenseAllowances" align="right" />
+					
+					<blank row.col="14.4"/>
+				</pgroup>
+				<pgroup align="center" heading="Y" label="Grand Total for Producer Id" layout="4col" name="GrandTotalCommAccumulators" width="75%">
+					<label row.col="1.1">Commissions and Fees</label>
+					<label row.col="1.2" align="right">Total First Year</label>
+					<label row.col="1.3" align="right">Total Renewal</label>
+					<label row.col="1.4" align="right">Total Commissions</label>
+					<blank row.col="2.1"/>
+					<label row.col="2.2" align="right">Commissions </label>
+					<label row.col="2.3" align="right">Commissions </label>
+					<label row.col="2.4" align="right">and Service Fees </label>
+					<label row.col="3.1">Regular</label>
+					
+					<pfield name="gtRegComm" align="right" />
+				    <pfield name="gtRenewRegComm" align="right" />
+				    <pfield name="gtRegSfeeComm" align="right" />					
+					
+					<label row.col="4.1">Dump-In</label>
+					
+					<pfield name="gtDumpInComm" align="right" />
+				    <pfield name="gtRenewDumpInComm" align="right" />
+				    <pfield name="gtSfeeDumpInComm" align="right" />				
+					
+					<label row.col="5.1">Total</label>
+					
+					<pfield name="gtTotal1Comm" align="right" />
+				    <pfield name="gtTotal2Comm" align="right" />
+				    <pfield name="gtTotal3Comm" align="right" />				
+					
+					<blank row.col="6.1"/>
+					<blank row.col="6.2"/>
+					<blank row.col="6.3"/>
+					<blank row.col="6.4"/>
+					<label row.col="7.1">Category 1</label>
+					
+					<pfield name="gtCat1Comm" align="right" />
+				    <pfield name="gtRenewCat1Comm" align="right" />
+				    <pfield name="gtSfeeCat1Comm" align="right" />					
+					
+					<label row.col="8.1">Category 2</label>
+					
+					<pfield name="gtCat2Comm" align="right" />
+				    <pfield name="gtRenewCat2Comm" align="right" />
+				    <pfield name="gtSfeeCat2Comm" align="right" />			
+					
+					<label row.col="9.1">Category 3</label>
+					
+					<pfield name="gtCat3Comm" align="right" />
+				    <pfield name="gtRenewCat3Comm" align="right" />
+				    <pfield name="gtSfeeCat3Comm" align="right" />				
+					
+					<label row.col="10.1">Total</label>
+					
+					<pfield name="gtTotalCatComm" align="right" />
+				    <pfield name="gtTotalRenewCatComm" align="right" />
+				    <pfield name="gtTotalSfeeCatComm" align="right" />					
+					
+					<blank row.col="11.1"/>
+					<blank row.col="11.2"/>
+					<blank row.col="11.3"/>
+					<blank row.col="11.4"/>
+					<label row.col="12.1">Cost of Insurance</label>
+					<blank row.col="12.2"/>
+					
+					<pfield name="gtCoiCommissions" align="right" />
+					
+					<blank row.col="12.4"/>
+					<label row.col="13.1">Asset Based</label>
+					<blank row.col="13.2"/>
+					
+					<pfield name="gtAssetbasedComm" align="right" />
+					
+					<blank row.col="13.4"/>
+					<label row.col="14.1">Expense Allowance</label>
+					<blank row.col="14.2"/>
+					
+					<pfield name="gtExpenseAllow" align="right" />
+					
+					<blank row.col="14.4"/>
+				</pgroup>				
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

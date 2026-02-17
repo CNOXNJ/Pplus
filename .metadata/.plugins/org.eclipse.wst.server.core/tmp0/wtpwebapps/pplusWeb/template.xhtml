@@ -1,0 +1,94 @@
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a="http://www.csc-fsg.com/accelerator">
+<head>
+  <title>Performance Plus - #{msg.pageTitle}</title>
+
+  <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css"/>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/quick_tabs.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/jsframe.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/jspercentcurrency.js"> </script>
+  
+  <!-- Common scripts -->
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_date.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jstotal.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/util_num.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/NumberFormat101.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jscurrency.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jspercent.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsunit.js"> </script>
+  <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/common/jsf_table.js"> </script>
+  
+  <ui:insert name="includes"> </ui:insert>
+  
+  <script language="javascript">
+    // allow access to context in javascript
+    var context = "#{facesContext.externalContext.requestContextPath}";
+    
+    var jsframe = new JSFrame();
+    function onMouseMove(event) { if (jsframe != null) jsframe.resize(event); }
+    function onMouseUp(event)   { if (jsframe != null) jsframe.finishMove(event); }
+    function onResize() { if (jsframe != null) jsframe.ensureFit(); }
+
+    function onBodyLoad() {
+      //reposTabs();
+      triggerTabRendering();
+      onLoadMain();
+    }    
+  </script>
+</head>
+
+<body class="contentviewbody" link="#0000FF" vlink="#800080" text="#000000" onmousemove="onMouseMove(event);" onmouseup="onMouseUp(event);" onResize="onResize();" onload="onBodyLoad()">
+  <f:view>
+  	  <ui:insert name="bundle"></ui:insert>
+  
+	  <ui:insert name="init"></ui:insert>
+
+	  <table id="pageContents" height="100%" width="100%" cellspacing="0" cellpadding="0" border="0">
+
+		  <!-- Include the iconbar -->
+		  <tr height="30px" class="titlebar">
+		    <td width="100%" colspan="4">
+		      <ui:include src="iconbar.xhtml"/>
+		    </td>
+		  </tr>
+
+		  <!-- Render the summary bar -->
+		  <a:summaryBar backingBean="#{SummaryBarBackingBean}"/>
+
+		  <tr>		  
+		  	<!-- Render applicable quick tabs -->
+		    <td id="quicktabsdivtd">
+		      <a:quickTabArea backingBean="#{QuickTabBackingBean}" 
+		                      activeTab="#{QuickTabBackingBean.activeTab}"
+				      width="#{QuickTabBackingBean.width}"
+		                      resizeHandler="onResize()"
+		                      scriptTrigger="triggerTabRendering()" />
+		    </td>
+
+            <!-- Render the navigation bar, content, and buttons -->
+            <td colspan="3" width="100%" align="left" valign="top">
+                <table height="100%" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td width="100%">
+                           <a:navigationBar/>
+                        </td>
+                    </tr>
+                    <tr>
+		    <td id="contentdivtd" height="100%" width="100%" class="pagebody"> 
+		       <div id="contentdiv"> 
+			     <ui:insert name="body">Default Body</ui:insert>
+		       </div>
+		    </td>
+		  </tr>
+                    <ui:insert name="buttonbar"/>
+                </table>
+            </td>
+		  </tr>
+      <input type="hidden" id="facesErrors" name="facesErrors" value="#{BaseBackingBean.hasMessages}"/>
+	  </table>
+  </f:view>
+</body>
+</html>

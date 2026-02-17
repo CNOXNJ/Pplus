@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="DISTS1">
+	
+	<typeAlias alias="DISTS1" type="com.csc.fsg.life.pplus.arch.bo.Dists1ModelImpl" />
+	
+	<resultMap id="DISTS1Result" class="DISTS1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="distTableId" column="DIST_TABLE_ID" />
+		<result property="serialKeyNo" column="SERIAL_KEY_NO" />
+		<result property="serialKeyNoChld" column="SERIAL_KEY_NO_CHLD" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="compElemntOrGrp" column="COMP_ELEMNT_OR_GRP" />
+		<result property="productOrGroup" column="PRODUCT_OR_GROUP" />
+		<result property="compStartDte" column="COMP_START_DTE" />
+		<result property="compEndDte" column="COMP_END_DTE" />
+		<result property="percentSplit" column="PERCENT_SPLIT" />
+		<result property="credtPyeeAgtId" column="CREDT_PYEE_AGT_ID" />
+		<result property="credtAgtAcctId" column="CREDT_AGT_ACCT_ID" />
+		<result property="debitPyeeAgtId" column="DEBIT_PYEE_AGT_ID" />
+		<result property="debitAgtAcctId" column="DEBIT_AGT_ACCT_ID" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+	</resultMap>
+	<resultMap id="DISTS1Result1" class="DISTS1">
+		<result property="serialKeyNoChld" column="SERIAL_KEY_NO_CHLD" />
+	</resultMap>
+
+	<select id="selectByPrimaryKeyFromDISTS1" resultMap="DISTS1Result" parameterClass="DISTS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			SERIAL_KEY_NO_CHLD,	
+			TERMINATION_DTE,	
+			RTRIM(COMP_ELEMNT_OR_GRP) as COMP_ELEMNT_OR_GRP,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			COMP_START_DTE,	
+			COMP_END_DTE,	
+			PERCENT_SPLIT,	
+			RTRIM(CREDT_PYEE_AGT_ID) as CREDT_PYEE_AGT_ID,	
+			RTRIM(CREDT_AGT_ACCT_ID) as CREDT_AGT_ACCT_ID,	
+			RTRIM(DEBIT_PYEE_AGT_ID) as DEBIT_PYEE_AGT_ID,	
+			RTRIM(DEBIT_AGT_ACCT_ID) as DEBIT_AGT_ACCT_ID,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			TIME_STAMP,	
+			TEMPLATE_IND	
+		FROM ${schema}.DISTS1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo# AND			
+			SERIAL_KEY_NO_CHLD = #serialKeyNoChld#
+	</select>
+	
+	<select id="selectListFromDISTS1" resultMap="DISTS1Result" parameterClass="DISTS1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			SERIAL_KEY_NO_CHLD,	
+			TERMINATION_DTE,	
+			RTRIM(COMP_ELEMNT_OR_GRP) as COMP_ELEMNT_OR_GRP,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			COMP_START_DTE,	
+			COMP_END_DTE,	
+			PERCENT_SPLIT,	
+			RTRIM(CREDT_PYEE_AGT_ID) as CREDT_PYEE_AGT_ID,	
+			RTRIM(CREDT_AGT_ACCT_ID) as CREDT_AGT_ACCT_ID,	
+			RTRIM(DEBIT_PYEE_AGT_ID) as DEBIT_PYEE_AGT_ID,	
+			RTRIM(DEBIT_AGT_ACCT_ID) as DEBIT_AGT_ACCT_ID,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			TIME_STAMP,	
+			TEMPLATE_IND	
+		FROM ${schema}.DISTS1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distTableId">
+				DIST_TABLE_ID = #distTableId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serialKeyNo">
+				SERIAL_KEY_NO = #serialKeyNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serialKeyNoChld">
+				SERIAL_KEY_NO_CHLD = #serialKeyNoChld#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compElemntOrGrp">
+				COMP_ELEMNT_OR_GRP = #compElemntOrGrp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productOrGroup">
+				PRODUCT_OR_GROUP = #productOrGroup#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compStartDte">
+				COMP_START_DTE = #compStartDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="compEndDte">
+				COMP_END_DTE = #compEndDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="percentSplit">
+				PERCENT_SPLIT = #percentSplit#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="credtPyeeAgtId">
+				CREDT_PYEE_AGT_ID = #credtPyeeAgtId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="credtAgtAcctId">
+				CREDT_AGT_ACCT_ID = #credtAgtAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitPyeeAgtId">
+				DEBIT_PYEE_AGT_ID = #debitPyeeAgtId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitAgtAcctId">
+				DEBIT_AGT_ACCT_ID = #debitAgtAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<insert id="insertDISTS1" parameterClass="DISTS1">
+		INSERT into ${schema}.DISTS1(
+			COMPANY_CODE,	
+			AGENT_ID,	
+			DIST_TABLE_ID,	
+			SERIAL_KEY_NO,	
+			SERIAL_KEY_NO_CHLD,  
+			TERMINATION_DTE,  
+			COMP_ELEMNT_OR_GRP,  
+			PRODUCT_OR_GROUP,  
+			COMP_START_DTE,  
+			COMP_END_DTE,  
+			PERCENT_SPLIT,  
+			CREDT_PYEE_AGT_ID,  
+			CREDT_AGT_ACCT_ID,  
+			DEBIT_PYEE_AGT_ID,  
+			DEBIT_AGT_ACCT_ID,  
+			LAST_CHG_OPERATOR,  
+			LAST_CHANGE_DTE,  
+			TEMPLATE_IND
+		) VALUES (
+			#companyCode#,
+			#agentId#,
+			#distTableId#,
+			#serialKeyNo#,
+			#serialKeyNoChld#,
+			#terminationDte#,
+			#compElemntOrGrp#,
+			#productOrGroup#,
+			#compStartDte#,
+			#compEndDte#,
+			#percentSplit#,
+			#credtPyeeAgtId#,
+			#credtAgtAcctId#,
+			#debitPyeeAgtId#,
+			#debitAgtAcctId#,
+			#lastChgOperator#,
+			#lastChangeDte#,
+			#templateInd#
+		)
+	</insert>
+	<delete id="deleteDISTS1" parameterClass="DISTS1">
+		DELETE FROM ${schema}.DISTS1
+		WHERE 
+		COMPANY_CODE =#companyCode#   
+		AND AGENT_ID = #agentId#
+		AND SERIAL_KEY_NO = #serialKeyNo# 
+		AND DIST_TABLE_ID = #distTableId#
+	</delete>
+	<update id="updateTermDISTS1" parameterClass="DISTS1">
+		UPDATE ${schema}.DISTS1 SET 
+			TERMINATION_DTE = #terminationDte#
+		WHERE
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo#
+	</update>
+	<delete id="delete2DISTS1" parameterClass="DISTS1">
+		DELETE FROM ${schema}.DISTS1
+		WHERE 
+		COMPANY_CODE =#companyCode#   
+		AND AGENT_ID = #agentId#
+		AND SERIAL_KEY_NO = #serialKeyNo# 
+		AND DIST_TABLE_ID = #distTableId#
+		AND	SERIAL_KEY_NO_CHLD = #serialKeyNoChld#
+	</delete>
+	<update id="updateDISTS1" parameterClass="DISTS1">
+		UPDATE ${schema}.DISTS1 SET 
+			TERMINATION_DTE = #terminationDte#,
+            COMP_ELEMNT_OR_GRP = #compElemntOrGrp#,            
+            PRODUCT_OR_GROUP = #productOrGroup#,
+            COMP_START_DTE = #compStartDte#,
+            COMP_END_DTE = #compEndDte#,
+            PERCENT_SPLIT = #percentSplit#,
+            CREDT_PYEE_AGT_ID = #credtPyeeAgtId#,
+            CREDT_AGT_ACCT_ID = #credtAgtAcctId#,
+            DEBIT_PYEE_AGT_ID = #debitPyeeAgtId#,
+            DEBIT_AGT_ACCT_ID = #debitAgtAcctId#,
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#,
+            TEMPLATE_IND = #templateInd#
+ 		WHERE
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo# AND
+			SERIAL_KEY_NO_CHLD = #serialKeyNoChld#
+	</update>
+	<insert id="insert1DISTS1" parameterClass="DISTS1">
+		INSERT into ${schema}.DISTS1(
+			COMPANY_CODE,	
+			SERIAL_KEY_NO_CHLD,  
+			COMP_ELEMNT_OR_GRP,  
+			PRODUCT_OR_GROUP,  
+			COMP_START_DTE,  
+			COMP_END_DTE,  
+			PERCENT_SPLIT,  
+			LAST_CHG_OPERATOR,  
+			LAST_CHANGE_DTE  
+		) VALUES (
+			#companyCode#,
+			#serialKeyNoChld#,
+			#compElemntOrGrp#,
+			#productOrGroup#,
+			#compStartDte#,
+			#compEndDte#,
+			#percentSplit#,
+			#lastChgOperator#,
+			#lastChangeDte#
+		)
+	</insert>
+	
+	<select id="selectSerialKeyNoChildFromDISTS1" resultMap="DISTS1Result1" parameterClass="DISTS1">
+		SELECT MAX(SERIAL_KEY_NO_CHLD)
+		FROM ${schema}.DISTS1
+		WHERE	
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			DIST_TABLE_ID = #distTableId# AND			
+			SERIAL_KEY_NO = #serialKeyNo#
+	</select>
+</sqlMap>

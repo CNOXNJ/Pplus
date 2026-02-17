@@ -1,0 +1,570 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/QuickTab.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+	  if(document.getElementById("AprModel_SelectedRows")!=null)	
+          onLoadSelect("AprModel");
+	  if(document.getElementById("PcrxrefModel_SelectedRows")!=null)	
+          onLoadSelect("PcrxrefModel");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerQuickTab_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerQuickTab" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerQuickTabBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerQuickTabBackingBean" value="#{ProducerQuickTabBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerQuickTabBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerQuickTabBackingBean.scrollOffset}" />
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="aprSelected"/>
+		<table  id="aprSelected"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.producerDemographicsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="nameLabel" forceId="true" value="#{msg.name}"/><t:htmlTag id="nameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="name" forceId="true" value="#{ProducerQuickTabBackingBean.name}" styleClass="text"/>
+
+					<t:message for="name" id="nameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="sexCodeLabel" forceId="true" value="#{msg.sexCode}"/><t:htmlTag id="sexCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="sexCode" value="#{ProducerQuickTabBackingBean.sexCode}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="sexCode" id="sexCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelAddressLine1Label" forceId="true" value="#{msg.addrMprAprpfModelAddressLine1}"/><t:htmlTag id="addrMprAprpfModelAddressLine1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="addrMprAprpfModelAddressLine1" forceId="true" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.addressLine1}" styleClass="text"/>
+
+					<t:message for="addrMprAprpfModelAddressLine1" id="addrMprAprpfModelAddressLine1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="taxIDLabel" forceId="true" value="#{msg.taxID}"/><t:htmlTag id="taxIDReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="taxID" forceId="true" value="#{ProducerQuickTabBackingBean.taxID}" styleClass="text"/>
+
+					<t:message for="taxID" id="taxIDMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelAddressLine2Label" forceId="true" value="#{msg.addrMprAprpfModelAddressLine2}"/><t:htmlTag id="addrMprAprpfModelAddressLine2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="addrMprAprpfModelAddressLine2" forceId="true" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.addressLine2}" styleClass="text"/>
+
+					<t:message for="addrMprAprpfModelAddressLine2" id="addrMprAprpfModelAddressLine2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="workPhoneLabel" forceId="true" value="#{msg.workPhone}"/><t:htmlTag id="workPhoneReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="workPhone" forceId="true" value="#{ProducerQuickTabBackingBean.workPhone}" styleClass="text"/>
+
+					<t:message for="workPhone" id="workPhoneMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelAddressLine3Label" forceId="true" value="#{msg.addrMprAprpfModelAddressLine3}"/><t:htmlTag id="addrMprAprpfModelAddressLine3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="addrMprAprpfModelAddressLine3" forceId="true" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.addressLine3}" styleClass="text"/>
+
+					<t:message for="addrMprAprpfModelAddressLine3" id="addrMprAprpfModelAddressLine3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="homePhoneLabel" forceId="true" value="#{msg.homePhone}"/><t:htmlTag id="homePhoneReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="homePhone" forceId="true" value="#{ProducerQuickTabBackingBean.homePhone}" styleClass="text"/>
+
+					<t:message for="homePhone" id="homePhoneMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelAddressLine4Label" forceId="true" value="#{msg.addrMprAprpfModelAddressLine4}"/><t:htmlTag id="addrMprAprpfModelAddressLine4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="addrMprAprpfModelAddressLine4" forceId="true" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.addressLine4}" styleClass="text"/>
+
+					<t:message for="addrMprAprpfModelAddressLine4" id="addrMprAprpfModelAddressLine4Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="emailLabel" forceId="true" value="#{msg.email}"/><t:htmlTag id="emailReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="email" forceId="true" value="#{ProducerQuickTabBackingBean.email}" styleClass="text"/>
+
+					<t:message for="email" id="emailMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="cityLabel" forceId="true" value="#{msg.city}"/><t:htmlTag id="cityReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="city" forceId="true" value="#{ProducerQuickTabBackingBean.city}" styleClass="text"/>
+
+					<t:message for="city" id="cityMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addrMprAprpfModelFrequencyCodeLabel" forceId="true" value="#{msg.addrMprAprpfModelFrequencyCode}"/><t:htmlTag id="addrMprAprpfModelFrequencyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="addrMprAprpfModelFrequencyCode" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.frequencyCode}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="addrMprAprpfModelFrequencyCode" id="addrMprAprpfModelFrequencyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="stateLabel" forceId="true" value="#{msg.state}"/><t:htmlTag id="stateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="state" value="#{ProducerQuickTabBackingBean.state}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="state" id="stateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addrMprAprpfModelPaymentMethodLabel" forceId="true" value="#{msg.addrMprAprpfModelPaymentMethod}"/><t:htmlTag id="addrMprAprpfModelPaymentMethodReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="addrMprAprpfModelPaymentMethod" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.paymentMethod}" forceId="true" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="addrMprAprpfModelPaymentMethod" id="addrMprAprpfModelPaymentMethodMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelZipPostalCodeLabel" forceId="true" value="#{msg.addrMprAprpfModelZipPostalCode}"/><t:htmlTag id="addrMprAprpfModelZipPostalCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="addrMprAprpfModelZipPostalCode" forceId="true" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.zipPostalCode}" styleClass="text"/>
+
+					<t:message for="addrMprAprpfModelZipPostalCode" id="addrMprAprpfModelZipPostalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelNextPayDateLabel" forceId="true" value="#{msg.addrMprAprpfModelNextPayDate}"/><t:htmlTag id="addrMprAprpfModelNextPayDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="addrMprAprpfModelNextPayDate" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.nextPayDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="addrMprAprpfModelNextPayDate" id="addrMprAprpfModelNextPayDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelBirthDteLabel" forceId="true" value="#{msg.addrMprAprpfModelBirthDte}"/><t:htmlTag id="addrMprAprpfModelBirthDteReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="addrMprAprpfModelBirthDte" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.birthDte}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="addrMprAprpfModelBirthDte" id="addrMprAprpfModelBirthDteMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="addrMprAprpfModelLastPaymentDateLabel" forceId="true" value="#{msg.addrMprAprpfModelLastPaymentDate}"/><t:htmlTag id="addrMprAprpfModelLastPaymentDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="addrMprAprpfModelLastPaymentDate" value="#{ProducerQuickTabBackingBean.addrMprAprpfModel.lastPaymentDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="addrMprAprpfModelLastPaymentDate" id="addrMprAprpfModelLastPaymentDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="officeLabel" forceId="true" value="#{msg.office}"/><t:htmlTag id="officeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="office" forceId="true" value="#{ProducerQuickTabBackingBean.office}" styleClass="text"/>
+
+					<t:message for="office" id="officeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AprModelDiv" width="100%">
+		<a name="aprGroup"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AprModel_SelectedRows" 
+                        value="#{ProducerQuickTabBackingBean.aprModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerQuickTabBackingBean.aprModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AprModel" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerQuickTabBackingBean.aprModelTableModel}"
+		   var="row"
+		   rows="5"
+		   binding="#{ProducerQuickTabBackingBean.aprModelData}"
+		   rowOnClick="selectRow(this, 'AprModel', false, event);"
+		   sortColumn="#{ProducerQuickTabBackingBean.aprModelSorter.sort}"
+		   sortAscending="#{ProducerQuickTabBackingBean.aprModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.producerIDIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="aprModelCompanyCodeHeader" onclick="clearSelection('AprModel');" columnName="companyCode" arrow="true" immediate="true">
+					       <h:outputText id="aprModelCompanyCodeHeaderText" value="#{msg.aprModelCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="aprModelCompanyCode" forceId="true" forceIdIndex="true" value="#{row.companyCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="aprModelAgentIdHeader" onclick="clearSelection('AprModel');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="aprModelAgentIdHeaderText" value="#{msg.aprModelAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="aprModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="aprModelEffectiveDteHeader" onclick="clearSelection('AprModel');" columnName="effectiveDte" arrow="true" immediate="false">
+					       <h:outputText id="aprModelEffectiveDteHeaderText" value="#{msg.aprModelEffectiveDte}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDte}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="aprModelAgentStatusHeader" onclick="clearSelection('AprModel');" columnName="agentStatus" arrow="true" immediate="true">
+					       <h:outputText id="aprModelAgentStatusHeaderText" value="#{msg.aprModelAgentStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="aprModelAgentStatus" forceId="true" forceIdIndex="true" value="#{row.agentStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AprModelScroll"
+							for="AprModel"
+							binding="#{ProducerQuickTabBackingBean.aprModelDataScroller}"
+							fastStep="5"
+							pageCountVar="AprModelPageCount"
+							pageIndexVar="AprModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerQuickTabBackingBean.aprModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AprModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AprModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AprModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AprModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AprModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AprModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+		<div style="margin-top:7px;" id="PcrxrefModelDiv" width="100%">
+		<a name="accountListGroup"/>
+        <t:inputHidden forceId="true" id="PcrxrefModel_SelectedRows" 
+                       value="#{ProducerQuickTabBackingBean.pcrxrefModelSelectedRows}" />
+        <t:dataTable id="PcrxrefModel" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerQuickTabBackingBean.pcrxrefModelTableModel}"
+		   var="row"
+		   rows="5"
+		   binding="#{ProducerQuickTabBackingBean.pcrxrefModelData}"
+		   rowOnClick="selectRow(this, 'PcrxrefModel', false, event);"
+		   sortColumn="#{ProducerQuickTabBackingBean.pcrxrefModelSorter.sort}"
+		   sortAscending="#{ProducerQuickTabBackingBean.pcrxrefModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.policyIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelPolNumberHeader" onclick="clearSelection('PcrxrefModel');" columnName="polNumber" arrow="true" immediate="true">
+					       <h:outputText id="pcrxrefModelPolNumberHeaderText" value="#{msg.pcrxrefModelPolNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pcrxrefModelPolNumber" forceId="true" forceIdIndex="true" value="#{row.polNumber}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelPolEffDateHeader" onclick="clearSelection('PcrxrefModel');" columnName="polEffDate" arrow="true" immediate="false">
+					       <h:outputText id="pcrxrefModelPolEffDateHeaderText" value="#{msg.pcrxrefModelPolEffDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.polEffDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelAppSignedDateHeader" onclick="clearSelection('PcrxrefModel');" columnName="appSignedDate" arrow="true" immediate="false">
+					       <h:outputText id="pcrxrefModelAppSignedDateHeaderText" value="#{msg.pcrxrefModelAppSignedDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.appSignedDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelInsuredLastNameHeader" onclick="clearSelection('PcrxrefModel');" columnName="insuredLastName" arrow="true" immediate="true">
+					       <h:outputText id="pcrxrefModelInsuredLastNameHeaderText" value="#{msg.pcrxrefModelInsuredLastName}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pcrxrefModelInsuredLastName" forceId="true" forceIdIndex="true" value="#{row.insuredLastName}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelIssueStateHeader" onclick="clearSelection('PcrxrefModel');" columnName="issueState" arrow="true" immediate="true">
+					       <h:outputText id="pcrxrefModelIssueStateHeaderText" value="#{msg.pcrxrefModelIssueState}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pcrxrefModelIssueState" forceId="true" forceIdIndex="true" value="#{row.issueState}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pcrxrefModelResidentStateHeader" onclick="clearSelection('PcrxrefModel');" columnName="residentState" arrow="true" immediate="true">
+					       <h:outputText id="pcrxrefModelResidentStateHeaderText" value="#{msg.pcrxrefModelResidentState}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pcrxrefModelResidentState" forceId="true" forceIdIndex="true" value="#{row.residentState}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PcrxrefModelScroll"
+							for="PcrxrefModel"
+							binding="#{ProducerQuickTabBackingBean.pcrxrefModelDataScroller}"
+							fastStep="5"
+							pageCountVar="PcrxrefModelPageCount"
+							pageIndexVar="PcrxrefModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerQuickTabBackingBean.pcrxrefModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PcrxrefModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PcrxrefModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PcrxrefModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PcrxrefModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PcrxrefModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PcrxrefModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="accountListB" forceId="true" styleClass="button"  action="#{ProducerQuickTabBackingBean.accountListLink}" value="#{msg.accountListB}" immediate="false"  onclick="return AccountListBtnOnClick()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="viewAccountB" forceId="true" styleClass="button"  action="#{ProducerQuickTabBackingBean.viewAccountLink}" value="#{msg.viewAccountB}" immediate="false"  onclick="return ViewAccountBtnOnClick()" disabled="#{ProducerQuickTabBackingBean.navigationDisabled}"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerQuickTabBackingBean.submit}" 
+           rendered="#{ProducerQuickTabBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerQuickTabBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerQuickTabBackingBean.delete}" 
+           rendered="#{ProducerQuickTabBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

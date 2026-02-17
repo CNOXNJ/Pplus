@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyReposition.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyReposition_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyReposition" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyRepositionBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyRepositionBackingBean" value="#{PolicyRepositionBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyRepositionBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyRepositionBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyRepositionBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="general"/>
+		<table  id="general"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.policyRepositionGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="repositionTrxEffectiveDateLabel" forceId="true" value="#{msg.repositionTrxEffectiveDate}"/><t:htmlTag id="repositionTrxEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="repositionTrxEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyRepositionBackingBean.repositionTrx.effectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="repositionTrxEffectiveDate" id="repositionTrxEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="repositionTrxRepositionTrxTransactionInformationProcessDateLabel" forceId="true" value="#{msg.repositionTrxRepositionTrxTransactionInformationProcessDate}"/><t:htmlTag id="repositionTrxRepositionTrxTransactionInformationProcessDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="repositionTrxRepositionTrxTransactionInformationProcessDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyRepositionBackingBean.repositionTrx.repositionTrxTransactionInformation.processDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="repositionTrxRepositionTrxTransactionInformationProcessDate" id="repositionTrxRepositionTrxTransactionInformationProcessDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="restrictionCodeLabel" forceId="true" value="#{msg.restrictionCode}"/><t:htmlTag id="restrictionCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="restrictionCode" forceId="true" styleClass="textInput"   value="#{PolicyRepositionBackingBean.restrictionCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="restrictionCodeSelectItems" value="#{PolicyRepositionBackingBean.restrictionCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="restrictionCode" id="restrictionCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="repositionTrxRepositionTrxTransactionInformationReasonMsgLabel" forceId="true" value="#{msg.repositionTrxRepositionTrxTransactionInformationReasonMsg}"/><t:htmlTag id="repositionTrxRepositionTrxTransactionInformationReasonMsgReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="repositionTrxRepositionTrxTransactionInformationReasonMsg" forceId="true" styleClass="textInput"  value="#{PolicyRepositionBackingBean.repositionTrx.repositionTrxTransactionInformation.reasonMsg}" required="false" maxlength="61" size="107"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="repositionTrxRepositionTrxTransactionInformationReasonMsg" id="repositionTrxRepositionTrxTransactionInformationReasonMsgMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyRepositionBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyRepositionBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyRepositionBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{PolicyRepositionBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyRepositionBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{PolicyRepositionBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

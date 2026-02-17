@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/DetailedSearch.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+          searchRequestNameType_changed(getCheckedRadio(document.getElementsByName("searchRequestNameType")));
+          nameTypeChange();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/search/DetailedSearch_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function searchRequestNameType_changed(obj)
+    {
+        if (getById("searchRequestNameType") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "A" || 
+             fieldValue == "C" || 
+             fieldValue == "X")
+        {
+            var obj = getById("searchRequestFirstName");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("searchRequestFirstName");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.search.DetailedSearch" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{DetailedSearchBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="DetailedSearchBackingBean" value="#{DetailedSearchBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{DetailedSearchBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{DetailedSearchBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchRequestCompanyCodeLabel" forceId="true" value="#{msg.searchRequestCompanyCode}"/><t:htmlTag id="searchRequestCompanyCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="searchRequestCompanyCode" forceId="true" styleClass="textInput"   value="#{DetailedSearchBackingBean.searchRequest.companyCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="searchRequestCompanyCodeSelectItems" value="#{DetailedSearchBackingBean.searchRequestCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="searchRequestCompanyCode" id="searchRequestCompanyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.searchByIdentifierGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestProducerIdLabel" forceId="true" value="#{msg.searchRequestProducerId}"/><t:htmlTag id="searchRequestProducerIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestProducerId" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.producerId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestProducerId" id="searchRequestProducerIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestAccountIdLabel" forceId="true" value="#{msg.searchRequestAccountId}"/><t:htmlTag id="searchRequestAccountIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestAccountId" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.accountId}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestAccountId" id="searchRequestAccountIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestSocialSecurityNumberLabel" forceId="true" value="#{msg.searchRequestSocialSecurityNumber}"/><t:htmlTag id="searchRequestSocialSecurityNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestSocialSecurityNumber" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.socialSecurityNumber}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestSocialSecurityNumber" id="searchRequestSocialSecurityNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestOfficeIdLabel" forceId="true" value="#{msg.searchRequestOfficeId}"/><t:htmlTag id="searchRequestOfficeIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestOfficeId" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.officeId}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestOfficeId" id="searchRequestOfficeIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestCaseIdLabel" forceId="true" value="#{msg.searchRequestCaseId}"/><t:htmlTag id="searchRequestCaseIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestCaseId" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.caseId}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestCaseId" id="searchRequestCaseIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.searchByNameGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchRequestNameTypeLabel" forceId="true" value="#{msg.searchRequestNameType}"/><t:htmlTag id="searchRequestNameTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="searchRequestNameType" forceId="true" value="#{DetailedSearchBackingBean.searchRequest.nameType}" styleClass="radioLabel"
+												onclick="setFieldChange(true); searchRequestNameType_changed(this);nameTypeChange(); "
+						>
+						<f:selectItems value="#{DetailedSearchBackingBean.searchRequestNameTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="searchRequestNameType" id="searchRequestNameTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestNameLabel" forceId="true" value="#{msg.searchRequestName}"/><t:htmlTag id="searchRequestNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestName" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.name}" required="false" maxlength="80" size="44"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestName" id="searchRequestNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchRequestFirstNameLabel" forceId="true" value="#{msg.searchRequestFirstName}"/><t:htmlTag id="searchRequestFirstNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchRequestFirstName" forceId="true" styleClass="textInput"  value="#{DetailedSearchBackingBean.searchRequest.firstName}" required="false" maxlength="25" size="44"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchRequestFirstName" id="searchRequestFirstNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="search" forceId="true" styleClass="button"  action="#{DetailedSearchBackingBean.search}" value="#{msg.search}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{DetailedSearchBackingBean.submit}" 
+           rendered="#{DetailedSearchBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{DetailedSearchBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{DetailedSearchBackingBean.delete}" 
+           rendered="#{DetailedSearchBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="pwCommon Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="pwCommon.library.filename" value="${library.dir}/pwCommon.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${pwCommon.output}"/>
+		<uptodate property="pwCommon.library.uptodate" targetfile="${pwCommon.library.filename}">
+			<srcfiles dir="${pwCommon.output}" />
+		</uptodate>
+		<antcall target="build.pwCommon.library" />
+	</target>
+
+	<target name="build.pwCommon.library" unless="pwCommon.library.uptodate" depends="uptodateMessage">
+		<echo message="${pwCommon Library Builder.indent}Building pwCommon library..." />
+		<mkdir dir="${pwCommon.output}" />
+		<jar jarfile="${pwCommon.library.filename}">
+			<fileset dir="${pwCommon.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="pwCommon.library.uptodate">
+		<echo message="${pwCommon Library Builder.indent}pwCommon library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="pwCommon Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

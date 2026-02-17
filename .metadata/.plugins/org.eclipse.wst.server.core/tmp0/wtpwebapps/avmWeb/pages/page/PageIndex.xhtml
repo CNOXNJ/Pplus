@@ -1,0 +1,282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PageMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("PageIndex");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/page/PageIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.page.PageIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{PageMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="PageMaintenanceBackingBean" value="#{PageMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{PageMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{PageMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PageMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PageMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="PageIndexSelectedCriteria"/>
+		<table  id="pageIndexSelectedCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.pageFilterCriteriaGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationIdLabel" forceId="true" value="#{msg.applicationId}"/><t:htmlTag id="applicationIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:selectOneMenu id="applicationId" forceId="true" styleClass="textInput"   value="#{PageMaintenanceBackingBean.applicationId}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="applicationIdSelectItems" value="#{PageMaintenanceBackingBean.applicationIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="applicationId" id="applicationIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchTextLabel" forceId="true" value="#{msg.searchText}"/><t:htmlTag id="searchTextReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchText" forceId="true" styleClass="textInput"  value="#{PageMaintenanceBackingBean.searchText}" required="false" maxlength="35" size="62"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchText" id="searchTextMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="pageSearchOptionLabel" forceId="true" value="#{msg.pageSearchOption}"/><t:htmlTag id="pageSearchOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="pageSearchOption" forceId="true" styleClass="textInput"   value="#{PageMaintenanceBackingBean.pageSearchOption}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="pageSearchOptionSelectItems" value="#{PageMaintenanceBackingBean.pageSearchOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="pageSearchOption" id="pageSearchOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<t:commandButton id="viewResults" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.viewResults}" value="#{msg.viewResults}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="PageIndexDiv">
+		<a name="PageIndexTable"/>
+        <t:inputHidden forceId="true" id="PageIndex_SelectedRows" 
+                       value="#{PageMaintenanceBackingBean.pageIndexSelectedRows}" />
+        <t:dataTable id="PageIndex" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PageMaintenanceBackingBean.pageIndexTableModel}"
+		   var="row"
+		   rows="14"
+		   binding="#{PageMaintenanceBackingBean.pageIndexData}"
+		   rowOnClick="selectRow(this, 'PageIndex', false, event);"
+		   sortColumn="#{PageMaintenanceBackingBean.pageIndexSorter.sort}"
+		   sortAscending="#{PageMaintenanceBackingBean.pageIndexSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availablePagesGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageIndexApplIdHeader" onclick="clearSelection('PageIndex');" columnName="applId" arrow="true" immediate="false">
+					       <h:outputText id="pageIndexApplIdHeaderText" value="#{msg.pageIndexApplId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageIndexApplId" forceId="true" forceIdIndex="true" value="#{row.applId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageIndexPageIdHeader" onclick="clearSelection('PageIndex');" columnName="pageId" arrow="true" immediate="false">
+					       <h:outputText id="pageIndexPageIdHeaderText" value="#{msg.pageIndexPageId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageIndexPageId" forceId="true" forceIdIndex="true" value="#{row.pageId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageIndexPageDescHeader" onclick="clearSelection('PageIndex');" columnName="pageDesc" arrow="true" immediate="false">
+					       <h:outputText id="pageIndexPageDescHeaderText" value="#{msg.pageIndexPageDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageIndexPageDesc" forceId="true" forceIdIndex="true" value="#{row.pageDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageIndexLstChangedByHeader" onclick="clearSelection('PageIndex');" columnName="lstChangedBy" arrow="true" immediate="false">
+					       <h:outputText id="pageIndexLstChangedByHeaderText" value="#{msg.pageIndexLstChangedBy}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="pageIndexLstChangedBy" forceId="true" forceIdIndex="true" value="#{row.lstChangedBy}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="pageIndexLstChangeDateHeader" onclick="clearSelection('PageIndex');" columnName="lstChangeDate" arrow="true" immediate="false">
+					       <h:outputText id="pageIndexLstChangeDateHeaderText" value="#{msg.pageIndexLstChangeDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.lstChangeDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="PageIndexScroll"
+							for="PageIndex"
+							binding="#{PageMaintenanceBackingBean.pageIndexDataScroller}"
+							fastStep="14"
+							pageCountVar="PageIndexPageCount"
+							pageIndexVar="PageIndexPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{PageMaintenanceBackingBean.pageIndexClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="PageIndexScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="PageIndexScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="PageIndexScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="PageIndexScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="PageIndexScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="PageIndexScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.addPage}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{PageMaintenanceBackingBean.updatePage}" value="#{msg.maintain}" immediate="false"  onclick="return maintainClicked()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PageMaintenanceBackingBean.submit}" 
+           rendered="#{PageMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{PageMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

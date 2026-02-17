@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="COVCOMM">
+	
+	<typeAlias alias="COVCOMM" type="com.csc.fsg.life.pplus.arch.bo.CovcommModelImpl" />
+	
+	<resultMap id="COVCOMMResult" class="COVCOMM">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="coverageQualifier" column="COVERAGE_QUALIFIER" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="coveragePhase" column="COVERAGE_PHASE" />
+		<result property="coverageType" column="COVERAGE_TYPE" />
+		<result property="statusCode" column="STATUS_CODE" />
+		<result property="statusDte" column="STATUS_DTE" />
+		<result property="appSignedDte" column="APP_SIGNED_DTE" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="issueDte" column="ISSUE_DTE" />
+		<result property="planCode" column="PLAN_CODE" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="specialClassCode" column="SPECIAL_CLASS_CODE" />
+		<result property="premiumClassCode" column="PREMIUM_CLASS_CODE" />
+		<result property="issueAge" column="ISSUE_AGE" />
+		<result property="modalPremium" column="MODAL_PREMIUM" />
+		<result property="faceAmount" column="FACE_AMOUNT" />
+		<result property="cat1Prem" column="CAT_1_PREM" />
+		<result property="cat2Prem" column="CAT_2_PREM" />
+		<result property="cat3Prem" column="CAT_3_PREM" />
+		<result property="regularPremiums" column="REGULAR_PREMIUMS" />
+		<result property="dumpInPremiums" column="DUMP_IN_PREMIUMS" />
+		<result property="cat1NoncomPrem" column="CAT_1_NONCOM_PREM" />
+		<result property="renewCat1Prem" column="RENEW_CAT_1_PREM" />
+		<result property="renewCat2Prem" column="RENEW_CAT_2_PREM" />
+		<result property="renewCat3Prem" column="RENEW_CAT_3_PREM" />
+		<result property="renewRegPrem" column="RENEW_REG_PREM" />
+		<result property="renewDumpinPrem" column="RENEW_DUMPIN_PREM" />
+		<result property="renewNoncomPrem" column="RENEW_NONCOM_PREM" />
+		<result property="coiBasis" column="COI_BASIS" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="nonStandardInd" column="NON_STANDARD_IND" />
+		<result property="nonStandardPrem" column="NON_STANDARD_PREM" />
+		<result property="specClassComCde" column="SPEC_CLASS_COM_CDE" />
+		<result property="specClassPremium" column="SPEC_CLASS_PREMIUM" />
+		<result property="ratingFacComCde" column="RATING_FAC_COM_CDE" />
+		<result property="ratingFacPremium" column="RATING_FAC_PREMIUM" />
+		<result property="flatExtraComCde" column="FLAT_EXTRA_COM_CDE" />
+		<result property="flatExtraPremium" column="FLAT_EXTRA_PREMIUM" />
+		<result property="underwritStCode" column="UNDERWRIT_ST_CODE" />
+		<result property="advanceIndicator" column="ADVANCE_INDICATOR" />
+		<result property="commOptionCode" column="COMM_OPTION_CODE" />
+		<result property="insuredDob" column="INSURED_DOB" />
+		<result property="signingAgent" column="SIGNING_AGENT" />
+		<result property="covHoRecvdDate" column="COV_HO_RECVD_DATE" />
+		<result property="covIssueState" column="COV_ISSUE_STATE" />
+		<result property="covResidentState" column="COV_RESIDENT_STATE" />
+		<result property="covApplnState" column="COV_APPLN_STATE" />
+		<result property="covDeliveryState" column="COV_DELIVERY_STATE" />
+		<result property="covIssueCounty" column="COV_ISSUE_COUNTY" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromCOVCOMM" resultMap="COVCOMMResult" parameterClass="COVCOMM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(COVERAGE_PHASE) as COVERAGE_PHASE,	
+			RTRIM(COVERAGE_TYPE) as COVERAGE_TYPE,	
+			STATUS_CODE,	
+			STATUS_DTE,	
+			APP_SIGNED_DTE,	
+			EFFECTIVE_DTE,	
+			ISSUE_DTE,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			PREMIUM_CLASS_CODE,	
+			ISSUE_AGE,	
+			MODAL_PREMIUM,	
+			FACE_AMOUNT,	
+			CAT_1_PREM,	
+			CAT_2_PREM,	
+			CAT_3_PREM,	
+			REGULAR_PREMIUMS,	
+			DUMP_IN_PREMIUMS,	
+			CAT_1_NONCOM_PREM,	
+			RENEW_CAT_1_PREM,	
+			RENEW_CAT_2_PREM,	
+			RENEW_CAT_3_PREM,	
+			RENEW_REG_PREM,	
+			RENEW_DUMPIN_PREM,	
+			RENEW_NONCOM_PREM,	
+			COI_BASIS,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREM,	
+			SPEC_CLASS_COM_CDE,	
+			SPEC_CLASS_PREMIUM,	
+			RATING_FAC_COM_CDE,	
+			RATING_FAC_PREMIUM,	
+			RTRIM(FLAT_EXTRA_COM_CDE) as FLAT_EXTRA_COM_CDE,	
+			FLAT_EXTRA_PREMIUM,	
+			RTRIM(UNDERWRIT_ST_CODE) as UNDERWRIT_ST_CODE,	
+			ADVANCE_INDICATOR,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			INSURED_DOB,	
+			RTRIM(SIGNING_AGENT) as SIGNING_AGENT,	
+			COV_HO_RECVD_DATE,	
+			RTRIM(COV_ISSUE_STATE) as COV_ISSUE_STATE,	
+			RTRIM(COV_RESIDENT_STATE) as COV_RESIDENT_STATE,	
+			RTRIM(COV_APPLN_STATE) as COV_APPLN_STATE,	
+			RTRIM(COV_DELIVERY_STATE) as COV_DELIVERY_STATE,	
+			RTRIM(COV_ISSUE_COUNTY) as COV_ISSUE_COUNTY	
+		FROM ${schema}.COVCOMM WHERE
+			COMPANY_CODE = #companyCode# AND
+			POLICY_NUMBER = #policyNumber# AND
+			COVERAGE_QUALIFIER = #coverageQualifier#
+	</select>
+	
+	<select id="selectListFromCOVCOMM" resultMap="COVCOMMResult" parameterClass="COVCOMM">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(COVERAGE_PHASE) as COVERAGE_PHASE,	
+			RTRIM(COVERAGE_TYPE) as COVERAGE_TYPE,	
+			STATUS_CODE,	
+			STATUS_DTE,	
+			APP_SIGNED_DTE,	
+			EFFECTIVE_DTE,	
+			ISSUE_DTE,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			PREMIUM_CLASS_CODE,	
+			ISSUE_AGE,	
+			MODAL_PREMIUM,	
+			FACE_AMOUNT,	
+			CAT_1_PREM,	
+			CAT_2_PREM,	
+			CAT_3_PREM,	
+			REGULAR_PREMIUMS,	
+			DUMP_IN_PREMIUMS,	
+			CAT_1_NONCOM_PREM,	
+			RENEW_CAT_1_PREM,	
+			RENEW_CAT_2_PREM,	
+			RENEW_CAT_3_PREM,	
+			RENEW_REG_PREM,	
+			RENEW_DUMPIN_PREM,	
+			RENEW_NONCOM_PREM,	
+			COI_BASIS,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREM,	
+			SPEC_CLASS_COM_CDE,	
+			SPEC_CLASS_PREMIUM,	
+			RATING_FAC_COM_CDE,	
+			RATING_FAC_PREMIUM,	
+			RTRIM(FLAT_EXTRA_COM_CDE) as FLAT_EXTRA_COM_CDE,	
+			FLAT_EXTRA_PREMIUM,	
+			RTRIM(UNDERWRIT_ST_CODE) as UNDERWRIT_ST_CODE,	
+			ADVANCE_INDICATOR,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			INSURED_DOB,	
+			RTRIM(SIGNING_AGENT) as SIGNING_AGENT,	
+			COV_HO_RECVD_DATE,	
+			RTRIM(COV_ISSUE_STATE) as COV_ISSUE_STATE,	
+			RTRIM(COV_RESIDENT_STATE) as COV_RESIDENT_STATE,	
+			RTRIM(COV_APPLN_STATE) as COV_APPLN_STATE,	
+			RTRIM(COV_DELIVERY_STATE) as COV_DELIVERY_STATE,	
+			RTRIM(COV_ISSUE_COUNTY) as COV_ISSUE_COUNTY	
+		FROM ${schema}.COVCOMM
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageQualifier">
+				COVERAGE_QUALIFIER = #coverageQualifier#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coveragePhase">
+				COVERAGE_PHASE = #coveragePhase#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageType">
+				COVERAGE_TYPE = #coverageType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusCode">
+				STATUS_CODE = #statusCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusDte">
+				STATUS_DTE = #statusDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="appSignedDte">
+				APP_SIGNED_DTE = #appSignedDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueDte">
+				ISSUE_DTE = #issueDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planCode">
+				PLAN_CODE = #planCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCode">
+				SPECIAL_CLASS_CODE = #specialClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumClassCode">
+				PREMIUM_CLASS_CODE = #premiumClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueAge">
+				ISSUE_AGE = #issueAge#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="modalPremium">
+				MODAL_PREMIUM = #modalPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="faceAmount">
+				FACE_AMOUNT = #faceAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat1Prem">
+				CAT_1_PREM = #cat1Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat2Prem">
+				CAT_2_PREM = #cat2Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat3Prem">
+				CAT_3_PREM = #cat3Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="regularPremiums">
+				REGULAR_PREMIUMS = #regularPremiums#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dumpInPremiums">
+				DUMP_IN_PREMIUMS = #dumpInPremiums#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat1NoncomPrem">
+				CAT_1_NONCOM_PREM = #cat1NoncomPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat1Prem">
+				RENEW_CAT_1_PREM = #renewCat1Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat2Prem">
+				RENEW_CAT_2_PREM = #renewCat2Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat3Prem">
+				RENEW_CAT_3_PREM = #renewCat3Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewRegPrem">
+				RENEW_REG_PREM = #renewRegPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewDumpinPrem">
+				RENEW_DUMPIN_PREM = #renewDumpinPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewNoncomPrem">
+				RENEW_NONCOM_PREM = #renewNoncomPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coiBasis">
+				COI_BASIS = #coiBasis#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardInd">
+				NON_STANDARD_IND = #nonStandardInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardPrem">
+				NON_STANDARD_PREM = #nonStandardPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specClassComCde">
+				SPEC_CLASS_COM_CDE = #specClassComCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specClassPremium">
+				SPEC_CLASS_PREMIUM = #specClassPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFacComCde">
+				RATING_FAC_COM_CDE = #ratingFacComCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFacPremium">
+				RATING_FAC_PREMIUM = #ratingFacPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtraComCde">
+				FLAT_EXTRA_COM_CDE = #flatExtraComCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtraPremium">
+				FLAT_EXTRA_PREMIUM = #flatExtraPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="underwritStCode">
+				UNDERWRIT_ST_CODE = #underwritStCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceIndicator">
+				ADVANCE_INDICATOR = #advanceIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commOptionCode">
+				COMM_OPTION_CODE = #commOptionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredDob">
+				INSURED_DOB = #insuredDob#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="signingAgent">
+				SIGNING_AGENT = #signingAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covHoRecvdDate">
+				COV_HO_RECVD_DATE = #covHoRecvdDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covIssueState">
+				COV_ISSUE_STATE = #covIssueState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covResidentState">
+				COV_RESIDENT_STATE = #covResidentState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covApplnState">
+				COV_APPLN_STATE = #covApplnState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covDeliveryState">
+				COV_DELIVERY_STATE = #covDeliveryState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covIssueCounty">
+				COV_ISSUE_COUNTY = #covIssueCounty#
+			</isNotEmpty>
+		</dynamic>
+		<!-- SHK 09/26/2011 121789 -->
+		ORDER BY COMPANY_CODE, POLICY_NUMBER, COVERAGE_PHASE
+		<!-- SHK 09/26/2011 121789 -->
+	</select>
+</sqlMap>

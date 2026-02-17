@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/AddressTemplateMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/template/AddressTemplateMaintenance_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.template.AddressTemplateMaintenance" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AddressTemplateMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AddressTemplateMaintenanceBackingBean" value="#{AddressTemplateMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AddressTemplateMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AddressTemplateMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="statusMessage" forceId="true" value="#{AddressTemplateMaintenanceBackingBean.statusMessage}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="addressGroup"/>
+		<table  id="addressGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="560" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.addressInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputText value="#{msg.primaryAddress}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailAddressLine1Label" forceId="true" value="#{msg.addressDetailAddressLine1}"/><t:htmlTag id="addressDetailAddressLine1Req" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailAddressLine1" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.addressLine1}" required="true" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressDetailAddressLine1" id="addressDetailAddressLine1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailAddressLine2Label" forceId="true" value="#{msg.addressDetailAddressLine2}"/><t:htmlTag id="addressDetailAddressLine2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailAddressLine2" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.addressLine2}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressDetailAddressLine2" id="addressDetailAddressLine2Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailAddressLine3Label" forceId="true" value="#{msg.addressDetailAddressLine3}"/><t:htmlTag id="addressDetailAddressLine3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailAddressLine3" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.addressLine3}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressDetailAddressLine3" id="addressDetailAddressLine3Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailAddressLine4Label" forceId="true" value="#{msg.addressDetailAddressLine4}"/><t:htmlTag id="addressDetailAddressLine4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailAddressLine4" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.addressLine4}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressDetailAddressLine4" id="addressDetailAddressLine4Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailCityCodeLabel" forceId="true" value="#{msg.addressDetailCityCode}"/><t:htmlTag id="addressDetailCityCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailCityCode" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.cityCode}" required="true" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="addressDetailCityCode" id="addressDetailCityCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addressDetailStateCodeLabel" forceId="true" value="#{msg.addressDetailStateCode}"/><t:htmlTag id="addressDetailStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="addressDetailStateCode" forceId="true" styleClass="textInput"   value="#{AddressTemplateMaintenanceBackingBean.addressDetail.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="addressDetailStateCodeSelectItems" value="#{AddressTemplateMaintenanceBackingBean.addressDetailStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="addressDetailStateCode" id="addressDetailStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="zipCodeGroup"/>
+		<table  id="zipCodeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="left" width="300" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="addressDetailZipPostalCodeLabel" forceId="true" value="#{msg.addressDetailZipPostalCode}"/><t:htmlTag id="addressDetailZipPostalCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="addressDetailZipPostalCode" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.addressDetail.zipPostalCode}" required="true" maxlength="5" size="7"  onblur=";blurUnitControl(this,5,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="addressDetailZipPostalCode" id="addressDetailZipPostalCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="zipSuffix" forceId="true" styleClass="textInput"  value="#{AddressTemplateMaintenanceBackingBean.zipSuffix}" required="false" maxlength="4" size="5"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="zipSuffix" id="zipSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="zipSuffixLabel" forceId="true" value="#{msg.zipSuffix}"/><t:htmlTag id="zipSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="addressDetailCountryCodeLabel" forceId="true" value="#{msg.addressDetailCountryCode}"/><t:htmlTag id="addressDetailCountryCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="addressDetailCountryCode" forceId="true" styleClass="textInput"   value="#{AddressTemplateMaintenanceBackingBean.addressDetail.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="addressDetailCountryCodeSelectItems" value="#{AddressTemplateMaintenanceBackingBean.addressDetailCountryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="addressDetailCountryCode" id="addressDetailCountryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AddressTemplateMaintenanceBackingBean.processSubmit}" 
+           rendered="#{AddressTemplateMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{AddressTemplateMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AddressTemplateMaintenanceBackingBean.delete}" 
+           rendered="#{AddressTemplateMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

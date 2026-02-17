@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+  <bean id="mainNavigationHierarchy" class="com.csc.fsg.life.webapp.navigation.NavigationHierarchy" singleton="false">
+    <property name="navigationItems">
+      <list>
+        <ref bean="navAllowableValues" />
+        <ref bean="navApplicationEnvironment" />
+        <ref bean="navApplication" />
+        <ref bean="navEnvironment" />
+        <ref bean="navPage" />
+        <ref bean="navProject" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Allowable Values -->
+  <bean id="navAllowableValues" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="allowableValues" />
+    <property name="label" value="Allowable Values" />
+    <property name="url" value="/pages/field/SelectionApplicationEnvironment.jsf" />
+    <property name="children">
+      <list>
+        <ref bean="navSelectionApplicationEnvironment" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Application Environment -->
+  <bean id="navApplicationEnvironment" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="applicationEnvironmentIndex" />
+    <property name="label" value="Application/Environment" />
+    <property name="children">
+      <list>
+        <ref bean="navApplicationEnvironmentMaintenance" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Application -->
+  <bean id="navApplication" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="application" />
+    <property name="label" value="Application" />
+    <property name="children">
+      <list>
+        <ref bean="navApplicationMaintenance" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Environment -->
+  <bean id="navEnvironment" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="environment" />
+    <property name="label" value="Environment" />
+    <property name="children">
+      <list>
+        <ref bean="navEnvironmentMaintenance" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Page -->
+  <bean id="navPage" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="page" />
+    <property name="label" value="Page" />
+    <property name="children">
+      <list>
+        <ref bean="navPageMaintenance" />
+      </list>
+    </property>
+  </bean>
+
+  <!-- Project -->
+  <bean id="navProject" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+    <property name="id" value="project" />
+    <property name="label" value="Project" />
+    <property name="children">
+      <list>
+        <ref bean="navProjectMaintenance" />
+      </list>
+    </property>
+  </bean>
+</beans>

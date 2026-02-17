@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ADDR_MPR_APRPF">
+	
+	<typeAlias alias="ADDRMPRAPRPF" type="com.csc.fsg.life.pplus.arch.bo.AddrMprAprpfModelImpl" />
+	
+	<resultMap id="ADDRMPRAPRPFResult" class="ADDRMPRAPRPF">
+		<result property="addressLine1" column="ADDRESS_LINE_1" />
+		<result property="addressLine2" column="ADDRESS_LINE_2" />
+		<result property="addressLine3" column="ADDRESS_LINE_3" />
+		<result property="addressLine4" column="ADDRESS_LINE_4" />
+		<!--<result property="addressLine5" column="ADDRESS_LINE_5" />
+		-->
+		<result property="cityCode" column="CITY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="zipPostalCode" column="ZIP_POSTAL_CODE" />
+		<result property="countryCode" column="COUNTRY_CODE" />
+		<result property="birthDte" column="BIRTH_DTE" />
+		<result property="frequencyCode" column="FREQUENCY_CODE" />
+		<result property="paymentMethod" column="PAYMENT_METHOD" />
+		<result property="nextPayDate" column="NEXT_PAY_DATE" />
+		<result property="lastPaymentDate" column="LAST_PAYMENT_DATE" />
+		
+	</resultMap>
+
+	<!-- SHK -->
+	<select id="selectFromAddrMprAprpf" resultMap="ADDRMPRAPRPFResult" parameterClass="ADDRMPRAPRPF">
+		Select 
+			A.ADDRESS_LINE_1 as ADDRESS_LINE_1, 
+			A.ADDRESS_LINE_2 as ADDRESS_LINE_2, 
+			A.ADDRESS_LINE_3 as ADDRESS_LINE_3, 
+			A.ADDRESS_LINE_4 as ADDRESS_LINE_4,
+			A.CITY_CODE as CITY_CODE,
+			A.STATE_CODE as STATE_CODE,
+			A.ZIP_POSTAL_CODE as ZIP_POSTAL_CODE, 
+			A.COUNTRY_CODE as COUNTRY_CODE,
+			B.BIRTH_DTE as BIRTH_DTE,
+			C.FREQUENCY_CODE as FREQUENCY_CODE, 
+			C.PAYMENT_METHOD as PAYMENT_METHOD, 
+			C.NEXT_PAY_DATE as NEXT_PAY_DATE, 
+			C.LAST_PAYMENT_DATE as LAST_PAYMENT_DATE
+
+		from ${schema}.ADDR AS A, ${schema}.MPR AS B, ${schema}.APRPF AS C, ${schema}.APR AS D
+
+		where 
+
+			A.ADDRESS_ID = #agentId# AND
+			B.MSTR_AGENT_ID = #mstrAgentId# AND
+			A.ADDRESS_TYPE = 1 AND
+			A.RECORD_TYPE = 1
+			and a.company_code = #companyCode#
+			and c.company_code = a.company_code
+			and C.AGENT_ID = A.ADDRESS_ID
+			and D.company_code = c.company_code
+			AND D.AGENT_ID = C.AGENT_ID
+			and b.MSTR_COMPANY_CODE = d.MSTR_COMPANY_CODE
+			and B.MSTR_AGENT_ID = D.MSTR_AGENT_ID
+	</select>
+	<!-- SHK -->
+</sqlMap>

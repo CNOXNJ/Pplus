@@ -1,0 +1,53 @@
+#if($group.TableAdd)
+	/**
+	 * Add a row to the $tableName data table.
+	 * @return Returns null to stay on the same page.
+	 */
+	public String add${group.tableName}()
+	{
+#if($group.hasNoExistingJbo())
+		try {
+			List<${group.tableClass}> list = $generator.getTableGetter($group);	
+			${group.tableClass} obj = ${generator.getTableParentGetter($group)}.create${group.tableName}();
+			list.add(obj);
+		} catch(BusinessException e) {
+			e.printStackTrace();
+			FacesUtils.addErrorMessages(e);
+		} catch(ArrayIndexOutOfBoundsException e) {
+			e.printStackTrace();			
+	 		FacesUtils.addErrorMessage(baseErrorUtil.getMessage("table_overflow"));
+		}
+		
+#end
+		// reload page
+		return null;
+	}
+	
+#end
+#if($group.TableDelete)
+	/**
+	 * Remove a row from the $tableName data table.
+	 * @return Returns null to stay on the same page.
+	 */
+	public String remove${group.tableName}()
+	{
+#if($group.hasNoExistingJbo())
+		try {
+			${generator.getTableParentGetter($group)}.remove${group.tableName}(get${group.tableName}SelectedObject());
+		} catch(BusinessException e) {
+			e.printStackTrace();
+			FacesUtils.addErrorMessages(e);
+		} catch(ArrayIndexOutOfBoundsException e) {
+			e.printStackTrace();			
+	 		FacesUtils.addErrorMessage(baseErrorUtil.getMessage("table_underflow"));
+		}
+		
+#end
+		// clear selected rows
+		${tableName}SelectedRows = "";
+		
+		// reload page
+		return null;
+	}
+	
+#end

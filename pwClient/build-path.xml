@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="pwClient.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<dirname property="pwClient.root" file="${ant.file.pwClient.path}" />
+
+	<!-- Java build path related -->
+	<path id="pwClient.src">
+		<dirset dir="${pwClient.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="pwClient.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="pwClient.res">
+		<fileset dir="${pwClient.root}/src">
+			<patternset refid="pwClient.res.excludes" />
+		</fileset>
+	</path>
+	<property name="pwClient.output.dir" value="bin" />
+	<property name="pwClient.output" location="${pwClient.root}/${pwClient.output.dir}" />
+</project>

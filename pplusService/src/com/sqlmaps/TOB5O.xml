@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOB5O">
+    <typeAlias alias="TOB5O" type="com.csc.fsg.life.pplus.arch.bo.Tob5oModelImpl" />
+    <typeAlias alias="StringDateHandler" type="com.csc.fsg.life.dbutils.ibatis.CharDateTypeHandler" />
+    <typeAlias alias="StringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringUpperCaseTypeHandler" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOB5OResult" class="TOB5O">
+        <result property="companyCode" column="COMPANY_CODE" typeHandler="StringHandler" />
+        <result property="variationCode1" column="VARIATION_CODE_1" typeHandler="HighValueStringHandler" />
+        <result property="variationCode2" column="VARIATION_CODE_2" typeHandler="HighValueStringHandler" />
+        <result property="baseCovPlanCd" column="BASE_COV_PLAN_CD" typeHandler="HighValueStringHandler" />
+        <result property="contractType" column="CONTRACT_TYPE" typeHandler="HighValueStringHandler" />
+        <result property="levelIndicator" column="LEVEL_INDICATOR" />
+        <result property="effectiveDate" column="EFFECTIVE_DATE" />
+        <result property="chgbkEvent" column="CHGBK_EVENT" typeHandler="HighValueStringHandler" />
+        <result property="trxCode" column="TRX_CODE" typeHandler="HighValueStringHandler" />
+        <result property="issueAge" column="ISSUE_AGE" />
+        <result property="duration" column="DURATION" />
+        <result property="userArea" column="USER_AREA" typeHandler="StringHandler" />
+        <result property="chgbkPercent" column="CHGBK_PERCENT" />
+    </resultMap>
+
+    <select id="selectWildcardListFromTOB5O" parameterClass="TOB5O" resultMap="TOB5OResult">
+        SELECT TOB5O.COMPANY_CODE,
+               TOB5O.VARIATION_CODE_1,
+               TOB5O.VARIATION_CODE_2,
+               TOB5O.BASE_COV_PLAN_CD,
+               TOB5O.CONTRACT_TYPE,
+               TOB5O.LEVEL_INDICATOR,
+               TOB5O.EFFECTIVE_DATE,
+               TOB5O.CHGBK_EVENT,
+               TOB5O.TRX_CODE,
+               TOB5O.ISSUE_AGE,
+               TOB5O.DURATION,
+               TOB5O.USER_AREA,
+               TOB5O.CHGBK_PERCENT
+
+         FROM ${schema}.TOB5O TOB5O
+
+        <dynamic prepend="WHERE">
+            <isNotEmpty prepend="AND" property="companyCode">
+                TOB5O.COMPANY_CODE = #companyCode#
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="productCode">
+                ((TOB5O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB5O.VARIATION_CODE_2 = #variationCode2,handler=HighValueStringHandler#)
+              OR (TOB5O.VARIATION_CODE_1 = #variationCode1,handler=HighValueStringHandler#  AND  TOB5O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#)
+              OR (TOB5O.VARIATION_CODE_1 = #wildCard_1,handler=HighValueStringHandler#      AND  TOB5O.VARIATION_CODE_2 = #wildCard_1,handler=HighValueStringHandler#))
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="baseCovPlanCd">
+                (TOB5O.BASE_COV_PLAN_CD = #baseCovPlanCd,handler=HighValueStringHandler#
+              OR TOB5O.BASE_COV_PLAN_CD = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="contractType">
+                (TOB5O.CONTRACT_TYPE = #contractType,handler=HighValueStringHandler#
+              OR TOB5O.CONTRACT_TYPE = #wildCard_6,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="levelIndicator">
+                (TOB5O.LEVEL_INDICATOR = #levelIndicator#
+              OR TOB5O.LEVEL_INDICATOR = 99)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="effectiveDate">
+                <![CDATA[
+                    TOB5O.EFFECTIVE_DATE <= #effectiveDate#
+                ]]>
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="chgbkEvent">
+                (TOB5O.CHGBK_EVENT = #chgbkEvent,handler=HighValueStringHandler#
+              OR TOB5O.CHGBK_EVENT = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="trxCode">
+                (TOB5O.TRX_CODE = #trxCode,handler=HighValueStringHandler#
+              OR TOB5O.TRX_CODE = #wildCard_4,handler=HighValueStringHandler#)
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="issueAge">
+                <![CDATA[
+                    TOB5O.ISSUE_AGE >= #issueAge#
+                ]]>
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="duration">
+                <![CDATA[
+                    TOB5O.DURATION >= #duration#
+                ]]>
+            </isNotEmpty>
+
+            <isNotNull prepend="AND" property="userArea">
+                TOB5O.USER_AREA = #userArea#
+            </isNotNull>
+        </dynamic>
+
+         ORDER BY TOB5O.VARIATION_CODE_1 ASC,
+                  TOB5O.VARIATION_CODE_2 ASC,
+                  TOB5O.BASE_COV_PLAN_CD ASC,
+                  TOB5O.CONTRACT_TYPE    ASC,
+                  TOB5O.LEVEL_INDICATOR  ASC,
+                  TOB5O.EFFECTIVE_DATE   DESC,
+                  TOB5O.CHGBK_EVENT      ASC,
+                  TOB5O.TRX_CODE         ASC,
+                  TOB5O.ISSUE_AGE        ASC,
+                  TOB5O.DURATION         ASC,
+                  TOB5O.USER_AREA        ASC
+    </select>
+</sqlMap>

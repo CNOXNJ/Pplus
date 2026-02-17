@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIES1">
+	
+	<typeAlias alias="POLHIES1" type="com.csc.fsg.life.pplus.arch.bo.Polhies1ModelImpl" />
+	
+	<resultMap id="POLHIES1Result" class="POLHIES1">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="producerGrpCode" column="PRODUCER_GRP_CODE" />
+		<result property="lvl1AgentRoleCd" column="LVL1_AGENT_ROLE_CD" />
+		<result property="level1AgentId" column="LEVEL1_AGENT_ID" />
+		<result property="level1AgentPro" column="LEVEL1_AGENT_PRO" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="recordType" column="RECORD_TYPE" />
+		<result property="cvgOrSeqNumber" column="CVG_OR_SEQ_NUMBER" />
+		<result property="validationInd" column="VALIDATION_IND" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIES1" resultMap="POLHIES1Result" parameterClass="POLHIES1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			TERMINATION_DTE,	
+			RTRIM(HIERARCHY_LEVEL) as HIERARCHY_LEVEL,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RECORD_TYPE,	
+			CVG_OR_SEQ_NUMBER,	
+			VALIDATION_IND	
+		FROM ${schema}.POLHIES1 WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			PRODUCER_GRP_CODE = #producerGrpCode# AND			
+			LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd# AND			
+			LEVEL1_AGENT_ID = #level1AgentId# AND			
+			LEVEL1_AGENT_PRO = #level1AgentPro# AND			
+			TERMINATION_DTE = #terminationDte# AND			
+			HIERARCHY_LEVEL = #hierarchyLevel# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			RECORD_TYPE = #recordType# AND			
+			CVG_OR_SEQ_NUMBER = #cvgOrSeqNumber# AND			
+			VALIDATION_IND = #validationInd#
+	</select>
+	
+	<select id="selectListFromPOLHIES1" resultMap="POLHIES1Result" parameterClass="POLHIES1">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(PRODUCER_GRP_CODE) as PRODUCER_GRP_CODE,	
+			RTRIM(LVL1_AGENT_ROLE_CD) as LVL1_AGENT_ROLE_CD,	
+			RTRIM(LEVEL1_AGENT_ID) as LEVEL1_AGENT_ID,	
+			RTRIM(LEVEL1_AGENT_PRO) as LEVEL1_AGENT_PRO,	
+			TERMINATION_DTE,	
+			RTRIM(HIERARCHY_LEVEL) as HIERARCHY_LEVEL,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RECORD_TYPE,	
+			CVG_OR_SEQ_NUMBER,	
+			VALIDATION_IND	
+		FROM ${schema}.POLHIES1
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="producerGrpCode">
+				PRODUCER_GRP_CODE = #producerGrpCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lvl1AgentRoleCd">
+				LVL1_AGENT_ROLE_CD = #lvl1AgentRoleCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentId">
+				LEVEL1_AGENT_ID = #level1AgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="level1AgentPro">
+				LEVEL1_AGENT_PRO = #level1AgentPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="hierarchyLevel">
+				HIERARCHY_LEVEL = #hierarchyLevel#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="recordType">
+				RECORD_TYPE = #recordType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cvgOrSeqNumber">
+				CVG_OR_SEQ_NUMBER = #cvgOrSeqNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="validationInd">
+				VALIDATION_IND = #validationInd#
+			</isNotEmpty>
+		</dynamic>
+		ORDER BY PRODUCER_GRP_CODE, CVG_OR_SEQ_NUMBER
+	</select>
+</sqlMap>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xmlns:jee="http://www.springframework.org/schema/jee"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+							http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+	<!-- DATASOURCE FOR RUNTIME (XGREPOS) -->
+	<bean id="mfDataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="java:comp/env/jdbc/mfDataSource" />
+	</bean>
+
+	<!-- DATASOURCE FOR AVM -->
+	<bean id="avm" class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="java:comp/env/jdbc/avmDataSource" />
+	</bean>
+
+	<!-- DATASOURCE FOR PPFA EXTERNAL TRANSLATION ADAPTER -->
+	<bean id="PPFADataSource" class="org.springframework.jndi.JndiObjectFactoryBean" lazy-init="true">
+		<property name="jndiName" value="java:comp/env/jdbc/PPFADataSource" />
+	</bean>
+
+	<!-- DATASOURCE FOR JETS EXTERNAL TRANSLATION ADAPTER -->
+	<bean id="JETSDataSource" class="org.springframework.jndi.JndiObjectFactoryBean" lazy-init="true">
+		<property name="jndiName" value="java:comp/env/jdbc/JETSDataSource" />
+	</bean>
+</beans>

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="AV Field Maintenance" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc addeventtype="Y" axPackage="field" custom.init.code="initCustom();" deleteeventtype="N" id="AVFieldMaintenance" inquiryeventtype="Y" jboType="DB2BO" updateeventtype="Y">
+		<custom.include name="AVFieldMaintenance_Custom.js" type="javascript"/>
+		<custom.include name="field/avfield_maintenance_hide_custom.jsp" type="jsp"/>
+	</dev.details.uc>
+	<specification>
+		
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="FieldMaintenanceKeyInformation">
+			<field controltype="text" datatype="text" label="holdMode" name="holdMode" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Application Key" name="AVALFLD.APPL_KEY" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Environment Key" name="AVALFLD.ENVRNMNT_KEY" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Active Environment Key" name="activeEnvironmentKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Defined Application" name="definedApplicationId" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Defined Environment" name="definedEnvironmentId" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Project" name="AVALFLD.FIELD_PROJECT" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Company" name="AVALFLD.COMPANY_KEY" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Product" name="AVALFLD.PRODUCT" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Trx Code" name="AVALFLD.TRX_CODE" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="radio" datatype="text" label="Type:" name="AVFLD.FIELD_TYPE" picsize="1" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values>
+					<code id="L">List</code>
+					<code id="R">Range</code>
+				</allowable.values>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Page" name="AVALFLD.PAGE_KEY" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Field Status" name="AVALFLD.FIELD_STATUS" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field controltype="text" datatype="text" label="Field Key" name="AVFLD.FIELD_KEY" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Field Name" name="AVFLD.FIELD_NAME" picsize="80" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Description" name="AVFLD.FIELD_DESC" picsize="60" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="List Default Value" name="AVFLD.LIST_DEFAULT" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceAVTable" occurrence="100">
+			<dev.details.g />
+			<group.conditions>
+				<custom.cond action="hide" function="hideList" type="javascript"/>
+			</group.conditions>
+			<field controltype="dropdown" datatype="text" label="Status" name="AVVAL.ALLVAL_STATUS" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field controltype="text" datatype="text" label="Core Value" name="AVVAL.CORE_VALUE" picsize="15" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="checkbox" datatype="text" label="Dflt." name="DEFAULT_IND" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Display Value" name="AVVAL.DISPLAY_VALUE" picsize="128" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Project" name="AVVAL.ALLVAL_PROJECT" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="List Key" name="AVVAL.ALLVAL_KEY" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceRange">
+			<group.conditions>
+				<custom.cond action="hide" function="hideRangeDefault" type="javascript"/>
+			</group.conditions>
+			<field controltype="text" datatype="real.number" label="Range Default Value" name="AVFLD.RANGE_DEFAULT" picsize="11.10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="0.000"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="FieldMaintenanceRangeTable" occurrence="100">
+			<dev.details.g />
+			<group.conditions>
+				<custom.cond action="hide" function="hideRange" type="javascript"/>
+			</group.conditions>
+			<field controltype="dropdown" datatype="text" label="Status" name="AVRNG.ALLRNG_STATUS" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value="A"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Minimum Value" name="AVRNG.MIN_VALUE" picsize="11.10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="real.number" label="Maximum Value" name="AVRNG.MAX_VALUE" picsize="11.10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Project" name="AVRNG.ALLRNG_PROJECT" picsize="15" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Range Key" name="AVRNG.ALLRNG_KEY" picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="ProjectTagInformation">
+			<field controltype="dropdown" datatype="text" label="Project" name="projectTag" picsize="15" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Allowable Value Field Maintenance">
+				<pgroup layout="3col" name="FieldMaintenanceKeyInformation">
+						<pfield hide="Y" name="holdMode"/>
+						<pfield hide="Y" name="activeEnvironmentKey"/>
+						<pfield hide="Y" name="AVALFLD.APPL_KEY"/>
+						<pfield hide="Y" name="AVALFLD.ENVRNMNT_KEY"/>
+						<pfield hide="Y" name="AVFLD.FIELD_KEY"/>
+						<pfield hide="Y" name="AVFLD.LIST_DEFAULT"/>
+						<pfield name="AVFLD.FIELD_NAME" visible.picsize="35"/>
+						<pfield colspan="3" name="AVFLD.FIELD_DESC" visible.picsize="35"/>
+					</pgroup><pgroup heading="Y" height="152" label="Allowable Values" layout="table" name="FieldMaintenanceAVTable" width="800">
+						<pfield name="AVVAL.ALLVAL_STATUS" width="80"/>
+						<pfield name="DEFAULT_IND" width="28"/>
+						<pfield name="AVVAL.CORE_VALUE" width="147"/>
+						<pfield name="AVVAL.DISPLAY_VALUE" visible.picsize="34" width="350"/>
+						<pfield hide="Y" name="AVVAL.ALLVAL_KEY"/>
+					</pgroup><pgroup layout="1col">
+						<pgroup layout="1col" name="FieldMaintenanceRange">
+							<pfield name="AVFLD.RANGE_DEFAULT" visible.picsize="16"/>
+						</pgroup>
+						<pgroup heading="Y" height="127" label="Allowable Ranges" layout="table" name="FieldMaintenanceRangeTable" width="900">
+							<pfield name="AVRNG.ALLRNG_STATUS" width="70"/>
+							<pfield name="AVRNG.MIN_VALUE" visible.picsize="16" width="160"/>
+							<pfield name="AVRNG.MAX_VALUE" visible.picsize="16" width="160"/>
+							<pfield name="AVRNG.ALLRNG_PROJECT" visible.picsize="13" width="150"/>
+							<pfield hide="Y" name="AVRNG.ALLRNG_KEY"/>
+						</pgroup>
+					</pgroup><pgroup layout="4col" name="ProjectTagInformation">
+						<button label="Process" name="process" row.col="1.2" type="other">
+							<description>Process</description>
+						</button>
+						<button label="Cancel" name="cancel" row.col="1.3" type="other">
+							<description>Back to previous page</description>
+						</button>
+						<button label="View Pages" name="viewpages" row.col="1.4" type="other">
+							<description>Transfers to AV Field Page Page</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

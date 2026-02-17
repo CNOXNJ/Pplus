@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem="" name="Alpha Search" menu="not.on.menus" trx="N/A" functional.area="search" business.function="alpha" business.event="namesearch" business.event.type="INQUIRY">
+	<revision.history>
+	<mod.comment reference="SPR 70" author="VA" type="add" source="SPR" change.date="7/21/2008" comment="Used corporate name as a placeholder to display Last Name and First Name under Name column"></mod.comment>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="search" deleteeventtype="N" generateBO="N" id="AlphaSearch" inquiryeventtype="N" updateeventtype="N" generateService="N">
+		<business.object name="AlphaSearch" package="np"/>
+		<business.object name="AlphaSearchSearchReturn" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="PageKey">
+			<field name="page" picsize="3" datatype="text" readonly="yes" properties="optional" controltype="text" label="Company">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values />
+			</field>
+		</group>
+		<group name="IndividualAlphaSearch" occurrence="99">
+			<field name="AlphaSearch.AlphaSearchSearchReturn.companyCode" picsize="3" datatype="text" readonly="yes" properties="optional" controltype="text" label="Company">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+			<field name="AlphaSearch.AlphaSearchSearchReturn.agentId" picsize="10" datatype="text" readonly="yes" properties="optional" controltype="text" label="Producer ID">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+			<field name="AlphaSearch.AlphaSearchSearchReturn.corporateName" picsize="80" datatype="text" readonly="yes" properties="optional" controltype="text" label="Name">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+			<field name="AlphaSearch.AlphaSearchSearchReturn.taxNumber" picsize="10" datatype="text" readonly="yes" properties="optional" controltype="text" label="Tax ID">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+			<field name="AlphaSearch.AlphaSearchSearchReturn.officeId" picsize="6" datatype="text" readonly="yes" properties="optional" controltype="text" label="Office ID">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+			<field name="AlphaSearch.AlphaSearchSearchReturn.city" picsize="20" datatype="text" readonly="yes" properties="optional" controltype="text" label="City">
+				<dev.details.f />
+				<allowable.values />
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Name Search Results">
+				<pgroup layout="1col" name="PageKey">
+					<pfield name="page" hide="Y"/>
+				</pgroup>
+				<pgroup layout="table" name="IndividualAlphaSearch" table.pageable="Y" table.rows="10" width="75%">
+					<dev.details.pgroup selection="single" sort="Y" />
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

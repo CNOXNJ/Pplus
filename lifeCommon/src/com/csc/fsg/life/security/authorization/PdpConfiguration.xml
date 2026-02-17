@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!-- 
+	Configuration Data for Sun's XACML PDP 
+	
+-->
+<beans>
+	<bean id="pdpConfiguration" class="com.csc.fsg.life.security.authorization.BasePDPConfiguration">
+		<property name="defaultPDPConfig">
+			<ref bean="basePdpConfig" />
+		</property>
+		<property name="defaultAttributeFactory">
+			<ref bean="baseAttributeMap" />
+		</property>
+		<property name="defaultCombiningFactory">
+			<ref bean="baseCombiningMap" />
+		</property>
+		<property name="pdpConfigMap">
+			<map>
+				<entry key="basePDP" value-ref="basePdpConfig"></entry>
+			</map>
+		</property>
+		<property name="attributeMap">
+			<map>
+				<entry key="attributeMap"
+					value-ref="baseAttributeMap">
+				</entry>
+			</map>
+		</property>
+		<property name="combiningMap">
+			<map>
+				<entry key="combiningMap"
+					value-ref="baseCombiningMap">
+				</entry>
+			</map>
+		</property>
+		<property name="functionMap">
+			<map>
+				<entry key="functionMap" value-ref="baseFunctionMap" />
+			</map>
+		</property>
+	</bean>
+	<bean id="basePdpConfig" class="com.sun.xacml.PDPConfig">
+		<constructor-arg>
+			<bean id="atributeFinderModules"
+				class="com.sun.xacml.finder.AttributeFinder">
+				<property name="modules">
+					<list>
+						<ref bean="currentEnvModule" />
+						<ref bean="selectorModule" />
+					</list>
+				</property>
+			</bean>
+		</constructor-arg>
+		<constructor-arg>
+			<bean id="policyFinder"
+				class="com.sun.xacml.finder.PolicyFinder">
+				<property name="modules">
+					<list>
+						<ref bean="rolePolicySets"/>
+						<ref bean="permissionPolicySets" />
+					</list>
+				</property>
+			</bean>
+		</constructor-arg>
+		<constructor-arg>
+			<bean id="resourceFinder"
+				class="com.sun.xacml.finder.ResourceFinder" />
+		</constructor-arg>
+	</bean>
+	<bean id="currentEnvModule"
+		class="com.sun.xacml.finder.impl.CurrentEnvModule">
+	</bean>
+	<bean id="selectorModule"
+		class="com.sun.xacml.finder.impl.SelectorModule">
+	</bean>
+	<bean id="rolePolicySets" class="com.csc.fsg.life.security.authorization.RolePolicyFinderModule">
+		<constructor-arg><value>file:////xmldev/cdrive/XacmlPolicyRepository/OTA/</value></constructor-arg>
+		<constructor-arg><value>RolePolicySets</value></constructor-arg>
+	</bean>
+	<bean id="permissionPolicySets"
+		class="com.csc.fsg.life.security.authorization.PermissionPolicyFinderModule">
+		<constructor-arg><value>file:////xmldev/cdrive/XacmlPolicyRepository/OTA/</value></constructor-arg>
+		<constructor-arg><value>PermissionPolicySets</value></constructor-arg>
+	</bean>
+	<bean id="baseAttributeMap"
+		class="com.sun.xacml.attr.BaseAttributeFactory">
+		<constructor-arg>
+			<ref local="standardDataTypes" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="standardDataTypes"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardAtrributeFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardDatatypes</value>
+		</property>
+	</bean>
+
+	<bean id="standardAtrributeFactory"
+		class="com.sun.xacml.attr.StandardAttributeFactory" singleton="true"
+		factory-method="getFactory" />
+
+	<bean id="baseCombiningMap"
+		class="com.sun.xacml.combine.BaseCombiningAlgFactory">
+		<constructor-arg>
+			<ref local="standardAlgorithms" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="standardAlgorithms"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardCombiningAlgFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardAlgorithms</value>
+		</property>
+	</bean>
+
+	<bean id="standardCombiningAlgFactory"
+		class="com.sun.xacml.combine.StandardCombiningAlgFactory"
+		singleton="true" factory-method="getFactory" />
+
+	<bean id="baseFunctionMap"
+		class="com.sun.xacml.cond.BasicFunctionFactoryProxy">
+		<constructor-arg>
+			<ref bean="targetFactory" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref bean="conditionFactory" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref bean="generalFactory" />
+		</constructor-arg>
+	</bean>
+	<bean id="targetFactory"
+		class="com.sun.xacml.cond.BaseFunctionFactory">
+		<constructor-arg>
+			<ref bean="conditionFactory" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref local="standardTargetFunctions" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref local="standardAbstractTargetFunctions" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="standardTargetFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardFunctionTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardFunctions</value>
+		</property>
+	</bean>
+
+	<bean id="standardAbstractTargetFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardFunctionTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardAbstractFunctions</value>
+		</property>
+	</bean>
+
+
+	<bean id="standardFunctionTargetFactory"
+		class="com.sun.xacml.cond.StandardFunctionFactory" singleton="true"
+		factory-method="getTargetFactory" />
+
+	<bean id="addTimeInRangeFunction"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="conditionFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>addFunction</value>
+		</property>
+		<property name="arguments">
+			<bean id="addFunction1" class="com.csc.fsg.life.security.authorization.TimeInRangeFunction" />
+		</property>
+	</bean>
+
+
+	<bean id="conditionFactory"
+		class="com.sun.xacml.cond.BaseFunctionFactory">
+		<constructor-arg>
+			<ref bean="generalFactory" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref local="standardConditionFunctions" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref local="standardAbstractConditionFunctions" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="standardConditionFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardConditionTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardFunctions</value>
+		</property>
+	</bean>
+
+	<bean id="standardAbstractConditionFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardConditionTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardAbstractFunctions</value>
+		</property>
+	</bean>
+
+	<bean id="standardConditionTargetFactory"
+		class="com.sun.xacml.cond.StandardFunctionFactory" singleton="true"
+		factory-method="getConditionFactory" />
+
+	<bean id="generalFactory"
+		class="com.sun.xacml.cond.BaseFunctionFactory">
+		<constructor-arg>
+			<ref local="standardGeneralFunctions" />
+		</constructor-arg>
+		<constructor-arg>
+			<ref local="standardAbstractGeneralFunctions" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="standardGeneralFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardGeneralTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardFunctions</value>
+		</property>
+	</bean>
+
+	<bean id="standardAbstractGeneralFunctions"
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject">
+			<ref bean="standardGeneralTargetFactory" />
+		</property>
+		<property name="targetMethod">
+			<value>getStandardAbstractFunctions</value>
+		</property>
+	</bean>
+
+	<bean id="standardGeneralTargetFactory"
+		class="com.sun.xacml.cond.StandardFunctionFactory" singleton="true"
+		factory-method="getGeneralFactory" />
+
+</beans>

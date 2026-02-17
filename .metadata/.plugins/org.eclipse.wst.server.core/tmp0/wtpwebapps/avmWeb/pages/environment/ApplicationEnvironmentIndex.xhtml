@@ -1,0 +1,229 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ApplicationEnvironmentMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("avAppEnvList");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/environment/ApplicationEnvironmentIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.environment.ApplicationEnvironmentIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ApplicationEnvironmentMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ApplicationEnvironmentMaintenanceBackingBean" value="#{ApplicationEnvironmentMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ApplicationEnvironmentMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ApplicationEnvironmentMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ApplicationEnvironmentMaintenanceBackingBean.scrollOffset}" />
+
+		<div style="margin-top:7px;" id="avAppEnvListDiv">
+		<a name="ApplicationEnvironmentIndexTable"/>
+        <t:inputHidden forceId="true" id="avAppEnvList_SelectedRows" 
+                       value="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListSelectedRows}" />
+        <t:dataTable id="avAppEnvList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListTableModel}"
+		   var="row"
+		   rows="18"
+		   binding="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListData}"
+		   rowOnClick="selectRow(this, 'avAppEnvList', false, event);"
+		   sortColumn="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListSorter.sort}"
+		   sortAscending="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availableApplicationEnvironmentsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avAppEnvListApplIdHeader" onclick="clearSelection('avAppEnvList');" columnName="applId" arrow="true" immediate="false">
+					       <h:outputText id="avAppEnvListApplIdHeaderText" value="#{msg.avAppEnvListApplId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avAppEnvListApplId" forceId="true" forceIdIndex="true" value="#{row.applId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avAppEnvListEnvrnmntIdHeader" onclick="clearSelection('avAppEnvList');" columnName="envrnmntId" arrow="true" immediate="false">
+					       <h:outputText id="avAppEnvListEnvrnmntIdHeaderText" value="#{msg.avAppEnvListEnvrnmntId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avAppEnvListEnvrnmntId" forceId="true" forceIdIndex="true" value="#{row.envrnmntId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avAppEnvListDescriptionHeader" onclick="clearSelection('avAppEnvList');" columnName="description" arrow="true" immediate="false">
+					       <h:outputText id="avAppEnvListDescriptionHeaderText" value="#{msg.avAppEnvListDescription}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avAppEnvListDescription" forceId="true" forceIdIndex="true" value="#{row.description}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="avAppEnvListScroll"
+							for="avAppEnvList"
+							binding="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListDataScroller}"
+							fastStep="18"
+							pageCountVar="avAppEnvListPageCount"
+							pageIndexVar="avAppEnvListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ApplicationEnvironmentMaintenanceBackingBean.avAppEnvListClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="avAppEnvListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="avAppEnvListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="avAppEnvListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="avAppEnvListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="avAppEnvListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="avAppEnvListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdViewPages" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.viewPages}" value="#{msg.cmdViewPages}" immediate="false"  onclick="return viewPagesClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdAdd" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.addApplicationEnvironment}" value="#{msg.cmdAdd}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdMaintain" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.maintainApplicationEnvironment}" value="#{msg.cmdMaintain}" immediate="false"  onclick="return maintainClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdPromote" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.exportFields}" value="#{msg.cmdPromote}" immediate="false"  onclick="return exportClicked()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdImport" forceId="true" styleClass="button"  action="#{ApplicationEnvironmentMaintenanceBackingBean.importFields}" value="#{msg.cmdImport}" immediate="false"  onclick="return importClicked()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ApplicationEnvironmentMaintenanceBackingBean.submit}" 
+           rendered="#{ApplicationEnvironmentMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ApplicationEnvironmentMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

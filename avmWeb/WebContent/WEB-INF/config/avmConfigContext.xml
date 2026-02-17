@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!--
+  This document contains all configuration properties
+-->
+<beans>
+  <!-- subProject variable replacement Modification V-E323 -->
+  <bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="properties">
+      <value>
+        avmConfigBean.applicationId=AVM 
+        avmConfigBean.environmentId=CNO
+        avmConfigBean.avmServerlink=http://ut-pplus.cnoinc.com/avm/action/common/Login
+        authorization.rolePolicySets=file:///C:/Abhishek_CNO/tomcatconfigs/pplusfiles/AVM
+        authorization.permissionPolicySets=file:///C:/Abhishek_CNO/tomcatconfigs/pplusfiles/AVM
+      </value>
+    </property>
+  </bean>
+  
+  <bean id="groupToRolesManager" class="com.csc.fsg.life.security.authentication.GroupToRoleManager">
+	  <constructor-arg>
+		<map>
+			<entry key="AVM">
+				<props>
+					<prop key="avmsuperusergroup">avmsuperuser</prop>
+					<prop key="avmpowerusergroup">avmpoweruser</prop>
+					<prop key="superGroup">avmpoweruser</prop>
+					<prop key="avmusergroup">avmbaseuser</prop>
+					<prop key="secsupergroup">secsuper</prop>
+				</props>
+			</entry>
+		</map>
+	  </constructor-arg>
+  </bean>
+</beans>

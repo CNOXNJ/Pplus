@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="avmEAR" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../avmWeb/build-path.xml" />
+
+	<target name="build" />
+
+	<target name="clean" depends="ant.init">
+		<echo message="${avmEAR.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${avmEAR.indent}  Cleaning build output..." />
+		<delete dir="${avmEAR.root}/build" />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${avmEAR.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${avmEAR.indent}  Refreshing build output..." />
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${avmEAR.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="expapp" depends="ant.init">
+		<echo message="${avmEAR.indent}Exporting application ${ant.project.name}..." />
+		<property name="build.version.suffix" value=""/>    
+		<property name="export.dir" location="${avmEAR.root}/build"/>    
+		<mkdir dir="${export.dir}" />
+		<ear earfile="${export.dir}/avm${build.version.suffix}.ear" appxml="${avmEAR.ear.content}/META-INF/application.xml">
+			<fileset dir="${avmEAR.ear.content}" includes="META-INF/ibmconfig/" />
+			<fileset file="${avmWeb.war}" />
+		</ear>
+        <antcall target="eclipse.refresh.build.dir"/>
+	</target>
+
+	<target name="publish" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${avmEAR.indent}Exporting project ${ant.project.name}..." />
+		<property name="export.project.dir" location="${export.target.dir}/avmEAR" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${avmEAR.root}">
+				<exclude name="build/" />
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+	
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="avmEAR.indent" value="${parent.indent}  " />
+	</target>
+</project>

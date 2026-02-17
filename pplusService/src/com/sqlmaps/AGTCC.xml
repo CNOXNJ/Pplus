@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AGTCC">
+	
+	<typeAlias alias="AGTCC" type="com.csc.fsg.life.pplus.arch.bo.AgtccModelImpl" />
+	
+	<resultMap id="AGTCCResult" class="AGTCC">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="commType" column="COMM_TYPE" />
+		<result property="commNum" column="COMM_NUM" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAGTCC" resultMap="AGTCCResult" parameterClass="AGTCC">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(COMM_TYPE) as COMM_TYPE,	
+			RTRIM(COMM_NUM) as COMM_NUM	
+		FROM ${schema}.AGTCC WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			COMM_TYPE = #commType#
+	</select>
+	
+	<select id="selectListFromAGTCC" resultMap="AGTCCResult" parameterClass="AGTCC">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(COMM_TYPE) as COMM_TYPE,	
+			RTRIM(COMM_NUM) as COMM_NUM	
+		FROM ${schema}.AGTCC
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commType">
+				COMM_TYPE = #commType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commNum">
+				COMM_NUM = #commNum#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

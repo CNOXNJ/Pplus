@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Producer List" menuitem="Producer List" menu="not.on.menus"
+	functional.area="producer" business.function="taxid" business.event="producerlist">
+	<revision.history />
+	<dev.details.uc id="ProducerList" axPackage="search" generateBO="N" addeventtype="N" deleteeventtype="N" inquiryeventtype="Y" updateeventtype="N" generateService="N" custom.init.code="initCustom()">
+		<custom.include name="ProducerList.js" type="javascript"/>
+		<business.object name="ProducerList" package="producer"/>
+		<business.object name="ProducerListAgtList" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" updateable="N" />
+			<error.events applicable="N" updateable="N" />
+			<history type="None" reversable="N" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="pageSelection">
+			<field name="pageName" picsize="10" readonly="no" label="" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f  presentation.only="Y"/>
+				<description />
+				<allowable.values  ref="ProducerTypeOfSearch" />
+			</field>
+		</group>
+		<group name="producerIndexTableGroup" occurrence="99">
+			<field name="ProducerList.ProducerListAgtList.companyCode" picsize="2" readonly="yes" label="Company" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values />
+			</field>
+			<field name="ProducerList.ProducerListAgtList.agentId" picsize="5" readonly="yes" label="Producer ID" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values />
+			</field>
+			<field name="ProducerList.ProducerListAgtList.name" picsize="2"	readonly="yes" label="Payments Made To" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values />
+			</field>
+			<field name="ProducerList.ProducerListAgtList.agencyNumber" picsize="2" readonly="yes" label="Office" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values />
+			</field>
+			<field name="ProducerList.ProducerListAgtList.agentStatus" picsize="2" readonly="yes" label="Status" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<allowable.values />
+			</field>
+		</group>
+		
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer List">
+				<pgroup layout="1col" width="75%">
+					<pgroup layout="1col" align="right" name="pageSelection" width="100%">
+					</pgroup>
+					<pgroup layout="table" name="producerIndexTableGroup"  width="100%" >
+						<dev.details.pgroup selection="single"/>
+					</pgroup>
+				</pgroup>
+				<pgroup layout="1col">
+					<button name="maintain" label="Maintain" type="other" action="maintainRecord()">
+						<description>Maintain the Record</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Import Application Environment" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc id="ApplicationEnvironmentImport" axPackage="promotion" jboType="DB2BO">
+		<custom.include type="javascript" name="ApplicationEnvironmentImport.js"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="importOptions">
+			<field name="importFileName" label="Import File" controltype="dropdown" datatype="text" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="reviewImportOptions">
+			<field name="ApplicationEnvironmentImportModel.importFileName" label="Import File Name" controltype="text" datatype="text" picsize="25" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.fromEnvironmentId" label="FromEnvironment Id" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.exportOption" label="Export Option" controltype="dropdown" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="C"/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="PromoteOption"/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.exportDesc" label="Description" controltype="text" datatype="text" picsize="45" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.exportChgDate" label="Export Change Date" controltype="date" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.exportProject" label="Export Change Project" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="otherOptions">
+			<field name="isTargetBaseEnvironment" controltype="text" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="reviewImportResults" occurrence="99">
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.fieldName" label="Field Name" controltype="text" datatype="text" picsize="80" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.pageId" label="Page" controltype="text" datatype="text" picsize="100" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.companyKey" label="Company" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.product" label="Product" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.trxCode" label="Trx Code" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.fieldProject" label="Project" controltype="text" datatype="text" picsize="15" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.fieldStatus" label="Status" controltype="text" datatype="text" picsize="1" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values ref="FieldStatus"/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.lstChangedBy" label="Last Changed By" controltype="text" datatype="text" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+			<field name="ApplicationEnvironmentImportModel.PromoteAvalfldModelList.lstChangeDate" label="Last Change Date" controltype="date" datatype="date" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Import" id="ApplicationEnvironmentImportRequest">
+				<pgroup name="importOptions" label="Import Information" heading="Y" layout="1col"/>
+				<pgroup layout="2col">
+					<button label="Review Import" name="cmdReviewImport" type="other" action="reviewImport()">
+						<description>Displays Import Review Page</description>
+					</button>
+					<button label="Cancel" name="cmdCancel" type="cancel" action="CANCEL">
+						<description>Cancel Promotion and return to Application/Environment Index Page</description>
+					</button>
+				</pgroup>
+			</page>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Application Environment Import Review" id="ApplicationEnvironmentImportReview">
+				<pgroup name="reviewImportOptions" label="Original Export Options Chosen" heading="Y" layout="2col" border="Y"/>
+				<pgroup name="otherOptions" layout="1col">
+					<pfield name="isTargetBaseEnvironment" hide="Y"/>
+				</pgroup>
+				<pgroup name="reviewImportResults" label="Requested Import Results" heading="Y" layout="table" table.pageable="Y" table.rows="15">
+					<dev.details.pgroup sort="N" selection="none"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<button label="Import" name="cmdImport" type="other" onclick="confirmImport()" action="importValues()">
+						<description>Commits Import</description>
+					</button>
+					<button label="Cancel" name="cmdCancelReview" type="cancel" action="cancelReview()">
+						<description>Cancels Import</description>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

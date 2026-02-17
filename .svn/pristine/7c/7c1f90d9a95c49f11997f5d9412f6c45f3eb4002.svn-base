@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="REG">
+	
+	<typeAlias alias="REG" type="com.csc.fsg.life.pplus.arch.bo.RegModelImpl" />
+	
+	<resultMap id="REGResult" class="REG">
+		<result property="recordKey" column="RECORD_KEY" />
+		<result property="fileMaintTrxCd" column="FILE_MAINT_TRX_CD" />
+		<result property="logDtR" column="LOG_DT_R" />
+		<result property="logTime" column="LOG_TIME" />
+		<result property="imageInd" column="IMAGE_IND" />
+		<result property="originatorCd" column="ORIGINATOR_CD" />
+		<result property="termId" column="TERM_ID" />
+		<result property="operId" column="OPER_ID" />
+		<result property="syncFileInd" column="SYNC_FILE_IND" />
+		<result property="recordArea" column="RECORD_AREA" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromREG" resultMap="REGResult" parameterClass="REG">
+		SELECT 
+			RTRIM(RECORD_KEY) as RECORD_KEY,	
+			RTRIM(FILE_MAINT_TRX_CD) as FILE_MAINT_TRX_CD,	
+			LOG_DT_R,	
+			LOG_TIME,	
+			IMAGE_IND,	
+			RTRIM(ORIGINATOR_CD) as ORIGINATOR_CD,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			SYNC_FILE_IND,	
+			RTRIM(RECORD_AREA) as RECORD_AREA	
+		FROM ${schema}.REG WHERE 
+			RECORD_KEY = #recordKey# AND			
+			FILE_MAINT_TRX_CD = #fileMaintTrxCd# AND			
+			LOG_DT_R = #logDtR# AND			
+			LOG_TIME = #logTime# AND			
+			IMAGE_IND = #imageInd# AND			
+			ORIGINATOR_CD = #originatorCd# AND			
+			TERM_ID = #termId# AND			
+			OPER_ID = #operId# AND			
+			SYNC_FILE_IND = #syncFileInd# AND			
+			RECORD_AREA = #recordArea#
+	</select>
+	
+	<select id="selectListFromREG" resultMap="REGResult" parameterClass="REG">
+		SELECT 
+			RTRIM(RECORD_KEY) as RECORD_KEY,	
+			RTRIM(FILE_MAINT_TRX_CD) as FILE_MAINT_TRX_CD,	
+			LOG_DT_R,	
+			LOG_TIME,	
+			IMAGE_IND,	
+			RTRIM(ORIGINATOR_CD) as ORIGINATOR_CD,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			SYNC_FILE_IND,	
+			RTRIM(RECORD_AREA) as RECORD_AREA	
+		FROM ${schema}.REG
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="recordKey">
+				RECORD_KEY = #recordKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileMaintTrxCd">
+				FILE_MAINT_TRX_CD = #fileMaintTrxCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="logDtR">
+				LOG_DT_R = #logDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="logTime">
+				LOG_TIME = #logTime#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="imageInd">
+				IMAGE_IND = #imageInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="originatorCd">
+				ORIGINATOR_CD = #originatorCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termId">
+				TERM_ID = #termId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="operId">
+				OPER_ID = #operId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="syncFileInd">
+				SYNC_FILE_IND = #syncFileInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="recordArea">
+				RECORD_AREA = #recordArea#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<insert id="insertREG" parameterClass="REG">
+		INSERT into ${schema}.REG(
+		RECORD_KEY,
+		FILE_MAINT_TRX_CD,
+		LOG_DT_R,
+		LOG_TIME,
+		IMAGE_IND,
+		ORIGINATOR_CD,
+		TERM_ID,
+		OPER_ID,
+		RECORD_AREA
+		)VALUES (
+			#recordKey#,
+			#fileMaintTrxCd#,
+			#logDtR#,
+			#logTime#,
+			#imageInd#,
+			#originatorCd#,
+			#termId#,
+			#operId#,
+			#recordArea#	
+		)
+	</insert>
+	
+</sqlMap>

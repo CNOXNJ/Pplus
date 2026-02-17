@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST_CONTRACT_CHANGE">
+	
+	<typeAlias alias="POLHIST_CONTRACT_CHANGE" type="com.csc.fsg.life.pplus.arch.bo.Polhist_contract_changeModelImpl" />
+	
+	<resultMap id="POLHIST_CONTRACT_CHANGEResult" class="POLHIST_CONTRACT_CHANGE">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="lineOfBusinessCode" column="LINE_OF_BUSINESS_CODE" />
+		<result property="marketGroupCode" column="MARKET_GROUP_CODE" />
+		<result property="servicingAgencyCode" column="SERVICING_AGENCY_CODE" />
+		<result property="servicingAgent" column="SERVICING_AGENT" />
+		<result property="servicingAgentProfile" column="SERVICING_AGENT_PROFILE" />
+		<result property="issueState" column="ISSUE_STATE" />
+		<result property="qualificationCode" column="QUALIFICATION_CODE" />
+		<result property="groupIndCode" column="GROUP_IND_CODE" />
+		<result property="pensionCode" column="PENSION_CODE" />
+		<result property="participationCode" column="PARTICIPATION_CODE" />
+		<result property="cpmCounter" column="CPM_COUNTER" />
+		<result property="residentState" column="RESIDENT_STATE" />
+		<result property="issueCounty" column="ISSUE_COUNTY" />
+		<result property="statutoryCompanyCode" column="STATUTORY_COMPANY_CODE" />
+		<result property="numberOfLives" column="NUMBER_OF_LIVES" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="nameChangeSw" column="NAME_CHANGE_SW" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIST_CONTRACT_CHANGE" resultMap="POLHIST_CONTRACT_CHANGEResult" parameterClass="POLHIST_CONTRACT_CHANGE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			RTRIM(SERVICING_AGENCY_CODE) as SERVICING_AGENCY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICING_AGENT_PROFILE) as SERVICING_AGENT_PROFILE,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			QUALIFICATION_CODE,	
+			GROUP_IND_CODE,	
+			PENSION_CODE,	
+			PARTICIPATION_CODE,	
+			CPM_COUNTER,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			NUMBER_OF_LIVES,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			NAME_CHANGE_SW	
+		FROM ${schema}.POLHIST_CONTRACT_CHANGE WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			FILE_CODE = #fileCode#
+	</select>
+	
+	<select id="selectListFromPOLHIST_CONTRACT_CHANGE" resultMap="POLHIST_CONTRACT_CHANGEResult" parameterClass="POLHIST_CONTRACT_CHANGE">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			RTRIM(SERVICING_AGENCY_CODE) as SERVICING_AGENCY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICING_AGENT_PROFILE) as SERVICING_AGENT_PROFILE,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			QUALIFICATION_CODE,	
+			GROUP_IND_CODE,	
+			PENSION_CODE,	
+			PARTICIPATION_CODE,	
+			CPM_COUNTER,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			NUMBER_OF_LIVES,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			NAME_CHANGE_SW	
+		FROM ${schema}.POLHIST_CONTRACT_CHANGE
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lineOfBusinessCode">
+				LINE_OF_BUSINESS_CODE = #lineOfBusinessCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="marketGroupCode">
+				MARKET_GROUP_CODE = #marketGroupCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgencyCode">
+				SERVICING_AGENCY_CODE = #servicingAgencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgent">
+				SERVICING_AGENT = #servicingAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgentProfile">
+				SERVICING_AGENT_PROFILE = #servicingAgentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueState">
+				ISSUE_STATE = #issueState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="qualificationCode">
+				QUALIFICATION_CODE = #qualificationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupIndCode">
+				GROUP_IND_CODE = #groupIndCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pensionCode">
+				PENSION_CODE = #pensionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="participationCode">
+				PARTICIPATION_CODE = #participationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cpmCounter">
+				CPM_COUNTER = #cpmCounter#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="residentState">
+				RESIDENT_STATE = #residentState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueCounty">
+				ISSUE_COUNTY = #issueCounty#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statutoryCompanyCode">
+				STATUTORY_COMPANY_CODE = #statutoryCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="numberOfLives">
+				NUMBER_OF_LIVES = #numberOfLives#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredLastName">
+				INSURED_LAST_NAME = #insuredLastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nameChangeSw">
+				NAME_CHANGE_SW = #nameChangeSw#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

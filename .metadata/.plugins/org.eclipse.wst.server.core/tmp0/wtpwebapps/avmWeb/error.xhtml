@@ -1,0 +1,62 @@
+<f:view id="error"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:t="http://myfaces.apache.org/tomahawk"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:a="http://www.csc-fsg.com/accelerator">
+
+<html>
+	<head>
+        <meta content="no-cache" http-equiv="Cache-Control" />
+        <meta content="no-cache" http-equiv="Pragma" />
+        <title>Allowable Values Management</title>
+		<link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/cscStyle.css" />
+	
+		<script>
+			var detailsVisible = false;
+			var expandImg = "#{facesContext.externalContext.requestContextPath}/images/common/expand.gif";
+			var collapseImg = "#{facesContext.externalContext.requestContextPath}/images/common/collapse.gif";
+			function toggleDetails() {
+				if (!detailsVisible) {
+					document.getElementById('errorDetails').style.display = "";
+					document.getElementById('detailsImage').src = collapseImg;
+					detailsVisible = true;
+				} else {
+					document.getElementById('errorDetails').style.display = "none";
+					document.getElementById('detailsImage').src = expandImg;
+					detailsVisible = false;
+				}
+			}
+		</script>
+	</head>
+    <body class="errorviewbody">
+	    <table border="0" cellpadding="0" width="100%" style="border-bottom: 2 solid #000000;">
+	        <tr>
+	            <td align="right" width="110"><span style="font-size: 7pt; font-weight: normal; color: white; font-variant: small-caps">Allowable </span><br />
+	            <span style="font-size: 7pt; font-weight: normal; color: white; font-variant: small-caps">Values</span></td>
+	            <td align="left" style='padding-left:2px'><span style="font-size: 10pt; font-weight: bold; font-style: italic; color: white; font-variant: small-caps"> Management</span></td>            
+	            <td align="right" style="margin-left: 15px">               
+	                <h:form style="margin: 0">
+	                    <a:InitBean bean="#{IconBarBackingBean}"/>
+	                    <t:commandButton style="margin-right: 10px" image="/images/common/iconbar/icon_main.gif" title="Main" action="MAIN"/>
+	                    <t:commandButton style="margin-right: 10px" image="/images/common/iconbar/icon_exit.gif" title="Logout" action="#{IconBarBackingBean.logout}"/>
+	                </h:form>
+	            </td>
+	        </tr>
+	    </table>
+        <h:form id="mainform">
+			<h:outputText styleClass="globalError" escape="false" value="#{ErrorDisplay.infoMessage}" />
+			<br/><br/>
+			<div>
+				<h:outputLink value="#" style="font: 10pt Verdana;font-weight: bold" onclick="toggleDetails()">
+					<t:graphicImage id="detailsImage" forceId="true" value="/images/common/expand.gif" style="border: 0;"/>
+					<h:outputText value="Click for details:"/>
+				</h:outputLink>
+				<br/><br/>
+				<div id="errorDetails" align="center" style="display:none;">
+					<h:inputTextarea readonly="true" rows="25" value="#{ErrorDisplay.stackTrace}" style="width: 90%; font: 9pt Verdana;"/>
+				</div>
+			</div>
+        </h:form>
+    </body>
+</html>
+</f:view>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem=" " name="Producer Contracts Maintenance " trx=" ">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="template" custom.init.code="initCustom()" deleteeventtype="N" generateBO="N" generateService="N" id="TemplateContractsAgreements" inquiryeventtype="N" updateeventtype="N">
+		<custom.include name="TemplateContractsAgreements.js" type="javascript"/>	
+		<business.object name="ContractCustom" package="np"/>
+		<business.object name="AgreementCustom" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+	 	<group name="hiddenGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="3" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ADD"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+	 	<group name="TemplateGroup">
+			<field controltype="text" datatype="text" label="Template Id" name="templateId" picsize="10" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ADD"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field controltype="text" datatype="text" label="Template Name" name="templateName" picsize="3" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value="ADD"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+	 	<group name="SelectAllContractsGroup">
+			<field controltype="checkbox" datatype="boolean" label="Select All Contracts" name="contractsSelected" picsize="1" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond action="onchange" function="selectAllContracts(this)" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+	 	<group name="Contract" occurrence="99">
+			<dev.details.g/>
+			<field controltype="checkbox" datatype="boolean" label="" name="ContractCustom.isSelected" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="selectContract(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Contract" name="ContractCustom.contractType" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ContractTypeCode"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="date" label="Effective Date" name="ContractCustom.effectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Status" name="ContractCustom.statusCode" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ContractStatusCode"/>
+				<conditions/>
+			</field>
+		</group> 
+	 	<group name="SelectAllAgreementsGroup">
+			<field controltype="checkbox" datatype="boolean" label="Select All Agreements" name="agreementsSelected" picsize="1" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond action="onchange" function="selectAllAgreements(this)" type="javascript"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="AgentCommission" occurrence="99">
+			<field controltype="checkbox" datatype="boolean" label="" name="AgreementCustom.isSelected" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="selectAgreement(this)" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Agent Id" name="AgreementCustom.agentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="AgreementCustom.agentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="number" label="Level" name="AgreementCustom.hierarchyLevel" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Contract" name="AgreementCustom.contractTypeCode" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ContractTypeCode"/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="AgreementCustom.effectiveDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Superior Producer ID" name="AgreementCustom.superiorAgentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="AgreementCustom.superiorAgentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Termination Date" name="AgreementCustom.terminationDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Agreements Used For " name="AgreementCustom.userArea1" picsize="60" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="N" dynamic.title="N" reset="Y" submit="N" title="Producer Template - Contracts/Agreements" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" available="Y" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield hide="Y" name="operation"/>
+				</pgroup>
+				<pgroup layout="2col" name="TemplateGroup" width="75%"/>
+				<pgroup layout="1col" name="SelectAllContractsGroup"/>
+				<pgroup border="N" heading="Y" height="40%" label="Contract Index" layout="table" name="Contract" table.pageable="Y" table.rows="10" width="75%">					
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="multi" sort="N"/>
+				</pgroup>
+				<pgroup layout="2col">
+					<blank/>
+					<button action="displayAgreements()" label="Display Agreements" name="displayAgreements" type="other" >
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup layout="1col" name="SelectAllAgreementsGroup"/>
+				<pgroup border="N" heading="Y" height="40%" label="Agreement Index" layout="table" name="AgentCommission" table.pageable="Y" table.rows="10" width="75%">
+					<pfield hide="Y" name="AgreementCustom.agentId"/>
+					<pfield name="AgreementCustom.agentProfile" width="20%"/>
+					<pfield name="AgreementCustom.hierarchyLevel" width="5%"/>
+					<pfield name="AgreementCustom.contractTypeCode"/>
+					<pfield name="AgreementCustom.superiorAgentId" width="12%"/>
+					<pfield name="AgreementCustom.superiorAgentProfile" width="5%"/>
+					<pfield name="AgreementCustom.effectiveDate"/>
+					<pfield name="AgreementCustom.terminationDate"/>
+					<pfield name="AgreementCustom.userArea1" width="25%"/>
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="multi" sort="Y"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

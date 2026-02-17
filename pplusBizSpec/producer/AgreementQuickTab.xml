@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 rel. 3 sp1 (http://www.altova.com) by NY (CSC FINANCIAL SERVICES GROUP) -->
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem="" name="Producer Agreements" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="producer" deleteeventtype="N" generateBO="N" id="ProducerAgreementQT" inquiryeventtype="N" updateeventtype="N" quickView="Y">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<business.object package="np" name="AcrHindexModel"/>
+	</dev.details.uc>
+	<!-- quickView="Y" -->
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="filterGroup">
+			<field name="showActiveAgreementInd" label="Display Active Agreements Only" datatype="boolean" controltype="checkbox" readonly="no" properties="optional" picsize="1">
+				<default.value>
+					<fixed.default.value value="true"/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="processActiveAgreements" type="java" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="ProducerAgreement" occurrence="99">
+			<dev.details.g existingJbo="AcrHindexModel" />
+				<field controltype="text" datatype="text" label="Profile" name="AcrHindexModel.agentProfile" picsize="26" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="number" label="Level" name="AcrHindexModel.hierarchyLevel" picsize="2" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Contract" name="AcrHindexModel.contractTypeCode" picsize="25" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values ref="ContractTypeCode"/>
+					<conditions/>
+				</field>
+				<field controltype="date" datatype="date" label="Effective Date" name="AcrHindexModel.effectiveDte" picsize="8" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Superior Producer ID" name="AcrHindexModel.superiorAgentId" picsize="10" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Profile" name="AcrHindexModel.superiorAgtPro" picsize="26" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+				<field controltype="text" datatype="text" label="Agreements Used For " name="AcrHindexModel.userArea1" picsize="60" properties="optional" readonly="yes">
+					<default.value>
+						<fixed.default.value value=""/>
+					</default.value>
+					<dev.details.f/>
+					<description/>
+					<error.codes/>
+					<allowable.values/>
+					<conditions/>
+				</field>
+		</group>
+		<group name="DetailGroup">
+			<field name="effectiveDate" label="Effective Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="terminationDate" label="Termination Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="terminationReason" label="Termination Reason" controltype="dropdown" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="TerminationReason"/>
+			</field>
+			<field name="commissionOverrideInd" label="Commission Override Ind." controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="advanceRule" label="Advance Rule" controltype="dropdown" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="AdvancePlanCode"/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" submit="N" title="Producer Agreement">
+				<pgroup name="filterGroup" layout="1col"/>
+				<pgroup name="ProducerAgreement" width="100%" border="N" heading="Y" label="Agreements" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup name="DetailGroup" layout="2col" width="100%" border="N" heading="Y" label="Agreement Detail" />
+				<pgroup layout="2col" width="100%">
+					<button align="center" name="agreementBtn" label="Edit Agreement" type="other" action="agreementBtnClick()" onclick="AgreementListBtnOnClick()">
+						<description>Go To Agreement Screen</description>
+						<custom.cond type="java" function="navigationDisabled" action="disable"/>
+					</button>
+					<button name="displayHierarchy" label="Display Hierarchy" type="other" onclick="onDisplayHierarchyClick()" align="center" action="onDisplayHierarchy()">
+						<description>This button is enabled when the user clicks on a record in the list box.  When the user clicks on Display Hierarchy, the Hierarchy Index page is displayed.</description>
+						<custom.cond type="java" function="navigationDisabled" action="disable"/>
+					</button>
+				</pgroup>
+				<pgroup layout="2col" width="100%"/>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

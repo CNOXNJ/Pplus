@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Mass Superior Producer Change" name="Mass Superior Producer Change" trx="N/A"
+	functional.area="masschanges" business.function="idchanges" business.event="superiorproducerchange">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="Y" axPackage="organization" custom.init.code="initCustom()" generateBO="N" id="MassSuperiorProducerChange" updateeventtype="Y" event.condition.handler="MassSuperiorProducerChangeEventConditionHandler">
+		<custom.include name="MassSuperiorProducerChange.js" type="javascript"/>
+		<business.object package="office" name="MassSupProdChange"/>
+		<business.object package="office" name="MassSupProdChangeTransactionInformation"/>
+		<business.object package="office" name="MassSupProdChangeHeaderInfo"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="superiorGroup">
+			<field controltype="date" readonly="no" label="Effective Date" name="MassSupProdChange.effectiveDate" properties="required" datatype="effective.date" picsize="8">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="Current Producer Profile" name="MassSupProdChange.MassSupProdChangeTransactionInformation.oldSuperiorId" properties="required" datatype="text" picsize="8">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="" name="MassSupProdChange.MassSupProdChangeTransactionInformation.oldSuperiorProfile" properties="required" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" label="Current	Producer Name" name="oldSuperiorName" properties="conditional" datatype="text" picsize="15">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" readonly="no" label="New Producer Profile" name="MassSupProdChange.MassSupProdChangeTransactionInformation.newSuperiorId" properties="required" datatype="text" picsize="8">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="" name="MassSupProdChange.MassSupProdChangeTransactionInformation.newSuperiorProfile" properties="required" datatype="text" picsize="3">
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" label="New Producer Name" name="newSuperiorName" properties="conditional" datatype="text" picsize="15">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="radio" readonly="no" label="" name="MassSupProdChange.MassSupProdChangeTransactionInformation.replacementInd" properties="optional" datatype="text" picsize="1">
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ReplacementInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" readonly="no" label="Reversal ?" name="reversalCode" properties="conditional" datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<cond action="enable" value="Y" field="MassSupProdChange.MassSupProdChangeHeaderInfo.processDate"/>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="yes" label="Reversal File Code" name="MassSupProdChange.MassSupProdChangeHeaderInfo.reversalFileCode" properties="conditional" datatype="number" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" readonly="no" label="Process Date" name="MassSupProdChange.MassSupProdChangeHeaderInfo.processDate" properties="conditional" datatype="effective.date" picsize="8">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="Comments" name="MassSupProdChange.MassSupProdChangeTransactionInformation.comment" properties="conditional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="optionalGroup">
+			<field controltype="text" readonly="no" label="Agreement" name="MassSupProdChange.MassSupProdChangeTransactionInformation.profileSelect" properties="conditional" datatype="text" picsize="3">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Contract" name="MassSupProdChange.MassSupProdChangeTransactionInformation.contractType" properties="conditional" datatype="text" picsize="1">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="ContractTypeCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="Office" name="MassSupProdChange.MassSupProdChangeTransactionInformation.agencyNumber" properties="conditional" datatype="text" picsize="6">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" readonly="no" label="Name" name="reversalName" properties="conditional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="dropdown" readonly="no" label="Region" name="MassSupProdChange.MassSupProdChangeTransactionInformation.regionCode" properties="conditional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RegionCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page id="MassSuperiorProducerChange" title="Mass Superior Producer Change" topOfPage="Y" width="75%">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete available="Y" action="processDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="operation" hide="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="2col" border="Y" heading="N" label="" name="superiorGroup" width="75%" vspace.before="10">
+						<pfield row.col="1.1" name="MassSupProdChange.effectiveDate"/>
+						<blank row.col="1.2"/>
+						<pfield row.col="2.1" name="MassSupProdChange.MassSupProdChangeTransactionInformation.oldSuperiorId"/>
+						<pfield row.col="2.2" name="MassSupProdChange.MassSupProdChangeTransactionInformation.oldSuperiorProfile" flip="Y"/>
+						<pfield row.col="3.1" name="oldSuperiorName"/>
+						<blank row.col="3.2"/>
+						<pfield row.col="4.1" name="MassSupProdChange.MassSupProdChangeTransactionInformation.newSuperiorId"/>
+						<pfield row.col="4.2" name="MassSupProdChange.MassSupProdChangeTransactionInformation.newSuperiorProfile" flip="Y"/>
+						<pfield row.col="5.1" name="newSuperiorName"/>
+						<blank row.col="5.2"/>
+						<pfield row.col="6.1" name="MassSupProdChange.MassSupProdChangeTransactionInformation.replacementInd" vertical="Y"/>
+						<button row.col="6.2" name="cmdVerify" label="Verify" type="other" action="processVerify()">
+							<description>Verify the Agent Id</description>
+						</button>
+						<pfield row.col="7.1" name="reversalCode"/>
+						<pfield row.col="7.2" name="MassSupProdChange.MassSupProdChangeHeaderInfo.reversalFileCode"/>
+						<pfield row.col="8.1" name="MassSupProdChange.MassSupProdChangeHeaderInfo.processDate"/>
+						<blank row.col="8.2"/>
+						<pfield row.col="9.1" name="MassSupProdChange.MassSupProdChangeTransactionInformation.comment"/>
+						<blank row.col="9.2"/>
+					</pgroup>
+					<pgroup layout="1col" label="Selection Criteria (Optional)" border="Y" heading="Y" name="optionalGroup"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

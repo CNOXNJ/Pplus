@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+
+<project name="Export xgen-client" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgen-client.library.name" value="xgen-client" />
+	<property name="xgen-client.lib.filename" location="${tools.root}/build/${xgen-client.library.name}.jar" />
+	<property name="xgen-client.src.filename" location="${tools.root}/build/${xgen-client.library.name}-sources.jar" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Export xgen-client.indent}Building ${xgen-client.library.name} library..." />
+		<mkdir dir="${tools.root}/build" />
+
+		<echo message="${Export xgen-client.indent}  Building lib archive..." />
+		<delete file="${xgen-client.lib.filename}" failonerror="false" />
+		<jar jarfile="${xgen-client.lib.filename}">
+			<fileset dir="${basedir}/bin">
+				<include name="com/csc/fsg/life/tools/xmlspyhook2/" />
+			</fileset>
+		</jar>
+
+		<echo message="${Export xgen-client.indent}  Building src archive..." />
+		<delete file="${xgen-client.src.filename}" failonerror="false" />
+		<zip destfile="${xgen-client.src.filename}">
+			<zipfileset dir="${basedir}/src">
+				<include name="com/csc/fsg/life/tools/xmlspyhook2/" />
+			</zipfileset>
+		</zip>
+		<antcall target="eclipse.refresh.build.dir" />
+	</target>
+	<target name="eclipse.refresh.build.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${tools.root}/build" property="build.resource.path" />
+		<eclipse.refreshLocal resource="${build.resource.path}" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[tools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Export xgen-client.indent" value="${parent.indent}  " />
+	</target>
+</project>

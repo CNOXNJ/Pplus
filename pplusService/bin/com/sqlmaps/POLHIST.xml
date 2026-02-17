@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST">
+	
+	<typeAlias alias="POLHIST" type="com.csc.fsg.life.pplus.arch.bo.PolhistModelImpl" />
+	
+	<resultMap id="POLHISTResult" class="POLHIST">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="trxCode" column="TRX_CODE" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="dateProcessed" column="DATE_PROCESSED" />
+		<result property="timeProcessed" column="TIME_PROCESSED" />
+		<result property="groupProcessIndicator" column="GROUP_PROCESS_INDICATOR" />
+		<result property="operId" column="OPER_ID" />
+		<result property="termId" column="TERM_ID" />
+		<result property="originatorCode" column="ORIGINATOR_CODE" />
+		<result property="onlineDeletedRevisedInd" column="ONLINE_DELETED_REVISED_IND" />
+		<result property="sortClassCode" column="SORT_CLASS_CODE" />
+		<result property="sortSequence" column="SORT_SEQUENCE" />
+		<result property="sortDate" column="SORT_DATE" />
+		<result property="processDate" column="PROCESS_DATE" />
+		<result property="systemSourceCode" column="SYSTEM_SOURCE_CODE" />
+		<result property="reversalCode" column="REVERSAL_CODE" />
+		<result property="reversalDate" column="REVERSAL_DATE" />
+		<result property="reversalFileCode" column="REVERSAL_FILE_CODE" />
+		<result property="sourceOfTrxCode" column="SOURCE_OF_TRX_CODE" />
+		<result property="trxAmount" column="TRX_AMOUNT" />
+		<result property="adminSequenceNo" column="ADMIN_SEQUENCE_NO" />
+		<result property="coverageSequenceNo" column="COVERAGE_SEQUENCE_NO" />
+		<result property="explodeIndicator" column="EXPLODE_INDICATOR" />
+		<result property="productCode" column="PRODUCT_CODE" />
+		<result property="clientControlNumber" column="CLIENT_CONTROL_NUMBER" />
+		<result property="clientIdNumber" column="CLIENT_ID_NUMBER" />
+		<result property="admnPostNumber" column="ADMN_POST_NUMBER" />
+		<result property="origEffectiveDate" column="ORIG_EFFECTIVE_DATE" />
+		<result property="recordType" column="RECORD_TYPE" />
+		<result property="actionInd" column="ACTION_IND" />
+		<result property="historyProcessDate" column="HISTORY_PROCESS_DATE" />
+		<result property="errorArea" column="ERROR_AREA" />
+		<result property="fundNumber" column="FUND_NUMBER" />
+		<result property="tradePartnerIdNum" column="TRADE_PARTNER_ID_NUM" />
+		<result property="clearinghouseName" column="CLEARINGHOUSE_NAME" />
+		<result property="tradePartnerCtlNum" column="TRADE_PARTNER_CTL_NUM" />
+		<result property="clearinghouseCtlNum" column="CLEARINGHOUSE_CTL_NUM" />
+		<result property="distribCustAcctNum" column="DISTRIB_CUST_ACCT_NUM" />
+		<result property="distribTrxIdNum" column="DISTRIB_TRX_ID_NUM" />
+		<result property="applicationCtlNum" column="APPLICATION_CTL_NUM" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIST" resultMap="POLHISTResult" parameterClass="POLHIST">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(TRX_CODE) as TRX_CODE,	
+			EFFECTIVE_DATE,	
+			DATE_PROCESSED,	
+			TIME_PROCESSED,	
+			GROUP_PROCESS_INDICATOR,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(ORIGINATOR_CODE) as ORIGINATOR_CODE,	
+			ONLINE_DELETED_REVISED_IND,	
+			SORT_CLASS_CODE,	
+			SORT_SEQUENCE,	
+			SORT_DATE,	
+			PROCESS_DATE,	
+			RTRIM(SYSTEM_SOURCE_CODE) as SYSTEM_SOURCE_CODE,	
+			REVERSAL_CODE,	
+			REVERSAL_DATE,	
+			REVERSAL_FILE_CODE,	
+			SOURCE_OF_TRX_CODE,	
+			TRX_AMOUNT,	
+			ADMIN_SEQUENCE_NO,	
+			RTRIM(COVERAGE_SEQUENCE_NO) as COVERAGE_SEQUENCE_NO,	
+			EXPLODE_INDICATOR,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			RTRIM(CLIENT_CONTROL_NUMBER) as CLIENT_CONTROL_NUMBER,	
+			RTRIM(CLIENT_ID_NUMBER) as CLIENT_ID_NUMBER,	
+			RTRIM(ADMN_POST_NUMBER) as ADMN_POST_NUMBER,	
+			ORIG_EFFECTIVE_DATE,	
+			RECORD_TYPE,	
+			ACTION_IND,	
+			HISTORY_PROCESS_DATE,	
+			RTRIM(ERROR_AREA) as ERROR_AREA,	
+			FUND_NUMBER,	
+			RTRIM(TRADE_PARTNER_ID_NUM) as TRADE_PARTNER_ID_NUM,	
+			RTRIM(CLEARINGHOUSE_NAME) as CLEARINGHOUSE_NAME,	
+			RTRIM(TRADE_PARTNER_CTL_NUM) as TRADE_PARTNER_CTL_NUM,	
+			RTRIM(CLEARINGHOUSE_CTL_NUM) as CLEARINGHOUSE_CTL_NUM,	
+			RTRIM(DISTRIB_CUST_ACCT_NUM) as DISTRIB_CUST_ACCT_NUM,	
+			RTRIM(DISTRIB_TRX_ID_NUM) as DISTRIB_TRX_ID_NUM,	
+			RTRIM(APPLICATION_CTL_NUM) as APPLICATION_CTL_NUM	
+		FROM ${schema}.POLHIST WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			FILE_CODE = #fileCode#
+	</select>
+	
+	<select id="selectListFromPOLHIST" resultMap="POLHISTResult" parameterClass="POLHIST">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			RTRIM(TRX_CODE) as TRX_CODE,	
+			EFFECTIVE_DATE,	
+			DATE_PROCESSED,	
+			TIME_PROCESSED,	
+			GROUP_PROCESS_INDICATOR,	
+			RTRIM(OPER_ID) as OPER_ID,	
+			RTRIM(TERM_ID) as TERM_ID,	
+			RTRIM(ORIGINATOR_CODE) as ORIGINATOR_CODE,	
+			ONLINE_DELETED_REVISED_IND,	
+			SORT_CLASS_CODE,	
+			SORT_SEQUENCE,	
+			SORT_DATE,	
+			PROCESS_DATE,	
+			RTRIM(SYSTEM_SOURCE_CODE) as SYSTEM_SOURCE_CODE,	
+			REVERSAL_CODE,	
+			REVERSAL_DATE,	
+			REVERSAL_FILE_CODE,	
+			SOURCE_OF_TRX_CODE,	
+			TRX_AMOUNT,	
+			ADMIN_SEQUENCE_NO,	
+			RTRIM(COVERAGE_SEQUENCE_NO) as COVERAGE_SEQUENCE_NO,	
+			EXPLODE_INDICATOR,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			RTRIM(CLIENT_CONTROL_NUMBER) as CLIENT_CONTROL_NUMBER,	
+			RTRIM(CLIENT_ID_NUMBER) as CLIENT_ID_NUMBER,	
+			RTRIM(ADMN_POST_NUMBER) as ADMN_POST_NUMBER,	
+			ORIG_EFFECTIVE_DATE,	
+			RECORD_TYPE,	
+			ACTION_IND,	
+			HISTORY_PROCESS_DATE,	
+			RTRIM(ERROR_AREA) as ERROR_AREA,	
+			FUND_NUMBER,	
+			RTRIM(TRADE_PARTNER_ID_NUM) as TRADE_PARTNER_ID_NUM,	
+			RTRIM(CLEARINGHOUSE_NAME) as CLEARINGHOUSE_NAME,	
+			RTRIM(TRADE_PARTNER_CTL_NUM) as TRADE_PARTNER_CTL_NUM,	
+			RTRIM(CLEARINGHOUSE_CTL_NUM) as CLEARINGHOUSE_CTL_NUM,	
+			RTRIM(DISTRIB_CUST_ACCT_NUM) as DISTRIB_CUST_ACCT_NUM,	
+			RTRIM(DISTRIB_TRX_ID_NUM) as DISTRIB_TRX_ID_NUM,	
+			RTRIM(APPLICATION_CTL_NUM) as APPLICATION_CTL_NUM	
+		FROM ${schema}.POLHIST
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxCode">
+				TRX_CODE = #trxCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dateProcessed">
+				DATE_PROCESSED = #dateProcessed#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeProcessed">
+				TIME_PROCESSED = #timeProcessed#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupProcessIndicator">
+				GROUP_PROCESS_INDICATOR = #groupProcessIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="operId">
+				OPER_ID = #operId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termId">
+				TERM_ID = #termId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="originatorCode">
+				ORIGINATOR_CODE = #originatorCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="onlineDeletedRevisedInd">
+				ONLINE_DELETED_REVISED_IND = #onlineDeletedRevisedInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortClassCode">
+				SORT_CLASS_CODE = #sortClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortSequence">
+				SORT_SEQUENCE = #sortSequence#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sortDate">
+				SORT_DATE = #sortDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processDate">
+				PROCESS_DATE = #processDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="systemSourceCode">
+				SYSTEM_SOURCE_CODE = #systemSourceCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reversalCode">
+				REVERSAL_CODE = #reversalCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reversalDate">
+				REVERSAL_DATE = #reversalDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reversalFileCode">
+				REVERSAL_FILE_CODE = #reversalFileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sourceOfTrxCode">
+				SOURCE_OF_TRX_CODE = #sourceOfTrxCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxAmount">
+				TRX_AMOUNT = #trxAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="adminSequenceNo">
+				ADMIN_SEQUENCE_NO = #adminSequenceNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageSequenceNo">
+				COVERAGE_SEQUENCE_NO = #coverageSequenceNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="explodeIndicator">
+				EXPLODE_INDICATOR = #explodeIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productCode">
+				PRODUCT_CODE = #productCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clientControlNumber">
+				CLIENT_CONTROL_NUMBER = #clientControlNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clientIdNumber">
+				CLIENT_ID_NUMBER = #clientIdNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="admnPostNumber">
+				ADMN_POST_NUMBER = #admnPostNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="origEffectiveDate">
+				ORIG_EFFECTIVE_DATE = #origEffectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="recordType">
+				RECORD_TYPE = #recordType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="actionInd">
+				ACTION_IND = #actionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="historyProcessDate">
+				HISTORY_PROCESS_DATE = #historyProcessDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="errorArea">
+				ERROR_AREA = #errorArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fundNumber">
+				FUND_NUMBER = #fundNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tradePartnerIdNum">
+				TRADE_PARTNER_ID_NUM = #tradePartnerIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clearinghouseName">
+				CLEARINGHOUSE_NAME = #clearinghouseName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tradePartnerCtlNum">
+				TRADE_PARTNER_CTL_NUM = #tradePartnerCtlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clearinghouseCtlNum">
+				CLEARINGHOUSE_CTL_NUM = #clearinghouseCtlNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribCustAcctNum">
+				DISTRIB_CUST_ACCT_NUM = #distribCustAcctNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distribTrxIdNum">
+				DISTRIB_TRX_ID_NUM = #distribTrxIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="applicationCtlNum">
+				APPLICATION_CTL_NUM = #applicationCtlNum#
+			</isNotEmpty>
+			ORDER BY COMPANY_CODE, POLICY_NUMBER, FILE_CODE DESC	
+		</dynamic>
+	</select>
+</sqlMap>

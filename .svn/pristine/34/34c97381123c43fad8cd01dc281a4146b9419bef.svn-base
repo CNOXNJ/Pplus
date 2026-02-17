@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+                        "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="TOB3OStatCompany">
+<!-- SHK 3/5/2012 127952 -->
+    <typeAlias alias="TOB3OStatCompany" type="com.csc.fsg.life.pplus.arch.bo.Tob3oStatCompanyModelImpl" />
+    <typeAlias alias="HighValueStringHandler" type="com.csc.fsg.life.dbutils.ibatis.StringHighValuesTypeHandler" />
+
+    <resultMap id="TOB3OStatCompanyResult" class="TOB3OStatCompany">
+        <result property="statCompCode" column="STAT_COMP_CODE" typeHandler="HighValueStringHandler" />
+    </resultMap>
+
+    <select id="selectHighValueStatCompanyFromTOB3O" parameterClass="TOB3OStatCompany" resultMap="TOB3OStatCompanyResult">
+        SELECT DISTINCT STAT_COMP_CODE FROM ${schema}.TOB3O WHERE COMPANY_CODE = '000'
+    </select>
+</sqlMap>

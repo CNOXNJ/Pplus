@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="POLHIST_POLICY_ADD">
+	
+	<typeAlias alias="POLHIST_POLICY_ADD" type="com.csc.fsg.life.pplus.arch.bo.Polhist_policy_addModelImpl" />
+	
+	<resultMap id="POLHIST_POLICY_ADDResult" class="POLHIST_POLICY_ADD">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="anticipatedAnnualPrem" column="ANTICIPATED_ANNUAL_PREM" />
+		<result property="modalPremium" column="MODAL_PREMIUM" />
+		<result property="coverageFaceAmount" column="COVERAGE_FACE_AMOUNT" />
+		<result property="issueState" column="ISSUE_STATE" />
+		<result property="issueDate" column="ISSUE_DATE" />
+		<result property="policyStatus" column="POLICY_STATUS" />
+		<result property="statutoryCompanyCode" column="STATUTORY_COMPANY_CODE" />
+		<result property="productCode" column="PRODUCT_CODE" />
+		<result property="commissionIndicator" column="COMMISSION_INDICATOR" />
+		<result property="advanceIndicator" column="ADVANCE_INDICATOR" />
+		<result property="billingClientNumber" column="BILLING_CLIENT_NUMBER" />
+		<result property="billingFrequency" column="BILLING_FREQUENCY" />
+		<result property="billOptionCode" column="BILL_OPTION_CODE" />
+		<result property="beginSkipDate1" column="BEGIN_SKIP_DATE_1" />
+		<result property="numberOfSkips1" column="NUMBER_OF_SKIPS_1" />
+		<result property="restartBillingDate1" column="RESTART_BILLING_DATE_1" />
+		<result property="beginSkipDate2" column="BEGIN_SKIP_DATE_2" />
+		<result property="numberOfSkips2" column="NUMBER_OF_SKIPS_2" />
+		<result property="restartBillingDate2" column="RESTART_BILLING_DATE_2" />
+		<result property="userArea1" column="USER_AREA1" />
+		<result property="userArea2" column="USER_AREA2" />
+		<result property="issueAge" column="ISSUE_AGE" />
+		<result property="coveragePlanCode" column="COVERAGE_PLAN_CODE" />
+		<result property="lineOfBusinessCode" column="LINE_OF_BUSINESS_CODE" />
+		<result property="servicingAgencyCode" column="SERVICING_AGENCY_CODE" />
+		<result property="servicingAgent" column="SERVICING_AGENT" />
+		<result property="servicingAgentProfile" column="SERVICING_AGENT_PROFILE" />
+		<result property="applicationSignedDate" column="APPLICATION_SIGNED_DATE" />
+		<result property="totalPolicyAdvances" column="TOTAL_POLICY_ADVANCES" />
+		<result property="totalPolicyRecoupments" column="TOTAL_POLICY_RECOUPMENTS" />
+		<result property="marketGroupCode" column="MARKET_GROUP_CODE" />
+		<result property="commissionMethod" column="COMMISSION_METHOD" />
+		<result property="specialCaseIndicator" column="SPECIAL_CASE_INDICATOR" />
+		<result property="participationCode" column="PARTICIPATION_CODE" />
+		<result property="pensionCode" column="PENSION_CODE" />
+		<result property="qualificationCode" column="QUALIFICATION_CODE" />
+		<result property="groupIndividualCode" column="GROUP_INDIVIDUAL_CODE" />
+		<result property="targetIndicator" column="TARGET_INDICATOR" />
+		<result property="insuredSex" column="INSURED_SEX" />
+		<result property="numberOfLives" column="NUMBER_OF_LIVES" />
+		<result property="jointInd" column="JOINT_IND" />
+		<result property="premiumClassCode" column="PREMIUM_CLASS_CODE" />
+		<result property="specialClassCode" column="SPECIAL_CLASS_CODE" />
+		<result property="replacementType" column="REPLACEMENT_TYPE" />
+		<result property="coverageQualifier" column="COVERAGE_QUALIFIER" />
+		<result property="nonStandardInd" column="NON_STANDARD_IND" />
+		<result property="nonStandardPremium" column="NON_STANDARD_PREMIUM" />
+		<result property="specialClassCommissionCode" column="SPECIAL_CLASS_COMMISSION_CODE" />
+		<result property="specialClassPremium" column="SPECIAL_CLASS_PREMIUM" />
+		<result property="ratingFactorCommissionCode" column="RATING_FACTOR_COMMISSION_CODE" />
+		<result property="ratingFactorPremium" column="RATING_FACTOR_PREMIUM" />
+		<result property="flatExtraCommissionCode" column="FLAT_EXTRA_COMMISSION_CODE" />
+		<result property="flatExtraPremium" column="FLAT_EXTRA_PREMIUM" />
+		<result property="paidToDate" column="PAID_TO_DATE" />
+		<result property="underwritingStatusCode" column="UNDERWRITING_STATUS_CODE" />
+		<result property="agentConflictOverrideInd" column="AGENT_CONFLICT_OVERRIDE_IND" />
+		<result property="deleteOriginationCode" column="DELETE_ORIGINATION_CODE" />
+		<result property="residentState" column="RESIDENT_STATE" />
+		<result property="issueCounty" column="ISSUE_COUNTY" />
+		<result property="adminPolicyNumber" column="ADMIN_POLICY_NUMBER" />
+		<result property="planEffectiveDate" column="PLAN_EFFECTIVE_DATE" />
+		<result property="underwritingAcceptDate" column="UNDERWRITING_ACCEPT_DATE" />
+		<result property="planName" column="PLAN_NAME" />
+		<result property="admnClassCode" column="ADMN_CLASS_CODE" />
+		<result property="insuredDob" column="INSURED_DOB" />
+		<result property="signingAgent" column="SIGNING_AGENT" />
+		<result property="planId" column="PLAN_ID" />
+		<result property="concurrencyCode" column="CONCURRENCY_CODE" />
+		<result property="commOptionCode" column="COMM_OPTION_CODE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPOLHIST_POLICY_ADD" resultMap="POLHIST_POLICY_ADDResult" parameterClass="POLHIST_POLICY_ADD">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			ANTICIPATED_ANNUAL_PREM,	
+			MODAL_PREMIUM,	
+			COVERAGE_FACE_AMOUNT,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			ISSUE_DATE,	
+			POLICY_STATUS,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			COMMISSION_INDICATOR,	
+			ADVANCE_INDICATOR,	
+			RTRIM(BILLING_CLIENT_NUMBER) as BILLING_CLIENT_NUMBER,	
+			RTRIM(BILLING_FREQUENCY) as BILLING_FREQUENCY,	
+			BILL_OPTION_CODE,	
+			RTRIM(BEGIN_SKIP_DATE_1) as BEGIN_SKIP_DATE_1,	
+			NUMBER_OF_SKIPS_1,	
+			RTRIM(RESTART_BILLING_DATE_1) as RESTART_BILLING_DATE_1,	
+			RTRIM(BEGIN_SKIP_DATE_2) as BEGIN_SKIP_DATE_2,	
+			NUMBER_OF_SKIPS_2,	
+			RTRIM(RESTART_BILLING_DATE_2) as RESTART_BILLING_DATE_2,	
+			RTRIM(USER_AREA1) as USER_AREA1,	
+			RTRIM(USER_AREA2) as USER_AREA2,	
+			ISSUE_AGE,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			RTRIM(SERVICING_AGENCY_CODE) as SERVICING_AGENCY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICING_AGENT_PROFILE) as SERVICING_AGENT_PROFILE,	
+			APPLICATION_SIGNED_DATE,	
+			TOTAL_POLICY_ADVANCES,	
+			TOTAL_POLICY_RECOUPMENTS,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			COMMISSION_METHOD,	
+			SPECIAL_CASE_INDICATOR,	
+			PARTICIPATION_CODE,	
+			PENSION_CODE,	
+			QUALIFICATION_CODE,	
+			GROUP_INDIVIDUAL_CODE,	
+			TARGET_INDICATOR,	
+			INSURED_SEX,	
+			NUMBER_OF_LIVES,	
+			JOINT_IND,	
+			PREMIUM_CLASS_CODE,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			REPLACEMENT_TYPE,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREMIUM,	
+			SPECIAL_CLASS_COMMISSION_CODE,	
+			SPECIAL_CLASS_PREMIUM,	
+			RATING_FACTOR_COMMISSION_CODE,	
+			RATING_FACTOR_PREMIUM,	
+			RTRIM(FLAT_EXTRA_COMMISSION_CODE) as FLAT_EXTRA_COMMISSION_CODE,	
+			FLAT_EXTRA_PREMIUM,	
+			PAID_TO_DATE,	
+			RTRIM(UNDERWRITING_STATUS_CODE) as UNDERWRITING_STATUS_CODE,	
+			AGENT_CONFLICT_OVERRIDE_IND,	
+			DELETE_ORIGINATION_CODE,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			RTRIM(ADMIN_POLICY_NUMBER) as ADMIN_POLICY_NUMBER,	
+			PLAN_EFFECTIVE_DATE,	
+			UNDERWRITING_ACCEPT_DATE,	
+			RTRIM(PLAN_NAME) as PLAN_NAME,	
+			RTRIM(ADMN_CLASS_CODE) as ADMN_CLASS_CODE,	
+			INSURED_DOB,	
+			RTRIM(SIGNING_AGENT) as SIGNING_AGENT,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			RTRIM(CONCURRENCY_CODE) as CONCURRENCY_CODE,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE	
+		FROM ${schema}.POLHIST_POLICY_ADD WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber# AND			
+			FILE_CODE = #fileCode#
+	</select>
+	
+	<select id="selectListFromPOLHIST_POLICY_ADD" resultMap="POLHIST_POLICY_ADDResult" parameterClass="POLHIST_POLICY_ADD">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			FILE_CODE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			ANTICIPATED_ANNUAL_PREM,	
+			MODAL_PREMIUM,	
+			COVERAGE_FACE_AMOUNT,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			ISSUE_DATE,	
+			POLICY_STATUS,	
+			RTRIM(STATUTORY_COMPANY_CODE) as STATUTORY_COMPANY_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			COMMISSION_INDICATOR,	
+			ADVANCE_INDICATOR,	
+			RTRIM(BILLING_CLIENT_NUMBER) as BILLING_CLIENT_NUMBER,	
+			RTRIM(BILLING_FREQUENCY) as BILLING_FREQUENCY,	
+			BILL_OPTION_CODE,	
+			RTRIM(BEGIN_SKIP_DATE_1) as BEGIN_SKIP_DATE_1,	
+			NUMBER_OF_SKIPS_1,	
+			RTRIM(RESTART_BILLING_DATE_1) as RESTART_BILLING_DATE_1,	
+			RTRIM(BEGIN_SKIP_DATE_2) as BEGIN_SKIP_DATE_2,	
+			NUMBER_OF_SKIPS_2,	
+			RTRIM(RESTART_BILLING_DATE_2) as RESTART_BILLING_DATE_2,	
+			RTRIM(USER_AREA1) as USER_AREA1,	
+			RTRIM(USER_AREA2) as USER_AREA2,	
+			ISSUE_AGE,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			RTRIM(LINE_OF_BUSINESS_CODE) as LINE_OF_BUSINESS_CODE,	
+			RTRIM(SERVICING_AGENCY_CODE) as SERVICING_AGENCY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICING_AGENT_PROFILE) as SERVICING_AGENT_PROFILE,	
+			APPLICATION_SIGNED_DATE,	
+			TOTAL_POLICY_ADVANCES,	
+			TOTAL_POLICY_RECOUPMENTS,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			COMMISSION_METHOD,	
+			SPECIAL_CASE_INDICATOR,	
+			PARTICIPATION_CODE,	
+			PENSION_CODE,	
+			QUALIFICATION_CODE,	
+			GROUP_INDIVIDUAL_CODE,	
+			TARGET_INDICATOR,	
+			INSURED_SEX,	
+			NUMBER_OF_LIVES,	
+			JOINT_IND,	
+			PREMIUM_CLASS_CODE,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			REPLACEMENT_TYPE,	
+			RTRIM(COVERAGE_QUALIFIER) as COVERAGE_QUALIFIER,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREMIUM,	
+			SPECIAL_CLASS_COMMISSION_CODE,	
+			SPECIAL_CLASS_PREMIUM,	
+			RATING_FACTOR_COMMISSION_CODE,	
+			RATING_FACTOR_PREMIUM,	
+			RTRIM(FLAT_EXTRA_COMMISSION_CODE) as FLAT_EXTRA_COMMISSION_CODE,	
+			FLAT_EXTRA_PREMIUM,	
+			PAID_TO_DATE,	
+			RTRIM(UNDERWRITING_STATUS_CODE) as UNDERWRITING_STATUS_CODE,	
+			AGENT_CONFLICT_OVERRIDE_IND,	
+			DELETE_ORIGINATION_CODE,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			RTRIM(ADMIN_POLICY_NUMBER) as ADMIN_POLICY_NUMBER,	
+			PLAN_EFFECTIVE_DATE,	
+			UNDERWRITING_ACCEPT_DATE,	
+			RTRIM(PLAN_NAME) as PLAN_NAME,	
+			RTRIM(ADMN_CLASS_CODE) as ADMN_CLASS_CODE,	
+			INSURED_DOB,	
+			RTRIM(SIGNING_AGENT) as SIGNING_AGENT,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			RTRIM(CONCURRENCY_CODE) as CONCURRENCY_CODE,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE	
+		FROM ${schema}.POLHIST_POLICY_ADD
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredLastName">
+				INSURED_LAST_NAME = #insuredLastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="anticipatedAnnualPrem">
+				ANTICIPATED_ANNUAL_PREM = #anticipatedAnnualPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="modalPremium">
+				MODAL_PREMIUM = #modalPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageFaceAmount">
+				COVERAGE_FACE_AMOUNT = #coverageFaceAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueState">
+				ISSUE_STATE = #issueState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueDate">
+				ISSUE_DATE = #issueDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyStatus">
+				POLICY_STATUS = #policyStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statutoryCompanyCode">
+				STATUTORY_COMPANY_CODE = #statutoryCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productCode">
+				PRODUCT_CODE = #productCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionIndicator">
+				COMMISSION_INDICATOR = #commissionIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceIndicator">
+				ADVANCE_INDICATOR = #advanceIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billingClientNumber">
+				BILLING_CLIENT_NUMBER = #billingClientNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billingFrequency">
+				BILLING_FREQUENCY = #billingFrequency#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billOptionCode">
+				BILL_OPTION_CODE = #billOptionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="beginSkipDate1">
+				BEGIN_SKIP_DATE_1 = #beginSkipDate1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="numberOfSkips1">
+				NUMBER_OF_SKIPS_1 = #numberOfSkips1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="restartBillingDate1">
+				RESTART_BILLING_DATE_1 = #restartBillingDate1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="beginSkipDate2">
+				BEGIN_SKIP_DATE_2 = #beginSkipDate2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="numberOfSkips2">
+				NUMBER_OF_SKIPS_2 = #numberOfSkips2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="restartBillingDate2">
+				RESTART_BILLING_DATE_2 = #restartBillingDate2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueAge">
+				ISSUE_AGE = #issueAge#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coveragePlanCode">
+				COVERAGE_PLAN_CODE = #coveragePlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lineOfBusinessCode">
+				LINE_OF_BUSINESS_CODE = #lineOfBusinessCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgencyCode">
+				SERVICING_AGENCY_CODE = #servicingAgencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgent">
+				SERVICING_AGENT = #servicingAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgentProfile">
+				SERVICING_AGENT_PROFILE = #servicingAgentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="applicationSignedDate">
+				APPLICATION_SIGNED_DATE = #applicationSignedDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="totalPolicyAdvances">
+				TOTAL_POLICY_ADVANCES = #totalPolicyAdvances#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="totalPolicyRecoupments">
+				TOTAL_POLICY_RECOUPMENTS = #totalPolicyRecoupments#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="marketGroupCode">
+				MARKET_GROUP_CODE = #marketGroupCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionMethod">
+				COMMISSION_METHOD = #commissionMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialCaseIndicator">
+				SPECIAL_CASE_INDICATOR = #specialCaseIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="participationCode">
+				PARTICIPATION_CODE = #participationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pensionCode">
+				PENSION_CODE = #pensionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="qualificationCode">
+				QUALIFICATION_CODE = #qualificationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupIndividualCode">
+				GROUP_INDIVIDUAL_CODE = #groupIndividualCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="targetIndicator">
+				TARGET_INDICATOR = #targetIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredSex">
+				INSURED_SEX = #insuredSex#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="numberOfLives">
+				NUMBER_OF_LIVES = #numberOfLives#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="jointInd">
+				JOINT_IND = #jointInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumClassCode">
+				PREMIUM_CLASS_CODE = #premiumClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCode">
+				SPECIAL_CLASS_CODE = #specialClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="replacementType">
+				REPLACEMENT_TYPE = #replacementType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageQualifier">
+				COVERAGE_QUALIFIER = #coverageQualifier#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardInd">
+				NON_STANDARD_IND = #nonStandardInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardPremium">
+				NON_STANDARD_PREMIUM = #nonStandardPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCommissionCode">
+				SPECIAL_CLASS_COMMISSION_CODE = #specialClassCommissionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassPremium">
+				SPECIAL_CLASS_PREMIUM = #specialClassPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFactorCommissionCode">
+				RATING_FACTOR_COMMISSION_CODE = #ratingFactorCommissionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFactorPremium">
+				RATING_FACTOR_PREMIUM = #ratingFactorPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtraCommissionCode">
+				FLAT_EXTRA_COMMISSION_CODE = #flatExtraCommissionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtraPremium">
+				FLAT_EXTRA_PREMIUM = #flatExtraPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="paidToDate">
+				PAID_TO_DATE = #paidToDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="underwritingStatusCode">
+				UNDERWRITING_STATUS_CODE = #underwritingStatusCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentConflictOverrideInd">
+				AGENT_CONFLICT_OVERRIDE_IND = #agentConflictOverrideInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="deleteOriginationCode">
+				DELETE_ORIGINATION_CODE = #deleteOriginationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="residentState">
+				RESIDENT_STATE = #residentState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueCounty">
+				ISSUE_COUNTY = #issueCounty#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="adminPolicyNumber">
+				ADMIN_POLICY_NUMBER = #adminPolicyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planEffectiveDate">
+				PLAN_EFFECTIVE_DATE = #planEffectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="underwritingAcceptDate">
+				UNDERWRITING_ACCEPT_DATE = #underwritingAcceptDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planName">
+				PLAN_NAME = #planName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="admnClassCode">
+				ADMN_CLASS_CODE = #admnClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredDob">
+				INSURED_DOB = #insuredDob#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="signingAgent">
+				SIGNING_AGENT = #signingAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planId">
+				PLAN_ID = #planId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="concurrencyCode">
+				CONCURRENCY_CODE = #concurrencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commOptionCode">
+				COMM_OPTION_CODE = #commOptionCode#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

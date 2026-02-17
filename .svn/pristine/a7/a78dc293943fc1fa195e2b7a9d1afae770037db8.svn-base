@@ -1,0 +1,970 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/LicenseDetail.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          operation_changed();
+          licenseLicenseStatus_changed();
+          countyLicenseDisplayMode_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          licenseLicenseType_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          countyLicnStatus_changed();
+	  if(document.getElementById("LicenseMainLicenseSegData_SelectedRows")!=null)	
+          onLoadSelect("LicenseMainLicenseSegData");
+	  if(document.getElementById("LicenseCtyStrmData_SelectedRows")!=null)	
+          onLoadSelect("LicenseCtyStrmData");
+
+		  prepareCountyDetailModalDialogControls();
+          if (isCountyDetailModalDialogRendered())
+          	displayCountyDetailModalDialog();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/LicenseDetail_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function operation_changed()
+    {
+        if (getById("operation") == null)
+            return;
+        var fieldValue = getById("operation").value
+        if (fieldValue == "UPDATE" || 
+             fieldValue == "ADD")
+        {
+			var obj = getById("cmdCountyLicenseAdd");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            if (getById("cmdCountyLicenseAdd") != null) {
+               getById("cmdCountyLicenseAdd").disabled = true;
+               // Save the original class name.
+               if (getById("cmdCountyLicenseAdd").enabledClassName == undefined)
+               	   getById("cmdCountyLicenseAdd").enabledClassName = getById("cmdCountyLicenseAdd").className;
+            }
+        } 
+
+    }
+
+    
+    function licenseLicenseStatus_changed()
+    {
+        if (getById("licenseLicenseStatus") == null)
+            return;
+        var fieldValue = getById("licenseLicenseStatus").value
+        if (fieldValue == "T")
+        {
+			var obj = getById("licenseTerminationDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("licenseTerminationDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("licenseTerminationDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("licenseTerminationDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "T")
+        {
+			var obj = getById("licenseTerminationReason");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            var obj = getById("licenseTerminationReason");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "P")
+        {
+            if (getById("licenseTerminationDate") != null) {
+                getById("licenseTerminationDate").value = ' ';
+            }
+        }
+
+        if (fieldValue == "A" || 
+             fieldValue == "P")
+        {
+            if (getById("licenseTerminationReason") != null) {
+                getById("licenseTerminationReason").value = ' ';
+            }
+        }
+
+    }
+
+    
+    function countyLicenseDisplayMode_changed()
+    {
+        if (getById("countyLicenseDisplayMode") == null)
+            return;
+        var fieldValue = getById("countyLicenseDisplayMode").value
+        if (fieldValue == "U")
+        {
+			var obj = getById("cmdCountyLicenseUpdate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            if (getById("cmdCountyLicenseUpdate") != null) {
+               getById("cmdCountyLicenseUpdate").disabled = true;
+               // Save the original class name.
+               if (getById("cmdCountyLicenseUpdate").enabledClassName == undefined)
+               	   getById("cmdCountyLicenseUpdate").enabledClassName = getById("cmdCountyLicenseUpdate").className;
+            }
+        } 
+
+        if (fieldValue == "U")
+        {
+			var obj = getById("cmdCountyLicenseDelete");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        }
+		else {
+            if (getById("cmdCountyLicenseDelete") != null) {
+               getById("cmdCountyLicenseDelete").disabled = true;
+               // Save the original class name.
+               if (getById("cmdCountyLicenseDelete").enabledClassName == undefined)
+               	   getById("cmdCountyLicenseDelete").enabledClassName = getById("cmdCountyLicenseDelete").className;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.LicenseDetail" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{LicenseDetailBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="LicenseDetailBackingBean" value="#{LicenseDetailBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{LicenseDetailBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{LicenseDetailBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{LicenseDetailBackingBean.operation}" />
+		<t:inputHidden id="duplicateLicNumber" forceId="true" value="#{LicenseDetailBackingBean.duplicateLicNumber}" />
+		<t:inputHidden id="defaultFinraLicenseDate" forceId="true" value="#{LicenseDetailBackingBean.defaultFinraLicenseDate}" converter="DateConverter" />
+		<t:inputHidden id="countyLicenseDisplayMode" forceId="true" value="#{LicenseDetailBackingBean.countyLicenseDisplayMode}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="LicenseMainLicenseSegDataDiv" width="75%">
+		<a name="ProducerLicense"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="LicenseMainLicenseSegData_SelectedRows" 
+                        value="#{LicenseDetailBackingBean.licenseMainLicenseSegDataSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{LicenseDetailBackingBean.licenseMainLicenseSegDataSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="LicenseMainLicenseSegData" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{LicenseDetailBackingBean.licenseMainLicenseSegDataTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{LicenseDetailBackingBean.licenseMainLicenseSegDataData}"
+		   rowOnClick="selectRow(this, 'LicenseMainLicenseSegData', false, event);"
+		   sortColumn="#{LicenseDetailBackingBean.licenseMainLicenseSegDataSorter.sort}"
+		   sortAscending="#{LicenseDetailBackingBean.licenseMainLicenseSegDataSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.licenseIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataStateCodeHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="stateCode" arrow="true" immediate="true">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataStateCodeHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataStateCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseMainLicenseMainLicenseSegDataStateCode" forceId="true" forceIdIndex="true" value="#{row.stateCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataLicenseTypeHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="licenseType" arrow="true" immediate="true">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataLicenseTypeHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataLicenseType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseMainLicenseMainLicenseSegDataLicenseType" forceId="true" forceIdIndex="true" value="#{row.licenseType}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataStatutoryCompanyCodeHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="statutoryCompanyCode" arrow="true" immediate="true">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataStatutoryCompanyCodeHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataStatutoryCompanyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseMainLicenseMainLicenseSegDataStatutoryCompanyCode" forceId="true" forceIdIndex="true" value="#{row.statutoryCompanyCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataLicenseEffectiveDateHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="licenseEffectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataLicenseEffectiveDateHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataLicenseEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.licenseEffectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataLicenseStatusHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="licenseStatus" arrow="true" immediate="true">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataLicenseStatusHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataLicenseStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseMainLicenseMainLicenseSegDataLicenseStatus" forceId="true" forceIdIndex="true" value="#{row.licenseStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataTerminationDateHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="terminationDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataTerminationDateHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataTerminationDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.terminationDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseMainLicenseMainLicenseSegDataLicRenewalDateHeader" onclick="clearSelection('LicenseMainLicenseSegData');" columnName="licRenewalDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseMainLicenseMainLicenseSegDataLicRenewalDateHeaderText" value="#{msg.licenseMainLicenseMainLicenseSegDataLicRenewalDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.licRenewalDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="LicenseMainLicenseSegDataScroll"
+							for="LicenseMainLicenseSegData"
+							binding="#{LicenseDetailBackingBean.licenseMainLicenseSegDataDataScroller}"
+							fastStep="10"
+							pageCountVar="LicenseMainLicenseSegDataPageCount"
+							pageIndexVar="LicenseMainLicenseSegDataPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{LicenseDetailBackingBean.licenseMainLicenseSegDataClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="LicenseMainLicenseSegDataScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="LicenseMainLicenseSegDataScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="LicenseMainLicenseSegDataScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="LicenseMainLicenseSegDataScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="LicenseMainLicenseSegDataScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="LicenseMainLicenseSegDataScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="addLicenseB" forceId="true" styleClass="button"  action="#{LicenseDetailBackingBean.processAdd}" value="#{msg.addLicenseB}" immediate="false"  onclick="return addOnClick()"/>
+
+
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.keyInformationGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="licenseGroup"/>
+		<table  id="licenseGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseStateCodeLabel" forceId="true" value="#{msg.licenseStateCode}"/><t:htmlTag id="licenseStateCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseStateCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="licenseStateCodeSelectItems" value="#{LicenseDetailBackingBean.licenseStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseStateCode" id="licenseStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseLicenseStatusLabel" forceId="true" value="#{msg.licenseLicenseStatus}"/><t:htmlTag id="licenseLicenseStatusReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseLicenseStatus" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.licenseStatus}" 
+ onchange="setFieldChange(true);licenseLicenseStatus_changed();enableButton();">
+						<f:selectItems id="licenseLicenseStatusSelectItems" value="#{LicenseDetailBackingBean.licenseLicenseStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseLicenseStatus" id="licenseLicenseStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseStatutoryCompanyCodeLabel" forceId="true" value="#{msg.licenseStatutoryCompanyCode}"/><t:htmlTag id="licenseStatutoryCompanyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseStatutoryCompanyCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.statutoryCompanyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="licenseStatutoryCompanyCodeSelectItems" value="#{LicenseDetailBackingBean.licenseStatutoryCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseStatutoryCompanyCode" id="licenseStatutoryCompanyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="licensePriorStatusLabel" forceId="true" value="#{msg.licensePriorStatus}"/><t:htmlTag id="licensePriorStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="licensePriorStatus" forceId="true" value="#{LicenseDetailBackingBean.license.priorStatus}" styleClass="text"/>
+
+					<t:message for="licensePriorStatus" id="licensePriorStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseLicenseTypeLabel" forceId="true" value="#{msg.licenseLicenseType}"/><t:htmlTag id="licenseLicenseTypeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseLicenseType" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.licenseType}" 
+ onchange="setFieldChange(true);;licenseLicenseType_changed();">
+						<f:selectItems id="licenseLicenseTypeSelectItems" value="#{LicenseDetailBackingBean.licenseLicenseTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseLicenseType" id="licenseLicenseTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="licenseLicenseEffectiveDateLabel" forceId="true" value="#{msg.licenseLicenseEffectiveDate}"/><t:htmlTag id="licenseLicenseEffectiveDateReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="licenseLicenseEffectiveDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{LicenseDetailBackingBean.license.licenseEffectiveDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="licenseLicenseEffectiveDate" id="licenseLicenseEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="licenseLicenseNumberLabel" forceId="true" value="#{msg.licenseLicenseNumber}"/><t:htmlTag id="licenseLicenseNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="licenseLicenseNumber" forceId="true" styleClass="textInput"  value="#{LicenseDetailBackingBean.license.licenseNumber}" required="true" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="licenseLicenseNumber" id="licenseLicenseNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="licenseLicRenewalDateLabel" forceId="true" value="#{msg.licenseLicRenewalDate}"/><t:htmlTag id="licenseLicRenewalDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="licenseLicRenewalDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{LicenseDetailBackingBean.license.licRenewalDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="licenseLicRenewalDate" id="licenseLicRenewalDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="licenseCorporateAgentIdLabel" forceId="true" value="#{msg.licenseCorporateAgentId}"/><t:htmlTag id="licenseCorporateAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="licenseCorporateAgentId" forceId="true" styleClass="textInput"  value="#{LicenseDetailBackingBean.license.corporateAgentId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="licenseCorporateAgentId" id="licenseCorporateAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseCountryCodeLabel" forceId="true" value="#{msg.licenseCountryCode}"/><t:htmlTag id="licenseCountryCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseCountryCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.countryCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="licenseCountryCodeSelectItems" value="#{LicenseDetailBackingBean.licenseCountryCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseCountryCode" id="licenseCountryCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseNasdSeriesCodeRedefLabel" forceId="true" value="#{msg.licenseNasdSeriesCodeRedef}"/><t:htmlTag id="licenseNasdSeriesCodeRedefReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseNasdSeriesCodeRedef" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.nasdSeriesCodeRedef}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="licenseNasdSeriesCodeRedefSelectItems" value="#{LicenseDetailBackingBean.licenseNasdSeriesCodeRedefOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseNasdSeriesCodeRedef" id="licenseNasdSeriesCodeRedefMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:selectBooleanCheckbox id="residentInd" forceId="true" value="#{LicenseDetailBackingBean.residentInd}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="residentInd" id="residentIndMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="residentIndLabel" forceId="true" value="#{msg.residentInd}"/><t:htmlTag id="residentIndReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseContinuingEducationCodeLabel" forceId="true" value="#{msg.licenseContinuingEducationCode}"/><t:htmlTag id="licenseContinuingEducationCodeReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseContinuingEducationCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.continuingEducationCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="licenseContinuingEducationCodeSelectItems" value="#{LicenseDetailBackingBean.licenseContinuingEducationCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseContinuingEducationCode" id="licenseContinuingEducationCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseRenewalCompanyCodeLabel" forceId="true" value="#{msg.licenseRenewalCompanyCode}"/><t:htmlTag id="licenseRenewalCompanyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseRenewalCompanyCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.renewalCompanyCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="licenseRenewalCompanyCodeSelectItems" value="#{LicenseDetailBackingBean.licenseRenewalCompanyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseRenewalCompanyCode" id="licenseRenewalCompanyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="licenseTerminationDateLabel" forceId="true" value="#{msg.licenseTerminationDate}"/><t:htmlTag id="licenseTerminationDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="licenseTerminationDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{LicenseDetailBackingBean.license.terminationDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="licenseTerminationDate" id="licenseTerminationDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="licenseTerminationReasonLabel" forceId="true" value="#{msg.licenseTerminationReason}"/><t:htmlTag id="licenseTerminationReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="licenseTerminationReason" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.license.terminationReason}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="licenseTerminationReasonSelectItems" value="#{LicenseDetailBackingBean.licenseTerminationReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="licenseTerminationReason" id="licenseTerminationReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="licenseUserArea1Label" forceId="true" value="#{msg.licenseUserArea1}"/><t:htmlTag id="licenseUserArea1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="5">
+					<t:inputText id="licenseUserArea1" forceId="true" styleClass="textInput"  value="#{LicenseDetailBackingBean.license.userArea1}" required="false" maxlength="60" size="71"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="licenseUserArea1" id="licenseUserArea1Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="licenseLastChangeOperatorLabel" forceId="true" value="#{msg.licenseLastChangeOperator}"/><t:htmlTag id="licenseLastChangeOperatorReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="licenseLastChangeOperator" forceId="true" value="#{LicenseDetailBackingBean.license.lastChangeOperator}" styleClass="text"/>
+
+					<t:message for="licenseLastChangeOperator" id="licenseLastChangeOperatorMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="licenseLastChangeDateLabel" forceId="true" value="#{msg.licenseLastChangeDate}"/><t:htmlTag id="licenseLastChangeDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="licenseLastChangeDate" value="#{LicenseDetailBackingBean.license.lastChangeDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="licenseLastChangeDate" id="licenseLastChangeDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.countyIndexGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="LicenseCtyStrmDataDiv" width="100%">
+		<a name="countyLicense"/>
+        <t:inputHidden forceId="true" id="LicenseCtyStrmData_SelectedRows" 
+                       value="#{LicenseDetailBackingBean.licenseCtyStrmDataSelectedRows}" />
+        <t:dataTable id="LicenseCtyStrmData" 
+           align="center"
+           width="100%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{LicenseDetailBackingBean.licenseCtyStrmDataTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{LicenseDetailBackingBean.licenseCtyStrmDataData}"
+		   rowOnClick="selectRow(this, 'LicenseCtyStrmData', false, event);"
+		   sortColumn="#{LicenseDetailBackingBean.licenseCtyStrmDataSorter.sort}"
+		   sortAscending="#{LicenseDetailBackingBean.licenseCtyStrmDataSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.countyLicenseIndexGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseLicenseCtyStrmDataCountyCodeHeader" onclick="clearSelection('LicenseCtyStrmData');" columnName="countyCode" arrow="true" immediate="true">
+					       <h:outputText id="licenseLicenseCtyStrmDataCountyCodeHeaderText" value="#{msg.licenseLicenseCtyStrmDataCountyCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseLicenseCtyStrmDataCountyCode" forceId="true" forceIdIndex="true" value="#{row.countyCode}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseLicenseCtyStrmDataCountyLicnStatusHeader" onclick="clearSelection('LicenseCtyStrmData');" columnName="countyLicnStatus" arrow="true" immediate="true">
+					       <h:outputText id="licenseLicenseCtyStrmDataCountyLicnStatusHeaderText" value="#{msg.licenseLicenseCtyStrmDataCountyLicnStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseLicenseCtyStrmDataCountyLicnStatus" forceId="true" forceIdIndex="true" value="#{row.countyLicnStatus}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseLicenseCtyStrmDataCountyLicnEffDateHeader" onclick="clearSelection('LicenseCtyStrmData');" columnName="countyLicnEffDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseLicenseCtyStrmDataCountyLicnEffDateHeaderText" value="#{msg.licenseLicenseCtyStrmDataCountyLicnEffDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.countyLicnEffDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseLicenseCtyStrmDataCountyLicnTermDateHeader" onclick="clearSelection('LicenseCtyStrmData');" columnName="countyLicnTermDate" arrow="true" immediate="false">
+					       <h:outputText id="licenseLicenseCtyStrmDataCountyLicnTermDateHeaderText" value="#{msg.licenseLicenseCtyStrmDataCountyLicnTermDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.countyLicnTermDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="licenseLicenseCtyStrmDataCountyLicnTermReasonHeader" onclick="clearSelection('LicenseCtyStrmData');" columnName="countyLicnTermReason" arrow="true" immediate="true">
+					       <h:outputText id="licenseLicenseCtyStrmDataCountyLicnTermReasonHeaderText" value="#{msg.licenseLicenseCtyStrmDataCountyLicnTermReason}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="licenseLicenseCtyStrmDataCountyLicnTermReason" forceId="true" forceIdIndex="true" value="#{row.countyLicnTermReason}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="LicenseCtyStrmDataScroll"
+							for="LicenseCtyStrmData"
+							binding="#{LicenseDetailBackingBean.licenseCtyStrmDataDataScroller}"
+							fastStep="10"
+							pageCountVar="LicenseCtyStrmDataPageCount"
+							pageIndexVar="LicenseCtyStrmDataPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{LicenseDetailBackingBean.licenseCtyStrmDataClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="LicenseCtyStrmDataScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="LicenseCtyStrmDataScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="LicenseCtyStrmDataScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="LicenseCtyStrmDataScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="LicenseCtyStrmDataScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="LicenseCtyStrmDataScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCountyLicenseAdd" forceId="true" styleClass="button"  action="#{LicenseDetailBackingBean.addCountyLicense}" value="#{msg.cmdCountyLicenseAdd}" immediate="false"  onclick="return onAddCounty()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCountyLicenseUpdate" forceId="true" styleClass="button"  action="#{LicenseDetailBackingBean.updateCountyLicense}" value="#{msg.cmdCountyLicenseUpdate}" immediate="false"  onclick="return onUpdateCounty()"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdCountyLicenseDelete" forceId="true" styleClass="button"  action="#{LicenseDetailBackingBean.deleteCountyLicense}" value="#{msg.cmdCountyLicenseDelete}" immediate="false"  onclick="return onDeleteCounty()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{LicenseDetailBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{LicenseDetailBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{LicenseDetailBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{LicenseDetailBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{LicenseDetailBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{LicenseDetailBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+
+   <a:modalDialog backingBean="#{LicenseDetailBackingBean}" dialogId="countyDetailModalDialog" cappedDialogId="CountyDetailModalDialog" title="County License">
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="CountyDetail"/>
+		<table  id="countyDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="countyCodeLabel" forceId="true" value="#{msg.countyCode}"/><t:htmlTag id="countyCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="countyCode" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.countyCode}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="countyCodeSelectItems" value="#{LicenseDetailBackingBean.countyCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="countyCode" id="countyCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="countyLicnStatusLabel" forceId="true" value="#{msg.countyLicnStatus}"/><t:htmlTag id="countyLicnStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="countyLicnStatus" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.countyLicnStatus}" 
+ onchange="setFieldChange(true);;countyLicnStatus_changed();">
+						<f:selectItems id="countyLicnStatusSelectItems" value="#{LicenseDetailBackingBean.countyLicnStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="countyLicnStatus" id="countyLicnStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="countyLicnEffDateLabel" forceId="true" value="#{msg.countyLicnEffDate}"/><t:htmlTag id="countyLicnEffDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="countyLicnEffDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{LicenseDetailBackingBean.countyLicnEffDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="countyLicnEffDate" id="countyLicnEffDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="countyLicnTermDateLabel" forceId="true" value="#{msg.countyLicnTermDate}"/><t:htmlTag id="countyLicnTermDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="countyLicnTermDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{LicenseDetailBackingBean.countyLicnTermDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;;"/>
+
+					<t:message for="countyLicnTermDate" id="countyLicnTermDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="countyLicnTermReasonLabel" forceId="true" value="#{msg.countyLicnTermReason}"/><t:htmlTag id="countyLicnTermReasonReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="countyLicnTermReason" forceId="true" styleClass="textInput"   value="#{LicenseDetailBackingBean.countyLicnTermReason}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="countyLicnTermReasonSelectItems" value="#{LicenseDetailBackingBean.countyLicnTermReasonOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="countyLicnTermReason" id="countyLicnTermReasonMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+   </a:modalDialog>
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

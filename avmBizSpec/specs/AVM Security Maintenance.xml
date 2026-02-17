@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Shiva Ramamurthy (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Security Maintenance" top.level.menu.item="other.tab">
+	<revision.history>
+		<revision author="Karrine Vanasse" date="08/12/2004" ready.type="internal"/>
+	</revision.history>
+	<dev.details.uc addeventtype="Y" axPackage="security" custom.init.code="initCustom();" deleteeventtype="Y" id="SecurityMaintenance" inquiryeventtype="Y" jboType="DB2BO" updateeventtype="Y">
+		<custom.include name="SecurityMaintenance_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SecurityMaintenance">
+			<field controltype="text" datatype="text" label="User Id" name="AVSECR.SECR_USER_ID" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Name" name="AVSECR.SECR_LAST_NAME" picsize="30" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="First Name" name="AVSECR.SECR_FIRST_NAME" picsize="20" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Middle Initial" name="AVSECR.SECR_MIDDLE_INIT" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Application Id" name="AVSECR.APPL_ID" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="applSelect()" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="New Password" name="newPassword" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Group Name" name="AVSECR.ROLE_NAME" picsize="20" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="AVSECR.LST_CHANGED_BY" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="AVSECR.LST_CHANGE_DATE" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Security Maintenance">
+				<pgroup heading="Y" label="Security Maintenance" layout="2col" name="SecurityMaintenance" vspace.after="1" vspace.before="1">
+						<blank row.col="1.2"/>
+						<blank row.col="2.2"/>
+						<blank row.col="4.2"/>
+						<blank row.col="5.2"/>
+						<blank row.col="6.2"/>
+						<blank row.col="7.2"/>
+					</pgroup><pgroup layout="4col">
+						<button label="Process" name="process" type="other">
+							<description>Processes Insert/Update</description>
+						</button>
+						<button label="Cancel" name="cancel" type="other">
+							<description>Cancels any chages and redirects user back to Index Page</description>
+						</button>
+						<button label="Delete" name="delete" type="other">
+							<description>Removes the project from the AVPROJ Table</description>
+						</button>
+						<button label="Reset" name="reset" type="other">
+							<description>Resets page data back to how data exists in AVPROJ Table</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

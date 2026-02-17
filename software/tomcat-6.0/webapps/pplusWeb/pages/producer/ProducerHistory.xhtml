@@ -1,0 +1,783 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProducerHistory.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          searchTypeOption_changed(getCheckedRadio(document.getElementsByName("searchTypeOption")));
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+          setFieldChange(false);
+	  if(document.getElementById("AgthistAhfs1Model_SelectedRows")!=null)	
+          onLoadSelect("AgthistAhfs1Model");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/ProducerHistory_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function searchTypeOption_changed(obj)
+    {
+        if (getById("searchTypeOption") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "A")
+        {
+            var obj = getById("historyPolicyNumber");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("historyPolicyNumber");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("trxCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("trxCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("profile");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("profile");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("startDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("startDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("startDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("startDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("dateType");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("dateType");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("endDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("endDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("endDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("endDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("distAcct");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("distAcct");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("payorProdId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("payorProdId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("distrProdId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("distrProdId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerHistory" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerHistoryBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerHistoryBackingBean" value="#{ProducerHistoryBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerHistoryBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerHistoryBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="selectOptiongroup"/>
+		<table  id="selectOptiongroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchTypeLabel" forceId="true" value="#{msg.searchType}"/><t:htmlTag id="searchTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:selectOneMenu id="searchType" forceId="true" styleClass="textInput"   value="#{ProducerHistoryBackingBean.searchType}" 
+ onchange="setFieldChange(true);;setFieldChange(false);">
+						<f:selectItems id="searchTypeSelectItems" value="#{ProducerHistoryBackingBean.searchTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="searchType" id="searchTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="searchOptiongroup"/>
+		<table  id="searchOptiongroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.searchCriteriaGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchTypeOptionLabel" forceId="true" value="#{msg.searchTypeOption}"/><t:htmlTag id="searchTypeOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="left">
+  					<t:selectOneRadio id="searchTypeOption" forceId="true" value="#{ProducerHistoryBackingBean.searchTypeOption}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						immediate="true" valueChangeListener="#{ProducerHistoryBackingBean.searchOptionChanged}"						onclick="setFieldChange(true); searchTypeOption_changed(this);;this.form.onsubmit();this.form.submit(); "
+						>
+						<f:selectItems value="#{ProducerHistoryBackingBean.searchTypeOptionOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="searchTypeOption" id="searchTypeOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="trxCodeLabel" forceId="true" value="#{msg.trxCode}"/><t:htmlTag id="trxCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="trxCode" forceId="true" styleClass="textInput"   value="#{ProducerHistoryBackingBean.trxCode}" 
+ onchange="setFieldChange(true);;setFieldChange(false);">
+						<f:selectItems id="trxCodeSelectItems" value="#{ProducerHistoryBackingBean.trxCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="trxCode" id="trxCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="dateTypeLabel" forceId="true" value="#{msg.dateType}"/><t:htmlTag id="dateTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="dateType" forceId="true" styleClass="textInput"   value="#{ProducerHistoryBackingBean.dateType}" 
+ onchange="setFieldChange(true);;setFieldChange(false);">
+						<f:selectItems id="dateTypeSelectItems" value="#{ProducerHistoryBackingBean.dateTypeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="dateType" id="dateTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="historyPolicyNumberLabel" forceId="true" value="#{msg.historyPolicyNumber}"/><t:htmlTag id="historyPolicyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="historyPolicyNumber" forceId="true" styleClass="textInput"  value="#{ProducerHistoryBackingBean.historyPolicyNumber}" required="false" maxlength="15" size="19"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="historyPolicyNumber" id="historyPolicyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="startDateLabel" forceId="true" value="#{msg.startDate}"/><t:htmlTag id="startDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="startDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerHistoryBackingBean.startDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="startDate" id="startDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="profileLabel" forceId="true" value="#{msg.profile}"/><t:htmlTag id="profileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="profile" forceId="true" styleClass="textInput"  value="#{ProducerHistoryBackingBean.profile}" required="false" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="profile" id="profileMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="endDateLabel" forceId="true" value="#{msg.endDate}"/><t:htmlTag id="endDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="endDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{ProducerHistoryBackingBean.endDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;setFieldChange(false);"/>
+
+					<t:message for="endDate" id="endDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="distAcctLabel" forceId="true" value="#{msg.distAcct}"/><t:htmlTag id="distAcctReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="distAcct" forceId="true" styleClass="textInput"  value="#{ProducerHistoryBackingBean.distAcct}" required="false" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="distAcct" id="distAcctMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="payorProdIdLabel" forceId="true" value="#{msg.payorProdId}"/><t:htmlTag id="payorProdIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="payorProdId" forceId="true" styleClass="textInput"  value="#{ProducerHistoryBackingBean.payorProdId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="payorProdId" id="payorProdIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="search" forceId="true" styleClass="button"  action="#{ProducerHistoryBackingBean.search}" value="#{msg.search}" immediate="false" />
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="distrProdIdLabel" forceId="true" value="#{msg.distrProdId}"/><t:htmlTag id="distrProdIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="distrProdId" forceId="true" styleClass="textInput"  value="#{ProducerHistoryBackingBean.distrProdId}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);setFieldChange(false);">
+					</t:inputText>
+
+					<t:message for="distrProdId" id="distrProdIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AgthistAhfs1ModelDiv">
+		<a name="agentHistoryRecord"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AgthistAhfs1Model_SelectedRows" 
+                        value="#{ProducerHistoryBackingBean.agthistAhfs1ModelSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{ProducerHistoryBackingBean.agthistAhfs1ModelSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AgthistAhfs1Model" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left, list-column-right"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProducerHistoryBackingBean.agthistAhfs1ModelTableModel}"
+		   var="row"
+		   rows="10"
+		   binding="#{ProducerHistoryBackingBean.agthistAhfs1ModelData}"
+		   rowOnClick="selectRow(this, 'AgthistAhfs1Model', false, event);"
+		   sortColumn="#{ProducerHistoryBackingBean.agthistAhfs1ModelSorter.sort}"
+		   sortAscending="#{ProducerHistoryBackingBean.agthistAhfs1ModelSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.historyRecordGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelTypeHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="type" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelTypeHeaderText" value="#{msg.agthistAhfs1ModelType}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelType" forceId="true" forceIdIndex="true" value="#{row.type}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPolicyNumberHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="policyNumber" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelPolicyNumberHeaderText" value="#{msg.agthistAhfs1ModelPolicyNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelPolicyNumber" forceId="true" forceIdIndex="true" value="#{row.policyNumber}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelProcessDateHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="processDate" arrow="true" immediate="false">
+					       <h:outputText id="agthistAhfs1ModelProcessDateHeaderText" value="#{msg.agthistAhfs1ModelProcessDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.processDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPayEventHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="payEvent" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelPayEventHeaderText" value="#{msg.agthistAhfs1ModelPayEvent}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelPayEvent" forceId="true" forceIdIndex="true" value="#{row.payEvent}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelReversalCodeHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="reversalCode" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelReversalCodeHeaderText" value="#{msg.agthistAhfs1ModelReversalCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelReversalCode" forceId="true" forceIdIndex="true" value="#{row.reversalCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelContraPremiumIndHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="contraPremiumInd" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelContraPremiumIndHeaderText" value="#{msg.agthistAhfs1ModelContraPremiumInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelContraPremiumInd" forceId="true" forceIdIndex="true" value="#{row.contraPremiumInd}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelAgentIdHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="agentId" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelAgentIdHeaderText" value="#{msg.agthistAhfs1ModelAgentId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelAgentId" forceId="true" forceIdIndex="true" value="#{row.agentId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelProfileHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="profile" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelProfileHeaderText" value="#{msg.agthistAhfs1ModelProfile}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelProfile" forceId="true" forceIdIndex="true" value="#{row.profile}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPayIndHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="payInd" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelPayIndHeaderText" value="#{msg.agthistAhfs1ModelPayInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelPayInd" forceId="true" forceIdIndex="true" value="#{row.payInd}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelAmountHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="amount" arrow="true" immediate="false">
+					       <h:outputText id="agthistAhfs1ModelAmountHeaderText" value="#{msg.agthistAhfs1ModelAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="agthistAhfs1ModelAmount" value="#{row.amount}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelEffectiveDateHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="effectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="agthistAhfs1ModelEffectiveDateHeaderText" value="#{msg.agthistAhfs1ModelEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.effectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelCoverageSequenceHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="coverageSequence" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelCoverageSequenceHeaderText" value="#{msg.agthistAhfs1ModelCoverageSequence}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelCoverageSequence" forceId="true" forceIdIndex="true" value="#{row.coverageSequence}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPremiumAmountHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="premiumAmount" arrow="true" immediate="false">
+					       <h:outputText id="agthistAhfs1ModelPremiumAmountHeaderText" value="#{msg.agthistAhfs1ModelPremiumAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText forceId="true" id="agthistAhfs1ModelPremiumAmount" value="#{row.premiumAmount}" displayValueOnly="true">
+						<a:currencyConverter displayZeroes="true"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelOriginalTransactionHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="originalTransaction" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelOriginalTransactionHeaderText" value="#{msg.agthistAhfs1ModelOriginalTransaction}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelOriginalTransaction" forceId="true" forceIdIndex="true" value="#{row.originalTransaction}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPlanCodeHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="planCode" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelPlanCodeHeaderText" value="#{msg.agthistAhfs1ModelPlanCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelPlanCode" forceId="true" forceIdIndex="true" value="#{row.planCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="agthistAhfs1ModelPaidProducerLevelHeader" onclick="clearSelection('AgthistAhfs1Model');" columnName="paidProducerLevel" arrow="true" immediate="true">
+					       <h:outputText id="agthistAhfs1ModelPaidProducerLevelHeaderText" value="#{msg.agthistAhfs1ModelPaidProducerLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="agthistAhfs1ModelPaidProducerLevel" forceId="true" forceIdIndex="true" value="#{row.paidProducerLevel}">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AgthistAhfs1ModelScroll"
+							for="AgthistAhfs1Model"
+							binding="#{ProducerHistoryBackingBean.agthistAhfs1ModelDataScroller}"
+							fastStep="10"
+							pageCountVar="AgthistAhfs1ModelPageCount"
+							pageIndexVar="AgthistAhfs1ModelPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProducerHistoryBackingBean.agthistAhfs1ModelClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AgthistAhfs1ModelScroll_first" forceId="true"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AgthistAhfs1ModelScroll_last" forceId="true"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AgthistAhfs1ModelScroll_previous" forceId="true"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AgthistAhfs1ModelScroll_next" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AgthistAhfs1ModelScroll_ff" forceId="true"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AgthistAhfs1ModelScroll_fr" forceId="true"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;" rendered="#{ProducerHistoryBackingBean.producerHistoryDetailButtonVisible}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="5%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cmdShowDetail" forceId="true" styleClass="button"  action="#{ProducerHistoryBackingBean.showProducerHistoryDetail}" value="#{msg.cmdShowDetail}" immediate="false"  rendered="#{ProducerHistoryBackingBean.producerHistoryDetailButtonVisible}"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerHistoryBackingBean.submit}" 
+           rendered="#{ProducerHistoryBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerHistoryBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{ProducerHistoryBackingBean.delete}" 
+           rendered="#{ProducerHistoryBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

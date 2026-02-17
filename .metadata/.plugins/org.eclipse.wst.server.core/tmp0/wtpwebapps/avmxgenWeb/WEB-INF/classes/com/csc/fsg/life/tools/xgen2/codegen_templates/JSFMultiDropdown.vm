@@ -1,0 +1,28 @@
+## Modifications: TRAD022
+##
+#if (${field.ReadOnly})
+#set ($styleClass = "textInputDisabled")
+#else
+#set ($styleClass = "textInput")
+#end
+#if (${field.CustomOnDblclickCondition})
+#set ($q = '"')
+#set ($dblClickAttrib = "ondblclick=${q}${field.CustomOnDblclickCondition.Function}${q}")
+#else
+#set ($dblClickAttrib = "")
+#end
+#if ($field.controlType == 3)
+				<t:selectManyListbox id="$id" forceId="true" displayValueOnly="${field.ReadOnly}" styleClass="$styleClass" value="#{${backingBean}.$value}" size="5" $dblClickAttrib>
+					<f:selectItems value="#{${backingBean}.${id}Options}"/>
+				</t:selectManyListbox>	
+#else
+				<rich:listShuttle id="$id" sourceValue="#{${backingBean}.${id}Options}"
+            		targetValue="#{${backingBean}.$value}" var="item" listHeight="300" listWidth="300" 
+            		fastOrderControlsVisible="false" orderControlsVisible="false" targetRequired="true" onlistchanged="setFieldChange(true);$generator.renderCustomConditionCall($field);"#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end>
+            
+            		<rich:column>
+    						<h:outputText value="#{item}"/>
+  					</rich:column>
+            
+        		</rich:listShuttle>	
+#end

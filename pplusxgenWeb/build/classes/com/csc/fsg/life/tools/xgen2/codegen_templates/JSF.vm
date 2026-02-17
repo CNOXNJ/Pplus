@@ -1,0 +1,322 @@
+## Modifications: ENH860, P0157, ENH907
+##
+##  Macro used to help create JSF code for standard buttons.
+##
+#macro( sbutton $typ $id $val)
+#if($page.hasStandardButton($typ))
+#set($pageaction = $generator.fixupAction($page.getStandardButtonAction($typ)) )
+#set($pageonclick = $page.getStandardButtonOnClick($typ))
+        <t:commandButton action="$pageaction" 
+#if($pageonclick)
+           onclick="$pageonclick" 
+#end
+           rendered="#{${generator.BackingBeanName}.${typ}Rendered}"
+           forceId="true" id="$id" value="$val" #if ($typ == "cancel") immediate="true" #else immediate="false"#end />
+#end
+#end
+##
+##  Macro used to upshift the first character of the given string
+##
+#macro( capitalize $string)
+#set($firstChar=$string.substring(0,1).toUpperCase())
+#set($remainingCharacters=$string.substring(1))
+${firstChar}${remainingCharacters}#end
+##
+## Start of JSF page.
+##
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+#if ($useCase.quickView)
+#set($template = "/quickview.xhtml")
+#elseif ($useCase.PopupStyle)
+#set($template = "/popup.xhtml")
+#elseif ($useCase.WizardStyle)
+#set($template = "/wizard.xhtml")
+#else
+#set($template = "/template.xhtml")
+#end
+<ui:composition template="${template}" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+#if ($useCase.PopupStyle)
+	<ui:include src="/popupbuttons.xhtml"/>
+#elseif ($useCase.StandardStyle && $page.hasStandardButtons())
+	<ui:include src="/buttons.xhtml"/>
+#elseif ($useCase.WizardStyle)
+    <ui:include src="/wizardbuttons.xhtml"/>
+#end
+  </ui:define>
+
+  <ui:define name="includes">
+#foreach($jsInclude in $useCase.JavascriptIncludes)
+#if($velocityCount == 1)  
+    <!-- Custom -->
+#end
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/$jsInclude"> </script>
+#end
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+#if($page.hasFocus())
+          getById("$generator.buildFieldId($page.focusField)").focus();
+#end
+#if($useCase.CustomInitCode)
+
+          $useCase.CustomInitCode;
+			
+#end
+#if($page.CustomInitCode)
+
+          $page.CustomInitCode;
+			
+#end
+#foreach($abstractCondField in $abstractCondFieldList)
+#if($abstractCondField.InTable == false)
+          $generator.renderAbstractFieldConditionCall($abstractCondField, true);
+#end
+#end
+#foreach($customCondField in $customCondFieldList)$generator.renderCustomConditionCall($customCondField, false)#end
+##
+## Now loop over table conditions b/c they need to be in a loop.
+##
+#set( $tablegroups = $generator.organizeByTables($abstractCondFieldList) )
+#foreach($tablename in $tablegroups.keySet())
+#set($table = $tablegroups.get($tablename))
+          for (var i = 0; i < ${tablename}_RowCount; i++) {
+#foreach($abstractCondField in $table)
+              var control = getById(buildIdSuffix("$abstractCondField.ScopedId", i));
+              if (control != null)
+              	$generator.renderAbstractFieldConditionCall($abstractCondField, true);
+#end
+          }  
+      
+#end
+#foreach($group in $allGroupList)
+#if( $group.TableLayout && $group.TableSelectable )
+	  if(document.getElementById("${group.tableName}_SelectedRows")!=null)	
+          onLoadSelect("${group.tableName}");
+#end
+#end
+#foreach($total in $generator.totalList)
+#set($totalId = $total.nameToId($total.name))
+#set($totalType = $generator.getTotalType($total))
+          setTotal('$totalId', $totalType, $total.total, $total.picSizeLength, $total.picSizePrecision)
+#end
+#foreach($group in $groupList)
+#if($group.isInsideModalDialog())
+#set($dialogIdRoot=$group.buildModalDialogIdRoot())
+
+		  prepare#capitalize($dialogIdRoot)ModalDialogControls();
+          if (is#capitalize($dialogIdRoot)ModalDialogRendered())
+          	display#capitalize($dialogIdRoot)ModalDialog();
+#end
+#end
+
+## method to override in project specific template to add javascript call at the end of onloadmain
+$generator.renderJavaScriptAtEndOfOnLoanMain()
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/${useCase.WebDir}/${page.id}_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+#foreach($abstractCondField in $abstractCondFieldList)
+    
+$generator.renderAbstractFieldConditionCode($abstractCondField)
+#end
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="${package}.${page.id}" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{${generator.BackingBeanName}}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+#if($useCase.saveState())
+   	 <t:saveState id="${generator.BackingBeanName}" value="#{${generator.BackingBeanName}}"/>
+#end
+#if($useCase.PendingEventReturnNavigation)
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+#end
+#if($useCase.ErrorEventReturnNavigation)
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+#end
+#if($useCase.PreservePageStateSpec)
+#foreach($preservePageStateSpec in $useCase.PreservePageStateSpec)
+#if($preservePageStateSpec.page == "producer.history")
+   	 <t:saveState id="ProducerHistoryBackingBean" value="#{ProducerHistoryBackingBean}"/>
+#end
+#if($preservePageStateSpec.page == "policy.history")
+   	 <t:saveState id="PolicyHistoryBackingBean" value="#{PolicyHistoryBackingBean}"/>
+#end
+#if($preservePageStateSpec.page == "precalc.comp.history")
+   	 <t:saveState id="PreCalcCompensationHistoryBackingBean" value="#{PreCalcCompensationHistoryBackingBean}"/>
+#end
+#end
+#end
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{${generator.BackingBeanName}.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{${generator.BackingBeanName}.scrollOffset}" />
+#foreach($group in $groupList)
+#if( $group.layoutDesc == "panel.bar" )
+		<t:inputHidden id="selectedPanel" forceId="true" value="#{${generator.BackingBeanName}.selectedPanel}" />
+#end
+#end
+#if($useCase.WizardStyle)
+		<t:inputHidden id="selectedPageId" forceId="true" value="#{${generator.BackingBeanName}.selectedPageId}" />
+		<t:inputHidden id="selectedPageOccurrenceNbr" forceId="true" value="#{${generator.BackingBeanName}.selectedPageOccurrenceNbr}" />
+		<t:inputHidden id="wizardOpen" forceId="true" value="#{${generator.BackingBeanName}.wizardOpen}" />
+		<t:commandLink id="hiddenWizardLink" forceId="true" style="display:none; visibility: hidden;" action="#{${generator.BackingBeanName}.navigate}" />
+#end
+#if ($useCase.quickView)
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+#end
+####
+####   Common Fields
+####
+$generator.renderJsfControlsAndScriptAtPageStart()
+####
+####  Render hidden fields for all hidden fields in the spec.
+####  Typically, these are necessary to drive Javascript condition logic.
+####
+#foreach($hiddenfield in $useCase.hiddenFields)
+#set( $hiddenid = $generator.buildFieldId($hiddenfield) )
+		<t:inputHidden id="$hiddenid" forceId="true" value="#{${generator.BackingBeanName}.$hiddenid}"#if($hiddenfield.controlType == 4) converter="DateConverter"#end />
+#end
+#foreach($group in $groupList)
+#set($rendered = $group.hasRendered(false))
+#set($onenter = $group.hasOnEnter(false))
+#if(!$group.isInsideModalDialog())
+$generator.renderGroup($group)
+#end
+#end
+####
+####  Render suggestion boxes for all elements indicated in the use case.
+####
+#foreach($field in $useCase.fieldsWithSuggestionBoxes)
+$generator.renderSuggestionBox($field)
+#end
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+#if($useCase.StandardStyle || $useCase.PopupStyle)
+#sbutton( "submit" "Submit" "Submit" )	
+#sbutton( "cancel" "Cancel" "Cancel" )
+#sbutton( "delete" "Delete" "Delete" )
+#end
+#if($useCase.PendingEventReturnNavigation)
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+#end
+#if($useCase.ErrorEventReturnNavigation)
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+#end
+#if($useCase.WizardStyle)
+#sbutton( "next" "Next" "Next" )	
+#sbutton( "previous" "Previous" "Previous" )	
+#sbutton( "finish" "Finish" "Finish" )	
+#sbutton( "cancel" "Cancel" "Cancel" )
+#end
+	  </div>
+     </h:form>
+####
+####  Render poll elements for the current page, as indicated in the use case.
+####
+#if($page.ajaxFeatures.hasPolls())
+	  
+     <a4j:region>
+	   <h:form>
+#foreach($poll in ${page.ajaxFeatures.polls})
+             <a4j:poll id="${poll.name}" interval="${poll.interval}"
+#if(${poll.hasEnabled()}) 
+                       enabled="#{${generator.BackingBeanName}.${poll.enabled}}"
+#end 
+#if(${poll.hasAction()}) 
+                       action="#{${generator.backingBeanName}.${poll.action}}"
+#end 
+#if(${poll.rerender}) 
+                       reRender="${poll.rerender}"
+#end 
+#if(${poll.hasOncomplete()}) 
+                       oncomplete="${poll.oncomplete}"
+#end
+                       ajaxSingle="true" limitToList="true" ignoreDupResponses="true" /> 
+#end
+       </h:form>
+     </a4j:region>
+#end
+####
+####  Render jsFunction elements for the current page, as indicated in the use case.
+####
+#if($page.ajaxFeatures.hasJsFunctions())
+#set($jsfunctions=${page.ajaxFeatures.jsFunctions})
+
+     <a4j:region>
+	   <h:form>
+#foreach($jsfunction in $jsfunctions)
+         <a4j:jsFunction name="$jsfunction.name" action="#{${generator.backingBeanName}.${jsfunction.action}}"
+#if($jsfunction.hasOnComplete()) 
+                         oncomplete="${jsfunction.onComplete}"
+#end 
+#if(${jsfunction.rerender}) 
+                         reRender="${jsfunction.rerender}"
+#end 
+                         ajaxSingle="true" limitToList="true" ignoreDupResponses="true" immediate="false" />
+#end
+       </h:form>
+     </a4j:region>
+#end
+$generator.renderJsfControlsAndScriptAtPageEnd($page)
+#foreach($group in $groupList)
+#if($group.isInsideModalDialog())
+#set($dialogIdRoot=$group.buildModalDialogIdRoot())
+
+   <a:modalDialog backingBean="#{${generator.BackingBeanName}}" dialogId="${dialogIdRoot}ModalDialog" cappedDialogId="#capitalize($dialogIdRoot)ModalDialog" title="#if($group.getLabel())$group.getLabel()#end">
+$generator.renderGroup($group)
+   </a:modalDialog>
+#end
+#end
+ </ui:define>
+ 
+#if($useCase.WizardStyle)
+ <ui:define name="wizard">
+	<h:outputText value="#{${generator.BackingBeanName}.renderedWizard}" escape="false"/>
+ </ui:define>
+#end
+ </body>
+ </ui:composition>

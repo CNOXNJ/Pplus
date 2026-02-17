@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="xgRuntime.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+	
+	<dirname property="xgRuntime.root" file="${ant.file.xgRuntime.path}" />
+
+	<!-- Java build path related -->
+	<path id="xgRuntime.src">
+		<dirset dir="${xgRuntime.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="xgRuntime.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="xgRuntime.res">
+		<fileset dir="${xgRuntime.root}/src">
+			<patternset refid="xgRuntime.res.excludes" />
+		</fileset>
+	</path>
+	<property name="xgRuntime.output.dir" value="bin" />
+	<property name="xgRuntime.output" location="${xgRuntime.root}/${xgRuntime.output.dir}" />
+</project>

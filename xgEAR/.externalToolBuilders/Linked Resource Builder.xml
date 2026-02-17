@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Linked Resource Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../xgWeb/build-path.xml" optional="true" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Copying linked resources..." />
+		<mkdir dir="${xgEAR.linked.res}" />
+		<copy.linked.resources todir="${xgEAR.root}" />
+		<copy.linked.resources todir="${xgEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<macrodef name="copy.linked.resources">
+		<attribute name="todir" />
+		<sequential>
+			<copy todir="@{todir}/EarContent">
+				<fileset dir="${xgWeb.root}/datasources" includes="jboss-ds.xml" />
+			</copy>
+		</sequential>
+	</macrodef>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Cleaning linked resources..." />
+		<mkdir dir="${xgEAR.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${xgEAR.root}">
+				<present present="both" targetdir="${xgEAR.linked.res}" />
+			</fileset>
+		</delete>
+		<delete dir="${xgEAR.linked.res}" />
+		<mkdir dir="${xgEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Refreshing linked resources..." />
+		<mkdir dir="${xgEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<target name="eclipse.refresh" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="xgEAR/EarContent" depth="infinite" />
+		<eclipse.refreshLocal resource="xgEAR/build" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgEAR]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Linked Resource Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/ProjectMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          onLoadSelect("avProjectList");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/project/ProjectIndex_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.project.ProjectIndex" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{ProjectMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="ProjectMaintenanceBackingBean" value="#{ProjectMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{ProjectMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{ProjectMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProjectMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProjectMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="ProjectIndexSelectedCriteria"/>
+		<table  id="projectIndexSelectedCriteria"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.projectFilterCriteriaGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="applicationIdLabel" forceId="true" value="#{msg.applicationId}"/><t:htmlTag id="applicationIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="applicationId" forceId="true" styleClass="textInput"   value="#{ProjectMaintenanceBackingBean.applicationId}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="applicationIdSelectItems" value="#{ProjectMaintenanceBackingBean.applicationIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="applicationId" id="applicationIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="viewDisabledProjectsLabel" forceId="true" value="#{msg.viewDisabledProjects}"/><t:htmlTag id="viewDisabledProjectsReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:selectBooleanCheckbox id="viewDisabledProjects" forceId="true" value="#{ProjectMaintenanceBackingBean.viewDisabledProjects}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="viewDisabledProjects" id="viewDisabledProjectsMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="searchTextLabel" forceId="true" value="#{msg.searchText}"/><t:htmlTag id="searchTextReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="searchText" forceId="true" styleClass="textInput"  value="#{ProjectMaintenanceBackingBean.searchText}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="searchText" id="searchTextMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="projectSearchOptionLabel" forceId="true" value="#{msg.projectSearchOption}"/><t:htmlTag id="projectSearchOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="projectSearchOption" forceId="true" styleClass="textInput"   value="#{ProjectMaintenanceBackingBean.projectSearchOption}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="projectSearchOptionSelectItems" value="#{ProjectMaintenanceBackingBean.projectSearchOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="projectSearchOption" id="projectSearchOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="viewResults" forceId="true" styleClass="button"  action="#{ProjectMaintenanceBackingBean.viewResults}" value="#{msg.viewResults}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="avProjectListDiv">
+		<a name="ProjectIndexTable"/>
+        <t:inputHidden forceId="true" id="avProjectList_SelectedRows" 
+                       value="#{ProjectMaintenanceBackingBean.avProjectListSelectedRows}" />
+        <t:dataTable id="avProjectList" 
+           align="center"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{ProjectMaintenanceBackingBean.avProjectListTableModel}"
+		   var="row"
+		   rows="14"
+		   binding="#{ProjectMaintenanceBackingBean.avProjectListData}"
+		   rowOnClick="selectRow(this, 'avProjectList', false, event);"
+		   sortColumn="#{ProjectMaintenanceBackingBean.avProjectListSorter.sort}"
+		   sortAscending="#{ProjectMaintenanceBackingBean.avProjectListSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.availableProjectsGroup}
+                      		</td>
+					  		<td align="right">
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListApplIdHeader" onclick="clearSelection('avProjectList');" columnName="applId" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListApplIdHeaderText" value="#{msg.avProjectListApplId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avProjectListApplId" forceId="true" forceIdIndex="true" value="#{row.applId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListProjectIdHeader" onclick="clearSelection('avProjectList');" columnName="projectId" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListProjectIdHeaderText" value="#{msg.avProjectListProjectId}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avProjectListProjectId" forceId="true" forceIdIndex="true" value="#{row.projectId}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListProjectDescHeader" onclick="clearSelection('avProjectList');" columnName="projectDesc" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListProjectDescHeaderText" value="#{msg.avProjectListProjectDesc}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avProjectListProjectDesc" forceId="true" forceIdIndex="true" value="#{row.projectDesc}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListStatusIndHeader" onclick="clearSelection('avProjectList');" columnName="statusInd" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListStatusIndHeaderText" value="#{msg.avProjectListStatusInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avProjectListStatusInd" forceId="true" forceIdIndex="true" value="#{row.statusInd}">
+					   <f:converter converterId="DisplayConverter"/>
+					</t:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListLstChangedByHeader" onclick="clearSelection('avProjectList');" columnName="lstChangedBy" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListLstChangedByHeaderText" value="#{msg.avProjectListLstChangedBy}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avProjectListLstChangedBy" forceId="true" forceIdIndex="true" value="#{row.lstChangedBy}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avProjectListLstChangeDateHeader" onclick="clearSelection('avProjectList');" columnName="lstChangeDate" arrow="true" immediate="false">
+					       <h:outputText id="avProjectListLstChangeDateHeaderText" value="#{msg.avProjectListLstChangeDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.lstChangeDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="avProjectListScroll"
+							for="avProjectList"
+							binding="#{ProjectMaintenanceBackingBean.avProjectListDataScroller}"
+							fastStep="14"
+							pageCountVar="avProjectListPageCount"
+							pageIndexVar="avProjectListPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							actionListener="#{ProjectMaintenanceBackingBean.avProjectListClearSelectedRows}"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="avProjectListScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="avProjectListScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="avProjectListScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="avProjectListScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="avProjectListScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="avProjectListScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="add" forceId="true" styleClass="button"  action="#{ProjectMaintenanceBackingBean.addProject}" value="#{msg.add}" immediate="false" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="maintain" forceId="true" styleClass="button"  action="#{ProjectMaintenanceBackingBean.updateProject}" value="#{msg.maintain}" immediate="false"  onclick="return maintainClicked()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProjectMaintenanceBackingBean.submit}" 
+           rendered="#{ProjectMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProjectMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

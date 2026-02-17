@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Linked Resource Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifeWeb/build-path.xml" optional="true" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Copying linked resources..." />
+		<mkdir dir="${pwWeb.linked.res}" />
+		<copy.linked.resources todir="${pwWeb.root}" />
+		<copy.linked.resources todir="${pwWeb.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<macrodef name="copy.linked.resources">
+		<attribute name="todir" />
+		<sequential>
+			<copy todir="@{todir}/WebContent/META-INF">
+				<fileset dir="${pwWeb.root}/datasources" includes="context.xml" />
+			</copy>
+		</sequential>
+	</macrodef>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Cleaning linked resources..." />
+		<mkdir dir="${pwWeb.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${pwWeb.root}">
+				<present present="both" targetdir="${pwWeb.linked.res}" />
+			</fileset>
+		</delete>
+		<delete dir="${pwWeb.linked.res}" />
+		<mkdir dir="${pwWeb.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Refreshing linked resources..." />
+		<mkdir dir="${pwWeb.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<target name="eclipse.refresh" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="pwWeb/WebContent/META-INF" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Linked Resource Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

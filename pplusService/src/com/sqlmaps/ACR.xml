@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="ACR">
+	
+	<typeAlias alias="ACR" type="com.csc.fsg.life.pplus.arch.bo.AcrModelImpl" />
+	
+	<resultMap id="ACRResult" class="ACR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="agentProfile" column="AGENT_PROFILE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="hierarchyLevel" column="HIERARCHY_LEVEL" />
+		<result property="contractTypeCode" column="CONTRACT_TYPE_CODE" />
+		<result property="advancePlanCode" column="ADVANCE_PLAN_CODE" />
+		<result property="revertLevel" column="REVERT_LEVEL" />
+		<result property="reversionCode" column="REVERSION_CODE" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="referralFeeInd" column="REFERRAL_FEE_IND" />
+		<result property="netCommissionInd" column="NET_COMMISSION_IND" />
+		<result property="netCommEligDte" column="NET_COMM_ELIG_DTE" />
+		<result property="terminationReason" column="TERMINATION_REASON" />
+		<result property="serviceFeeInd" column="SERVICE_FEE_IND" />
+		<result property="expenseAllowInd" column="EXPENSE_ALLOW_IND" />
+		<result property="regionNumber" column="REGION_NUMBER" />
+		<result property="waccIndicator" column="WACC_INDICATOR" />
+		<result property="dartEffectiveDte" column="DART_EFFECTIVE_DTE" />
+		<result property="dartTerminDte" column="DART_TERMIN_DTE" />
+		<result property="agentTerminStat" column="AGENT_TERMIN_STAT" />
+		<result property="ficaInd" column="FICA_IND" />
+		<result property="translNumber" column="TRANSL_NUMBER" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="templateInd" column="TEMPLATE_IND" />
+		<result property="templateId" column="TEMPLATE_ID" />
+		<result property="templateSupId" column="TEMPLATE_SUP_ID" />
+		<result property="templateSupPro" column="TEMPLATE_SUP_PRO" />
+		<result property="brokerDealerNum" column="BROKER_DEALER_NUM" />
+		<result property="bdBranchNum" column="BD_BRANCH_NUM" />
+		<result property="otherBdCode" column="OTHER_BD_CODE" />
+		<result property="osjInd" column="OSJ_IND" />
+		<result property="houseAccount" column="HOUSE_ACCOUNT" />
+		<result property="positionTypeInd" column="POSITION_TYPE_IND" />
+		<result property="distTableId" column="DIST_TABLE_ID" />
+		<result property="revertAgentId" column="REVERT_AGENT_ID" />
+		<result property="revertAgentPro" column="REVERT_AGENT_PRO" />
+		<result property="serviceDate" column="SERVICE_DATE" />
+	</resultMap>
+
+	<resultMap id="ACRResult1" class="ACR">
+		<result property="agentProfile" column="AGENT_PROFILE" />
+	</resultMap>	
+
+	<select id="selectByPrimaryKeyFromACR" resultMap="ACRResult" parameterClass="ACR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			HIERARCHY_LEVEL,	
+			RTRIM(CONTRACT_TYPE_CODE) as CONTRACT_TYPE_CODE,	
+			RTRIM(ADVANCE_PLAN_CODE) as ADVANCE_PLAN_CODE,	
+			REVERT_LEVEL,	
+			REVERSION_CODE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			REFERRAL_FEE_IND,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RTRIM(TERMINATION_REASON) as TERMINATION_REASON,	
+			SERVICE_FEE_IND,	
+			EXPENSE_ALLOW_IND,	
+			RTRIM(REGION_NUMBER) as REGION_NUMBER,	
+			WACC_INDICATOR,	
+			DART_EFFECTIVE_DTE,	
+			DART_TERMIN_DTE,	
+			AGENT_TERMIN_STAT,	
+			FICA_IND,	
+			RTRIM(TRANSL_NUMBER) as TRANSL_NUMBER,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_SUP_ID) as TEMPLATE_SUP_ID,	
+			RTRIM(TEMPLATE_SUP_PRO) as TEMPLATE_SUP_PRO,	
+			RTRIM(BROKER_DEALER_NUM) as BROKER_DEALER_NUM,	
+			RTRIM(BD_BRANCH_NUM) as BD_BRANCH_NUM,	
+			RTRIM(OTHER_BD_CODE) as OTHER_BD_CODE,	
+			RTRIM(OSJ_IND) as OSJ_IND,	
+			HOUSE_ACCOUNT,	
+			RTRIM(POSITION_TYPE_IND) as POSITION_TYPE_IND,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			RTRIM(REVERT_AGENT_ID) as REVERT_AGENT_ID,	
+			RTRIM(REVERT_AGENT_PRO) as REVERT_AGENT_PRO,	
+			SERVICE_DATE	
+		FROM ${schema}.ACR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			AGENT_PROFILE = #agentProfile# AND			
+			TERMINATION_DTE = #terminationDte#
+	</select>
+	
+	<select id="selectByCompanyCodeLegacyId" resultMap="ACRResult" parameterClass="ACR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			HIERARCHY_LEVEL,	
+			RTRIM(CONTRACT_TYPE_CODE) as CONTRACT_TYPE_CODE,	
+			RTRIM(ADVANCE_PLAN_CODE) as ADVANCE_PLAN_CODE,	
+			REVERT_LEVEL,	
+			REVERSION_CODE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			REFERRAL_FEE_IND,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RTRIM(TERMINATION_REASON) as TERMINATION_REASON,	
+			SERVICE_FEE_IND,	
+			EXPENSE_ALLOW_IND,	
+			RTRIM(REGION_NUMBER) as REGION_NUMBER,	
+			WACC_INDICATOR,	
+			DART_EFFECTIVE_DTE,	
+			DART_TERMIN_DTE,	
+			AGENT_TERMIN_STAT,	
+			FICA_IND,	
+			RTRIM(TRANSL_NUMBER) as TRANSL_NUMBER,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_SUP_ID) as TEMPLATE_SUP_ID,	
+			RTRIM(TEMPLATE_SUP_PRO) as TEMPLATE_SUP_PRO,	
+			RTRIM(BROKER_DEALER_NUM) as BROKER_DEALER_NUM,	
+			RTRIM(BD_BRANCH_NUM) as BD_BRANCH_NUM,	
+			RTRIM(OTHER_BD_CODE) as OTHER_BD_CODE,	
+			RTRIM(OSJ_IND) as OSJ_IND,	
+			HOUSE_ACCOUNT,	
+			RTRIM(POSITION_TYPE_IND) as POSITION_TYPE_IND,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			RTRIM(REVERT_AGENT_ID) as REVERT_AGENT_ID,	
+			RTRIM(REVERT_AGENT_PRO) as REVERT_AGENT_PRO,	
+			SERVICE_DATE	
+		FROM ${schema}.ACR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			TRANSL_NUMBER = #translNumber#
+	</select>
+	
+	<select id="selectListFromACR" resultMap="ACRResult" parameterClass="ACR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(AGENT_PROFILE) as AGENT_PROFILE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			EFFECTIVE_DTE,	
+			HIERARCHY_LEVEL,	
+			RTRIM(CONTRACT_TYPE_CODE) as CONTRACT_TYPE_CODE,	
+			RTRIM(ADVANCE_PLAN_CODE) as ADVANCE_PLAN_CODE,	
+			REVERT_LEVEL,	
+			REVERSION_CODE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			REFERRAL_FEE_IND,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RTRIM(TERMINATION_REASON) as TERMINATION_REASON,	
+			SERVICE_FEE_IND,	
+			EXPENSE_ALLOW_IND,	
+			RTRIM(REGION_NUMBER) as REGION_NUMBER,	
+			WACC_INDICATOR,	
+			DART_EFFECTIVE_DTE,	
+			DART_TERMIN_DTE,	
+			AGENT_TERMIN_STAT,	
+			FICA_IND,	
+			RTRIM(TRANSL_NUMBER) as TRANSL_NUMBER,	
+			TIME_STAMP,	
+			TEMPLATE_IND,	
+			RTRIM(TEMPLATE_ID) as TEMPLATE_ID,	
+			RTRIM(TEMPLATE_SUP_ID) as TEMPLATE_SUP_ID,	
+			RTRIM(TEMPLATE_SUP_PRO) as TEMPLATE_SUP_PRO,	
+			RTRIM(BROKER_DEALER_NUM) as BROKER_DEALER_NUM,	
+			RTRIM(BD_BRANCH_NUM) as BD_BRANCH_NUM,	
+			RTRIM(OTHER_BD_CODE) as OTHER_BD_CODE,	
+			RTRIM(OSJ_IND) as OSJ_IND,	
+			HOUSE_ACCOUNT,	
+			RTRIM(POSITION_TYPE_IND) as POSITION_TYPE_IND,	
+			RTRIM(DIST_TABLE_ID) as DIST_TABLE_ID,	
+			RTRIM(REVERT_AGENT_ID) as REVERT_AGENT_ID,	
+			RTRIM(REVERT_AGENT_PRO) as REVERT_AGENT_PRO,	
+			SERVICE_DATE	
+		FROM ${schema}.ACR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentId">
+				AGENT_ID = #agentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentProfile">
+				AGENT_PROFILE = #agentProfile#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="hierarchyLevel">
+				HIERARCHY_LEVEL = #hierarchyLevel#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="contractTypeCode">
+				CONTRACT_TYPE_CODE = #contractTypeCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advancePlanCode">
+				ADVANCE_PLAN_CODE = #advancePlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revertLevel">
+				REVERT_LEVEL = #revertLevel#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reversionCode">
+				REVERSION_CODE = #reversionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="referralFeeInd">
+				REFERRAL_FEE_IND = #referralFeeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommissionInd">
+				NET_COMMISSION_IND = #netCommissionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommEligDte">
+				NET_COMM_ELIG_DTE = #netCommEligDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationReason">
+				TERMINATION_REASON = #terminationReason#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serviceFeeInd">
+				SERVICE_FEE_IND = #serviceFeeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="expenseAllowInd">
+				EXPENSE_ALLOW_IND = #expenseAllowInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="regionNumber">
+				REGION_NUMBER = #regionNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="waccIndicator">
+				WACC_INDICATOR = #waccIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dartEffectiveDte">
+				DART_EFFECTIVE_DTE = #dartEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dartTerminDte">
+				DART_TERMIN_DTE = #dartTerminDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentTerminStat">
+				AGENT_TERMIN_STAT = #agentTerminStat#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ficaInd">
+				FICA_IND = #ficaInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="translNumber">
+				TRANSL_NUMBER = #translNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateInd">
+				TEMPLATE_IND = #templateInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateId">
+				TEMPLATE_ID = #templateId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateSupId">
+				TEMPLATE_SUP_ID = #templateSupId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="templateSupPro">
+				TEMPLATE_SUP_PRO = #templateSupPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="brokerDealerNum">
+				BROKER_DEALER_NUM = #brokerDealerNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="bdBranchNum">
+				BD_BRANCH_NUM = #bdBranchNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="otherBdCode">
+				OTHER_BD_CODE = #otherBdCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="osjInd">
+				OSJ_IND = #osjInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="houseAccount">
+				HOUSE_ACCOUNT = #houseAccount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="positionTypeInd">
+				POSITION_TYPE_IND = #positionTypeInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="distTableId">
+				DIST_TABLE_ID = #distTableId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revertAgentId">
+				REVERT_AGENT_ID = #revertAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="revertAgentPro">
+				REVERT_AGENT_PRO = #revertAgentPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serviceDate">
+				SERVICE_DATE = #serviceDate#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<select id="selectAgentProfileFromACR" resultMap="ACRResult1" parameterClass="ACR">
+		SELECT AGENT_PROFILE
+		FROM ${schema}.ACR
+		WHERE
+			AGENT_ID = #agentId#
+		AND DIST_TABLE_ID = #distTableId# 
+		AND COMPANY_CODE = #companyCode#
+	</select>
+</sqlMap>

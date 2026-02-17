@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ENTITY % avmcommon SYSTEM "avmcommon.dtd">
+%avmcommon;
+<!ENTITY % common SYSTEM "common.dtd">
+%common;
+
+<!ELEMENT component (revision.history,
+                     specification,
+                     dev.details.component?,
+                     data,
+		     pgroup) >
+<!ATTLIST component
+	name  CDATA  #REQUIRED
+	merge (Y|N)  #IMPLIED
+	generateEdit (Y|N)  #IMPLIED	
+>
+
+<!-- Developer details for the whole use case -->
+
+<!ELEMENT dev.details.component EMPTY>
+<!ATTLIST dev.details.component
+	
+	customCodeClass		CDATA 			#IMPLIED	
+	applyCustomCodeTo       (both|action|trxaction) #IMPLIED
+	componentInterFace 	CDATA 			#IMPLIED	
+	productcode (A1 | A2 | A3A4 | A | T1 | U1 | U2 | U | NP | Blank)  #IMPLIED
+	existingJbo             CDATA                   #IMPLIED        
+        adopt.handler           CDATA                   #IMPLIED
+>
+
+<!-- Specification -->
+<!ELEMENT specification (business.overview?,
+						 ota.component.processing, 
+			 			 related.documents, 
+			 			 special.considerations)>
+
+<!ELEMENT ota.component.processing (table.lookup.fields?, 
+				    				page.errors) >

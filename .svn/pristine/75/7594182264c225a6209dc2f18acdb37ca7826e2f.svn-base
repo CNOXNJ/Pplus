@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="xgDb Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgDb.library.filename" value="${library.dir}/xgDb.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${xgDb.output}"/>
+		<uptodate property="xgDb.library.uptodate" targetfile="${xgDb.library.filename}">
+			<srcfiles dir="${xgDb.output}" />
+		</uptodate>
+		<antcall target="build.xgDb.library" />
+	</target>
+
+	<target name="build.xgDb.library" unless="xgDb.library.uptodate" depends="uptodateMessage">
+		<echo message="${xgDb Library Builder.indent}Building xgDb library..." />
+		<mkdir dir="${xgDb.output}" />
+		<jar jarfile="${xgDb.library.filename}">
+			<fileset dir="${xgDb.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="xgDb.library.uptodate">
+		<echo message="${xgDb Library Builder.indent}xgDb library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgDb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgDb Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

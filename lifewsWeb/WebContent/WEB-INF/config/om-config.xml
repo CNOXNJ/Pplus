@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="OMConfigBean" class="com.csc.fsg.life.om.OMConfigBean">
+		<property name="omStart">
+			<value type="boolean">false</value>
+		</property>
+
+		<!-- Polling Parameters -->
+		<property name="pollSleepTime" value="5" />
+		<!-- Permitted values sec,min,hr -->
+		<property name="pollUnits" value="min" />
+
+		<!-- Transaction code - 4 characters REQUIRED, allows ',' seperated-->
+		<!-- property name="trxCode" value="AE,NA" /-->
+		<property name="trxCode" value="AE,NA" />
+		<!-- Company code - 3 characters -->
+		<property name="companyCode" value="*" />
+
+		<!-- Masterid - 15 characters -->
+		<property name="masterId" value="*" />
+
+		<!-- Plancode - 6 characters -->
+		<property name="planCode" value="*" />
+
+		<!-- Product code - 2 characters -->
+		<property name="productCode" value="*" />
+
+		<!-- Statutory company - 3 characters -->
+		<property name="statCompany" value="*" />
+
+		<!-- Transaction Error Indicator - 1 characters -->
+		<property name="trxErrorInd" value="*" />
+
+		<!-- XML Process Indicator - 1 characters, Allowed are 'R' and 'E' -->
+		<property name="xmlProcessInd" value="R" />
+		<property name="timeStamp" value="*" />
+
+		<!-- Back-end parameters, value for environment is used to load the environmentBean
+			defined in the xmlg-config.xml which references jndi-config.xml-->
+		<property name="environment" value="VANTAGEG" />
+		<property name="hostCode" value="EBCDIC" />
+
+		<!-- Map configuration -->
+		<property name="events">
+			<map>
+				<entry key="AE">
+					<map>
+						<entry key="UniqueService" value-ref="AEEvent" />
+					</map>
+				</entry>
+			</map>
+		</property>
+	</bean>
+	<bean id="AEEvent" class="com.csc.fsg.life.om.MapConfigBean">
+		<property name="maps">
+			<list>
+				<value>1801BillExtractStAnnTrans</value>
+			</list>
+		</property>
+		<property name="dataExtractor" ref="FileCodeImpl" />
+		<property name="outputHandler" ref="FileWriter" />
+	</bean>
+	<bean id="FileCodeImpl" class="com.csc.fsg.life.om.extractor.FileCodesExtractor" />
+	<bean id="FileWriter" class="com.csc.fsg.life.om.output.OMFileWriter" />
+</beans>

@@ -1,0 +1,49 @@
+/*
+* THIS PROGRAM IS THE PROPERTY OF CSC FINANCIAL
+* SERVICES GROUP. IT MAY NOT BE COPIED IN WHOLE OR
+* IN PART WITHOUT THE EXPRESS WRITTEN CONSENT OF
+* CSC FINANCIAL SERVICES GROUP.
+*/
+/*------------Starting  TH21H*/
+package com.csc.fsg.life.pw.web.io.descriptor.v1;
+import com.csc.fsg.life.pw.web.io.Row;
+
+public class TH21HRow extends Row {
+public  	String	companyCode;
+public 	String	 getCompanyCode() {	return companyCode;}
+public void setCompanyCode(	String	newCompanyCode) {companyCode = newCompanyCode;}
+public  	String	tableSubset;
+public 	String	 getTableSubset() {	return tableSubset;}
+public void setTableSubset(	String	newTableSubset) {tableSubset = newTableSubset;}
+public  	String	effectiveDate;
+public 	String	 getEffectiveDate() {	return effectiveDate;}
+public void setEffectiveDate(	String	newEffectiveDate) {effectiveDate = newEffectiveDate;}
+public  	String	sexCode;
+public 	String	 getSexCode() {	return sexCode;}
+public void setSexCode(	String	newSexCode) {sexCode = newSexCode;}
+public  	String	premiumClassCode;
+public 	String	 getPremiumClassCode() {	return premiumClassCode;}
+public void setPremiumClassCode(	String	newPremiumClassCode) {premiumClassCode = newPremiumClassCode;}
+public  	String	maxPolicyDur;
+public 	String	 getMaxPolicyDur() {	return maxPolicyDur;}
+public void setMaxPolicyDur(	String	newMaxPolicyDur) {maxPolicyDur = newMaxPolicyDur;}
+public  	String	maxRiderIssAge;
+public 	String	 getMaxRiderIssAge() {	return maxRiderIssAge;}
+public void setMaxRiderIssAge(	String	newMaxRiderIssAge) {maxRiderIssAge = newMaxRiderIssAge;}
+public  	String	maxRiderDur;
+public 	String	 getMaxRiderDur() {	return maxRiderDur;}
+public void setMaxRiderDur(	String	newMaxRiderDur) {maxRiderDur = newMaxRiderDur;}
+public  	String	maxRiderAttdAge;
+public 	String	 getMaxRiderAttdAge() {	return maxRiderAttdAge;}
+public void setMaxRiderAttdAge(	String	newMaxRiderAttdAge) {maxRiderAttdAge = newMaxRiderAttdAge;}
+public  	String	currValueAmount;
+public 	String	 getCurrValueAmount() {	return currValueAmount;}
+public void setCurrValueAmount(	String	newCurrValueAmount) {currValueAmount = newCurrValueAmount;}
+public  	String	currValueUnits;
+public 	String	 getCurrValueUnits() {	return currValueUnits;}
+public void setCurrValueUnits(	String	newCurrValueUnits) {currValueUnits = newCurrValueUnits;}
+public  	String	favBasisPoints;
+public 	String	 getFavBasisPoints() {	return favBasisPoints;}
+public void setFavBasisPoints(	String	newFavBasisPoints) {favBasisPoints = newFavBasisPoints;}
+}
+/*------------End  TH21HTableRowDescp.java-----------*/

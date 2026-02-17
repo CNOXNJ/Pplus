@@ -1,0 +1,69 @@
+## Modifications: ENH855, ENH868
+##
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($isConditionalSubmit = $field.hasCustomConditionsWithConditionalSubmit())
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#set($hasDisableAndSetValueCond = $field.hasDisableAndSetValueConditions())
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column #if($field.ConditionallyHidden)rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true" immediate="false">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<h:outputText value="#{row.$fieldLeaf}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+#else
+					<t:inputCalendar id="$id" forceId="true" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" styleClass="textInput" currentDayCellClass="currentDayCell" 
+					                 renderAsPopup="true" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" value="#{row.$fieldLeaf}" converter="DateConverter" 
+#if($customDisableCond)
+ 									 displayValueOnly="#{row.${customDisableCond.function}}"
+#end
+					                 required="${field.isRequired()}" size="10" onblur="formatDate(this);" onchange="setFieldChange(true);"/>
+#end
+				</h:column>
+#else
+#if($field.ReadOnly)
+					<h:outputText id="$id" value="#{${backingBean}.$value}" styleClass="text"#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end>
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+#else
+					<t:inputCalendar id="$id" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" #if($hasDisableAndSetValueCond) valueChangeListener="#{$backingBean.${field.valueChangeListenerName}}"#end#if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}" #end
+					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{${backingBean}.$value}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="${field.isRequired()}" converter="DateConverter"
+#if($field.binding)
+									 binding="#{${backingBean}.$field.FieldUIComponentName}"
+#end
+#if($field.hasHideObjectConditions())
+                                     rendered="#{${backingBean}.${id}Rendered}"
+#end
+#if($customHideCond) 
+                                     rendered="#{${backingBean}.${customHideCond.function}}"
+#end
+#if($field.hasDisableObjectConditions())
+                                     disabled="#{${backingBean}.${id}Disabled}"
+#end
+#if($customDisableCond)
+ 									 displayValueOnly="#{${backingBean}.${customDisableCond.function}}" displayValueOnlyStyleClass="text"
+#end
+					                 onblur="formatDate(this);" #if(!${customCond.rerender})onchange="setFieldChange(true);$generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end"#end#if(${customCond.rerender})#else/#end>
+#if(${customCond.rerender})
+						<a4j:support id="${id}AjaxSupport" event="onchange" ajaxSingle="true"#if(${customCond.rerender.rerender}) reRender="${customCond.rerender.rerender}"#end onsubmit="onAjaxSubmit()" oncomplete="#if(${customCond.rerender.onRerenderComplete})${customCond.rerender.onRerenderComplete};#end setFieldChange(true);onAjaxComplete()" />
+					</t:inputCalendar>
+#end
+#end
+#end

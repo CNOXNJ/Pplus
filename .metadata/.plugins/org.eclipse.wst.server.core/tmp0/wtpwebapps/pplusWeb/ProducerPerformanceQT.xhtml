@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator">  
+  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/ProducerPerformanceQT_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.ProducerPerformanceQT" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{ProducerPerformanceQTBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="ProducerPerformanceQTBackingBean" value="#{ProducerPerformanceQTBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{ProducerPerformanceQTBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{ProducerPerformanceQTBackingBean.scrollOffset}" />
+	    <t:inputHidden id="requestStartTime" forceId="true" value="#{RequestTimerData.requestStartTime}" />
+	    <t:inputHidden id="currentRequestId" forceId="true" value="#{RequestTimerData.currentRequestId}"/>
+	    <t:inputHidden id="lastRequestId" forceId="true" value="#{RequestTimerData.lastRequestId}"/>
+	    <t:inputHidden id="lastRequestTime" forceId="true" value="#{RequestTimerData.lastRequestTime}"/>
+		<t:inputHidden id="quickview" forceId="true" value="true" />
+
+
+        <t:div style="margin-top:7px;">
+		<a name="goalsGroup"/>
+		<table style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%">
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.goalsAndAchievements} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<h:outputText value="#{msg.lastYear}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<h:outputText value="#{msg.priorYear}" styleClass="textLabel"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<h:outputText value="#{msg.companyAwardLevel}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemAwardLevelLastYearLabel" forceId="true" value="#{msg.goalItemAwardLevelLastYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemAwardLevelLastYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.awardLevelLastYear}" styleClass="text"/>
+
+					<t:message for="goalItemAwardLevelLastYear" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemAwardLevelPriorYearLabel" forceId="true" value="#{msg.goalItemAwardLevelPriorYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemAwardLevelPriorYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.awardLevelPriorYear}" styleClass="text"/>
+
+					<t:message for="goalItemAwardLevelPriorYear" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<h:outputText value="#{msg.partnershipAffiliations}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemPartnershipAffiliationsLastYearLabel" forceId="true" value="#{msg.goalItemPartnershipAffiliationsLastYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemPartnershipAffiliationsLastYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.partnershipAffiliationsLastYear}" styleClass="text"/>
+
+					<t:message for="goalItemPartnershipAffiliationsLastYear" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemPartnershipAffiliationsPriorYearLabel" forceId="true" value="#{msg.goalItemPartnershipAffiliationsPriorYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemPartnershipAffiliationsPriorYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.partnershipAffiliationsPriorYear}" styleClass="text"/>
+
+					<t:message for="goalItemPartnershipAffiliationsPriorYear" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="left">
+					<h:outputText value="#{msg.industryAchievements}" styleClass="textLabel"/>
+
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemIndustryAchievementsLastYearLabel" forceId="true" value="#{msg.goalItemIndustryAchievementsLastYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemIndustryAchievementsLastYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.industryAchievementsLastYear}" styleClass="text"/>
+
+					<t:message for="goalItemIndustryAchievementsLastYear" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="goalItemIndustryAchievementsPriorYearLabel" forceId="true" value="#{msg.goalItemIndustryAchievementsPriorYear}"/><span class="textLabelRequired"> </span>
+				</td>
+				<td>
+					<t:outputText id="goalItemIndustryAchievementsPriorYear" forceId="true" value="#{ProducerPerformanceQTBackingBean.goalItem.industryAchievementsPriorYear}" styleClass="text"/>
+
+					<t:message for="goalItemIndustryAchievementsPriorYear" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+		<table style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="100%">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td align="center">
+					<t:commandButton id="viewAchievementsBtn" forceId="true" styleClass="button"  action="#{ProducerPerformanceQTBackingBean.viewAchievementsLink}" value="#{msg.viewAchievementsBtn}" immediate="false"  onclick="return ViewAchievementsBtnOnClick()"/>
+
+
+				</td>
+			</tr>
+
+		</table>
+       </t:div>
+       
+      <center>
+      <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0" width="350" height="150" id="Column3D" >
+         <param name="movie" value="#{facesContext.externalContext.requestContextPath}/FusionCharts/Charts/FCF_Pie3D.swf" />
+         <param name="FlashVars" value="&amp;dataURL=#{facesContext.externalContext.requestContextPath}/FusionCharts/PerformanceChart/SalesStats.xml&amp;chartWidth=350&amp;chartHeight=200"/>
+         <param name="quality" value="high" />
+         <embed src="#{facesContext.externalContext.requestContextPath}/FusionCharts/Charts/FCF_Pie3D.swf" flashVars="&amp;dataURL=#{facesContext.externalContext.requestContextPath}/FusionCharts/PerformanceChart/SalesStats.xml&amp;chartWidth=350&amp;chartHeight=125" quality="high" width="350" height="200" name="Column3D" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" />
+      </object>
+
+      <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0" width="350" height="150" id="f2" >
+         <param name="movie" value="#{facesContext.externalContext.requestContextPath}/FusionCharts/Charts/FCF_Pie3D.swf" />
+         <param name="FlashVars" value="&amp;dataURL=#{facesContext.externalContext.requestContextPath}/FusionCharts/PerformanceChart/LoanStats.xml&amp;chartWidth=350&amp;chartHeight=200"/>
+         <param name="quality" value="high" />
+         <embed src="#{facesContext.externalContext.requestContextPath}/FusionCharts/Charts/FCF_Pie3D.swf" flashVars="&amp;dataURL=#{facesContext.externalContext.requestContextPath}/FusionCharts/PerformanceChart/LoanStats.xml&amp;chartWidth=350&amp;chartHeight=125" quality="high" width="350" height="200" name="Column3D" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" />
+      </object>
+
+	  </center>
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{ProducerPerformanceQTBackingBean.submit}" 
+           rendered="#{ProducerPerformanceQTBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{ProducerPerformanceQTBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

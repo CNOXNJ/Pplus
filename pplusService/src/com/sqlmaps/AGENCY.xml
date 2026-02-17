@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AGENCY">
+	
+	<typeAlias alias="AGENCY" type="com.csc.fsg.life.pplus.arch.bo.AgencyModelImpl" />
+	
+	<resultMap id="AGENCYResult" class="AGENCY">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agencyNumber" column="AGENCY_NUMBER" />
+		<result property="effectiveDte" column="EFFECTIVE_DTE" />
+		<result property="terminationDte" column="TERMINATION_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="agencyType" column="AGENCY_TYPE" />
+		<result property="agencyState" column="AGENCY_STATE" />
+		<result property="managementAgent" column="MANAGEMENT_AGENT" />
+		<result property="advIntRateCode" column="ADV_INT_RATE_CODE" />
+		<result property="secIntRateCode" column="SEC_INT_RATE_CODE" />
+		<result property="agencyName" column="AGENCY_NAME" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="aprCounter" column="APR_COUNTER" />
+		<result property="dartTranslate" column="DART_TRANSLATE" />
+		<result property="dartEffectiveDte" column="DART_EFFECTIVE_DTE" />
+		<result property="dartTerminDte" column="DART_TERMIN_DTE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAGENCY" resultMap="AGENCYResult" parameterClass="AGENCY">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENCY_NUMBER) as AGENCY_NUMBER,	
+			EFFECTIVE_DTE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			AGENCY_TYPE,	
+			RTRIM(AGENCY_STATE) as AGENCY_STATE,	
+			RTRIM(MANAGEMENT_AGENT) as MANAGEMENT_AGENT,	
+			RTRIM(ADV_INT_RATE_CODE) as ADV_INT_RATE_CODE,	
+			RTRIM(SEC_INT_RATE_CODE) as SEC_INT_RATE_CODE,	
+			RTRIM(AGENCY_NAME) as AGENCY_NAME,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			LAST_CHANGE_DTE,	
+			APR_COUNTER,	
+			RTRIM(DART_TRANSLATE) as DART_TRANSLATE,	
+			DART_EFFECTIVE_DTE,	
+			DART_TERMIN_DTE,	
+			TIME_STAMP	
+		FROM ${schema}.AGENCY WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENCY_NUMBER = #agencyNumber#
+	</select>
+	
+	<select id="selectListFromAGENCY" resultMap="AGENCYResult" parameterClass="AGENCY">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENCY_NUMBER) as AGENCY_NUMBER,	
+			EFFECTIVE_DTE,	
+			TERMINATION_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			AGENCY_TYPE,	
+			RTRIM(AGENCY_STATE) as AGENCY_STATE,	
+			RTRIM(MANAGEMENT_AGENT) as MANAGEMENT_AGENT,	
+			RTRIM(ADV_INT_RATE_CODE) as ADV_INT_RATE_CODE,	
+			RTRIM(SEC_INT_RATE_CODE) as SEC_INT_RATE_CODE,	
+			RTRIM(AGENCY_NAME) as AGENCY_NAME,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			LAST_CHANGE_DTE,	
+			APR_COUNTER,	
+			RTRIM(DART_TRANSLATE) as DART_TRANSLATE,	
+			DART_EFFECTIVE_DTE,	
+			DART_TERMIN_DTE,	
+			TIME_STAMP	
+		FROM ${schema}.AGENCY
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyNumber">
+				AGENCY_NUMBER = #agencyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDte">
+				EFFECTIVE_DTE = #effectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="terminationDte">
+				TERMINATION_DTE = #terminationDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyType">
+				AGENCY_TYPE = #agencyType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyState">
+				AGENCY_STATE = #agencyState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="managementAgent">
+				MANAGEMENT_AGENT = #managementAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advIntRateCode">
+				ADV_INT_RATE_CODE = #advIntRateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="secIntRateCode">
+				SEC_INT_RATE_CODE = #secIntRateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agencyName">
+				AGENCY_NAME = #agencyName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="aprCounter">
+				APR_COUNTER = #aprCounter#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dartTranslate">
+				DART_TRANSLATE = #dartTranslate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dartEffectiveDte">
+				DART_EFFECTIVE_DTE = #dartEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dartTerminDte">
+				DART_TERMIN_DTE = #dartTerminDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

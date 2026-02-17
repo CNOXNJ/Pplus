@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="TOB9O">
+	
+	<typeAlias alias="TOB9O" type="com.csc.fsg.life.pplus.arch.bo.Tob9oModelImpl" />
+	
+	<resultMap id="TOB9OResult" class="TOB9O">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="variationCode1" column="VARIATION_CODE_1" />
+		<result property="variationCode2" column="VARIATION_CODE_2" />
+		<result property="covPlanCode" column="COV_PLAN_CODE" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="finraCode1" column="FINRA_CODE_1" />
+		<result property="finraCode2" column="FINRA_CODE_2" />
+		<result property="finraCode3" column="FINRA_CODE_3" />
+		<result property="finraCode4" column="FINRA_CODE_4" />
+		<result property="finraCode5" column="FINRA_CODE_5" />
+		<result property="finraCode6" column="FINRA_CODE_6" />
+		<result property="finraCode7" column="FINRA_CODE_7" />
+		<result property="finraCode8" column="FINRA_CODE_8" />
+		<result property="finraCode9" column="FINRA_CODE_9" />
+		<result property="finraCode10" column="FINRA_CODE_10" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromTOB9O" resultMap="TOB9OResult" parameterClass="TOB9O">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			VARIATION_CODE_1,	
+			VARIATION_CODE_2,	
+			RTRIM(COV_PLAN_CODE) as COV_PLAN_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			RTRIM(FINRA_CODE_1) as FINRA_CODE_1,	
+			RTRIM(FINRA_CODE_2) as FINRA_CODE_2,	
+			RTRIM(FINRA_CODE_3) as FINRA_CODE_3,	
+			RTRIM(FINRA_CODE_4) as FINRA_CODE_4,	
+			RTRIM(FINRA_CODE_5) as FINRA_CODE_5,	
+			RTRIM(FINRA_CODE_6) as FINRA_CODE_6,	
+			RTRIM(FINRA_CODE_7) as FINRA_CODE_7,	
+			RTRIM(FINRA_CODE_8) as FINRA_CODE_8,	
+			RTRIM(FINRA_CODE_9) as FINRA_CODE_9,	
+			RTRIM(FINRA_CODE_10) as FINRA_CODE_10	
+		FROM ${schema}.TOB9O WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			STATE_CODE = #stateCode# AND			
+			VARIATION_CODE_1 = #variationCode1# AND			
+			VARIATION_CODE_2 = #variationCode2# AND			
+			COV_PLAN_CODE = #covPlanCode# AND			
+			EFFECTIVE_DATE = #effectiveDate# AND			
+			USER_AREA = #userArea# AND			
+			FINRA_CODE_1 = #finraCode1# AND			
+			FINRA_CODE_2 = #finraCode2# AND			
+			FINRA_CODE_3 = #finraCode3# AND			
+			FINRA_CODE_4 = #finraCode4# AND			
+			FINRA_CODE_5 = #finraCode5# AND			
+			FINRA_CODE_6 = #finraCode6# AND			
+			FINRA_CODE_7 = #finraCode7# AND			
+			FINRA_CODE_8 = #finraCode8# AND			
+			FINRA_CODE_9 = #finraCode9# AND			
+			FINRA_CODE_10 = #finraCode10#
+	</select>
+	
+	<select id="selectListFromTOB9O" resultMap="TOB9OResult" parameterClass="TOB9O">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			VARIATION_CODE_1,	
+			VARIATION_CODE_2,	
+			RTRIM(COV_PLAN_CODE) as COV_PLAN_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			RTRIM(FINRA_CODE_1) as FINRA_CODE_1,	
+			RTRIM(FINRA_CODE_2) as FINRA_CODE_2,	
+			RTRIM(FINRA_CODE_3) as FINRA_CODE_3,	
+			RTRIM(FINRA_CODE_4) as FINRA_CODE_4,	
+			RTRIM(FINRA_CODE_5) as FINRA_CODE_5,	
+			RTRIM(FINRA_CODE_6) as FINRA_CODE_6,	
+			RTRIM(FINRA_CODE_7) as FINRA_CODE_7,	
+			RTRIM(FINRA_CODE_8) as FINRA_CODE_8,	
+			RTRIM(FINRA_CODE_9) as FINRA_CODE_9,	
+			RTRIM(FINRA_CODE_10) as FINRA_CODE_10	
+		FROM ${schema}.TOB9O
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="variationCode1">
+				VARIATION_CODE_1 = #variationCode1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="variationCode2">
+				VARIATION_CODE_2 = #variationCode2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="covPlanCode">
+				COV_PLAN_CODE = #covPlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode1">
+				FINRA_CODE_1 = #finraCode1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode2">
+				FINRA_CODE_2 = #finraCode2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode3">
+				FINRA_CODE_3 = #finraCode3#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode4">
+				FINRA_CODE_4 = #finraCode4#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode5">
+				FINRA_CODE_5 = #finraCode5#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode6">
+				FINRA_CODE_6 = #finraCode6#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode7">
+				FINRA_CODE_7 = #finraCode7#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode8">
+				FINRA_CODE_8 = #finraCode8#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode9">
+				FINRA_CODE_9 = #finraCode9#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="finraCode10">
+				FINRA_CODE_10 = #finraCode10#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

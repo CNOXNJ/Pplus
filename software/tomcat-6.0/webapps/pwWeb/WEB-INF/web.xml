@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5" metadata-complete="true">
+
+	<display-name>Product Wizard Web Application</display-name>
+
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>
+			/WEB-INF/config/*.xml
+			classpath*:config/moduleContext.xml
+			/WEB-INF/classes/tableConstraints.xml
+		</param-value>
+	</context-param>
+
+    <listener>
+		<listener-class>
+			org.springframework.web.context.ContextLoaderListener
+		</listener-class>
+	</listener>
+
+	<servlet id="Servlet_1">
+		<servlet-name>ControllerServlet</servlet-name>
+		<servlet-class>
+			com.csc.fsg.life.pw.web.controller.ControllerServlet
+		</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet>
+		<description></description>
+		<display-name>LogServlet</display-name>
+		<servlet-name>LogServlet</servlet-name>
+		<servlet-class>
+			com.csc.fsg.life.pw.web.controller.LogServlet
+		</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>ControllerServlet</servlet-name>
+		<url-pattern>/action</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>LogServlet</servlet-name>
+		<url-pattern>/LogServlet</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>LogServlet</servlet-name>
+		<url-pattern>/Log</url-pattern>
+	</servlet-mapping>
+
+	<session-config id="SessionConfig_1">
+		<session-timeout>60</session-timeout>
+	</session-config>
+
+	<mime-mapping id="MimeMapping_1">
+		<extension>jnlp</extension>
+		<mime-type>application/x-java-jnlp-file</mime-type>
+	</mime-mapping>
+
+	<welcome-file-list id="WelcomeFileList_1">
+		<welcome-file>Welcome.html</welcome-file>
+	</welcome-file-list>
+	<env-entry>
+		<description>Auto Generated - SDO Datasource connection to jdbc:db2://ntdb2luwd01:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>avmDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://ntdb2luwd01:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,avmconn,avmc0nn#</env-entry-value>
+	</env-entry>
+	<env-entry>
+		<description>Auto Generated - SDO Datasource connection to jdbc:db2://db0t.cncplex1.conseco.com:5060/DB0T:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>cdApplDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://db0t.cncplex1.conseco.com:5060/DB0T:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,DPPSCON,PPS45TST</env-entry-value>
+	</env-entry>
+	<env-entry>
+		<description>Auto Generated - SDO Datasource connection to jdbc:db2://db0t.cncplex1.conseco.com:5060/DB0T:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>cdBusinessRules</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://db0t.cncplex1.conseco.com:5060/DB0T:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,DPPSCON,PPS45TST</env-entry-value>
+	</env-entry>
+	<resource-ref id="ResourceRef_1146663113453">
+		<description>AVM DataSource</description>
+		<res-ref-name>jdbc/avmDataSource</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+	<resource-ref id="ResourceRef_1146663187187">
+		<description>PW APPL DataSource</description>
+		<res-ref-name>jdbc/cdApplDataSource</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+	<resource-ref id="ResourceRef_1146668965578">
+		<description>PW Business Rules DataSource</description>
+		<res-ref-name>jdbc/cdBusinessRules</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+</web-app>
+

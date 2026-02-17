@@ -1,0 +1,12 @@
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#if($field.InTable)
+				<h:column>
+					<f:facet name="header">
+				       <h:outputText value="#{msg.$id}" />
+					</f:facet>
+					<t:commandButton id="$id" forceId="true" styleClass="button" #if ($action) action="$action"#end value="#{msg.$id}" immediate="$immediate" #if ($onclick) onclick="return $onclick"#end/>
+				</h:column>
+#else
+					<t:commandButton id="$id" forceId="true" styleClass="button" #if ($action) action="$action"#end value="#{msg.$id}" immediate="$immediate" #if ($onclick) onclick="return $onclick"#end#if($customDisableCond) disabled="#{${backingBean}.${customDisableCond.function}}"#end#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end#if($field.hasFunctionalIdentifier()) rendered="#{${backingBean}.${id}Allowed}"#end/>
+#end

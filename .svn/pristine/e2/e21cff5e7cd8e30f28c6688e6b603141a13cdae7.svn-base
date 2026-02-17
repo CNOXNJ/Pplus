@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PFCF">
+	
+	<typeAlias alias="PFCF" type="com.csc.fsg.life.pplus.arch.bo.PfcfModelImpl" />
+	
+	<resultMap id="PFCFResult" class="PFCF">
+		<result property="companyCd" column="COMPANY_CD" />
+		<result property="freqCd" column="FREQ_CD" />
+		<result property="freqCategory" column="FREQ_CATEGORY" />
+		<result property="freqValue" column="FREQ_VALUE" />
+		<result property="freqDayRange" column="FREQ_DAY_RANGE" />
+		<result property="electedDt1" column="ELECTED_DT_1" />
+		<result property="electedDt2" column="ELECTED_DT_2" />
+		<result property="electedDt3" column="ELECTED_DT_3" />
+		<result property="electedDt4" column="ELECTED_DT_4" />
+		<result property="electedDt5" column="ELECTED_DT_5" />
+		<result property="nextPayDtR" column="NEXT_PAY_DT_R" />
+		<result property="useCounter" column="USE_COUNTER" />
+		<result property="thisMakes50Byte" column="THIS_MAKES_50_BYTE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPFCF" resultMap="PFCFResult" parameterClass="PFCF">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(FREQ_CD) as FREQ_CD,	
+			FREQ_CATEGORY,	
+			RTRIM(FREQ_VALUE) as FREQ_VALUE,	
+			FREQ_DAY_RANGE,	
+			ELECTED_DT_1,	
+			ELECTED_DT_2,	
+			ELECTED_DT_3,	
+			ELECTED_DT_4,	
+			ELECTED_DT_5,	
+			NEXT_PAY_DT_R,	
+			USE_COUNTER,	
+			RTRIM(THIS_MAKES_50_BYTE) as THIS_MAKES_50_BYTE,	
+			TIME_STAMP	
+		FROM ${schema}.PFCF WHERE 
+			COMPANY_CD = #companyCd# AND			
+			FREQ_CD = #freqCd#
+	</select>
+	
+	<select id="selectListFromPFCF" resultMap="PFCFResult" parameterClass="PFCF">
+		SELECT 
+			RTRIM(COMPANY_CD) as COMPANY_CD,	
+			RTRIM(FREQ_CD) as FREQ_CD,	
+			FREQ_CATEGORY,	
+			RTRIM(FREQ_VALUE) as FREQ_VALUE,	
+			FREQ_DAY_RANGE,	
+			ELECTED_DT_1,	
+			ELECTED_DT_2,	
+			ELECTED_DT_3,	
+			ELECTED_DT_4,	
+			ELECTED_DT_5,	
+			NEXT_PAY_DT_R,	
+			USE_COUNTER,	
+			RTRIM(THIS_MAKES_50_BYTE) as THIS_MAKES_50_BYTE,	
+			TIME_STAMP	
+		FROM ${schema}.PFCF
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCd">
+				COMPANY_CD = #companyCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="freqCd">
+				FREQ_CD = #freqCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="freqCategory">
+				FREQ_CATEGORY = #freqCategory#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="freqValue">
+				FREQ_VALUE = #freqValue#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="freqDayRange">
+				FREQ_DAY_RANGE = #freqDayRange#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="electedDt1">
+				ELECTED_DT_1 = #electedDt1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="electedDt2">
+				ELECTED_DT_2 = #electedDt2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="electedDt3">
+				ELECTED_DT_3 = #electedDt3#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="electedDt4">
+				ELECTED_DT_4 = #electedDt4#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="electedDt5">
+				ELECTED_DT_5 = #electedDt5#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextPayDtR">
+				NEXT_PAY_DT_R = #nextPayDtR#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="useCounter">
+				USE_COUNTER = #useCounter#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="thisMakes50Byte">
+				THIS_MAKES_50_BYTE = #thisMakes50Byte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

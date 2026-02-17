@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVPAGE">
+
+  <typeAlias alias="AVPAGE" type="com.csc.fsg.life.avm.arch.bo.AvpageModelImpl" />
+  <typeAlias alias="AvailablePage" type="com.csc.fsg.life.avm.arch.bo.AvailablePagesModelImpl" />
+
+  <resultMap id="AVPAGEResult" class="AVPAGE">
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="AvailablePageResult" class="AvailablePage">
+    <result property="applId" column="APPL_ID" />
+    <result property="applDesc" column="APPL_DESC" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVPAGE" resultMap="AVPAGEResult" parameterClass="AVPAGE">
+      SELECT RTRIM(PAGE_KEY) as PAGE_KEY, 
+             RTRIM(PAGE_ID) as PAGE_ID, 
+             RTRIM(PAGE_DESC) as PAGE_DESC, 
+             RTRIM(APPL_KEY) as APPL_KEY, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVPAGE 
+       WHERE PAGE_KEY = #pageKey# 
+         AND PAGE_ID = #pageId# 
+         AND PAGE_DESC = #pageDesc# 
+         AND APPL_KEY = #applKey# 
+         AND LST_CHANGED_BY = #lstChangedBy# 
+         AND LST_CHANGE_DATE = #lstChangeDate# 
+         AND TIME_STAMP = #timeStamp#
+  </select>
+
+  <select id="selectListFromAVPAGE" resultMap="AVPAGEResult" parameterClass="AVPAGE">
+      SELECT RTRIM(PAGE_KEY) as PAGE_KEY, 
+             RTRIM(PAGE_ID) as PAGE_ID, 
+             RTRIM(PAGE_DESC) as PAGE_DESC, 
+             RTRIM(APPL_KEY) as APPL_KEY,
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVPAGE
+        <dynamic prepend="where">
+          <isNotEmpty prepend="AND" property="pageKey">
+             PAGE_KEY = #pageKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="pageId">
+             PAGE_ID = #pageId#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="pageDesc">
+             PAGE_DESC = #pageDesc#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="applKey">
+             APPL_KEY = #applKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+        </dynamic>
+        ORDER BY PAGE_ID
+  </select>
+
+  <select id="fetchAvailablePages" resultMap="AvailablePageResult" parameterClass="AVPAGE">
+      SELECT RTRIM(AVPAGE.PAGE_KEY) as PAGE_KEY, 
+             RTRIM(AVPAGE.PAGE_ID) as PAGE_ID, 
+             RTRIM(AVPAGE.PAGE_DESC) as PAGE_DESC,
+             RTRIM(AVPAGE.APPL_KEY) as APPL_KEY, 
+             RTRIM(AVPAGE.LST_CHANGED_BY) as LST_CHANGED_BY, 
+             AVPAGE.LST_CHANGE_DATE, 
+             AVPAGE.TIME_STAMP,
+             RTRIM(AVAPPL.APPL_ID) as APPL_ID, 
+             RTRIM(AVAPPL.APPL_DESC) as APPL_DESC 
+        FROM ${schema}.AVPAGE as AVPAGE, 
+             ${schema}.AVAPPL as AVAPPL
+       WHERE AVPAGE.APPL_KEY = AVAPPL.APPL_KEY
+          <isNotEmpty prepend="AND" property="pageKey">
+             AVPAGE.PAGE_KEY = #pageKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="pageId">
+             AVPAGE.PAGE_ID like '%$pageId$%'
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="pageDesc">
+             UPPER(AVPAGE.PAGE_DESC) like '%$pageDesc$%'
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="applKey">
+             AVPAGE.APPL_KEY = #applKey#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangedBy">
+             AVPAGE.LST_CHANGED_BY = #lstChangedBy#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="lstChangeDate">
+             AVPAGE.LST_CHANGE_DATE = #lstChangeDate#
+          </isNotEmpty>
+          <isNotEmpty prepend="AND" property="timeStamp">
+             AVPAGE.TIME_STAMP = #timeStamp#
+          </isNotEmpty>
+       ORDER BY AVAPPL.APPL_ID
+  </select>
+
+  <insert id="insertAVPAGE" parameterClass="AVPAGE">
+      INSERT 
+        INTO ${schema}.AVPAGE ( 
+                    PAGE_KEY, 
+                    PAGE_ID, 
+                    PAGE_DESC, 
+                    APPL_KEY, 
+                    LST_CHANGED_BY ) 
+       VALUES ( #pageKey#, 
+                #pageId#, 
+                #pageDesc#, 
+                #applKey#, 
+                #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVPAGE" parameterClass="AVPAGE">
+      UPDATE ${schema}.AVPAGE 
+         SET PAGE_ID = #pageId#, 
+             PAGE_DESC = #pageDesc#, 
+             APPL_KEY = #applKey#, 
+             LST_CHANGED_BY = #lstChangedBy#,
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT 
+       WHERE PAGE_KEY = #pageKey#
+  </update>
+
+  <delete id="deleteAVPAGE" parameterClass="AVPAGE">
+      DELETE 
+        FROM ${schema}.AVPAGE 
+       WHERE PAGE_KEY = #pageKey#
+  </delete>
+  
+</sqlMap>

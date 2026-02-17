@@ -1,0 +1,11 @@
+#if($field.InTable)
+						<td class="list-column-left">
+							<input type="checkbox" name="$id" title="$field.label"/>
+						</td>
+#else
+#if($field.ReadOnly)
+					<span class="text">Read Only</span>
+#else
+					<input type="checkbox" name="$id" title="$field.label" onclick="$generator.renderAbstractFieldConditionCall($field)"/>
+#end
+#end

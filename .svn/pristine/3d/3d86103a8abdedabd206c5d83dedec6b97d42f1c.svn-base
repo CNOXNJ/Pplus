@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="MPR">
+	
+	<typeAlias alias="MPR" type="com.csc.fsg.life.pplus.arch.bo.MprModelImpl" />
+	
+	<resultMap id="MPRResult" class="MPR">
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="taxNumber" column="TAX_NUMBER" />
+		<result property="taxSuffix" column="TAX_SUFFIX" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="namePrefix" column="NAME_PREFIX" />
+		<result property="nameSuffix" column="NAME_SUFFIX" />
+		<result property="sexCode" column="SEX_CODE" />
+		<result property="birthDte" column="BIRTH_DTE" />
+		<result property="corporateName" column="CORPORATE_NAME" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="corpTaxNumber" column="CORP_TAX_NUMBER" />
+		<result property="corpTaxSuffix" column="CORP_TAX_SUFFIX" />
+		<result property="termAlert" column="TERM_ALERT" />
+		<result property="agentAprCount" column="AGENT_APR_COUNT" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="overCtrNumber" column="OVER_CTR_NUMBER" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="middleName" column="MIDDLE_NAME" />
+		<result property="nationalProdNo" column="NATIONAL_PROD_NO" />
+		<!-- SHK -->
+		<result property="nationalPrdcrNum" column="NATIONAL_PRDCR_NUM" />
+		<result property="entityId" column="ENTITY_ID" />
+		<!-- SHK -->
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromMPR" resultMap="MPRResult" parameterClass="MPR">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(TAX_NUMBER) as TAX_NUMBER,	
+			TAX_SUFFIX,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			SEX_CODE,	
+			BIRTH_DTE,	
+			RTRIM(CORPORATE_NAME) as CORPORATE_NAME,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(CORP_TAX_NUMBER) as CORP_TAX_NUMBER,	
+			CORP_TAX_SUFFIX,	
+			TERM_ALERT,	
+			AGENT_APR_COUNT,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(OVER_CTR_NUMBER) as OVER_CTR_NUMBER,	
+			TIME_STAMP,	
+			RTRIM(MIDDLE_NAME) as MIDDLE_NAME,	
+			RTRIM(NATIONAL_PROD_NO) as NATIONAL_PROD_NO	
+			,RTRIM(NATIONAL_PRDCR_NUM) as NATIONAL_PRDCR_NUM
+			,RTRIM(ENTITY_ID) as ENTITY_ID
+		FROM ${schema}.MPR WHERE 
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			MSTR_COMPANY_CODE = #mstrCompanyCode#
+	</select>
+	
+	<select id="selectListFromMPR" resultMap="MPRResult" parameterClass="MPR">
+		SELECT 
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(TAX_NUMBER) as TAX_NUMBER,	
+			TAX_SUFFIX,	
+			RTRIM(LAST_NAME) as LAST_NAME,	
+			RTRIM(FIRST_NAME) as FIRST_NAME,	
+			RTRIM(NAME_PREFIX) as NAME_PREFIX,	
+			RTRIM(NAME_SUFFIX) as NAME_SUFFIX,	
+			SEX_CODE,	
+			BIRTH_DTE,	
+			RTRIM(CORPORATE_NAME) as CORPORATE_NAME,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(CORP_TAX_NUMBER) as CORP_TAX_NUMBER,	
+			CORP_TAX_SUFFIX,	
+			TERM_ALERT,	
+			AGENT_APR_COUNT,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(OVER_CTR_NUMBER) as OVER_CTR_NUMBER,	
+			TIME_STAMP,	
+			RTRIM(MIDDLE_NAME) as MIDDLE_NAME,	
+			RTRIM(NATIONAL_PROD_NO) as NATIONAL_PROD_NO	
+			,RTRIM(NATIONAL_PRDCR_NUM) as NATIONAL_PRDCR_NUM	
+			,RTRIM(ENTITY_ID) as ENTITY_ID	
+		FROM ${schema}.MPR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxNumber">
+				TAX_NUMBER = #taxNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxSuffix">
+				TAX_SUFFIX = #taxSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastName">
+				LAST_NAME = #lastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="firstName">
+				FIRST_NAME = #firstName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="namePrefix">
+				NAME_PREFIX = #namePrefix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nameSuffix">
+				NAME_SUFFIX = #nameSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="sexCode">
+				SEX_CODE = #sexCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="birthDte">
+				BIRTH_DTE = #birthDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corporateName">
+				CORPORATE_NAME = #corporateName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corpTaxNumber">
+				CORP_TAX_NUMBER = #corpTaxNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="corpTaxSuffix">
+				CORP_TAX_SUFFIX = #corpTaxSuffix#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="termAlert">
+				TERM_ALERT = #termAlert#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agentAprCount">
+				AGENT_APR_COUNT = #agentAprCount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="overCtrNumber">
+				OVER_CTR_NUMBER = #overCtrNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="middleName">
+				MIDDLE_NAME = #middleName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nationalProdNo">
+				NATIONAL_PROD_NO = #nationalProdNo#
+			</isNotEmpty>
+			<isNotEmpty prepend="OR" property="nationalPrdcrNum">
+				NATIONAL_PRDCR_NUM = #nationalPrdcrNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="OR" property="entityId">
+				ENTITY_ID = #entityId#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

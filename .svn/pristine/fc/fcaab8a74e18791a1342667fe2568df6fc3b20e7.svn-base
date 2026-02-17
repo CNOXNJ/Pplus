@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="COMPFA">
+	
+	<typeAlias alias="COMPFA" type="com.csc.fsg.life.pplus.arch.bo.CompfaModelImpl" />
+	
+	<resultMap id="COMPFAResult" class="COMPFA">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agtAcctId" column="AGT_ACCT_ID" />
+		<result property="statusCd" column="STATUS_CD" />
+		<result property="acctDescrip" column="ACCT_DESCRIP" />
+		<result property="acctAbrevDescrip" column="ACCT_ABREV_DESCRIP" />
+		<result property="acctTypeCode" column="ACCT_TYPE_CODE" />
+		<result property="debitCreditInd" column="DEBIT_CREDIT_IND" />
+		<result property="processFreqCode" column="PROCESS_FREQ_CODE" />
+		<result property="minAcctBal" column="MIN_ACCT_BAL" />
+		<result property="maxAcctBal" column="MAX_ACCT_BAL" />
+		<result property="reportableFlag" column="REPORTABLE_FLAG" />
+		<result property="taxableFlag" column="TAXABLE_FLAG" />
+		<result property="debitAcctFlag" column="DEBIT_ACCT_FLAG" />
+		<result property="annualIntRate" column="ANNUAL_INT_RATE" />
+		<result property="intCalcFreq" column="INT_CALC_FREQ" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromCOMPFA" resultMap="COMPFAResult" parameterClass="COMPFA">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGT_ACCT_ID) as AGT_ACCT_ID,	
+			STATUS_CD,	
+			RTRIM(ACCT_DESCRIP) as ACCT_DESCRIP,	
+			RTRIM(ACCT_ABREV_DESCRIP) as ACCT_ABREV_DESCRIP,	
+			ACCT_TYPE_CODE,	
+			DEBIT_CREDIT_IND,	
+			RTRIM(PROCESS_FREQ_CODE) as PROCESS_FREQ_CODE,	
+			MIN_ACCT_BAL,	
+			MAX_ACCT_BAL,	
+			REPORTABLE_FLAG,	
+			TAXABLE_FLAG,	
+			DEBIT_ACCT_FLAG,	
+			ANNUAL_INT_RATE,	
+			RTRIM(INT_CALC_FREQ) as INT_CALC_FREQ,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.COMPFA WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGT_ACCT_ID = #agtAcctId#
+	</select>
+	
+	<select id="selectListFromCOMPFA" resultMap="COMPFAResult" parameterClass="COMPFA">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGT_ACCT_ID) as AGT_ACCT_ID,	
+			STATUS_CD,	
+			RTRIM(ACCT_DESCRIP) as ACCT_DESCRIP,	
+			RTRIM(ACCT_ABREV_DESCRIP) as ACCT_ABREV_DESCRIP,	
+			ACCT_TYPE_CODE,	
+			DEBIT_CREDIT_IND,	
+			RTRIM(PROCESS_FREQ_CODE) as PROCESS_FREQ_CODE,	
+			MIN_ACCT_BAL,	
+			MAX_ACCT_BAL,	
+			REPORTABLE_FLAG,	
+			TAXABLE_FLAG,	
+			DEBIT_ACCT_FLAG,	
+			ANNUAL_INT_RATE,	
+			RTRIM(INT_CALC_FREQ) as INT_CALC_FREQ,	
+			LAST_CHANGE_DTE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			TIME_STAMP	
+		FROM ${schema}.COMPFA
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="agtAcctId">
+				AGT_ACCT_ID = #agtAcctId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusCd">
+				STATUS_CD = #statusCd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctDescrip">
+				ACCT_DESCRIP = #acctDescrip#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctAbrevDescrip">
+				ACCT_ABREV_DESCRIP = #acctAbrevDescrip#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="acctTypeCode">
+				ACCT_TYPE_CODE = #acctTypeCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitCreditInd">
+				DEBIT_CREDIT_IND = #debitCreditInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="processFreqCode">
+				PROCESS_FREQ_CODE = #processFreqCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="minAcctBal">
+				MIN_ACCT_BAL = #minAcctBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxAcctBal">
+				MAX_ACCT_BAL = #maxAcctBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="reportableFlag">
+				REPORTABLE_FLAG = #reportableFlag#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="taxableFlag">
+				TAXABLE_FLAG = #taxableFlag#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="debitAcctFlag">
+				DEBIT_ACCT_FLAG = #debitAcctFlag#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="annualIntRate">
+				ANNUAL_INT_RATE = #annualIntRate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="intCalcFreq">
+				INT_CALC_FREQ = #intCalcFreq#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<insert id="insertCOMPFA" parameterClass="COMPFA">
+		INSERT into ${schema}.COMPFA(
+			COMPANY_CODE,	
+			AGT_ACCT_ID,	
+			STATUS_CD,	
+			ACCT_DESCRIP,	
+			ACCT_ABREV_DESCRIP,	
+			ACCT_TYPE_CODE,	
+			PROCESS_FREQ_CODE	
+			) VALUES (
+				#companyCode#,
+				#agtAcctId#,
+				#statusCd#,
+				#acctDescrip#,
+				#acctAbrevDescrip#,
+				#acctTypeCode#,
+				#processFreqCode#
+			)
+	</insert>
+	<update id="updateCOMPFA" parameterClass="COMPFA">
+		UPDATE ${schema}.COMPFA SET 
+			STATUS_CD = #statusCd#,
+			ACCT_DESCRIP = #acctDescrip#,
+			ACCT_ABREV_DESCRIP = #acctAbrevDescrip#,
+			ACCT_TYPE_CODE = #acctTypeCode#,
+			DEBIT_CREDIT_IND = #debitCreditInd#,
+			PROCESS_FREQ_CODE = #processFreqCode#,
+			MIN_ACCT_BAL = #minAcctBal#,
+			MAX_ACCT_BAL = #maxAcctBal#,
+			REPORTABLE_FLAG = #reportableFlag#,
+			TAXABLE_FLAG = #taxableFlag#,
+			DEBIT_ACCT_FLAG = #debitAcctFlag#,
+			ANNUAL_INT_RATE = #annualIntRate#,
+			INT_CALC_FREQ = #intCalcFreq#,			
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGT_ACCT_ID = #agtAcctId#
+	</update>
+</sqlMap>

@@ -1,0 +1,18 @@
+#set($customCond = $group.CustomHideJavaCondition)
+		<div#if($group.borderWidth == "Y") class="section"#else style="margin-top:7px;"#end>
+		<a name="$group.name"/>
+	    <t:collapsiblePanel value="true" title="$group.label" styleClass="textTitle"#if($customCond) rendered="#{${backingBean}.${customCond.function}}"#end>
+#set($colCount = $group.layout.numColumns * 2)
+          <h:panelGrid columns="$colCount" columnClasses="textLabel, text">
+#set($fields = $group.getAllFieldsInLayoutOrder(false, false))
+#foreach($field in $fields)
+#if ($generator.isPresentationGroupSpec($field))
+$generator.renderGroup($field)
+#else
+$generator.renderLabel($field)
+$generator.renderField($field)
+#end
+#end
+          </h:panelGrid>
+        </t:collapsiblePanel>
+		</div>

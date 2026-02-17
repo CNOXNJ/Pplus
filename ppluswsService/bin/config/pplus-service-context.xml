@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	This configuration file holds the configuration for all Object Services
+	used by the XMLG web services runtime.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd" >
+
+	<bean id="agentAdvancesObject" class="com.csc.fsg.life.pplus.sm.service.AgentAdvancesObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="agentAdvancesService" />
+	</bean>
+	<bean id="agentNameAddressObject" class="com.csc.fsg.life.pplus.sm.service.AgentNameAddrObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="agentDemographicsService" />
+	</bean>
+	<bean id="agentValidationObject" class="com.csc.fsg.life.pplus.sm.service.AgentValidationObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="agentValidationService" />
+	</bean>
+	<bean id="agentCancellationObject" class="com.csc.fsg.life.pplus.sm.service.AgentCancellationObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="agentAdvancesCancelService" />
+	</bean>
+	<bean id="agentProfileInquiryObject" class="com.csc.fsg.life.pplus.sm.service.AgentProfileInquiryObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="agentProfileService" />
+	</bean>
+	<bean id="taxIdSearchObject" class="com.csc.fsg.life.pplus.sm.service.TaxIdInquiryObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="taxIdSearchService" />
+	</bean>
+	<bean id="ProducerSummaryObject" class="com.csc.fsg.life.pplus.sm.service.ProducerSummaryObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="producerSummaryService" />
+	</bean>
+	<bean id="PendingPayObject" class="com.csc.fsg.life.pplus.sm.service.PendingPayObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="pendingPayService" />
+	</bean>
+	<bean id="ProducerAddressesObject" class="com.csc.fsg.life.pplus.sm.service.ProducerAddressesObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="officeMaintenanceMultiAddressService" />
+	</bean>
+	<bean id="ProducerAddressesUpdateObject" class="com.csc.fsg.life.pplus.sm.service.ProducerAddressesUpdateObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="addressTemplateMaintenanceService" />
+	</bean>
+	<bean id="ProducerAddressesAddObject" class="com.csc.fsg.life.pplus.sm.service.ProducerAddressesAddObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="addressTemplateMaintenanceService" />
+	</bean>
+	<bean id="ProducerAddressesDeleteObject" class="com.csc.fsg.life.pplus.sm.service.ProducerAddressesDeleteObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="addressTemplateMaintenanceService" />
+	</bean>
+	<bean id="CommInquiryObject" class="com.csc.fsg.life.pplus.sm.service.CommInquiryObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="producerTemplateAddInitService" />
+	</bean>
+	<bean id="CommUpdateObject" class="com.csc.fsg.life.pplus.sm.service.CommUpdateObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="producerInqChgDelService" />
+		<property name="inquireService" ref="producerTemplateAddInitService" />
+	</bean>
+	
+	<bean id="CommChangeObject" class="com.csc.fsg.life.pplus.sm.service.CommChangeObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="producerInqChgDelService" />
+		<property name="inquireService" ref="producerTemplateAddInitService" />
+	</bean>
+	<bean id="CommDeleteObject" class="com.csc.fsg.life.pplus.sm.service.CommDeleteObjectService" scope="prototype">
+		<property name="userContext" ref="userContext" />
+		<property name="service" ref="producerInqChgDelService" />
+		<property name="inquireService" ref="producerTemplateAddInitService" />
+	</bean>
+</beans>

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5" metadata-complete="true">
+	<display-name>pplus</display-name>
+
+	<!-- Use Documents Saved as *.xhtml -->
+	<context-param>
+		<param-name>javax.faces.DEFAULT_SUFFIX</param-name>
+		<param-value>.xhtml</param-value>
+	</context-param>
+
+	<context-param>
+		<param-name>facelets.LIBRARIES</param-name>
+		<param-value>
+			/WEB-INF/tomahawk.taglib.xml;/WEB-INF/accelerator.taglib.xml
+		</param-value>
+	</context-param>
+
+	<context-param>
+		<param-name>facelets.SKIP_COMMENTS</param-name>
+		<param-value>false</param-value>
+	</context-param>
+  
+	<!-- Special Debug Output for Development -->
+	<context-param>
+		<param-name>facelets.DEVELOPMENT</param-name>
+		<param-value>false</param-value>
+	</context-param>
+
+	<!-- Spring Context Configuration -->
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>
+		classpath*:config/moduleContext.xml
+			/WEB-INF/dataAccessContext.xml
+			/WEB-INF/pplusConfigContext.xml			
+			/WEB-INF/applicationConfig.xml
+			/WEB-INF/navigation/*.xml
+			/WEB-INF/iconbar.xml
+			/WEB-INF/sliders.xml
+		</param-value>
+	</context-param>
+	
+	<context-param>
+		<description>
+			State saving method: "client" or "server" (= default) See
+			JSF Specification 2.5.2
+		</description>
+		<param-name>javax.faces.STATE_SAVING_METHOD</param-name>
+		<param-value>server</param-value>
+	</context-param>
+
+	<context-param>
+		<description>
+			RichFaces supports dynamic skinnability of its components. 
+			This parameter is used to select the default skin.
+		</description>
+		<param-name>org.richfaces.SKIN</param-name>
+		<param-value>blueSky</param-value>
+	</context-param>
+
+ 	<context-param>
+		<param-name>org.jboss.jbossfaces.WAR_BUNDLES_JSF_IMPL</param-name>
+		<param-value>true</param-value>
+	</context-param>
+ 
+	<!-- MyFaces Extensions Filter customized to bypass all requests related to file uploads. -->
+	<!-- See JavaDoc in com.csc.fsg.life.webapp.filter.CustomExtensionsFilter for explanation -->
+	<!-- of this declaration and mapping of MyFaces Extensions Filter.                        -->
+	<filter>
+		<filter-name>customExtensionsFilter</filter-name>
+		<filter-class>com.csc.fsg.life.webapp.filter.CustomExtensionsFilter</filter-class>
+	</filter>
+
+	<!-- MyFaces extension mapping for adding <script/>, <link/>, and other 
+		 resource tags to JSF-pages  -->
+	<filter-mapping>
+		<filter-name>customExtensionsFilter</filter-name>
+		<servlet-name>Faces Servlet</servlet-name>
+	</filter-mapping>
+
+	<!-- SHK 08/07/2014 136543 START - Handle session timeouts -->
+	<error-page>
+		<exception-type>javax.faces.application.ViewExpiredException</exception-type>
+		<location>/timeoutp.html</location>
+	</error-page>
+	<!-- SHK 08/07/2014 136543 END -->
+
+	<!-- RichFaces Filter. -->
+	<filter>
+		<display-name>RichFaces Filter</display-name>
+		<filter-name>richfacesFilter</filter-name>
+		<filter-class>org.ajax4jsf.Filter</filter-class>
+		<init-param>
+			<param-name>createTempFiles</param-name>
+			<param-value>false</param-value>
+		</init-param>
+		<init-param>
+			<param-name>maxRequestSize</param-name>
+			<param-value>65535</param-value>
+		</init-param>
+	</filter>
+
+	<!-- RichFaces Filter mapping. --> 
+	<filter-mapping>
+		<filter-name>richfacesFilter</filter-name>
+		<servlet-name>Faces Servlet</servlet-name>
+		<dispatcher>REQUEST</dispatcher>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>INCLUDE</dispatcher>
+		<dispatcher>ERROR</dispatcher>
+	</filter-mapping>
+
+	<!-- MyFaces Extensions Filter.                                                           -->
+	<!-- See JavaDoc in com.csc.fsg.life.webapp.filter.CustomExtensionsFilter for explanation -->
+	<!-- of this declaration and mapping of MyFaces Extensions Filter.                        -->
+	<filter>
+		<filter-name>extensionsFilter</filter-name>
+		<filter-class>org.apache.myfaces.webapp.filter.ExtensionsFilter</filter-class>
+	</filter>
+  
+	<!-- MyFaces extension mapping for serving page-independent resources 
+		 (javascript, stylesheets, images, etc.)  -->
+	<filter-mapping>
+		<filter-name>extensionsFilter</filter-name>
+		<url-pattern>/faces/myFacesExtensionResource/*</url-pattern>
+	</filter-mapping>
+
+	<!-- Listener that does all the startup work (configuration, init) for Spring. -->
+	<listener>
+		<listener-class>
+			org.springframework.web.context.ContextLoaderListener
+		</listener-class>
+	</listener>
+
+	<!-- Listener that maintains current environment -->
+	<listener>
+		<listener-class>com.csc.fsg.life.webapp.util.EnvironmentListener</listener-class>
+	</listener>
+	
+	<!-- Faces Servlet -->
+	<servlet>
+		<servlet-name>Faces Servlet</servlet-name>
+		<servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<!-- Faces Servlet Mapping -->
+	  <servlet-mapping>
+	    <servlet-name>Faces Servlet</servlet-name>
+	    <url-pattern>*.jsf</url-pattern>
+	  </servlet-mapping>
+	
+	  <servlet-mapping>
+	    <servlet-name>Faces Servlet</servlet-name>
+	    <url-pattern>/faces/*</url-pattern>
+	  </servlet-mapping>
+
+	<!-- Session Configuration -->
+	<session-config id="SessionConfig_1">
+		<session-timeout>100</session-timeout>
+	</session-config>
+
+	<!-- Multipurpose Internet Mail Extensions (MIME) Mapping -->
+	<mime-mapping>
+		<extension>csv</extension>
+		<mime-type>text/plain</mime-type>
+	</mime-mapping>
+
+	<mime-mapping>
+		<extension>zip</extension>
+		<mime-type>application/x-zip</mime-type>
+	</mime-mapping>
+
+	<jsp-config>
+		<!-- Tag Library Reference -->
+		<taglib>
+			<taglib-uri>/web-inf/InitBean.tld</taglib-uri>
+			<taglib-location>/WEB-INF/tlds/InitBean.tld</taglib-location>
+		</taglib>
+	</jsp-config>
+	<env-entry>
+		<description>
+		Auto Generated - SDO Datasource connection to jdbc:db2://ntdb2prod:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>avmDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://ntdb2prod:50000/AVM:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,AVMCONN,sbm#v9m</env-entry-value>
+	</env-entry>
+	<env-entry>
+		<description>Auto Generated - SDO Datasource connection to jdbc:db2://ntdb2prod:50000/DB0P:retrieveMessagesFromServerOnGetMessage=true;</description>
+		<env-entry-name>mfDataSource</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value>jdbc:db2://ntdb2prod:50000/DB0P:retrieveMessagesFromServerOnGetMessage=true;,com.ibm.db2.jcc.DB2Driver,DPPSCON,PPS45TST</env-entry-value>
+	</env-entry>
+	
+	<resource-ref id="ResourceRef_1138116130484">
+		<description>AVM Datasource</description>
+		<res-ref-name>jdbc/avmDataSource</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+	<resource-ref id="ResourceRef_1141074360984">
+	    <description>DB2G Datasource</description>
+	    <res-ref-name>jdbc/mfDataSource</res-ref-name>
+	    <res-type>javax.sql.DataSource</res-type>
+	    <res-auth>Container</res-auth>
+	</resource-ref>	
+	
+<!-- <resource-ref id="ResourceRef_1203423588862">
+	    <description>PPLAUTA Datasource</description>
+	    <res-ref-name>jdbc/pplautaDataSource</res-ref-name>
+	    <res-type>javax.sql.DataSource</res-type>
+	    <res-auth>Container</res-auth>
+	</resource-ref>	
+	<resource-ref id="ResourceRef_1203423588863">
+	    <description>PPLAUTB Datasource</description>
+	    <res-ref-name>jdbc/pplautbDataSource</res-ref-name>
+	    <res-type>javax.sql.DataSource</res-type>
+	    <res-auth>Container</res-auth>
+	</resource-ref>	
+	<resource-ref id="ResourceRef_1203423588864">
+	    <description>PPLAUTC Datasource</description>
+	    <res-ref-name>jdbc/pplautcDataSource</res-ref-name>
+	    <res-type>javax.sql.DataSource</res-type>
+	    <res-auth>Container</res-auth>
+	</resource-ref>	
+	<resource-ref id="ResourceRef_1203423588865">
+	    <description>PPLAUTD Datasource</description>
+	    <res-ref-name>jdbc/pplautdDataSource</res-ref-name>
+	    <res-type>javax.sql.DataSource</res-type>
+	    <res-auth>Container</res-auth>
+	</resource-ref> -->	
+</web-app>

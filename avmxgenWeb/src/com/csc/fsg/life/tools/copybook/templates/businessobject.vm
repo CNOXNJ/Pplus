@@ -1,0 +1,112 @@
+package $packageInfo;
+
+import java.util.*;
+
+import com.csc.fsg.life.biz.bo.*;
+import com.csc.fsg.life.biz.meta.MetaData;
+
+#if ($pkg && $pkg != "arch")
+import com.csc.fsg.life.${project}.arch.bo.*;
+#end
+
+#if($isBaseClass)
+import com.csc.fsg.life.context.UserContextAware;
+#end
+
+/* $#(c)
+ * This software contains trade secrets and confidential information,
+ * which are proprietary to Computer Sciences Corporation. The use,
+ * reproduction, distribution, or disclosure of this software, in whole
+ * or in part, without the express written permission of Computer
+ * Sciences Corporation is prohibited. This software is also an
+ * unpublished work protected under the copyright laws of the United
+ * States of America and other countries. If this software becomes
+ * published, the following notice shall apply:
+ * 
+ * Copyright (c) 1994 - 2009 Computer Sciences Corporation,
+ * all rights reserved.
+ * 
+ * This software may be modified only in accordance with the terms of the
+ * applicable license agreement.  Any modifications may result in the 
+ * voiding of applicable warranties and support services.
+ */
+ 
+/**
+ * Interface for ${name} object.
+ */
+public interface ${name}
+#if(${superclass})
+    extends ${superclass}#if($classdata.CustomInterfaces), $classdata.CustomInterfaces #end  
+#elseif($isBaseClass)
+	extends UserContextAware#if($classdata.CustomInterfaces), $classdata.CustomInterfaces #end  
+#end
+
+{
+#foreach($field in $fieldList)
+#if($field.Name != "filler")
+#set($capitalizedName = $utility.capitalizeFirstChar($field.BaseName))
+#if($field.IsOccursGroup)
+    
+    /**
+     * Get the value of ${field.BaseName}.
+	 * @return the value of $field.BaseName
+     */
+    public List<$capitalizedName> get${capitalizedName}();
+    
+    /**
+     * Create an new instance of ${capitalizedName}CopyObject.
+	 * @return the new instance.
+	 * @throws BusinessObjectException if unable to create an initialize the new object.
+     */
+    public ${capitalizedName} create${capitalizedName}() throws BusinessObjectException;
+    
+    /**
+	 * Remove an object from the ${capitalizedName} list.
+	 * @param value The object to remove from the list.
+	 * @return true if the object was found in the list and removed.
+	 * @throws BusinessObjectException if unable to remove the object from the collection.
+     */
+    public boolean remove${capitalizedName}(${capitalizedName} value) throws BusinessObjectException;
+    
+#else
+    
+    /**
+     * Get the value of ${field.BaseName}.
+#if($field.IsExternalGroup)
+     * @return the value of $field.BaseName.
+	 * @see #set${capitalizedName}
+     */
+    @MetaData (size=$field.length, offset=$field.offset)
+    public ${capitalizedName} get${capitalizedName}();
+
+    /**
+	 * Sets the value of ${field.BaseName}.
+	 * @param value the new value of ${field.BaseName}.
+	 * @see #get${capitalizedName}
+	 */
+    public void set${capitalizedName}(${capitalizedName} value);
+#else
+     * @return the value of $field.BaseName.
+	 * @see #set${capitalizedName}
+     */
+#set($length = $field.length)
+#if($field.javaType == "Long")
+#set($length = $field.fieldLength)
+#elseif($field.javaType == "Double")
+#set($length = $field.fieldLength)
+#end
+    @MetaData (size=$length, scale=$field.scale, offset=$field.offset, required=${field.IsRequired}#if($field.avref != ""), avref="$field.avref"#end)
+    public ${field.JavaType} get${capitalizedName}();
+    	
+    /**
+     * Set the value of ${field.BaseName}.
+	 * @param value the new value of ${field.BaseName}.
+	 * @throws BusinessObjectException If there is a problem setting the value.
+	 * @see #get${capitalizedName}
+     */
+    public void set${capitalizedName}(${field.JavaType} value) throws BusinessObjectException;
+#end
+#end
+#end
+#end
+}

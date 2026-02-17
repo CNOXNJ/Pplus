@@ -1,0 +1,111 @@
+package $package;
+
+import java.util.*;
+import java.sql.Timestamp;
+import java.sql.Time;
+
+import com.csc.fsg.life.biz.bo.BaseBusinessObject;
+import com.csc.fsg.life.biz.bo.BusinessObjectException;
+import com.csc.fsg.life.context.UserContext;
+
+
+/**'
+   Data transfer class that represents data in the $td.name table.
+**/
+public class $modelClassName 
+	extends BaseBusinessObject
+	implements $interfaceName
+{
+
+## field declaration
+#foreach($columnData in $ColumnDataList)	
+	private $columnData.modelColumnType $columnData.modelColumnName;
+#end
+
+	/**
+	   Creates a new $modelClassName object.
+	**/
+	public $modelClassName()
+	{
+	}
+
+	/**
+	   Creates this object and initializes all fields
+	   and sub-objects with default values.   In addition, initializes 
+	   the user context.
+	   @param userContext the user context.
+	   @throws BusinessObjectException If there is an initialization problem.
+	**/
+    public void init(UserContext userContext) 
+        throws BusinessObjectException
+    {
+        if (isInitialized())
+        	return;
+        	
+        setUserContext(userContext);
+
+		// Initialize all fields to their default values from AVM.
+#foreach($columnData in $ColumnDataList)	
+#if($columnData.avRef != "")
+#set($fieldName = $columnData.modelColumnName)
+#set($capitalizedName = $columnData.getUpperCaseFieldName($fieldName))
+        set$capitalizedName(getDefaultString("$fieldName", ${interfaceName}.class));
+#end
+#end
+	}
+
+	/**
+	   Creates a new $modelClassName object as a clone of the specified model.
+	   @param model the model object to copy.
+	**/
+	public $modelClassName($interfaceName model)
+	{
+#foreach($columnData in $ColumnDataList)	
+#set($fieldName = $columnData.modelColumnName)
+#set($upperCaseField = $columnData.getUpperCaseFieldName($fieldName))
+		$fieldName = model.get$upperCaseField();
+#end
+	}
+
+##generate setters and getters
+#foreach($columnData in $ColumnDataList)	
+##setter Method
+#set($fieldName = $columnData.modelColumnName)
+#set($upperCaseField = $columnData.getUpperCaseFieldName($fieldName))
+	/**
+	 *  Sets a new value to the $fieldName property.
+	 *	@param value New value for $fieldName property.
+	 *  @see #get${upperCaseField}
+	 */
+	public void set$upperCaseField($columnData.modelColumnType value)
+	{
+		this.$fieldName = value;
+	}
+
+	/**
+	 *  Returns the current value of the $fieldName property.
+#renderdoc($columnData)
+	 *	@return The value of the $fieldName property.
+	 *  @see #set${upperCaseField}
+	 */
+	public $columnData.modelColumnType get${upperCaseField}()
+	{
+		return this.$fieldName;
+	}	
+	
+#end
+
+	/**
+	   Dumps model class to a string.
+    **/
+    public String toString()
+    {
+        StringBuffer buf = new StringBuffer();
+## toString() method for debugging.
+#foreach($columnData in $ColumnDataList)
+		buf.append("\n${columnData.modelColumnName}: ");
+        buf.append($columnData.modelColumnName);
+#end
+        return buf.toString();
+    }
+}

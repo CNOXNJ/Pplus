@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVALFLD">
+	
+  <typeAlias alias="AVALFLD" type="com.csc.fsg.life.avm.arch.bo.AvalfldModelImpl" />
+  <typeAlias alias="AvFieldIndexModel" type="com.csc.fsg.life.avm.arch.bo.AvFieldIndexModelImpl" />
+  <typeAlias alias="PromoteAvalfldModel" type="com.csc.fsg.life.avm.arch.bo.PromoteAvalfldModelImpl" />
+  <typeAlias alias="FieldImportModel" type="com.csc.fsg.life.avm.arch.bo.FieldImportModelImpl" />
+  <typeAlias alias="FieldValidationModel" type="com.csc.fsg.life.avm.arch.bo.AvalfldValidationModelImpl" />
+
+  <resultMap id="AVALFLDResult" class="AVALFLD">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="companyKey" column="COMPANY_KEY" />
+    <result property="product" column="PRODUCT" />
+    <result property="trxCode" column="TRX_CODE" />
+    <result property="fieldStatus" column="FIELD_STATUS" />
+    <result property="fieldProject" column="FIELD_PROJECT" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+    <result property="cacheind" column="CACHEIND" />
+  </resultMap>
+
+  <resultMap id="AvailableFieldsResult" class="AvFieldIndexModel">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="applid" column="APPL_ID" />
+    <result property="envrnmntid" column="ENVRNMNT_ID" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="companyKey" column="COMPANY_KEY" />
+    <result property="productKey" column="PRODUCT" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="trxCodeKey" column="TRX_CODE" />
+    <result property="fieldStatus" column="FIELD_STATUS" />
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="fieldType" column="FIELD_TYPE" />
+    <result property="fieldDesc" column="FIELD_DESC" />
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="listDefaultEncoded" column="LIST_DEFAULT" />
+    <result property="rangeDefault" column="RANGE_DEFAULT" />
+    <result property="projectId" column="FIELD_PROJECT" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />  
+  </resultMap>
+
+  <resultMap id="PromoteAvalfldModelResult" class="PromoteAvalfldModel">
+    <result property="pageId" column="PAGE_ID" />
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="companyKey" column="COMPANY_KEY" />
+    <result property="product" column="PRODUCT" />
+    <result property="trxCode" column="TRX_CODE" />
+    <result property="fieldStatus" column="FIELD_STATUS" />
+    <result property="fieldProject" column="FIELD_PROJECT" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="FieldImportResult" class="FieldImportModel">
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="companyKey" column="COMPANY_KEY" />
+    <result property="product" column="PRODUCT" />
+    <result property="trxCode" column="TRX_CODE" />
+    <result property="fieldStatus" column="FIELD_STATUS" />
+    <result property="fieldProject" column="FIELD_PROJECT" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+    <result property="cacheind" column="CACHEIND" />
+  </resultMap>
+
+  <resultMap id="FieldValidationResult" class="FieldValidationModel">
+    <result property="fieldName" column="FIELD_NAME" />
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="companyKey" column="COMPANY_KEY" />
+    <result property="product" column="PRODUCT" />
+    <result property="trxCode" column="TRX_CODE" />
+  </resultMap>
+
+  <select id="selectByPrimaryKeyFromAVALFLD" resultMap="AVALFLDResult" parameterClass="AVALFLD">
+		SELECT 
+			RTRIM(APPL_KEY) as APPL_KEY,	
+			RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY,	
+			RTRIM(FIELD_KEY) as FIELD_KEY,	
+			RTRIM(PAGE_KEY) as PAGE_KEY,	
+			RTRIM(COMPANY_KEY) as COMPANY_KEY,	
+			RTRIM(PRODUCT) as PRODUCT,	
+			RTRIM(TRX_CODE) as TRX_CODE,	
+			FIELD_STATUS,	
+			RTRIM(FIELD_PROJECT) as FIELD_PROJECT,	
+			RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY,	
+			LST_CHANGE_DATE,	
+			TIME_STAMP,	
+			CACHEIND	
+	   FROM ${schema}.AVALFLD
+	  WHERE APPL_KEY = #applKey#
+		AND ENVRNMNT_KEY = #envrnmntKey#
+		AND FIELD_KEY = #fieldKey#
+  </select>
+
+  <select id="selectListFromAVALFLD" resultMap="AVALFLDResult" parameterClass="AVALFLD">
+		SELECT 
+			RTRIM(APPL_KEY) as APPL_KEY,	
+			RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY,	
+			RTRIM(FIELD_KEY) as FIELD_KEY,	
+			RTRIM(PAGE_KEY) as PAGE_KEY,	
+			RTRIM(COMPANY_KEY) as COMPANY_KEY,	
+			RTRIM(PRODUCT) as PRODUCT,	
+			RTRIM(TRX_CODE) as TRX_CODE,	
+			FIELD_STATUS,	
+			RTRIM(FIELD_PROJECT) as FIELD_PROJECT,	
+			RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY,	
+			LST_CHANGE_DATE,	
+			TIME_STAMP,	
+			CACHEIND	
+		FROM ${schema}.AVALFLD
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="applKey">
+				APPL_KEY = #applKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="envrnmntKey">
+				ENVRNMNT_KEY = #envrnmntKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fieldKey">
+				FIELD_KEY = #fieldKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pageKey">
+				PAGE_KEY = #pageKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="companyKey">
+				COMPANY_KEY = #companyKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="product">
+				PRODUCT = #product#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="trxCode">
+				TRX_CODE = #trxCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fieldStatus">
+				FIELD_STATUS = #fieldStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fieldProject">
+				FIELD_PROJECT = #fieldProject#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lstChangedBy">
+				LST_CHANGED_BY = #lstChangedBy#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lstChangeDate">
+				LST_CHANGE_DATE = #lstChangeDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cacheind">
+				CACHEIND = #cacheind#
+			</isNotEmpty>
+		</dynamic>
+  </select>
+
+  <insert id="insertAVALFLD" parameterClass="AVALFLD">
+	    INSERT into ${schema}.AVALFLD (
+	             	APPL_KEY,	
+					ENVRNMNT_KEY,	
+					FIELD_KEY,	
+					PAGE_KEY,	
+					COMPANY_KEY,	
+					PRODUCT,	
+					TRX_CODE,	
+					FIELD_STATUS,	
+         	      <isNotNull property="fieldProject">
+					FIELD_PROJECT,	
+         	      </isNotNull>
+					LST_CHANGED_BY ) 
+	    VALUES ( #applKey#,
+	             #envrnmntKey#,
+	             #fieldKey#,
+	             #pageKey#,
+	             #companyKey#,
+	             #product#,
+	             #trxCode#,
+	             #fieldStatus#,
+         	   <isNotNull property="fieldProject">
+	             #fieldProject#,
+         	   </isNotNull>
+	             #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVALFLD" parameterClass="AVALFLD">
+	    UPDATE ${schema}.AVALFLD
+	         SET PAGE_KEY = #pageKey#,	
+				 COMPANY_KEY = #companyKey#,	
+				 PRODUCT = #product#,	
+				 TRX_CODE = #trxCode#,	
+				 FIELD_STATUS = #fieldStatus#,	
+				 FIELD_PROJECT = #fieldProject#,
+				 LST_CHANGED_BY = #lstChangedBy#,
+                 CACHEIND = #cacheind#
+	    WHERE APPL_KEY = #applKey#
+	      AND ENVRNMNT_KEY = #envrnmntKey#
+	      AND FIELD_KEY = #fieldKey#
+  </update>
+	
+  <select id="fetchAvailableFields" resultMap="AvailableFieldsResult" parameterClass="AvFieldIndexModel">
+      SELECT RTRIM(AVALFLD.APPL_KEY) as APPL_KEY, 
+             RTRIM(AVAPPL.APPL_ID) as APPL_ID, 
+             RTRIM(AVALFLD.ENVRNMNT_KEY) as ENVRNMNT_KEY,
+             RTRIM(AVENV.ENVRNMNT_ID) as ENVRNMNT_ID, 
+             RTRIM(AVALFLD.FIELD_KEY) as FIELD_KEY, 
+             RTRIM(AVALFLD.PAGE_KEY) as PAGE_KEY, 
+             RTRIM(AVPAGE.PAGE_ID) as PAGE_ID, 
+             RTRIM(AVALFLD.COMPANY_KEY) as COMPANY_KEY, 
+             RTRIM(AVALFLD.PRODUCT) as PRODUCT, 
+             RTRIM(AVALFLD.TRX_CODE) as TRX_CODE, 
+             RTRIM(AVALFLD.FIELD_STATUS) as FIELD_STATUS,
+             RTRIM(AVFLD.FIELD_NAME) as FIELD_NAME, 
+             RTRIM(AVFLD.FIELD_TYPE) as FIELD_TYPE, 
+             RTRIM(AVFLD.FIELD_DESC) as FIELD_DESC,
+             RTRIM(AVFLD.LIST_DEFAULT) as LIST_DEFAULT,
+             RANGE_DEFAULT as RANGE_DEFAULT,
+             RTRIM(AVALFLD.FIELD_PROJECT) as FIELD_PROJECT, 
+             RTRIM(AVALFLD.LST_CHANGED_BY) as LST_CHANGED_BY, 
+             AVALFLD.LST_CHANGE_DATE as LST_CHANGE_DATE, 
+             AVALFLD.TIME_STAMP as TIME_STAMP,
+             AVALFLD.CACHEIND as CACHEIND
+        FROM ${schema}.AVALFLD as AVALFLD, 
+             ${schema}.AVAPPL as AVAPPL, 
+             ${schema}.AVENV as AVENV, 
+             ${schema}.AVPAGE as AVPAGE, 
+             ${schema}.AVFLD as AVFLD
+       WHERE AVALFLD.APPL_KEY = AVAPPL.APPL_KEY 
+         AND AVALFLD.ENVRNMNT_KEY = AVENV.ENVRNMNT_KEY 
+         AND AVALFLD.PAGE_KEY = AVPAGE.PAGE_KEY 
+         AND AVALFLD.FIELD_KEY = AVFLD.FIELD_KEY
+    <dynamic>
+      <isNotEmpty prepend="AND" property="applKey">
+        AVALFLD.APPL_KEY IN ('AVAPPLALL', #applKey#)
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="envrnmntKey">
+        AVALFLD.ENVRNMNT_KEY IN('AVENVBASE', #envrnmntKey#)
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="companyKey">
+        AVALFLD.COMPANY_KEY IN('ALL', #companyKey#)
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="productKey">
+        AVALFLD.PRODUCT IN('ALL', #productKey#)
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="trxCodeKey">
+        AVALFLD.TRX_CODE IN('ALL', #trxCodeKey#)
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="fieldName">
+        UPPER(AVFLD.FIELD_NAME) LIKE '%$fieldName$%'
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="fieldDesc">
+        UPPER(AVFLD.FIELD_DESC) LIKE '%$fieldDesc$%'
+      </isNotEmpty>
+      <isNotEmpty prepend="AND" property="projectId">
+        UPPER(AVALFLD.FIELD_PROJECT) = #projectId#
+      </isNotEmpty>
+    </dynamic>
+      ORDER BY AVFLD.FIELD_NAME, 
+               AVALFLD.COMPANY_KEY, 
+               AVALFLD.PRODUCT,
+               AVALFLD.TRX_CODE, 
+               AVENV.ENVRNMNT_ID
+  </select>
+
+  <select id="fetchPromotionFields" resultMap="PromoteAvalfldModelResult" parameterClass="AVALFLD">
+		SELECT RTRIM(AVFLD.FIELD_NAME) as FIELD_NAME,
+			   RTRIM(AVPAGE.PAGE_ID) as PAGE_ID,
+			   RTRIM(AVALFLD.APPL_KEY) as APPL_KEY,
+			   RTRIM(AVALFLD.ENVRNMNT_KEY) as ENVRNMNT_KEY,
+			   RTRIM(AVALFLD.FIELD_KEY) as FIELD_KEY,
+			   RTRIM(AVALFLD.PAGE_KEY) as PAGE_KEY,
+			   RTRIM(AVALFLD.COMPANY_KEY) as COMPANY_KEY,
+			   RTRIM(AVALFLD.PRODUCT) as PRODUCT,
+			   RTRIM(AVALFLD.TRX_CODE) as TRX_CODE,
+			   AVALFLD.FIELD_STATUS as FIELD_STATUS,
+			   RTRIM(AVALFLD.FIELD_PROJECT) as FIELD_PROJECT,
+			   RTRIM(AVFLD.LST_CHANGED_BY) as LST_CHANGED_BY,
+			   AVFLD.LST_CHANGE_DATE as LST_CHANGE_DATE,
+			   AVALFLD.TIME_STAMP as TIME_STAMP
+		  FROM ${schema}.AVALFLD AVALFLD,
+			   ${schema}.AVPAGE AVPAGE,
+			   ${schema}.AVFLD AVFLD
+		 WHERE AVALFLD.APPL_KEY = #applKey#
+		   AND AVALFLD.ENVRNMNT_KEY = #envrnmntKey#
+			 <isNotEmpty prepend="AND" property="fieldProject">
+			   AVALFLD.FIELD_PROJECT = #fieldProject#
+			 </isNotEmpty>
+			 <isNotEmpty prepend="AND" property="lstChangeDate">
+			   AVFLD.LST_CHANGE_DATE >= #lstChangeDate#
+			 </isNotEmpty>
+			 <isNotEmpty prepend="AND" property="timeStamp">
+			   AVALFLD.TIME_STAMP > #timeStamp#
+			 </isNotEmpty>
+		   AND AVALFLD.PAGE_KEY = AVPAGE.PAGE_KEY
+		   AND AVALFLD.FIELD_KEY = AVFLD.FIELD_KEY
+		 ORDER BY AVFLD.FIELD_NAME,
+				  AVPAGE.PAGE_ID,
+				  AVALFLD.COMPANY_KEY,
+				  AVALFLD.PRODUCT,
+				  AVALFLD.TRX_CODE
+  </select>
+
+  <select id="fetchImportedField" resultMap="FieldImportResult" parameterClass="FieldImportModel">
+		SELECT RTRIM(AVFLD.FIELD_NAME) AS FIELD_NAME,
+			   RTRIM(AVALFLD.APPL_KEY) AS APPL_KEY,
+			   RTRIM(AVALFLD.ENVRNMNT_KEY) AS ENVRNMNT_KEY,
+			   RTRIM(AVALFLD.FIELD_KEY) AS FIELD_KEY,
+			   RTRIM(AVALFLD.PAGE_KEY) AS PAGE_KEY,
+			   RTRIM(AVALFLD.COMPANY_KEY) AS COMPANY_KEY,
+			   RTRIM(AVALFLD.PRODUCT) AS PRODUCT,
+			   RTRIM(AVALFLD.TRX_CODE) AS TRX_CODE,
+			   RTRIM(AVALFLD.FIELD_STATUS) AS FIELD_STATUS,
+			   RTRIM(AVALFLD.FIELD_PROJECT) AS FIELD_PROJECT,
+			   RTRIM(AVALFLD.LST_CHANGED_BY) AS LST_CHANGED_BY,
+			   AVALFLD.LST_CHANGE_DATE AS LST_CHANGE_DATE,
+			   AVALFLD.TIME_STAMP AS TIME_STAMP,
+			   AVALFLD.CACHEIND AS CACHEIND
+		  FROM ${schema}.AVALFLD AS AVALFLD,
+		       ${schema}.AVFLD AS AVFLD
+		 WHERE AVALFLD.FIELD_KEY = AVFLD.FIELD_KEY
+		   AND AVALFLD.APPL_KEY = #applKey#
+		   AND AVALFLD.ENVRNMNT_KEY = #envrnmntKey#
+		   AND AVALFLD.PAGE_KEY = #pageKey#
+		   AND AVALFLD.COMPANY_KEY = #companyKey#
+		   AND AVALFLD.PRODUCT = #product#
+		   AND AVALFLD.TRX_CODE = #trxCode#
+		   AND UPPER(AVFLD.FIELD_NAME) = #fieldName#
+  </select>
+	
+  <select id="selectListForImportFieldExistence" resultMap="FieldImportResult" parameterClass="FieldImportModel">
+		SELECT RTRIM(AVFLD.FIELD_NAME) AS FIELD_NAME,
+			   RTRIM(AVALFLD.APPL_KEY) AS APPL_KEY,
+			   RTRIM(AVALFLD.ENVRNMNT_KEY) AS ENVRNMNT_KEY,
+			   RTRIM(AVALFLD.FIELD_KEY) AS FIELD_KEY,
+			   RTRIM(AVALFLD.PAGE_KEY) AS PAGE_KEY,
+			   RTRIM(AVALFLD.COMPANY_KEY) AS COMPANY_KEY,
+			   RTRIM(AVALFLD.PRODUCT) AS PRODUCT,
+			   RTRIM(AVALFLD.TRX_CODE) AS TRX_CODE,
+			   RTRIM(AVALFLD.FIELD_STATUS) AS FIELD_STATUS,
+			   RTRIM(AVALFLD.FIELD_PROJECT) AS FIELD_PROJECT,
+			   RTRIM(AVALFLD.LST_CHANGED_BY) AS LST_CHANGED_BY,
+			   AVALFLD.LST_CHANGE_DATE AS LST_CHANGE_DATE,
+			   AVALFLD.TIME_STAMP AS TIME_STAMP,
+			   AVALFLD.CACHEIND AS CACHEIND
+		  FROM ${schema}.AVALFLD AS AVALFLD,
+			   ${schema}.AVFLD AS AVFLD
+		 WHERE AVALFLD.FIELD_KEY = AVFLD.FIELD_KEY
+		   AND AVALFLD.APPL_KEY IN ('AVAPPLALL', #applKey#)
+		   AND AVALFLD.ENVRNMNT_KEY IN ('AVENVBASE', #envrnmntKey#)
+		   AND AVFLD.FIELD_NAME = #fieldName#
+  </select>
+	
+  <select id="selectListForFieldValidation" resultMap="FieldValidationResult" parameterClass="FieldValidationModel">
+		SELECT RTRIM(AVFLD.FIELD_NAME) AS FIELD_NAME,
+			   RTRIM(AVALFLD.FIELD_KEY) AS FIELD_KEY,
+			   RTRIM(AVALFLD.APPL_KEY) AS APPL_KEY,
+			   RTRIM(AVALFLD.ENVRNMNT_KEY) AS ENVRNMNT_KEY,
+			   RTRIM(AVALFLD.PAGE_KEY) AS PAGE_KEY,
+			   RTRIM(AVALFLD.COMPANY_KEY) AS COMPANY_KEY,
+			   RTRIM(AVALFLD.PRODUCT) AS PRODUCT,
+			   RTRIM(AVALFLD.TRX_CODE) AS TRX_CODE
+		  FROM ${schema}.AVALFLD AS AVALFLD,
+			   ${schema}.AVFLD AS AVFLD
+		 WHERE AVALFLD.FIELD_KEY = AVFLD.FIELD_KEY
+		   AND AVALFLD.APPL_KEY IN ('AVAPPLALL', #applKey#)
+		   AND AVALFLD.ENVRNMNT_KEY IN ('AVENVBASE', #envrnmntKey#)
+		   AND AVALFLD.FIELD_STATUS = 'A'
+		   AND AVFLD.FIELD_NAME = #fieldName#
+  </select>
+
+  <delete id="AVALFLD.delete" parameterClass="AVALFLD">
+		DELETE FROM ${schema}.AVALFLD 
+		 WHERE 1 = 1
+			<isNotEmpty property="applKey" prepend="AND">		 
+			   APPL_KEY = #applKey#
+			</isNotEmpty>
+			<isNotEmpty property="envrnmntKey" prepend="AND">
+			   ENVRNMNT_KEY = #envrnmntKey#
+			</isNotEmpty>
+			<isNotEmpty property="fieldKey" prepend="AND">
+			   FIELD_KEY = #fieldKey#
+			</isNotEmpty>
+  </delete>
+
+</sqlMap>

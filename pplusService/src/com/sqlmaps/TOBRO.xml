@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="TOBRO">
+	
+	<typeAlias alias="TOBRO" type="com.csc.fsg.life.pplus.arch.bo.TobroModelImpl" />
+	
+	<resultMap id="TOBROResult" class="TOBRO">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="errorCode" column="ERROR_CODE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="severityCode" column="SEVERITY_CODE" />
+		<result property="statusIndicator" column="STATUS_INDICATOR" />
+		<result property="errorMessage" column="ERROR_MESSAGE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromTOBRO" resultMap="TOBROResult" parameterClass="TOBRO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(ERROR_CODE) as ERROR_CODE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			SEVERITY_CODE,	
+			STATUS_INDICATOR,	
+			RTRIM(ERROR_MESSAGE) as ERROR_MESSAGE	
+		FROM ${schema}.TOBRO WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			ERROR_CODE = #errorCode# 			
+	</select>
+	
+	<select id="selectListFromTOBRO" resultMap="TOBROResult" parameterClass="TOBRO">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(ERROR_CODE) as ERROR_CODE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			SEVERITY_CODE,	
+			STATUS_INDICATOR,	
+			RTRIM(ERROR_MESSAGE) as ERROR_MESSAGE	
+		FROM ${schema}.TOBRO
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="errorCode">
+				ERROR_CODE = #errorCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="severityCode">
+				SEVERITY_CODE = #severityCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statusIndicator">
+				STATUS_INDICATOR = #statusIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="errorMessage">
+				ERROR_MESSAGE = #errorMessage#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

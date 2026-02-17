@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APPTLOA">
+	
+	<typeAlias alias="APPTLOA" type="com.csc.fsg.life.pplus.arch.bo.ApptloaModelImpl" />
+	
+	<resultMap id="APPTLOAResult" class="APPTLOA">
+		<result property="mstrCompanyCode" column="MSTR_COMPANY_CODE" />
+		<result property="mstrAgentId" column="MSTR_AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="statCompanyCode" column="STAT_COMPANY_CODE" />
+		<result property="apptType" column="APPT_TYPE" />
+		<result property="loaCode" column="LOA_CODE" />
+		<result property="apptLoaTermDt" column="APPT_LOA_TERM_DT" />
+		<result property="apptLoaEffDt" column="APPT_LOA_EFF_DT" />
+		<result property="apptLoaStatus" column="APPT_LOA_STATUS" />
+		<result property="loaTermReason" column="LOA_TERM_REASON" />
+		<result property="lastChangeOper" column="LAST_CHANGE_OPER" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<!-- SHK -->
+		<result property="loaRenewalDt" column="LOA_RENEWAL_DT" />
+		<!-- SHK -->
+	</resultMap>
+
+	<!-- SHK -->
+	<select id="selectByPrimaryKeyFromAPPTLOA" resultMap="APPTLOAResult" parameterClass="APPTLOA">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			RTRIM(LOA_CODE) as LOA_CODE,	
+			APPT_LOA_TERM_DT,	
+			APPT_LOA_EFF_DT,	
+			APPT_LOA_STATUS,	
+			RTRIM(LOA_TERM_REASON) as LOA_TERM_REASON,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP	
+			,LOA_RENEWAL_DT
+		FROM ${schema}.APPTLOA WHERE 
+			MSTR_COMPANY_CODE = #mstrCompanyCode# AND			
+			MSTR_AGENT_ID = #mstrAgentId# AND			
+			STATE_CODE = #stateCode# AND			
+			STAT_COMPANY_CODE = #statCompanyCode# AND			
+			APPT_TYPE = #apptType# AND			
+			LOA_CODE = #loaCode# AND			
+			APPT_LOA_TERM_DT = #apptLoaTermDt#
+	</select>
+	<!-- SHK -->
+	
+	<!-- SHK -->
+	<select id="selectListFromAPPTLOA" resultMap="APPTLOAResult" parameterClass="APPTLOA">
+		SELECT 
+			RTRIM(MSTR_COMPANY_CODE) as MSTR_COMPANY_CODE,	
+			RTRIM(MSTR_AGENT_ID) as MSTR_AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			RTRIM(LOA_CODE) as LOA_CODE,	
+			APPT_LOA_TERM_DT,	
+			APPT_LOA_EFF_DT,	
+			APPT_LOA_STATUS,	
+			RTRIM(LOA_TERM_REASON) as LOA_TERM_REASON,	
+			RTRIM(LAST_CHANGE_OPER) as LAST_CHANGE_OPER,	
+			LAST_CHANGE_DTE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			TIME_STAMP
+			,LOA_RENEWAL_DT
+		FROM ${schema}.APPTLOA
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="mstrCompanyCode">
+				MSTR_COMPANY_CODE = #mstrCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="mstrAgentId">
+				MSTR_AGENT_ID = #mstrAgentId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statCompanyCode">
+				STAT_COMPANY_CODE = #statCompanyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptType">
+				APPT_TYPE = #apptType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="loaCode">
+				LOA_CODE = #loaCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptLoaTermDt">
+				APPT_LOA_TERM_DT = #apptLoaTermDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptLoaEffDt">
+				APPT_LOA_EFF_DT = #apptLoaEffDt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="apptLoaStatus">
+				APPT_LOA_STATUS = #apptLoaStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="loaTermReason">
+				LOA_TERM_REASON = #loaTermReason#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeOper">
+				LAST_CHANGE_OPER = #lastChangeOper#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="loaRenewalDt">
+				LOA_RENEWAL_DT = #loaRenewalDt#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	<!-- SHK -->
+</sqlMap>

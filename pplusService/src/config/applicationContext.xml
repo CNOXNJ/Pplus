@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<!--
+	This document contains all the Spring managed beans (not including any beans
+	required for data access).  This includes but is not limited to the following
+	bean types:
+		1.  Business Objects
+		2.  Business Services
+		3.  Business Validations
+		4.  Security Manager
+		5.  Transaction Manager
+		6.  All configured aspects (AOP)
+ -->
+<beans>
+
+
+	<!-- Business Object Definitions -->
+	<bean id="searchRequest" class="com.csc.fsg.life.pplus.arch.bo.SearchRequestImpl" singleton="false" />
+
+   <bean id="userContext" class="com.csc.fsg.life.pplus.context.PPlusUserContext" singleton="false">
+<!-- 	  <property name="errorMessageManager" ref="errorMessageManager"/>  -->
+	  <property name="defaultCompanyCode"><value>${pplus.defaultCompanyCode}</value></property>
+      <property name="validateValues"><value>false</value></property>
+   </bean>
+   	
+   <!-- Security manager-->
+   <bean id="pplusSecurityManager" class="com.csc.fsg.life.pplus.security.PPlusSecurityManager">
+    <constructor-arg><value>PPLUS</value></constructor-arg>    
+    <property name="basePDPConfiguration" ref="pdpConfiguration" />
+   </bean>
+
+   <!-- AVM manager -->
+   <bean id="avmManager" class="com.csc.fsg.life.avm.api.AVMManager" factory-method="getInstance">
+       <constructor-arg ref="AVMConfigBean"/>
+   </bean>
+   
+   <!-- Rules manager -->
+   <bean id="rulesManager" class="com.csc.fsg.life.avm.RulesManagerAvmImpl" factory-method="getInstance"/>
+
+   
+   <!--  KEEP IN ALPHABETICAL ORDER  -->
+   
+   
+   <bean id="acrHindexModel" class="com.csc.fsg.life.pplus.arch.bo.AcrHindexModelImpl" singleton="false"/>
+   <bean id="acrModel" class="com.csc.fsg.life.pplus.arch.bo.AcrModelImpl" singleton="false"/>
+   <bean id="acrs1Model" class="com.csc.fsg.life.pplus.arch.bo.Acrs1ModelImpl" singleton="false" />
+   <bean id="activeSgnAgents" class="com.csc.fsg.life.pplus.arch.bo.ActiveSgnAgentsImpl" singleton="false"/>
+   <bean id="addressDetail" class="com.csc.fsg.life.pplus.producer.copyobject.AddressDetailCopyObject" singleton="false"/>
+   <bean id="addressMain" class="com.csc.fsg.life.pplus.producer.copyobject.AddressMainCopyObject" singleton="false"/>
+   <bean id="addrMprAprpfModel" class="com.csc.fsg.life.pplus.arch.bo.AddrMprAprpfModelImpl" singleton="false"/>
+   <bean id="advancesDetail" class="com.csc.fsg.life.pplus.arch.bo.AdvancesDetailImpl" singleton="false"/>
+   <bean id="advanceBalanceAdjustmentTrx" class="com.csc.fsg.life.pplus.policy.copyobject.AdvanceBalanceAdjustmentTrxCopyObject" singleton="false"/>
+   <bean id="agency" class="com.csc.fsg.life.pplus.arch.bo.AgencyImpl" singleton="false"/>
+   <bean id="agencyCB" class="com.csc.fsg.life.pplus.office.copyobject.AgencyCBCopyObject" singleton="false"/>
+   <bean id="agencyModel" class="com.csc.fsg.life.pplus.arch.bo.AgencyModelImpl" singleton="false"/>
+   <bean id="agentChangeTransaction" class="com.csc.fsg.life.pplus.policy.copyobject.AgentChangeTransactionCopyObject" singleton="false"/>
+   <bean id="agentCommission" class="com.csc.fsg.life.pplus.policy.copyobject.AgentCommissionCopyObject" singleton="false"/>
+   <bean id="agentCommissionAgentCommissionData" class="com.csc.fsg.life.pplus.policy.copyobject.AgentCommissionAgentCommissionDataCopyObject" singleton="false"/>
+   <bean id="agentCommissions" class="com.csc.fsg.life.pplus.policy.copyobject.AgentCommissionsCopyObject" singleton="false"/>
+   <bean id="agentCommissionPlanTableOverrideData" class="com.csc.fsg.life.pplus.policy.copyobject.AgentCommissionPlanTableOverrideDataCopyObject" singleton="false"/>
+   <bean id="agentCommissionTemplatePlanTableOverrideData" class="com.csc.fsg.life.pplus.producer.copyobject.AgentCommissionTemplatePlanTableOverrideDataCopyObject" singleton="false"/>
+   <bean id="agentCommissionTemplate" class="com.csc.fsg.life.pplus.producer.copyobject.AgentCommissionTemplateCopyObject" singleton="false"/>
+   <bean id="agentCommissionTemplates" class="com.csc.fsg.life.pplus.producer.copyobject.AgentCommissionTemplatesCopyObject" singleton="false"/>
+   <bean id="agentCommissionTemplatesAcrData" class="com.csc.fsg.life.pplus.producer.copyobject.AgentCommissionTemplatesAcrDataCopyObject" singleton="false"/>
+   <bean id="agentMassChange" class="com.csc.fsg.life.pplus.producer.copyobject.AgentMassChangeCopyObject" singleton="false"/>
+   <bean id="agentName" class="com.csc.fsg.life.pplus.producer.copyobject.AgentNameCopyObject" singleton="false"/>
+   <bean id="agentPersonalAgentPlan" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalAgentPlanCopyObject" singleton="false"/>   
+   <bean id="agentPersonal" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalCopyObject" singleton="false"/>
+   <bean id="agentPersonalDeferredCommissionArea" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalDeferredCommissionAreaCopyObject" singleton="false"/>
+   <bean id="agentPersonalPayInformation" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalPayInformationCopyObject" singleton="false"/>
+   <bean id="agentPersonalSalaryAllowanceArea" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalSalaryAllowanceAreaCopyObject" singleton="false"/>
+   <bean id="agentPolicyCommissionAdjustment" class="com.csc.fsg.life.pplus.policy.copyobject.AgentPolicyCommissionAdjustmentCopyObject" singleton="false"/>
+   <bean id="agentPolicyCommissionAdjustmentTransactionData" class="com.csc.fsg.life.pplus.policy.copyobject.AgentPolicyCommissionAdjustmentTransactionDataCopyObject" singleton="false"/>
+   <bean id="agentHierarchyChangeTrx" class="com.csc.fsg.life.pplus.producer.copyobject.AgentHierarchyChangeTrxCopyObject" singleton="false"/>
+   <bean id="agentHierarchyChangeTrxTransactionInformationHistoryAgentDataOccurence" class="com.csc.fsg.life.pplus.producer.copyobject.AgentHierarchyChangeTrxTransactionInformationHistoryAgentDataOccurenceCopyObject" singleton="false"/>
+   <bean id="agentHierarchyChangeTrxTransactionInformationCngTrnAgentOccurence" class="com.csc.fsg.life.pplus.producer.copyobject.AgentHierarchyChangeTrxTransactionInformationCngTrnAgentOccurenceCopyObject" singleton="false"/>
+   <bean id="agentPersonalAchievementArea" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalAchievementAreaCopyObject" singleton="false"/>
+   <bean id="agentPersonalAdd" class="com.csc.fsg.life.pplus.producer.copyobject.AgentPersonalAddCopyObject" singleton="false"/>
+   <bean id="agentTemplate" class="com.csc.fsg.life.pplus.producer.copyobject.AgentTemplateCopyObject" singleton="false"/>
+   <bean id="agentTemplates" class="com.csc.fsg.life.pplus.producer.copyobject.AgentTemplatesCopyObject" singleton="false"/>      
+   <bean id="agreementCustom" class="com.csc.fsg.life.pplus.arch.bo.AgreementCustomImpl" singleton="false"/>
+   <bean id="agreementMain" class="com.csc.fsg.life.pplus.producer.copyobject.AgreementMainCopyObject" singleton="false"/>
+   <bean id="agtccModel" class="com.csc.fsg.life.pplus.arch.bo.AgtccModelImpl" singleton="false" />
+   <bean id="agthistAhfs1ModelImpl" class="com.csc.fsg.life.pplus.arch.bo.AgthistAhfs1ModelImpl" singleton="false" />
+   <bean id="agthistModel" class="com.csc.fsg.life.pplus.arch.bo.AgthistModelImpl" singleton="false" />
+   <bean id="ahfs1Model" class="com.csc.fsg.life.pplus.arch.bo.Ahfs1ModelImpl" singleton="false" />
+   <bean id="alphaSearch" class="com.csc.fsg.life.pplus.arch.copyobject.AlphaSearchCopyObject" singleton="false"/>
+   <bean id="applicationContextUtils" class="com.csc.fsg.life.common.util.ApplicationContextUtils" singleton="true" />
+   <bean id="appointmentLoaModel" class="com.csc.fsg.life.pplus.arch.bo.AppointmentLoaModelImpl" singleton="false"/>  
+   <bean id="appointmentRecord" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentRecordCopyObject" singleton="false"/>
+   <!-- <bean id="appointmentRecordLineOfBusiness" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentRecordLineOfBusinessCopyObject" singleton="false"/> -->
+   <bean id="appointmentRecords" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentRecordsCopyObject" singleton="false"/>
+   <bean id="appointmentRecordsPplusApptRec" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentRecordsPplusApptRecCopyObject" singleton="false"/>
+ <!--   <bean id="appointmentLOARecord" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentLOARecordCopyObject" singleton="false"/> -->
+ <!--   <bean id="appointmentAuthorizationRecord" class="com.csc.fsg.life.pplus.producer.copyobject.AppointmentAuthorizationRecordCopyObject" singleton="false" /> -->
+   <bean id="appointmentAuthorization" class="com.csc.fsg.life.pplus.arch.bo.AppointmentAuthorizationImpl" singleton="false" />
+   <bean id="apptctyModel" class="com.csc.fsg.life.pplus.arch.bo.ApptctyModelImpl" singleton="false" />
+   <bean id="apptloaModel" class="com.csc.fsg.life.pplus.arch.bo.ApptloaModelImpl" singleton="false" />
+   <bean id="apptModel" class="com.csc.fsg.life.pplus.arch.bo.ApptModelImpl" singleton="false"/>
+   <bean id="apptsModel" class="com.csc.fsg.life.pplus.arch.bo.ApptsModelImpl" singleton="false"/>
+   <bean id="aprModel" class="com.csc.fsg.life.pplus.arch.bo.AprModelImpl" singleton="false"/>
+   <bean id="aprpfModel" class="com.csc.fsg.life.pplus.arch.bo.AprpfModelImpl" singleton="false"/>
+   <bean id="balanceAdjustment" class="com.csc.fsg.life.pplus.producer.copyobject.BalanceAdjustmentCopyObject" singleton="false"/>
+   <bean id="classicSearchRequest" class="com.csc.fsg.life.pplus.arch.bo.ClassicSearchRequestImpl" singleton="false"/>
+   <bean id="cgrpModel" class="com.csc.fsg.life.pplus.arch.bo.CgrpModelImpl" singleton="false"/>
+   <bean id="cgrps1Model" class="com.csc.fsg.life.pplus.arch.bo.Cgrps1ModelImpl" singleton="false"/>
+   <bean id="cngTrnAgentOccurrence" class="com.csc.fsg.life.pplus.producer.copyobject.CngTrnAgentOccurrenceCopyObject" singleton="false"/>   
+   <bean id="companyRules" class="com.csc.fsg.life.pplus.office.copyobject.CompanyRulesCopyObject" singleton="false"/>
+   <bean id="compfaModel" class="com.csc.fsg.life.pplus.arch.bo.CompfaModelImpl" singleton="false"/>
+   <bean id="contedModel" class="com.csc.fsg.life.pplus.arch.bo.ContedModelImpl" singleton="false" />
+   <bean id="contractInq" class="com.csc.fsg.life.pplus.producer.copyobject.ContractInqCopyObject" singleton="false"/>
+   <bean id="contractCustom" class="com.csc.fsg.life.pplus.arch.bo.ContractCustomImpl" singleton="false"/>   
+   <bean id="contractModel" class="com.csc.fsg.life.pplus.arch.bo.ContractModelImpl" singleton="false"/>   
+   <bean id="contracts" class="com.csc.fsg.life.pplus.arch.copyobject.ContractsCopyObject" singleton="false"/>
+   <bean id="contractsTemplate" class="com.csc.fsg.life.pplus.template.copyobject.ContractsTemplateCopyObject" singleton="false"/>
+   <bean id="contractsTemplateContracts" class="com.csc.fsg.life.pplus.template.copyobject.ContractsTemplateContractsCopyObject" singleton="false"/>
+   <bean id="contractTemplate" class="com.csc.fsg.life.pplus.template.copyobject.ContractTemplateCopyObject" singleton="false"/>
+   <bean id="coverageAddTrx" class="com.csc.fsg.life.pplus.producer.copyobject.CoverageAddTrxCopyObject" singleton="false"/>
+   <bean id="coverageAddTrxTransactionInformationProducerInfo" class="com.csc.fsg.life.pplus.producer.copyobject.CoverageAddTrxTransactionInformationProducerInfoCopyObject" singleton="false"/>
+   <bean id="covcommModel" class="com.csc.fsg.life.pplus.arch.bo.CovcommModelImpl" singleton="false"/>
+   <bean id="countyIndex" class="com.csc.fsg.life.pplus.arch.bo.CountyIndexImpl" singleton="false"/>
+   <bean id="distModel" class="com.csc.fsg.life.pplus.arch.bo.DistModelImpl" singleton="false"/>
+   <bean id="dists1Model" class="com.csc.fsg.life.pplus.arch.bo.Dists1ModelImpl" singleton="false"/>   
+   <bean id="earnings" class="com.csc.fsg.life.pplus.arch.bo.EarningsImpl" singleton="false"/>
+   <bean id="earningsIndex" class="com.csc.fsg.life.pplus.producer.copyobject.EarningsIndexCopyObject" singleton="false"/>
+   <bean id="errorEvent" class="com.csc.fsg.life.pplus.arch.copyobject.ErrorEventCopyObject" singleton="false"/>
+   <bean id="financialMaintenance" class="com.csc.fsg.life.pplus.producer.copyobject.FinancialMaintenanceCopyObject" singleton="false"/>
+   <bean id="finraModel" class="com.csc.fsg.life.pplus.arch.bo.FinraModelImpl" singleton="false" />
+   <bean id="goalItemBean" class="com.csc.fsg.life.pplus.arch.bo.GoalItemImpl" singleton="false"/>
+   <bean id="hierValidation" class="com.csc.fsg.life.pplus.producer.copyobject.HierValidationCopyObject" singleton="false"/>
+   <bean id="hindexModel" class="com.csc.fsg.life.pplus.arch.bo.HindexModelImpl" singleton="false"/>
+   <bean id="idChange" class="com.csc.fsg.life.pplus.arch.copyobject.IdChangeCopyObject" singleton="false"/>
+   <bean id="inquiryRequest" class="com.csc.fsg.life.pplus.arch.copyobject.InquiryRequestCopyObject" singleton="false"/>
+   <bean id="license" class="com.csc.fsg.life.pplus.producer.copyobject.LicenseCopyObject" singleton="false"/>
+   <bean id="licenseCtyStrmData" class="com.csc.fsg.life.pplus.producer.copyobject.LicenseCtyStrmDataCopyObject" singleton="false"/>
+   <bean id="licloaModel" class="com.csc.fsg.life.pplus.arch.bo.LicloaModelImpl" singleton="false" />
+   <bean id="licenseMain" class="com.csc.fsg.life.pplus.producer.copyobject.LicenseMainCopyObject" singleton="false"/>
+   <bean id="licenseModel" class="com.csc.fsg.life.pplus.arch.bo.LicenseModelImpl" singleton="false"/>
+   <bean id="licenseNum" class="com.csc.fsg.life.pplus.producer.copyobject.LicenseNumCopyObject" singleton="false"/>
+   <bean id="licenseIndex" class="com.csc.fsg.life.pplus.arch.bo.LicenseIndexImpl" singleton="false"/>
+   <bean id="licenseLoaModel" class="com.csc.fsg.life.pplus.arch.bo.LicenseLoaModelImpl" singleton="false"/>
+   <bean id="mailingLabelRequestAdd" class="com.csc.fsg.life.pplus.producer.copyobject.MailingLabelRequestAddCopyObject" singleton="false"/>
+   <bean id="massSupProdChange" class="com.csc.fsg.life.pplus.office.copyobject.MassSupProdChangeCopyObject" singleton="false"/>
+   <bean id="masterRecordChange" class="com.csc.fsg.life.pplus.producer.copyobject.MasterRecordChangeCopyObject" singleton="false"/>
+   <bean id="miscellaneousEarnings" class="com.csc.fsg.life.pplus.producer.copyobject.MiscellaneousEarningsCopyObject" singleton="false"/>
+   <bean id="miscellaneousEarningsAccumEarnOcc" class="com.csc.fsg.life.pplus.producer.copyobject.MiscellaneousEarningsAccumEarnOccCopyObject" singleton="false"/>
+   <bean id="mprModel" class="com.csc.fsg.life.pplus.arch.bo.MprModelImpl" singleton="false"/>
+   <bean id="notepadMain" class="com.csc.fsg.life.pplus.producer.copyobject.NotepadMainCopyObject" singleton="false"/>
+   <bean id="notepad" class="com.csc.fsg.life.pplus.producer.copyobject.NotepadCopyObject" singleton="false"/>
+   <bean id="npadModel" class="com.csc.fsg.life.pplus.arch.bo.NpadModelImpl" singleton="false"/>
+   <bean id="payee" class="com.csc.fsg.life.pplus.arch.copyobject.PayeeCopyObject" singleton="false"/>
+   <bean id="payeeMain" class="com.csc.fsg.life.pplus.producer.copyobject.PayeeMainCopyObject" singleton="false"/>
+   <bean id="payFrequencies" class="com.csc.fsg.life.pplus.producer.copyobject.PayFrequenciesCopyObject" singleton="false"/>
+   <bean id="payFrequency" class="com.csc.fsg.life.pplus.producer.copyobject.PayFrequencyCopyObject" singleton="false"/>
+   <bean id="payFrequencyTrx" class="com.csc.fsg.life.pplus.producer.copyobject.PayFrequencyTrxCopyObject" singleton="false"/>
+   <bean id="paymentTransaction" class="com.csc.fsg.life.pplus.policy.copyobject.PaymentTransactionCopyObject" singleton="false"/>
+   <bean id="payFrequencyTrxCalendarAppointedArea" class="com.csc.fsg.life.pplus.producer.copyobject.PayFrequencyTrxCalendarAppointedAreaCopyObject" singleton="false"/>
+   <bean id="pcrModel" class="com.csc.fsg.life.pplus.arch.bo.PcrModelImpl" singleton="false"/>
+   <bean id="payeeModel" class="com.csc.fsg.life.pplus.arch.bo.PayeeModelImpl" singleton="false"/>
+   <bean id="pcrs1Model" class="com.csc.fsg.life.pplus.arch.bo.Pcrs1ModelImpl" singleton="false"/>   
+   <bean id="pcrXrefModel" class="com.csc.fsg.life.pplus.arch.bo.PcrxrefModelImpl" singleton="false"/>
+   <bean id="pendingEventsInq" class="com.csc.fsg.life.pplus.arch.copyobject.PendingEventsInqCopyObject" singleton="false"/>
+   <bean id="pfcfModel" class="com.csc.fsg.life.pplus.arch.bo.PfcfModelImpl" singleton="false"/>
+   <bean id="pifModel" class="com.csc.fsg.life.pplus.arch.bo.PifModelImpl" singleton="false"/>
+   <bean id="planInfo" class="com.csc.fsg.life.pplus.policy.copyobject.PlanInfoCopyObject" singleton="false"/>
+   <bean id="planInfoIndex" class="com.csc.fsg.life.pplus.policy.copyobject.PlanInfoIndexCopyObject" singleton="false"/>
+   <bean id="policyAddTrx" class="com.csc.fsg.life.pplus.producer.copyobject.PolicyAddTrxCopyObject" singleton="false"/>
+   <bean id="policyAddTrxTransactionInformationProducerInfo" class="com.csc.fsg.life.pplus.producer.copyobject.PolicyAddTrxTransactionInformationProducerInfoCopyObject" singleton="false"/>
+   <bean id="polhistModel" class="com.csc.fsg.life.pplus.arch.bo.PolhistModelImpl" singleton="false"/>
+   <bean id="polhierModel" class="com.csc.fsg.life.pplus.arch.bo.PolhierModelImpl" singleton="false"/>
+   <bean id="policyAdvancesInq" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyAdvancesInqCopyObject" singleton="false"/>
+   <bean id="policyAdvancesOverview" class="com.csc.fsg.life.pplus.arch.bo.PolicyAdvancesOverviewImpl" singleton="false"/>
+   <bean id="policyCoverageInq" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyCoverageInqCopyObject" singleton="false"/>
+   <bean id="policyCommission" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyCommissionCopyObject" singleton="false"/>
+   <bean id="policyCommissionSequenceCapLimitsInfoArea" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyCommissionSequenceCapLimitsInfoAreaCopyObject" singleton="false"/>
+   <bean id="policyHistory" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHistoryCopyObject" singleton="false" />
+   <bean id="policyHierarchyRecord" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordCopyObject" singleton="false"/>
+   <bean id="policyHierarchyRecordFirstYearCommissions" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordFirstYearCommissionsCopyObject" singleton="false"/>
+   <bean id="policyHierarchyRecordRenewalCommissions" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordRenewalCommissionsCopyObject" singleton="false"/>
+   <bean id="policyHierarchyRecordServiceFees" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordServiceFeesCopyObject" singleton="false"/>
+   <bean id="policyHierarchyRecords" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordsCopyObject" singleton="false"/>
+   <bean id="policyHierarchyRecordsPolicyHierarchy" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHierarchyRecordsPolicyHierarchyCopyObject" singleton="false"/>
+   <bean id="policyProducerOverview" class="com.csc.fsg.life.pplus.arch.bo.PolicyProducerOverviewImpl" singleton="false"/>   
+   <bean id="polHistPremiumModel" class="com.csc.fsg.life.pplus.arch.bo.PolHistPremiumModelImpl" singleton="false"/>   
+   <bean id="polhist_contract_changeModel" class="com.csc.fsg.life.pplus.arch.bo.Polhist_contract_changeModelImpl" singleton="false"/>    
+   <bean id="polhist_coverage_addModel" class="com.csc.fsg.life.pplus.arch.bo.Polhist_coverage_addModelImpl" singleton="false"/> 
+   <bean id="polhist_asset_based_commModel" class="com.csc.fsg.life.pplus.arch.bo.Polhist_asset_based_commModelImpl" singleton="false"/>     
+   <bean id="polhist_policy_addModel" class="com.csc.fsg.life.pplus.arch.bo.Polhist_policy_addModelImpl" singleton="false"/>   
+   <bean id="polhies1Model" class="com.csc.fsg.life.pplus.arch.bo.Polhies1ModelImpl" singleton="false"/>   
+   <bean id="preCalculatedAdjustment" class="com.csc.fsg.life.pplus.producer.copyobject.PreCalculatedAdjustmentCopyObject" singleton="false"/>
+   <bean id="policyProducerDetails" class="com.csc.fsg.life.pplus.arch.bo.PolicyProducerDetailsImpl" singleton="false"/>
+   <bean id="producerHistoryCB" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerHistoryCBCopyObject" singleton="false"/>
+   <bean id="policyHistoryProducerInq" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHistoryProducerInqCopyObject" singleton="false"/>
+   <bean id="policySequenceCustom" class="com.csc.fsg.life.pplus.arch.bo.PolicySequenceCustomImpl" singleton="false"/>
+   <bean id="prcgxModel" class="com.csc.fsg.life.pplus.arch.bo.PrcgxModelImpl" singleton="false"/>
+   <bean id="pprModel" class="com.csc.fsg.life.pplus.arch.bo.PprModelImpl" singleton="false"/>
+   <bean id="prcgxPrhiModel" class="com.csc.fsg.life.pplus.arch.bo.PrcgxPrhiModelImpl" singleton="false"/>
+   <bean id="prhiModel" class="com.csc.fsg.life.pplus.arch.bo.PrhiModelImpl" singleton="false"/>
+   <bean id="prhiTableModel" class="com.csc.fsg.life.pplus.arch.bo.PrhiTableModelImpl" singleton="false"/>
+   <bean id="prhis1Model" class="com.csc.fsg.life.pplus.arch.bo.Prhis1ModelImpl" singleton="false"/>
+   <bean id="prodfacompfaModel" class="com.csc.fsg.life.pplus.arch.bo.ProdfacompfaModelImpl" singleton="false"/>
+   <bean id="prodfaModel" class="com.csc.fsg.life.pplus.arch.bo.ProdfaModelImpl" singleton="false"/>
+   <bean id="producer" class="com.csc.fsg.life.pplus.arch.bo.ProducerImpl" singleton="false"/>
+   <bean id="producerGoalIndex" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerGoalIndexCopyObject" singleton="false" />
+   <bean id="producerGroupRecords" class="com.csc.fsg.life.pplus.policy.copyobject.ProducerGroupRecordsCopyObject" singleton="false"/>
+   <bean id="producerGroupRecordsProducerGroups" class="com.csc.fsg.life.pplus.policy.copyobject.ProducerGroupRecordsProducerGroupsCopyObject" singleton="false"/>
+   <bean id="producerGroupRecordsProducerGroupsProducerRecord" class="com.csc.fsg.life.pplus.policy.copyobject.ProducerGroupRecordsProducerGroupsProducerRecordCopyObject" singleton="false"/>
+   <bean id="producerList" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerListCopyObject" singleton="false"/>
+   <bean id="producerPaymentRecords" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerPaymentRecordsCopyObject" singleton="false"/>
+   <bean id="producerFinra" class="com.csc.fsg.life.pplus.arch.bo.ProducerFinraImpl" singleton="false"/>
+   <bean id="producerEducation" class="com.csc.fsg.life.pplus.arch.bo.ProducerEducationImpl" singleton="false"/>
+   <bean id="repositionTrx" class="com.csc.fsg.life.pplus.policy.copyobject.RepositionTrxCopyObject" singleton="false"/>
+   <bean id="revalModel" class="com.csc.fsg.life.pplus.arch.bo.RevalModelImpl" singleton="false"/>
+   <bean id="roleInfo" class="com.csc.fsg.life.pplus.policy.copyobject.RoleInfoCopyObject" singleton="false"/>
+   <bean id="roleTest" class="com.csc.fsg.life.pplus.policy.copyobject.RoleTestCopyObject" singleton="false"/>
+   <bean id="rtrxModel" class="com.csc.fsg.life.pplus.arch.bo.RtrxModelImpl"/>
+   <bean id="simpleSearchRequest" class="com.csc.fsg.life.pplus.arch.bo.SimpleSearchRequestImpl" singleton="false"/>
+   <bean id="vvsova1" class="com.csc.fsg.life.pplus.arch.copyobject.Vvsova1CopyObject" singleton="false"/>
+   <bean id="writingAgentChangeTransaction" class="com.csc.fsg.life.pplus.policy.copyobject.WritingAgentChangeTransactionCopyObject" singleton="false"/>
+   <bean id="writingAgentChangeTransactionOldProducerCtr" class="com.csc.fsg.life.pplus.policy.copyobject.WritingAgentChangeTransactionOldProducerCtrCopyObject" singleton="false"/>
+   <bean id="writingAgentChangeTransactionNewProducerCtr" class="com.csc.fsg.life.pplus.policy.copyobject.WritingAgentChangeTransactionNewProducerCtrCopyObject" singleton="false"/>    
+   <bean id="hmTaxIdSearchModel" class="com.csc.fsg.life.pplus.arch.bo.HmTaxIdSearchModelImpl" singleton="false" />
+   <bean id="hmNameSearchModel" class="com.csc.fsg.life.pplus.arch.bo.HmNameSearchModelImpl" singleton="false" />
+   <bean id="hmDownlineSearchModel" class="com.csc.fsg.life.pplus.arch.bo.HmDownlineSearchModelImpl" singleton="false" />
+   <bean id="hiermngModel" class="com.csc.fsg.life.pplus.arch.bo.HiermngModelImpl" singleton="false" />
+   <bean id="hieruplModel" class="com.csc.fsg.life.pplus.arch.bo.HieruplModelImpl" singleton="false" />
+   <bean id="tob2oModel" class="com.csc.fsg.life.pplus.arch.bo.Tob2oModelImpl" singleton="false" />
+   <bean id="tob3oModel" class="com.csc.fsg.life.pplus.arch.bo.Tob3oModelImpl" singleton="false" />
+   <bean id="tob4oModel" class="com.csc.fsg.life.pplus.arch.bo.Tob4oModelImpl" singleton="false" />
+   <bean id="tob5oModel" class="com.csc.fsg.life.pplus.arch.bo.Tob5oModelImpl" singleton="false" />
+   <bean id="tobaoModel" class="com.csc.fsg.life.pplus.arch.bo.TobaoModelImpl" singleton="false" />
+   <bean id="tobcoModel" class="com.csc.fsg.life.pplus.arch.bo.TobcoModelImpl" singleton="false" />
+   <bean id="tobeoModel" class="com.csc.fsg.life.pplus.arch.bo.TobeoModelImpl" singleton="false" />
+   <bean id="tobroModel" class="com.csc.fsg.life.pplus.arch.bo.TobroModelImpl" singleton="false"/>
+   <bean id="tobvrModel" class="com.csc.fsg.life.pplus.arch.bo.TobvrModelImpl" singleton="false" />
+   <bean id="tob8oModel" class="com.csc.fsg.life.pplus.arch.bo.Tob8oModelImpl" singleton="false" />
+   <bean id="tobfoModel" class="com.csc.fsg.life.pplus.arch.bo.TobfoModelImpl" singleton="false" />
+   <bean id="tobdoModel" class="com.csc.fsg.life.pplus.arch.bo.TobdoModelImpl" singleton="false" />
+   <bean id="validationIndex" class="com.csc.fsg.life.pplus.arch.bo.ValidationIndexImpl" singleton="false" />
+   <bean id="producerGoalRecord" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerGoalRecordCopyObject" singleton="false" />
+   <bean id="producerLicenseSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerLicenseSegmentCopyObject" singleton="false" />
+   <bean id="producerLicenseLoaSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerLicenseLoaSegmentCopyObject" singleton="false" />
+   <bean id="producerCountyAppointmentSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerCountyAppointmentSegmentCopyObject" singleton="false" />
+   <bean id="producerAppointmentLoaSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerAppointmentLoaSegmentCopyObject" singleton="false" />
+   <bean id="producerContEducationSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerContEducationSegmentCopyObject" singleton="false" />
+   <bean id="producerFinraLicenseSegment" class="com.csc.fsg.life.pplus.producer.copyobject.ProducerFinraLicenseSegmentCopyObject" singleton="false" />
+   <bean id="policyAdvanceCommissionTrx" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyAdvanceCommissionTransactionCopyObject" singleton="false" />
+   <bean id="abcTrx" class="com.csc.fsg.life.pplus.policy.copyobject.AbcTrxCopyObject" singleton="false" />
+   <bean id="agentAdvancesCancel" class="com.csc.fsg.life.pplus.policy.copyobject.AgentAdvancesCancelCopyObject" singleton="false" />
+   <bean id="policyHistoryRecord" class="com.csc.fsg.life.pplus.policy.copyobject.PolicyHistoryRecordCopyObject" singleton="false" />   
+   <bean id="costOfInsuranceTrx" class="com.csc.fsg.life.pplus.policy.copyobject.CostOfInsuranceTrxCopyObject" singleton="false" />
+   <bean id="retainedCommissionTrx" class="com.csc.fsg.life.pplus.policy.copyobject.RetainedCommissionTrxCopyObject" singleton="false" />
+   <bean id="dtrxModel" class="com.csc.fsg.life.pplus.arch.bo.DtrxModelImpl"/>
+</beans>

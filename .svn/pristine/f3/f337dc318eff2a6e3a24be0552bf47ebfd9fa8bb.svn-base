@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Stephanie L (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="rules" menuitem="Company Rules" name="Company Rules" trx="" functional.area="rules" business.function="company" business.event="companyrules">
+	<revision.history>
+	<mod.comment reference="SPR 83" author="VA" type="modified" source="SPR" change.date="7/23/2008" comment="added cancel button functionality"></mod.comment>
+	<mod.comment reference="SPR 91" author="VA" type="modified" source="SPR" change.date="7/25/2008" comment="modified the length of the Company Nam field"></mod.comment> 
+	<mod.comment reference="SPR 92" author="VA" type="add" source="SPR" change.date="7/25/2008" comment="added methods on blur of min chk amt and min adv amt field"></mod.comment>
+	</revision.history>
+	<dev.details.uc generateBO="N" axPackage="rules" custom.init.code="initCustom()" id="CompanyRulesMaintenance" inquiryeventtype="Y" updateeventtype="Y" event.condition.handler="CompanyRulesMaintenanceEventConditionHandler">
+		<custom.include name="CompanyRulesMaintenance.js" type="javascript"/>
+		<business.object name="CompanyRules" package="office"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="companyInfo">
+			<field controltype="text" datatype="text" name="statusMessage" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Db2 Timestamp" name="timeStamp" picsize="26" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Change Operator" name="CompanyRules.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Change Date" name="CompanyRules.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="corporateInfo">
+			<field controltype="text" datatype="text" label="Corporate Name" name="CompanyRules.companyName" picsize="46" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!--<field name="corpTaxNumber" label="Tax ID" readonly="no" properties="optional" picsize="15" datatype="text" controltype="text">-->
+			<field controltype="text" datatype="text" label="Tax ID" name="CompanyRules.companyTaxId" picsize="9" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Tax ID Suffix" name="CompanyRules.companyTaxInd" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="addressInfo">
+			<field controltype="text" datatype="text" label="Address" name="CompanyRules.address1" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" " name="CompanyRules.address2" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" " name="CompanyRules.address3" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label=" " name="CompanyRules.address4" picsize="35" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="City" name="CompanyRules.cityCode" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="State" name="CompanyRules.stateCode" picsize="20" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Zip/Postal" name="CompanyRules.zipCodePref" picsize="5" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="" name="CompanyRules.zipCodeSuff" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Country" name="CompanyRules.countryCode" picsize="13" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="Us"/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="CountryCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="processingParameters">
+			<field controltype="text" datatype="text" label="Home Office Producer" name="CompanyRules.homeOfficeAgentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>			
+			<field controltype="text" datatype="text" label="Profile" name="CompanyRules.homeOfficeAgentProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AgentProfile"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Non Vested/Orphaned Account Commissions Paid To" name="CompanyRules.homeOfficeRevrAgent" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="CompanyRules.homeOfficeRevrProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Level" name="CompanyRules.homeOfficeRevrLevel" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="HierarchyLevel"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Home Office Account Id" name="CompanyRules.homeOfficeAccountId" picsize="6" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- <field name="minimumCheckAmount" label="Minimum Check Amount" readonly="no" properties="optional" picsize="9.2" datatype="real.number" controltype="text"> -->
+			<field controltype="text" datatype="currency" label="Minimum Check Amount" name="CompanyRules.minimumCheckAmount" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="setDefault(this)" type="javascript" action="onblur"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="currency" label="Minimum EFT Amount" name="CompanyRules.minimumEftAmount" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="setDefault(this)" type="javascript" action="onblur"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="currency" label="Minimum Assignee Check Amount" name="CompanyRules.minimumAssgChkAmount" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="setDefault(this)" type="javascript" action="onblur"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Minimum Assignee EFT Amount" name="CompanyRules.minimumAssgEftAmount" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="setDefault(this)" type="javascript" action="onblur"></custom.cond>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Maximum Advance Amount" name="CompanyRules.maximumAdvanceAmount" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+					<custom.cond function="setDefault(this)" type="javascript" action="onblur"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="dropdown" datatype="text" label="Advance Taxable Indicator" name="CompanyRules.advanceTaxableInd" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AdvanceTaxableInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" datatype="number" label="Number of Days Compensation will be Held" name="CompanyRules.deleteAfterDays" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Account Extracts Produced" name="historyDesiredInd" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Account/Producer History Maintained" name="retainedJournalIndicator" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- <field name="multiplePayFreqInd" label="Use Multiple Pay Frequency Option" readonly="no" properties="optional" picsize="3" datatype="text" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value="N"/>
+				</default.value>
+				<dev.details.f filler="space" attribute.id="80033" alignment="left"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="YesNo"/>
+				<conditions/>
+			</field> -->
+			<field controltype="dropdown" datatype="text" name="CompanyRules.earningsDirectionInd" label="Earnings Impacted thru Distribution" picsize="49" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="EarningsImpactedInd">
+ 		<!--		<code id="P">Paid</code>
+		  			<code id="D">Distributed</code> -->
+				 	</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			 <field controltype="dropdown" datatype="text" name="CompanyRules.agentDistribDateUsageCode" label="Access Distribution Rules By" picsize="49" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="FinancialAccountsInd">
+<!--					<code id="P">Policy Effective Date</code>
+					<code id="A">Application Signed Date</code>-->
+					 </allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" name="CompanyRules.agentVerifyDateUsageCode" label="Producer will be verified using" picsize="49" properties="optional" readonly="no" >
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="AgentVerifyDateUsageCode"><!--This needs to be given a valid AVM reference  -->
+<!--  				<code id="A">Use the Application Signed Date</code>
+					<code id="P">Use the Account Effective Date</code>-->
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" name="CompanyRules.recoupmentDateCalcIndicator" label="Advance Recoupment Dates will be calculated using" picsize="47" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="RecoupmentDateCalcInd"><!--This needs to be given a valid AVM reference  -->
+<!-- 				<code id="E">Effective Date of Account</code>
+					<code id="P">Process Date of Account</code>-->
+				</allowable.values>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Submit Annuity Account" name="CompanyRules.submitRecoupmentDaysAnnuity" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Submit Life Account" name="CompanyRules.submitRecoupmentDaysLife" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Issue Annuity Account" name="CompanyRules.issueRecoupmentDaysAnnuity" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Issue Life Account" name="CompanyRules.issueRecoupmentDaysLife" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Life Benefit Increase" name="CompanyRules.increaseRecoupmentDays" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		
+		<group name="verificationMain"/>
+		<group name="advanceRecoupmentMain"/>
+		<group name="additionalMain"/>
+	</data>
+	<presentation>
+		<pages>
+			<page id="CompanyRulesMaintenance" delete="N" dynamic.title="N" reset="Y" submit="Y" title="Company Rules" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="composite.group">
+						<pgroup layout="2col" name="companyInfo" width="75%">
+							<pfield hide="Y" name="statusMessage"/>
+							<pfield hide="Y" name="timeStamp"/>
+						</pgroup>
+						<pgroup border="Y" heading="Y" label="Corporate Information" layout="3col" name="corporateInfo" width="75%">
+							<pfield colspan="5" name="CompanyRules.companyName" visible.picsize="35"/>
+							<pfield colspan="5" name="CompanyRules.companyTaxId" visible.picsize="10"/>
+							<pfield colspan="5" name="CompanyRules.companyTaxInd" visible.picsize="4"/>
+						</pgroup>
+						<pgroup border="Y" heading="Y" label="Address Information" layout="3col" name="addressInfo" width="75%">
+							<pfield colspan="5" name="CompanyRules.address1" visible.picsize="25"/>
+							<pfield colspan="5" name="CompanyRules.address2" visible.picsize="25"/>
+							<pfield colspan="5" name="CompanyRules.address3" visible.picsize="25"/>
+							<pfield colspan="5" name="CompanyRules.address4" visible.picsize="25"/>
+							<pfield colspan="3" name="CompanyRules.cityCode" visible.picsize="25"/>
+							<pfield flip="Y" name="CompanyRules.zipCodeSuff"/>
+						</pgroup>
+						<pgroup border="Y" heading="Y" label="Processing Parameters" layout="3col" name="processingParameters" width="75%" >
+							<pfield row.col="1.1" name="CompanyRules.homeOfficeAgentId"/>
+							<pfield row.col="1.2" name="CompanyRules.homeOfficeAgentProfile"/>
+							<pfield row.col="2.1" name="CompanyRules.homeOfficeRevrAgent"/>
+							<pfield row.col="2.2" name="CompanyRules.homeOfficeRevrProfile"/>
+							<pfield row.col="2.3" name="CompanyRules.homeOfficeRevrLevel"/>
+							<pfield row.col="3.1" name="CompanyRules.homeOfficeAccountId"/>
+							<pfield row.col="4.1" name="CompanyRules.minimumCheckAmount"/>
+							<!-- SHK --> 
+							<pfield row.col="5.1" name="CompanyRules.minimumEftAmount"/>
+							<pfield row.col="6.1" name="CompanyRules.minimumAssgChkAmount"/>
+							<pfield row.col="7.1" name="CompanyRules.minimumAssgEftAmount"/>
+							<pfield row.col="8.1" name="CompanyRules.maximumAdvanceAmount"/>
+							<pfield row.col="9.1" name="CompanyRules.advanceTaxableInd"/>
+							<pfield row.col="10.1" name="CompanyRules.deleteAfterDays"/>
+							<pfield row.col="11.1" flip="Y" name="historyDesiredInd"/>
+							<pfield row.col="12.1" flip="Y" name="retainedJournalIndicator"/>
+							<pfield row.col="13.1" name="CompanyRules.earningsDirectionInd"/>
+							<pfield row.col="14.1" name="CompanyRules.agentDistribDateUsageCode"/>
+							<pfield row.col="15.1" name="CompanyRules.agentVerifyDateUsageCode"/>
+							<pfield row.col="16.1" name="CompanyRules.recoupmentDateCalcIndicator"/>
+							<pfield row.col="18.1" name="CompanyRules.submitRecoupmentDaysAnnuity"/>
+							<pfield row.col="19.1" name="CompanyRules.submitRecoupmentDaysLife"/>
+							<pfield row.col="20.1" name="CompanyRules.issueRecoupmentDaysAnnuity"/>
+							<pfield row.col="21.1" name="CompanyRules.issueRecoupmentDaysLife"/>
+							<pfield row.col="22.1" name="CompanyRules.increaseRecoupmentDays"/>
+							<!-- SHK -->
+							<!--<pfield name="multiplePayFreqInd" colspan="2" flip="Y"/>-->
+							<blank row.col="1.3"/>
+							<blank row.col="3.2"/>
+							<blank row.col="3.3"/>
+							<blank row.col="4.2"/>
+							<blank row.col="4.3"/>
+							<blank row.col="5.2"/>
+							<blank row.col="5.3"/>
+							<blank row.col="6.2"/>
+							<blank row.col="6.3"/>
+							<blank row.col="7.2"/>
+							<blank row.col="7.3"/>
+							<blank row.col="8.2"/>
+							<blank row.col="8.3"/>
+							<blank row.col="9.2"/>
+							<blank row.col="9.3"/>
+							<blank row.col="10.2"/>
+							<blank row.col="10.3"/>
+							<blank row.col="11.2"/>
+							<blank row.col="11.3"/>
+							<blank row.col="12.2"/>
+							<blank row.col="12.3"/>
+							<blank row.col="13.2"/>
+							<blank row.col="13.3"/>
+							<blank row.col="14.2"/>
+							<blank row.col="14.3"/>
+							<blank row.col="15.2"/>
+							<blank row.col="15.3"/>
+							<blank row.col="16.2"/>
+							<blank row.col="16.3"/>
+							<!-- SHK -->
+							<pgroup layout="composite.group" heading="Y" align="left" label="Maximum Days for Recoupment"></pgroup>
+							<!-- SHK -->
+							<blank row.col="17.2"/>
+							<blank row.col="17.3"/>
+							<blank row.col="18.2"/>
+							<blank row.col="18.3"/>
+							<blank row.col="19.2"/>
+							<blank row.col="19.3"/>
+							<blank row.col="20.2"/>
+							<blank row.col="20.3"/>
+							<!-- SHK -->
+							<blank row.col="21.2"/>
+							<blank row.col="21.3"/>
+							<blank row.col="22.2"/>
+							<blank row.col="22.3"/>
+							<!-- SHK -->
+	                    </pgroup>
+                   </pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

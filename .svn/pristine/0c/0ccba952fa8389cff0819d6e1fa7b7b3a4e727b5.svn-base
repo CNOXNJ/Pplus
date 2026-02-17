@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="APPTS">
+	
+	<typeAlias alias="APPTS" type="com.csc.fsg.life.pplus.arch.bo.ApptsModelImpl" />
+	
+	<resultMap id="APPTSResult" class="APPTS">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="agentId" column="AGENT_ID" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="statCompanyCode" column="STAT_COMPANY_CODE" />
+		<result property="apptType" column="APPT_TYPE" />
+		<result property="entryNumber" column="ENTRY_NUMBER" />
+		<result property="lobCode" column="LOB_CODE" />
+		<result property="lobEffectiveDate" column="LOB_EFFECTIVE_DATE" />
+		<result property="lobTermDate" column="LOB_TERM_DATE" />
+		<result property="lobApptStatus" column="LOB_APPT_STATUS" />
+		<result property="lobPriorStatus" column="LOB_PRIOR_STATUS" />
+		<result property="lobTermReason" column="LOB_TERM_REASON" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromAPPTS" resultMap="APPTSResult" parameterClass="APPTS">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			ENTRY_NUMBER,	
+			RTRIM(LOB_CODE) as LOB_CODE,	
+			LOB_EFFECTIVE_DATE,	
+			LOB_TERM_DATE,	
+			LOB_APPT_STATUS,	
+			LOB_PRIOR_STATUS,	
+			RTRIM(LOB_TERM_REASON) as LOB_TERM_REASON	
+		FROM ${schema}.APPTS WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			STATE_CODE = #stateCode# AND			
+			STAT_COMPANY_CODE = #statCompanyCode# AND			
+			APPT_TYPE = #apptType# AND			
+			ENTRY_NUMBER = #entryNumber# AND			
+			LOB_CODE = #lobCode# AND			
+			LOB_EFFECTIVE_DATE = #lobEffectiveDate# AND			
+			LOB_TERM_DATE = #lobTermDate# AND			
+			LOB_APPT_STATUS = #lobApptStatus# AND			
+			LOB_PRIOR_STATUS = #lobPriorStatus# AND			
+			LOB_TERM_REASON = #lobTermReason#
+	</select>
+	
+	<select id="selectListFromAPPTS" resultMap="APPTSResult" parameterClass="APPTS">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(AGENT_ID) as AGENT_ID,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			RTRIM(STAT_COMPANY_CODE) as STAT_COMPANY_CODE,	
+			APPT_TYPE,	
+			ENTRY_NUMBER,	
+			RTRIM(LOB_CODE) as LOB_CODE,	
+			LOB_EFFECTIVE_DATE,	
+			LOB_TERM_DATE,	
+			LOB_APPT_STATUS,	
+			LOB_PRIOR_STATUS,	
+			RTRIM(LOB_TERM_REASON) as LOB_TERM_REASON	
+		FROM ${schema}.APPTS WHERE
+			COMPANY_CODE = #companyCode# AND			
+			AGENT_ID = #agentId# AND			
+			STATE_CODE = #stateCode# AND			
+			STAT_COMPANY_CODE = #statCompanyCode# AND			
+			APPT_TYPE = #apptType#
+	</select>
+</sqlMap>

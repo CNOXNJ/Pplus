@@ -1,0 +1,1272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/MailingLabels.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          distributionOptionDisplay_changed();
+          distributionOptionDisplayChange();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/MailingLabels_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function distributionOptionDisplay_changed()
+    {
+        if (getById("distributionOptionDisplay") == null)
+            return;
+        var fieldValue = getById("distributionOptionDisplay").value
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "4" || 
+             fieldValue == "5" || 
+             fieldValue == "8")
+        {
+            var obj = getById("mailingLabelRequestAddAgentAgencyStatus");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("mailingLabelRequestAddAgentAgencyStatus");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "4" || 
+             fieldValue == "5" || 
+             fieldValue == "8")
+        {
+            if (getById("mailingLabelRequestAddAgentAgencyStatus") != null) {
+                getById("mailingLabelRequestAddAgentAgencyStatus").value = ' ';
+            }
+        }
+
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "6" || 
+             fieldValue == "7" || 
+             fieldValue == "8")
+        {
+            var obj = getById("mailingLabelRequestAddStateCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("mailingLabelRequestAddStateCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "6" || 
+             fieldValue == "7" || 
+             fieldValue == "8")
+        {
+            if (getById("mailingLabelRequestAddStateCode") != null) {
+                getById("mailingLabelRequestAddStateCode").value = ' ';
+            }
+        }
+
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "4" || 
+             fieldValue == "5" || 
+             fieldValue == "6" || 
+             fieldValue == "7")
+        {
+            var obj = getById("mailingLabelRequestAddAchievementCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("mailingLabelRequestAddAchievementCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "1" || 
+             fieldValue == "2" || 
+             fieldValue == "3" || 
+             fieldValue == "4" || 
+             fieldValue == "5" || 
+             fieldValue == "6" || 
+             fieldValue == "7")
+        {
+            if (getById("mailingLabelRequestAddAchievementCode") != null) {
+                getById("mailingLabelRequestAddAchievementCode").value = ' ';
+            }
+        }
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.MailingLabels" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{MailingLabelsBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="MailingLabelsBackingBean" value="#{MailingLabelsBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{MailingLabelsBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{MailingLabelsBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{MailingLabelsBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="hiddenGroup"/>
+		<table  id="hiddenGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+     	<table  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.mailingLabelDistributionSelectionsGroup} </td>
+		  </tr>
+			<tr>
+				<td colspan="2" valign="top">
+
+        <t:div style="margin-top:7px;">
+
+		<a name="optionGroup"/>
+		<table  id="optionGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="distributionOptionDisplayLabel" forceId="true" value="#{msg.distributionOptionDisplay}"/><t:htmlTag id="distributionOptionDisplayReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="distributionOptionDisplay" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.distributionOptionDisplay}" 
+ onchange="setFieldChange(true);distributionOptionDisplay_changed();distributionOptionDisplayChange();">
+						<f:selectItems id="distributionOptionDisplaySelectItems" value="#{MailingLabelsBackingBean.distributionOptionDisplayOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="distributionOptionDisplay" id="distributionOptionDisplayMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td colspan="2" valign="middle">
+
+        <t:div style="margin-top:7px;">
+
+		<a name="paramGroup"/>
+		<table  id="paramGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="mailingLabelRequestAddAgentAgencyStatusLabel" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyStatus}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="mailingLabelRequestAddAgentAgencyStatus" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyStatus}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="mailingLabelRequestAddAgentAgencyStatusSelectItems" value="#{MailingLabelsBackingBean.mailingLabelRequestAddAgentAgencyStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyStatus" id="mailingLabelRequestAddAgentAgencyStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="mailingLabelRequestAddStateCodeLabel" forceId="true" value="#{msg.mailingLabelRequestAddStateCode}"/><t:htmlTag id="mailingLabelRequestAddStateCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="mailingLabelRequestAddStateCode" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.stateCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="mailingLabelRequestAddStateCodeSelectItems" value="#{MailingLabelsBackingBean.mailingLabelRequestAddStateCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="mailingLabelRequestAddStateCode" id="mailingLabelRequestAddStateCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="mailingLabelRequestAddAchievementCodeLabel" forceId="true" value="#{msg.mailingLabelRequestAddAchievementCode}"/><t:htmlTag id="mailingLabelRequestAddAchievementCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="mailingLabelRequestAddAchievementCode" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.achievementCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="mailingLabelRequestAddAchievementCodeSelectItems" value="#{MailingLabelsBackingBean.mailingLabelRequestAddAchievementCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="mailingLabelRequestAddAchievementCode" id="mailingLabelRequestAddAchievementCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="sortGroup"/>
+     	<table  id="sortGroup"  class="panelBody" cellpadding="1" cellspacing="0" align="center">
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.sortPrintOptionsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="mailingLabelRequestAddOrderOptionLabel" forceId="true" value="#{msg.mailingLabelRequestAddOrderOption}"/><t:htmlTag id="mailingLabelRequestAddOrderOptionReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="mailingLabelRequestAddOrderOption" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.orderOption}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="mailingLabelRequestAddOrderOptionSelectItems" value="#{MailingLabelsBackingBean.mailingLabelRequestAddOrderOptionOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="mailingLabelRequestAddOrderOption" id="mailingLabelRequestAddOrderOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="mailingLabelRequestAddNbrOfLabelsRLabel" forceId="true" value="#{msg.mailingLabelRequestAddNbrOfLabelsR}"/><t:htmlTag id="mailingLabelRequestAddNbrOfLabelsRReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="mailingLabelRequestAddNbrOfLabelsR" forceId="true" styleClass="textInput"   value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.nbrOfLabelsR}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="mailingLabelRequestAddNbrOfLabelsRSelectItems" value="#{MailingLabelsBackingBean.mailingLabelRequestAddNbrOfLabelsROptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="mailingLabelRequestAddNbrOfLabelsR" id="mailingLabelRequestAddNbrOfLabelsRMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="setPrintOption" forceId="true" value="#{MailingLabelsBackingBean.setPrintOption}"  onclick="setFieldChange(true);;enableButton();"  />
+
+					<t:message for="setPrintOption" id="setPrintOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="setPrintOptionLabel" forceId="true" value="#{msg.setPrintOption}"/><t:htmlTag id="setPrintOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="addressOptionGroup"/>
+		<table  id="addressOptionGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td align="right">
+					<t:selectBooleanCheckbox id="addressOption" forceId="true" value="#{MailingLabelsBackingBean.addressOption}"  onclick="setFieldChange(true);;;"  />
+
+					<t:message for="addressOption" id="addressOptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="addressOptionLabel" forceId="true" value="#{msg.addressOption}"/><t:htmlTag id="addressOptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddOriginatorIdLabel" forceId="true" value="#{msg.mailingLabelRequestAddOriginatorId}"/><t:htmlTag id="mailingLabelRequestAddOriginatorIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="mailingLabelRequestAddOriginatorId" forceId="true" value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.originatorId}" styleClass="text"/>
+
+					<t:message for="mailingLabelRequestAddOriginatorId" id="mailingLabelRequestAddOriginatorIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="agentAgency"/>
+     	<table  id="agentAgency"  class="panelBody" cellpadding="1" cellspacing="0" align="center" width="75%">
+		  <tr class="textTitleBar">
+				<td colspan="8"> #{msg.selectedProducersOfficesGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId1Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId1}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId1Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId1" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId1}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId1" id="mailingLabelRequestAddAgentAgencyId1Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId2Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId2}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId2Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId2" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId2}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId2" id="mailingLabelRequestAddAgentAgencyId2Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId3Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId3}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId3Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId3" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId3}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId3" id="mailingLabelRequestAddAgentAgencyId3Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId4Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId4}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId4Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId4" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId4}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId4" id="mailingLabelRequestAddAgentAgencyId4Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId5Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId5}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId5Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId5" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId5}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId5" id="mailingLabelRequestAddAgentAgencyId5Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId6Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId6}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId6Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId6" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId6}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId6" id="mailingLabelRequestAddAgentAgencyId6Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId7Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId7}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId7Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId7" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId7}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId7" id="mailingLabelRequestAddAgentAgencyId7Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId8Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId8}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId8Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId8" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId8}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId8" id="mailingLabelRequestAddAgentAgencyId8Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId9Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId9}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId9Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId9" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId9}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId9" id="mailingLabelRequestAddAgentAgencyId9Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId10Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId10}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId10Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId10" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId10}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId10" id="mailingLabelRequestAddAgentAgencyId10Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId11Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId11}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId11Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId11" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId11}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId11" id="mailingLabelRequestAddAgentAgencyId11Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId12Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId12}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId12Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId12" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId12}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId12" id="mailingLabelRequestAddAgentAgencyId12Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId13Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId13}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId13Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId13" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId13}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId13" id="mailingLabelRequestAddAgentAgencyId13Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId14Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId14}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId14Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId14" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId14}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId14" id="mailingLabelRequestAddAgentAgencyId14Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId15Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId15}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId15Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId15" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId15}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId15" id="mailingLabelRequestAddAgentAgencyId15Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId16Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId16}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId16Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId16" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId16}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId16" id="mailingLabelRequestAddAgentAgencyId16Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId17Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId17}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId17Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId17" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId17}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId17" id="mailingLabelRequestAddAgentAgencyId17Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId18Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId18}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId18Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId18" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId18}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId18" id="mailingLabelRequestAddAgentAgencyId18Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId19Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId19}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId19Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId19" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId19}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId19" id="mailingLabelRequestAddAgentAgencyId19Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId20Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId20}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId20Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId20" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId20}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId20" id="mailingLabelRequestAddAgentAgencyId20Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId21Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId21}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId21Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId21" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId21}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId21" id="mailingLabelRequestAddAgentAgencyId21Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId22Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId22}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId22Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId22" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId22}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId22" id="mailingLabelRequestAddAgentAgencyId22Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId23Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId23}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId23Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId23" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId23}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId23" id="mailingLabelRequestAddAgentAgencyId23Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId24Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId24}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId24Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId24" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId24}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId24" id="mailingLabelRequestAddAgentAgencyId24Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId25Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId25}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId25Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId25" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId25}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId25" id="mailingLabelRequestAddAgentAgencyId25Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId26Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId26}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId26Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId26" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId26}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId26" id="mailingLabelRequestAddAgentAgencyId26Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId27Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId27}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId27Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId27" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId27}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId27" id="mailingLabelRequestAddAgentAgencyId27Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId28Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId28}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId28Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId28" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId28}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId28" id="mailingLabelRequestAddAgentAgencyId28Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId29Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId29}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId29Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId29" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId29}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId29" id="mailingLabelRequestAddAgentAgencyId29Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId30Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId30}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId30Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId30" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId30}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId30" id="mailingLabelRequestAddAgentAgencyId30Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId31Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId31}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId31Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId31" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId31}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId31" id="mailingLabelRequestAddAgentAgencyId31Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId32Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId32}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId32Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId32" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId32}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId32" id="mailingLabelRequestAddAgentAgencyId32Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId33Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId33}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId33Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId33" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId33}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId33" id="mailingLabelRequestAddAgentAgencyId33Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId34Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId34}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId34Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId34" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId34}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId34" id="mailingLabelRequestAddAgentAgencyId34Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId35Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId35}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId35Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId35" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId35}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId35" id="mailingLabelRequestAddAgentAgencyId35Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId36Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId36}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId36Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId36" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId36}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId36" id="mailingLabelRequestAddAgentAgencyId36Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId37Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId37}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId37Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId37" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId37}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId37" id="mailingLabelRequestAddAgentAgencyId37Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId38Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId38}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId38Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId38" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId38}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId38" id="mailingLabelRequestAddAgentAgencyId38Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId39Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId39}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId39Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId39" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId39}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId39" id="mailingLabelRequestAddAgentAgencyId39Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId40Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId40}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId40Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId40" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId40}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId40" id="mailingLabelRequestAddAgentAgencyId40Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId41Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId41}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId41Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId41" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId41}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId41" id="mailingLabelRequestAddAgentAgencyId41Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId42Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId42}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId42Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId42" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId42}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId42" id="mailingLabelRequestAddAgentAgencyId42Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId43Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId43}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId43Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId43" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId43}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId43" id="mailingLabelRequestAddAgentAgencyId43Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId44Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId44}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId44Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId44" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId44}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId44" id="mailingLabelRequestAddAgentAgencyId44Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId45Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId45}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId45Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId45" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId45}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId45" id="mailingLabelRequestAddAgentAgencyId45Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId46Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId46}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId46Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId46" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId46}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId46" id="mailingLabelRequestAddAgentAgencyId46Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId47Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId47}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId47Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId47" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId47}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId47" id="mailingLabelRequestAddAgentAgencyId47Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId48Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId48}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId48Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId48" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId48}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId48" id="mailingLabelRequestAddAgentAgencyId48Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId49Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId49}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId49Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId49" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId49}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId49" id="mailingLabelRequestAddAgentAgencyId49Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId50Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId50}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId50Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId50" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId50}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId50" id="mailingLabelRequestAddAgentAgencyId50Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId51Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId51}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId51Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId51" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId51}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId51" id="mailingLabelRequestAddAgentAgencyId51Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId52Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId52}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId52Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId52" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId52}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId52" id="mailingLabelRequestAddAgentAgencyId52Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId53Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId53}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId53Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId53" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId53}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId53" id="mailingLabelRequestAddAgentAgencyId53Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId54Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId54}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId54Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId54" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId54}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId54" id="mailingLabelRequestAddAgentAgencyId54Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId55Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId55}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId55Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId55" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId55}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId55" id="mailingLabelRequestAddAgentAgencyId55Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId56Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId56}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId56Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId56" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId56}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId56" id="mailingLabelRequestAddAgentAgencyId56Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId57Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId57}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId57Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId57" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId57}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId57" id="mailingLabelRequestAddAgentAgencyId57Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId58Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId58}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId58Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId58" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId58}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId58" id="mailingLabelRequestAddAgentAgencyId58Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId59Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId59}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId59Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId59" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId59}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId59" id="mailingLabelRequestAddAgentAgencyId59Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId60Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId60}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId60Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId60" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId60}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId60" id="mailingLabelRequestAddAgentAgencyId60Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId61Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId61}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId61Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId61" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId61}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId61" id="mailingLabelRequestAddAgentAgencyId61Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId62Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId62}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId62Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId62" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId62}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId62" id="mailingLabelRequestAddAgentAgencyId62Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId63Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId63}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId63Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId63" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId63}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId63" id="mailingLabelRequestAddAgentAgencyId63Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId64Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId64}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId64Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId64" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId64}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId64" id="mailingLabelRequestAddAgentAgencyId64Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId65Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId65}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId65Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId65" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId65}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId65" id="mailingLabelRequestAddAgentAgencyId65Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId66Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId66}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId66Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId66" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId66}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId66" id="mailingLabelRequestAddAgentAgencyId66Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId67Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId67}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId67Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId67" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId67}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId67" id="mailingLabelRequestAddAgentAgencyId67Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId68Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId68}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId68Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId68" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId68}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId68" id="mailingLabelRequestAddAgentAgencyId68Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId69Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId69}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId69Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId69" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId69}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId69" id="mailingLabelRequestAddAgentAgencyId69Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId70Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId70}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId70Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId70" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId70}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId70" id="mailingLabelRequestAddAgentAgencyId70Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId71Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId71}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId71Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId71" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId71}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId71" id="mailingLabelRequestAddAgentAgencyId71Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="mailingLabelRequestAddAgentAgencyId72Label" forceId="true" value="#{msg.mailingLabelRequestAddAgentAgencyId72}"/><t:htmlTag id="mailingLabelRequestAddAgentAgencyId72Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="mailingLabelRequestAddAgentAgencyId72" forceId="true" styleClass="textInput"  value="#{MailingLabelsBackingBean.mailingLabelRequestAdd.agentAgencyId72}" required="false" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="mailingLabelRequestAddAgentAgencyId72" id="mailingLabelRequestAddAgentAgencyId72Msg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{MailingLabelsBackingBean.processSubmit}" 
+           onclick="onSubmit()" 
+           rendered="#{MailingLabelsBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{MailingLabelsBackingBean.processCancel}" 
+           onclick="onSubmit()" 
+           rendered="#{MailingLabelsBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{MailingLabelsBackingBean.processDelete}" 
+           onclick="onDelete()" 
+           rendered="#{MailingLabelsBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

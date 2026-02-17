@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="ppluswsService.path">
+	<property environment="env" />
+	<property name="sofware.home" value="C:\abhishek\PPLUS-CODE\software" />
+	<import file="${sofware.home}/antLibraries.xml" />
+	
+	<dirname property="ppluswsService.root" file="${ant.file.ppluswsService.path}" />
+	<property name="workspace.root.dir" location="${ppluswsService.root}/.." />
+
+	<condition property="lifewsWeb.present">
+		<available file="${workspace.root.dir}/lifewsWeb/build.xml" />
+	</condition>
+
+	<!-- Java build path related -->
+	<path id="ppluswsService.src">
+		<dirset dir="${ppluswsService.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="ppluswsService.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="ppluswsService.res">
+		<fileset dir="${ppluswsService.root}/src">
+			<patternset refid="ppluswsService.res.excludes" />
+		</fileset>
+	</path>
+	<property name="ppluswsService.output.dir" value="bin" />
+	<property name="ppluswsService.output" location="${ppluswsService.root}/${ppluswsService.output.dir}" />
+</project>

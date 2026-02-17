@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/quickview.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator">  
+  
+  <head>
+ 
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <script type="text/javascript">
+    <!-- 
+    /**
+     *  This function is called automatically after the page body
+     *  has completed loading.
+     */
+    function onLoadMain()
+    {
+    }    
+    
+    /**
+       Displays a dialog used to display session history
+    **/
+ /**   function showSessionHistory()
+    {
+    	var query = context  + "/pages/history/SessionHistory.jsf";   
+    	window.open(query, "PPlusSessionHistory","LEFT=50,TOP=10,WIDTH=950,HEIGHT=675,STATUS,resizable,scrollbars");
+    	top.hideToolsFloat();
+    
+        return false;
+    }
+    */
+	-->
+	</script>
+  </ui:define>
+ 
+ </head>
+ <body>
+    <ui:define name="body">
+        <p>
+        <t:messages layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+        </p>
+    
+        <table width="85%" cellpadding="5" align="left">
+        	<tr>
+        		<td>
+        		    <h:outputLink value="#{ToolsBackingBean.avmLink}" style="text-decoration:none" target="avm_window">
+	        			<img src="#{facesContext.externalContext.requestContextPath}/images/tree_bullet.gif" border="0"/>Allowable Values
+	        		</h:outputLink>
+        		</td>
+        	</tr>
+        
+        	<tr>
+	        	<td>
+	        		<h:outputLink value="#{ToolsBackingBean.pwLink}" style="text-decoration:none" target="cd_window">
+	        			<img src="#{facesContext.externalContext.requestContextPath}/images/tree_bullet.gif" border="0"/>Compensation Designer
+	        		</h:outputLink>
+	        	</td>
+        	</tr>
+        	<tr>
+	        	<td>
+	        		<h:outputLink value="#{ToolsBackingBean.boInfoViewLink}" style="text-decoration:none" target="infoview_window">
+	        			<img src="#{facesContext.externalContext.requestContextPath}/images/tree_bullet.gif" border="0"/>Business Objects Infoview
+	        		</h:outputLink>
+	        	</td>
+        	</tr>
+       <!-- 
+        	<tr>
+        		<td>
+        			<h:outputLink onclick="return showSessionHistory();" style="text-decoration:none" target="history_window">
+	        			<img src="#{facesContext.externalContext.requestContextPath}/images/tree/tree_bullet.gif" border="0"/>Session History
+	        		</h:outputLink>
+        		</td>
+        	</tr>
+       -->
+        </table>
+    </ui:define>
+ </body>
+ </ui:composition>

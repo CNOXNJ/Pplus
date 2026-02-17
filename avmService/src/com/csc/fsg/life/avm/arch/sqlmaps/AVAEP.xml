@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVAEP">
+  <typeAlias alias="AVAEP" type="com.csc.fsg.life.avm.arch.bo.AvaepModelImpl" />
+  <typeAlias alias="AVPAGE" type="com.csc.fsg.life.avm.arch.bo.AvpageModelImpl" />
+  <typeAlias alias="AVAEPIDX" 
+             type="com.csc.fsg.life.avm.arch.bo.ApplicationEnvironmentPageIndexModelImpl" />
+  
+  <resultMap id="AVAEPResult" class="AVAEP">
+    <result property="applKey" column="APPL_KEY" />
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+  </resultMap>
+
+  <resultMap id="AVAEPIDXResult" class="AVAEPIDX">
+    <result property="envrnmntKey" column="ENVRNMNT_KEY" />
+    <result property="envrnmntId" column="ENVRNMNT_ID" />
+    <result property="applKey" column="APPL_KEY" />
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+  </resultMap>
+
+  <resultMap id="AVPAGEResult" class="AVPAGE">
+    <result property="pageKey" column="PAGE_KEY" />
+    <result property="pageId" column="PAGE_ID" />
+    <result property="pageDesc" column="PAGE_DESC" />
+  </resultMap>
+
+  <select id="selectPagesForApplicationEnvironment" resultMap="AVAEPIDXResult"
+    parameterClass="AVAEPIDX">
+      SELECT ENV.ENVRNMNT_KEY,
+             ENV.ENVRNMNT_ID,
+             APPENVPAGE.APPL_KEY as APPL_KEY,
+             PAGE.PAGE_KEY, 
+             PAGE.PAGE_ID as PAGE_ID, 
+             PAGE.PAGE_DESC as PAGE_DESC 
+        FROM ${schema}.AVENV ENV, 
+             ${schema}.AVPAGE PAGE, 
+             ${schema}.AVAEP APPENVPAGE
+       WHERE APPENVPAGE.PAGE_KEY = PAGE.PAGE_KEY
+         AND APPENVPAGE.ENVRNMNT_KEY = ENV.ENVRNMNT_KEY
+         AND APPENVPAGE.APPL_KEY = #applKey# 
+         AND APPENVPAGE.ENVRNMNT_KEY IN (#envrnmntKey#, 'AVENVBASE') 
+         <dynamic>
+           <isNotEmpty prepend="AND" property="pageId">
+             UPPER(PAGE.PAGE_ID) LIKE '%$pageId$%'
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="pageDesc">
+             UPPER(PAGE.PAGE_DESC) LIKE '%$pageDesc$%'
+           </isNotEmpty>
+         </dynamic>
+       ORDER BY PAGE.PAGE_DESC
+  </select>
+
+  <select id="selectAvailablePagesForApplicationEnvironment" resultMap="AVPAGEResult"
+    parameterClass="AVAEPIDX">
+      SELECT PAGE1.PAGE_KEY, 
+             PAGE1.PAGE_ID as PAGE_ID, 
+             PAGE1.PAGE_DESC as PAGE_DESC 
+        FROM ${schema}.AVPAGE PAGE1
+       WHERE PAGE1.APPL_KEY = #applKey#
+            <dynamic>
+              <isNotEmpty prepend="AND" property="pageId">
+                 UPPER(PAGE1.PAGE_ID) LIKE '%$pageId$%'
+              </isNotEmpty>
+              <isNotEmpty prepend="AND" property="pageDesc">
+                 UPPER(PAGE1.PAGE_DESC) LIKE '%$pageDesc$%'
+              </isNotEmpty>
+            </dynamic>
+         AND PAGE1.PAGE_KEY NOT IN (
+              SELECT PAGE2.PAGE_KEY
+                FROM ${schema}.AVPAGE PAGE2, 
+                     ${schema}.AVAEP APPENVPAGE
+               WHERE APPENVPAGE.PAGE_KEY = PAGE2.PAGE_KEY
+                 AND APPENVPAGE.APPL_KEY = #applKey# 
+                 AND APPENVPAGE.ENVRNMNT_KEY IN (#envrnmntKey#, 'AVENVBASE') 
+           )
+      ORDER BY PAGE1.PAGE_DESC
+  </select>
+
+  <select id="selectListfromAVAEP" resultMap="AVAEPResult" parameterClass="AVAEP">
+      SELECT RTRIM(APPL_KEY) as APPL_KEY, 
+             RTRIM(ENVRNMNT_KEY) as ENVRNMNT_KEY, 
+             RTRIM(PAGE_KEY) as PAGE_KEY, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE, 
+             TIME_STAMP 
+        FROM ${schema}.AVAEP 
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="applKey">
+				APPL_KEY = #applKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="envrnmntKey">
+				ENVRNMNT_KEY = #envrnmntKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pageKey">
+				PAGE_KEY = #pageKey#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lstChangedBy">
+				LST_CHANGED_BY = #lstChangedBy#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lstChangeDate">
+				LST_CHANGE_DATE = #lstChangeDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+  </select>
+
+  <select id="AVAEP.selectListForImportPageExistence" resultMap="AVAEPResult" parameterClass="AVAEP">
+	SELECT RTRIM(AVAEP.APPL_KEY) AS APPL_KEY,
+		   RTRIM(AVAEP.ENVRNMNT_KEY) AS ENVRNMNT_KEY,
+		   RTRIM(AVAEP.PAGE_KEY) AS PAGE_KEY,
+		   RTRIM(AVAEP.LST_CHANGED_BY) AS LST_CHANGED_BY,
+		   AVAEP.LST_CHANGE_DATE AS LST_CHANGE_DATE,
+		   AVAEP.TIME_STAMP AS TIME_STAMP
+	  FROM ${schema}.AVAEP AS AVAEP
+	 WHERE AVAEP.APPL_KEY = #applKey#
+	   AND AVAEP.ENVRNMNT_KEY IN ('AVENVBASE', #envrnmntKey#)
+	   AND AVAEP.PAGE_KEY = #pageKey#
+  </select>
+  
+  <insert id="insertintoAVAEP" parameterClass="AVAEP">
+    INSERT into ${schema}.AVAEP (
+             APPL_KEY,
+             ENVRNMNT_KEY,
+             PAGE_KEY,
+             LST_CHANGED_BY ) 
+    VALUES ( #applKey#,
+             #envrnmntKey#,
+             #pageKey#,
+             #lstChangedBy# )
+  </insert>
+  
+  <delete id="deletefromAVAEP" parameterClass="AVAEP">
+    DELETE FROM ${schema}.AVAEP 
+       WHERE APPL_KEY = #applKey#
+         AND ENVRNMNT_KEY = #envrnmntKey#
+         AND PAGE_KEY = #pageKey#
+  </delete>
+</sqlMap>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="tools" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="tools.classpath">
+		<pathelement location="${tools.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<path refid="POI 3.5" />
+		<path refid="Spring 2.5.6" />
+		<path refid="Velocity 1.6.1" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Commons DBCP 1.2.1" />
+		<path refid="Xerces-J Implementation 2.9.1" />
+		<path refid="JEE 5 Runtime" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${tools.indent}Building ${ant.project.name}..." />
+		<antcall target="Java Builder" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${tools.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${tools.indent}  Cleaning compiler output..." />
+		<delete dir="${tools.output}" />
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${tools.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${tools.indent}  Refreshing compiler output..." />
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${tools.indent}Exporting project tools..." />
+		<property name="export.project.dir" location="${export.target.dir}/tools" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${tools.root}">
+				<patternset>
+					<exclude name="${tools.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="expxgenclient" depends="ant.init">
+		<externalToolBuilder file="Export xgen-client.xml"/>
+	</target>
+	
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${tools.indent}  Compiling..." />
+		<mkdir dir="${tools.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${tools.output}">
+			<path refid="tools.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${tools.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="tools.src" />
+			<classpath refid="tools.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+        <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${tools.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="externalToolBuilder">
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="${tools.indent}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${tools.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="tools.indent" value="${parent.indent}  " />
+	</target>
+</project>

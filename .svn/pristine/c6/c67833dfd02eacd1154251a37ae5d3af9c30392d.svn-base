@@ -1,0 +1,197 @@
+####
+####
+####   M A C R O S
+####   -----------
+####
+#### Target Disable Field Macro
+####
+#macro( disableField $tid $controlType)
+            var obj = getById($tid);
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+#if($controlType == 4)
+#if(${tid.substring(0,1)} == '"')
+               var calendarButton = getById(${tid.substring(0,${tid.lastIndexOf('"')})}CalendarButton");
+#else
+               var calendarButton = getById(${tid} + "CalendarButton");
+#end
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+#end
+            }
+#end
+####
+#### Target Disable Button Macro
+####
+#macro( disableButton $tid)
+            if (getById($tid) != null) {
+               getById($tid).disabled = true;
+               // Save the original class name.
+               if (getById($tid).enabledClassName == undefined)
+               	   getById($tid).enabledClassName = getById($tid).className;
+            }
+#end
+####
+#### Target Enable Field Macro
+####
+#macro( enableField $tid $controlType )
+			var obj = getById($tid);
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+#if($controlType == 4)
+#if(${tid.substring(0,1)} == '"')
+                var calendarButton = getById(${tid.substring(0,${tid.lastIndexOf('"')})}CalendarButton");
+#else
+                var calendarButton = getById(${tid} + "CalendarButton");
+#end
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+#end
+            }
+#end
+####
+#### Target Set Value Dropdown Macro
+####
+#macro( setValueDropdown $tid $cond)
+            if (getById($tid) != null) {
+                getById($tid).value = '$cond.SpaceNewValue';
+            }
+#end
+####
+#### Target Set Value Field Macro
+####
+#macro( setValueField $tid $cond)
+            if (getById($tid) != null) {
+                getById($tid).value = '$cond.NewValue';
+            }
+#end
+####
+#### Target Set Value Checkbox Macro
+####
+#macro( setValueCheckBox $tid $cond)
+#if($cond.NewValue == "Y")
+            getById(${tid}).checked = true;
+#else
+            getById(${tid}).checked = false;
+#end
+#end
+####
+#### Filter Value Macro
+####
+#macro( filterValue $tid $cond)
+            ${tid}_FilterSelect.filter(new Array($cond.filterValues));
+#end
+####
+####
+####  Start main template
+####
+####
+#### If condition is in table, create variables for targets.
+####
+#set($targets = $cond.Targets)
+#if($field.InTable)
+#foreach($target in $targets)
+        var ${target.ScopedId}TargetId = "${target.ScopedId}" + suffix;
+#end
+#end
+####
+#### Write out if part of condition.
+####
+$cond.valueSet.getConditionClause("fieldValue", "        ")
+        {
+####
+#### Write out the then part of condition for each target.
+####
+#foreach($target in $cond.fieldTargets)
+#if($field.InTable)
+#set( $targetid = "${target.ScopedId}TargetId" )
+#else
+#set( $targetid = $generator.quote($generator.buildFieldId($target)) )
+#end
+####
+#### Enable Action
+#if($cond.action == 1)
+#enableField( $targetid $target.controlType )
+####
+#### Disable Action
+#elseif($cond.action == 2)
+#if($target.button)
+#disableButton( $targetid )
+#else
+#disableField( $targetid $target.controlType )
+#end
+####
+#### Set Value Action
+#elseif($cond.action == 5)
+#if($target.controlType == 6)
+#setValueCheckBox( $targetid $cond)
+### else if target is a dropddown
+#elseif($target.controlType == 2)
+#setValueDropdown( $targetid $cond)
+#else
+#setValueField( $targetid $cond)
+#end
+####
+#### Disable and Set Value Action
+#elseif($cond.action == 10)
+#if($target.controlType == 6)
+#setValueCheckBox( $targetid $cond)
+#else
+#setValueField( $targetid $cond)
+#end
+#if($target.button)
+#disableButton( $targetid )
+#else
+#disableField( $targetid $target.controlType )
+#end
+####
+#### Filter Action
+#elseif($cond.action == 11)
+#filterValue($generator.buildFieldId($target) $cond)
+#end
+#end
+        }
+####
+#### No need for else on set value conditions.
+####
+#if($cond.action != 5)
+		else {
+####
+#### Write out the then part of condition for each target.
+####
+#foreach($target in $cond.fieldTargets)
+#if($field.InTable)
+#set( $targetid = "${target.ScopedId}TargetId" )
+#else
+#set( $targetid = $generator.quote($generator.buildFieldId($target)) )
+#end
+####
+#### Enable Action
+#if($cond.action == 1)
+#if($target.button)
+#disableButton( $targetid )
+#else
+#disableField( $targetid $target.controlType )
+#end
+####
+#### Disable Action
+#elseif($cond.action == 2)
+#enableField( $targetid $target.controlType )
+####
+#### Disable and Set Value Action
+#elseif($cond.action == 10)
+#enableField( $targetid $target.controlType )
+####
+#### Restore to original values
+#elseif($cond.action == 11)
+            ${generator.buildFieldId($target)}_FilterSelect.filter(new Array());
+#end
+#end
+        } 
+#end

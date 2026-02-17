@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PCR">
+	
+	<typeAlias alias="PCR" type="com.csc.fsg.life.pplus.arch.bo.PcrModelImpl" />
+	
+	<resultMap id="PCRResult" class="PCR">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="policyNumber" column="POLICY_NUMBER" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="policyEffectDte" column="POLICY_EFFECT_DTE" />
+		<result property="pcrStatus" column="PCR_STATUS" />
+		<result property="pcrStatusDte" column="PCR_STATUS_DTE" />
+		<result property="policyIssueDte" column="POLICY_ISSUE_DTE" />
+		<result property="initPremEffDte" column="INIT_PREM_EFF_DTE" />
+		<result property="lastFinActDte" column="LAST_FIN_ACT_DTE" />
+		<result property="lastNfinActDte" column="LAST_NFIN_ACT_DTE" />
+		<result property="systemSourceCode" column="SYSTEM_SOURCE_CODE" />
+		<result property="statCompCode" column="STAT_COMP_CODE" />
+		<result property="productCode" column="PRODUCT_CODE" />
+		<result property="policyDuration" column="POLICY_DURATION" />
+		<result property="policyStatus" column="POLICY_STATUS" />
+		<result property="billClientNum" column="BILL_CLIENT_NUM" />
+		<result property="billOptionCode" column="BILL_OPTION_CODE" />
+		<result property="billingFrequency" column="BILLING_FREQUENCY" />
+		<result property="billSkipInfo1" column="BILL_SKIP_INFO_1" />
+		<result property="billSkipInfo2" column="BILL_SKIP_INFO_2" />
+		<result property="coveragePlanCode" column="COVERAGE_PLAN_CODE" />
+		<result property="advanceIndicator" column="ADVANCE_INDICATOR" />
+		<result property="restrictionCode" column="RESTRICTION_CODE" />
+		<result property="abcIndicator" column="ABC_INDICATOR" />
+		<result property="issueAge" column="ISSUE_AGE" />
+		<result property="issueState" column="ISSUE_STATE" />
+		<result property="insuredLastName" column="INSURED_LAST_NAME" />
+		<result property="maxAdvanceAmt" column="MAX_ADVANCE_AMT" />
+		<result property="advanceBalAmt" column="ADVANCE_BAL_AMT" />
+		<result property="anticAnnualPrem" column="ANTIC_ANNUAL_PREM" />
+		<result property="modalPremium" column="MODAL_PREMIUM" />
+		<result property="regularPremiums" column="REGULAR_PREMIUMS" />
+		<result property="dumpInPremiums" column="DUMP_IN_PREMIUMS" />
+		<result property="cat1Prem" column="CAT_1_PREM" />
+		<result property="cat2Prem" column="CAT_2_PREM" />
+		<result property="cat3Prem" column="CAT_3_PREM" />
+		<result property="surrRegPrem" column="SURR_REG_PREM" />
+		<result property="surrDumpinPrem" column="SURR_DUMPIN_PREM" />
+		<result property="nonCommPrem" column="NON_COMM_PREM" />
+		<result property="renewRegPremium" column="RENEW_REG_PREMIUM" />
+		<result property="renewDumpinPrem" column="RENEW_DUMPIN_PREM" />
+		<result property="renewCat1Prem" column="RENEW_CAT_1_PREM" />
+		<result property="renewCat2Prem" column="RENEW_CAT_2_PREM" />
+		<result property="renewCat3Prem" column="RENEW_CAT_3_PREM" />
+		<result property="renewSurrRegPr" column="RENEW_SURR_REG_PR" />
+		<result property="renSurrDumpPrm" column="REN_SURR_DUMP_PRM" />
+		<result property="renNonCommPrem" column="REN_NON_COMM_PREM" />
+		<result property="coiBasis" column="COI_BASIS" />
+		<result property="currYrAdvBal" column="CURR_YR_ADV_BAL" />
+		<result property="maxAdvBastoDte" column="MAX_ADV_BASTO_DTE" />
+		<result property="userArea1" column="USER_AREA_1" />
+		<result property="userArea2" column="USER_AREA_2" />
+		<result property="maxSeqNum" column="MAX_SEQ_NUM" />
+		<result property="businessCode" column="BUSINESS_CODE" />
+		<result property="restrictEffDate" column="RESTRICT_EFF_DATE" />
+		<result property="lobCode" column="LOB_CODE" />
+		<result property="serviceAgyCode" column="SERVICE_AGY_CODE" />
+		<result property="servicingAgent" column="SERVICING_AGENT" />
+		<result property="serviceAgtPro" column="SERVICE_AGT_PRO" />
+		<result property="appSignedDte" column="APP_SIGNED_DTE" />
+		<result property="abcEffectiveDte" column="ABC_EFFECTIVE_DTE" />
+		<result property="netCommissionInd" column="NET_COMMISSION_IND" />
+		<result property="netCommEligDte" column="NET_COMM_ELIG_DTE" />
+		<result property="retainCommBal" column="RETAIN_COMM_BAL" />
+		<result property="marketGroupCode" column="MARKET_GROUP_CODE" />
+		<result property="billingIndicator" column="BILLING_INDICATOR" />
+		<result property="commissionMethod" column="COMMISSION_METHOD" />
+		<result property="fileCode" column="FILE_CODE" />
+		<result property="earliRecoupDte" column="EARLI_RECOUP_DTE" />
+		<result property="policyAnnDte" column="POLICY_ANN_DTE" />
+		<result property="historyCntlDte" column="HISTORY_CNTL_DTE" />
+		<result property="premiumClassCode" column="PREMIUM_CLASS_CODE" />
+		<result property="insuredSex" column="INSURED_SEX" />
+		<result property="targetIndicator" column="TARGET_INDICATOR" />
+		<result property="coverageCounter" column="COVERAGE_COUNTER" />
+		<result property="jointInd" column="JOINT_IND" />
+		<result property="faceAmount" column="FACE_AMOUNT" />
+		<result property="pensionCode" column="PENSION_CODE" />
+		<result property="participationCode" column="PARTICIPATION_CODE" />
+		<result property="qualificationCode" column="QUALIFICATION_CODE" />
+		<result property="groupIndCode" column="GROUP_IND_CODE" />
+		<result property="specialCaseInd" column="SPECIAL_CASE_IND" />
+		<result property="premiumIndicator" column="PREMIUM_INDICATOR" />
+		<result property="specialClassCode" column="SPECIAL_CLASS_CODE" />
+		<result property="replacementType" column="REPLACEMENT_TYPE" />
+		<result property="commissionEndDte" column="COMMISSION_END_DTE" />
+		<result property="nonStandardInd" column="NON_STANDARD_IND" />
+		<result property="nonStandardPrem" column="NON_STANDARD_PREM" />
+		<result property="specClassComCde" column="SPEC_CLASS_COM_CDE" />
+		<result property="specClassPrem" column="SPEC_CLASS_PREM" />
+		<result property="ratingFacComCde" column="RATING_FAC_COM_CDE" />
+		<result property="ratingFacPremium" column="RATING_FAC_PREMIUM" />
+		<result property="flatExtComCodes" column="FLAT_EXT_COM_CODES" />
+		<result property="flatExtraPremium" column="FLAT_EXTRA_PREMIUM" />
+		<result property="paidToDate" column="PAID_TO_DATE" />
+		<result property="underwritStatCde" column="UNDERWRIT_STAT_CDE" />
+		<result property="abcValuationMthd" column="ABC_VALUATION_MTHD" />
+		<result property="lastAbcValDte" column="LAST_ABC_VAL_DTE" />
+		<result property="nextAbcValDte" column="NEXT_ABC_VAL_DTE" />
+		<result property="residentState" column="RESIDENT_STATE" />
+		<result property="issueCounty" column="ISSUE_COUNTY" />
+		<result property="archiveDate" column="ARCHIVE_DATE" />
+		<result property="grpFirstPolNum" column="GRP_FIRST_POL_NUM" />
+		<result property="nextProdGrpCtr" column="NEXT_PROD_GRP_CTR" />
+		<result property="tradePtnrIdNum" column="TRADE_PTNR_ID_NUM" />
+		<result property="clrngHouseName" column="CLRNG_HOUSE_NAME" />
+		<result property="planEffDate" column="PLAN_EFF_DATE" />
+		<result property="underAcceptDate" column="UNDER_ACCEPT_DATE" />
+		<result property="planName" column="PLAN_NAME" />
+		<result property="commOptionCode" column="COMM_OPTION_CODE" />
+		<result property="admnClassCode" column="ADMN_CLASS_CODE" />
+		<result property="insuredDob" column="INSURED_DOB" />
+		<result property="planId" column="PLAN_ID" />
+		<result property="highWaterMark" column="HIGH_WATER_MARK" />
+		<result property="origSignAgent" column="ORIG_SIGN_AGENT" />
+		<result property="highWaterPAmt" column="HIGH_WATER_P_AMT" />
+		<result property="annualAccumPrem" column="ANNUAL_ACCUM_PREM" />
+		<result property="concurrencyCode" column="CONCURRENCY_CODE" />
+		<result property="timeStamp" column="TIME_STAMP" />
+		<result property="productType" column="PRODUCT_TYPE" />
+		<result property="numberOfLives" column="NUMBER_OF_LIVES" />
+		<result property="pcrHoRecvdDate" column="PCR_HO_RECVD_DATE" />
+		<result property="pcrApplnState" column="PCR_APPLN_STATE" />
+		<result property="pcrDeliveryState" column="PCR_DELIVERY_STATE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPCR" resultMap="PCRResult" parameterClass="PCR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			POLICY_EFFECT_DTE,	
+			PCR_STATUS,	
+			PCR_STATUS_DTE,	
+			POLICY_ISSUE_DTE,	
+			INIT_PREM_EFF_DTE,	
+			LAST_FIN_ACT_DTE,	
+			LAST_NFIN_ACT_DTE,	
+			RTRIM(SYSTEM_SOURCE_CODE) as SYSTEM_SOURCE_CODE,	
+			RTRIM(STAT_COMP_CODE) as STAT_COMP_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			POLICY_DURATION,	
+			POLICY_STATUS,	
+			RTRIM(BILL_CLIENT_NUM) as BILL_CLIENT_NUM,	
+			BILL_OPTION_CODE,	
+			RTRIM(BILLING_FREQUENCY) as BILLING_FREQUENCY,	
+			RTRIM(BILL_SKIP_INFO_1) as BILL_SKIP_INFO_1,	
+			RTRIM(BILL_SKIP_INFO_2) as BILL_SKIP_INFO_2,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			ADVANCE_INDICATOR,	
+			RESTRICTION_CODE,	
+			ABC_INDICATOR,	
+			ISSUE_AGE,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			MAX_ADVANCE_AMT,	
+			ADVANCE_BAL_AMT,	
+			ANTIC_ANNUAL_PREM,	
+			MODAL_PREMIUM,	
+			REGULAR_PREMIUMS,	
+			DUMP_IN_PREMIUMS,	
+			CAT_1_PREM,	
+			CAT_2_PREM,	
+			CAT_3_PREM,	
+			SURR_REG_PREM,	
+			SURR_DUMPIN_PREM,	
+			NON_COMM_PREM,	
+			RENEW_REG_PREMIUM,	
+			RENEW_DUMPIN_PREM,	
+			RENEW_CAT_1_PREM,	
+			RENEW_CAT_2_PREM,	
+			RENEW_CAT_3_PREM,	
+			RENEW_SURR_REG_PR,	
+			REN_SURR_DUMP_PRM,	
+			REN_NON_COMM_PREM,	
+			COI_BASIS,	
+			CURR_YR_ADV_BAL,	
+			MAX_ADV_BASTO_DTE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			MAX_SEQ_NUM,	
+			BUSINESS_CODE,	
+			RESTRICT_EFF_DATE,	
+			RTRIM(LOB_CODE) as LOB_CODE,	
+			RTRIM(SERVICE_AGY_CODE) as SERVICE_AGY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICE_AGT_PRO) as SERVICE_AGT_PRO,	
+			APP_SIGNED_DTE,	
+			ABC_EFFECTIVE_DTE,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RETAIN_COMM_BAL,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			BILLING_INDICATOR,	
+			COMMISSION_METHOD,	
+			FILE_CODE,	
+			EARLI_RECOUP_DTE,	
+			POLICY_ANN_DTE,	
+			HISTORY_CNTL_DTE,	
+			PREMIUM_CLASS_CODE,	
+			INSURED_SEX,	
+			TARGET_INDICATOR,	
+			COVERAGE_COUNTER,	
+			JOINT_IND,	
+			FACE_AMOUNT,	
+			PENSION_CODE,	
+			PARTICIPATION_CODE,	
+			QUALIFICATION_CODE,	
+			GROUP_IND_CODE,	
+			SPECIAL_CASE_IND,	
+			PREMIUM_INDICATOR,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			REPLACEMENT_TYPE,	
+			COMMISSION_END_DTE,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREM,	
+			SPEC_CLASS_COM_CDE,	
+			SPEC_CLASS_PREM,	
+			RATING_FAC_COM_CDE,	
+			RATING_FAC_PREMIUM,	
+			RTRIM(FLAT_EXT_COM_CODES) as FLAT_EXT_COM_CODES,	
+			FLAT_EXTRA_PREMIUM,	
+			PAID_TO_DATE,	
+			RTRIM(UNDERWRIT_STAT_CDE) as UNDERWRIT_STAT_CDE,	
+			ABC_VALUATION_MTHD,	
+			LAST_ABC_VAL_DTE,	
+			NEXT_ABC_VAL_DTE,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			ARCHIVE_DATE,	
+			RTRIM(GRP_FIRST_POL_NUM) as GRP_FIRST_POL_NUM,	
+			NEXT_PROD_GRP_CTR,	
+			RTRIM(TRADE_PTNR_ID_NUM) as TRADE_PTNR_ID_NUM,	
+			RTRIM(CLRNG_HOUSE_NAME) as CLRNG_HOUSE_NAME,	
+			PLAN_EFF_DATE,	
+			UNDER_ACCEPT_DATE,	
+			RTRIM(PLAN_NAME) as PLAN_NAME,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			RTRIM(ADMN_CLASS_CODE) as ADMN_CLASS_CODE,	
+			INSURED_DOB,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			HIGH_WATER_MARK,	
+			RTRIM(ORIG_SIGN_AGENT) as ORIG_SIGN_AGENT,	
+			HIGH_WATER_P_AMT,	
+			ANNUAL_ACCUM_PREM,	
+			RTRIM(CONCURRENCY_CODE) as CONCURRENCY_CODE,	
+			TIME_STAMP,	
+			RTRIM(PRODUCT_TYPE) as PRODUCT_TYPE,	
+			NUMBER_OF_LIVES,	
+			PCR_HO_RECVD_DATE,	
+			RTRIM(PCR_APPLN_STATE) as PCR_APPLN_STATE,	
+			RTRIM(PCR_DELIVERY_STATE) as PCR_DELIVERY_STATE	
+		FROM ${schema}.PCR WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			POLICY_NUMBER = #policyNumber#
+	</select>
+	
+	<select id="selectListFromPCR" resultMap="PCRResult" parameterClass="PCR">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(POLICY_NUMBER) as POLICY_NUMBER,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			POLICY_EFFECT_DTE,	
+			PCR_STATUS,	
+			PCR_STATUS_DTE,	
+			POLICY_ISSUE_DTE,	
+			INIT_PREM_EFF_DTE,	
+			LAST_FIN_ACT_DTE,	
+			LAST_NFIN_ACT_DTE,	
+			RTRIM(SYSTEM_SOURCE_CODE) as SYSTEM_SOURCE_CODE,	
+			RTRIM(STAT_COMP_CODE) as STAT_COMP_CODE,	
+			RTRIM(PRODUCT_CODE) as PRODUCT_CODE,	
+			POLICY_DURATION,	
+			POLICY_STATUS,	
+			RTRIM(BILL_CLIENT_NUM) as BILL_CLIENT_NUM,	
+			BILL_OPTION_CODE,	
+			RTRIM(BILLING_FREQUENCY) as BILLING_FREQUENCY,	
+			RTRIM(BILL_SKIP_INFO_1) as BILL_SKIP_INFO_1,	
+			RTRIM(BILL_SKIP_INFO_2) as BILL_SKIP_INFO_2,	
+			RTRIM(COVERAGE_PLAN_CODE) as COVERAGE_PLAN_CODE,	
+			ADVANCE_INDICATOR,	
+			RESTRICTION_CODE,	
+			ABC_INDICATOR,	
+			ISSUE_AGE,	
+			RTRIM(ISSUE_STATE) as ISSUE_STATE,	
+			RTRIM(INSURED_LAST_NAME) as INSURED_LAST_NAME,	
+			MAX_ADVANCE_AMT,	
+			ADVANCE_BAL_AMT,	
+			ANTIC_ANNUAL_PREM,	
+			MODAL_PREMIUM,	
+			REGULAR_PREMIUMS,	
+			DUMP_IN_PREMIUMS,	
+			CAT_1_PREM,	
+			CAT_2_PREM,	
+			CAT_3_PREM,	
+			SURR_REG_PREM,	
+			SURR_DUMPIN_PREM,	
+			NON_COMM_PREM,	
+			RENEW_REG_PREMIUM,	
+			RENEW_DUMPIN_PREM,	
+			RENEW_CAT_1_PREM,	
+			RENEW_CAT_2_PREM,	
+			RENEW_CAT_3_PREM,	
+			RENEW_SURR_REG_PR,	
+			REN_SURR_DUMP_PRM,	
+			REN_NON_COMM_PREM,	
+			COI_BASIS,	
+			CURR_YR_ADV_BAL,	
+			MAX_ADV_BASTO_DTE,	
+			RTRIM(USER_AREA_1) as USER_AREA_1,	
+			RTRIM(USER_AREA_2) as USER_AREA_2,	
+			MAX_SEQ_NUM,	
+			BUSINESS_CODE,	
+			RESTRICT_EFF_DATE,	
+			RTRIM(LOB_CODE) as LOB_CODE,	
+			RTRIM(SERVICE_AGY_CODE) as SERVICE_AGY_CODE,	
+			RTRIM(SERVICING_AGENT) as SERVICING_AGENT,	
+			RTRIM(SERVICE_AGT_PRO) as SERVICE_AGT_PRO,	
+			APP_SIGNED_DTE,	
+			ABC_EFFECTIVE_DTE,	
+			NET_COMMISSION_IND,	
+			NET_COMM_ELIG_DTE,	
+			RETAIN_COMM_BAL,	
+			RTRIM(MARKET_GROUP_CODE) as MARKET_GROUP_CODE,	
+			BILLING_INDICATOR,	
+			COMMISSION_METHOD,	
+			FILE_CODE,	
+			EARLI_RECOUP_DTE,	
+			POLICY_ANN_DTE,	
+			HISTORY_CNTL_DTE,	
+			PREMIUM_CLASS_CODE,	
+			INSURED_SEX,	
+			TARGET_INDICATOR,	
+			COVERAGE_COUNTER,	
+			JOINT_IND,	
+			FACE_AMOUNT,	
+			PENSION_CODE,	
+			PARTICIPATION_CODE,	
+			QUALIFICATION_CODE,	
+			GROUP_IND_CODE,	
+			SPECIAL_CASE_IND,	
+			PREMIUM_INDICATOR,	
+			RTRIM(SPECIAL_CLASS_CODE) as SPECIAL_CLASS_CODE,	
+			REPLACEMENT_TYPE,	
+			COMMISSION_END_DTE,	
+			NON_STANDARD_IND,	
+			NON_STANDARD_PREM,	
+			SPEC_CLASS_COM_CDE,	
+			SPEC_CLASS_PREM,	
+			RATING_FAC_COM_CDE,	
+			RATING_FAC_PREMIUM,	
+			RTRIM(FLAT_EXT_COM_CODES) as FLAT_EXT_COM_CODES,	
+			FLAT_EXTRA_PREMIUM,	
+			PAID_TO_DATE,	
+			RTRIM(UNDERWRIT_STAT_CDE) as UNDERWRIT_STAT_CDE,	
+			ABC_VALUATION_MTHD,	
+			LAST_ABC_VAL_DTE,	
+			NEXT_ABC_VAL_DTE,	
+			RTRIM(RESIDENT_STATE) as RESIDENT_STATE,	
+			RTRIM(ISSUE_COUNTY) as ISSUE_COUNTY,	
+			ARCHIVE_DATE,	
+			RTRIM(GRP_FIRST_POL_NUM) as GRP_FIRST_POL_NUM,	
+			NEXT_PROD_GRP_CTR,	
+			RTRIM(TRADE_PTNR_ID_NUM) as TRADE_PTNR_ID_NUM,	
+			RTRIM(CLRNG_HOUSE_NAME) as CLRNG_HOUSE_NAME,	
+			PLAN_EFF_DATE,	
+			UNDER_ACCEPT_DATE,	
+			RTRIM(PLAN_NAME) as PLAN_NAME,	
+			RTRIM(COMM_OPTION_CODE) as COMM_OPTION_CODE,	
+			RTRIM(ADMN_CLASS_CODE) as ADMN_CLASS_CODE,	
+			INSURED_DOB,	
+			RTRIM(PLAN_ID) as PLAN_ID,	
+			HIGH_WATER_MARK,	
+			RTRIM(ORIG_SIGN_AGENT) as ORIG_SIGN_AGENT,	
+			HIGH_WATER_P_AMT,	
+			ANNUAL_ACCUM_PREM,	
+			RTRIM(CONCURRENCY_CODE) as CONCURRENCY_CODE,	
+			TIME_STAMP,	
+			RTRIM(PRODUCT_TYPE) as PRODUCT_TYPE,	
+			NUMBER_OF_LIVES,	
+			PCR_HO_RECVD_DATE,	
+			RTRIM(PCR_APPLN_STATE) as PCR_APPLN_STATE,	
+			RTRIM(PCR_DELIVERY_STATE) as PCR_DELIVERY_STATE	
+		FROM ${schema}.PCR
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyNumber">
+				POLICY_NUMBER = #policyNumber#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyEffectDte">
+				POLICY_EFFECT_DTE = #policyEffectDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pcrStatus">
+				PCR_STATUS = #pcrStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pcrStatusDte">
+				PCR_STATUS_DTE = #pcrStatusDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyIssueDte">
+				POLICY_ISSUE_DTE = #policyIssueDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="initPremEffDte">
+				INIT_PREM_EFF_DTE = #initPremEffDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastFinActDte">
+				LAST_FIN_ACT_DTE = #lastFinActDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastNfinActDte">
+				LAST_NFIN_ACT_DTE = #lastNfinActDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="systemSourceCode">
+				SYSTEM_SOURCE_CODE = #systemSourceCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="statCompCode">
+				STAT_COMP_CODE = #statCompCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productCode">
+				PRODUCT_CODE = #productCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyDuration">
+				POLICY_DURATION = #policyDuration#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyStatus">
+				POLICY_STATUS = #policyStatus#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billClientNum">
+				BILL_CLIENT_NUM = #billClientNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billOptionCode">
+				BILL_OPTION_CODE = #billOptionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billingFrequency">
+				BILLING_FREQUENCY = #billingFrequency#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billSkipInfo1">
+				BILL_SKIP_INFO_1 = #billSkipInfo1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billSkipInfo2">
+				BILL_SKIP_INFO_2 = #billSkipInfo2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coveragePlanCode">
+				COVERAGE_PLAN_CODE = #coveragePlanCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceIndicator">
+				ADVANCE_INDICATOR = #advanceIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="restrictionCode">
+				RESTRICTION_CODE = #restrictionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcIndicator">
+				ABC_INDICATOR = #abcIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueAge">
+				ISSUE_AGE = #issueAge#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueState">
+				ISSUE_STATE = #issueState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredLastName">
+				INSURED_LAST_NAME = #insuredLastName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxAdvanceAmt">
+				MAX_ADVANCE_AMT = #maxAdvanceAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="advanceBalAmt">
+				ADVANCE_BAL_AMT = #advanceBalAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="anticAnnualPrem">
+				ANTIC_ANNUAL_PREM = #anticAnnualPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="modalPremium">
+				MODAL_PREMIUM = #modalPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="regularPremiums">
+				REGULAR_PREMIUMS = #regularPremiums#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="dumpInPremiums">
+				DUMP_IN_PREMIUMS = #dumpInPremiums#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat1Prem">
+				CAT_1_PREM = #cat1Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat2Prem">
+				CAT_2_PREM = #cat2Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="cat3Prem">
+				CAT_3_PREM = #cat3Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrRegPrem">
+				SURR_REG_PREM = #surrRegPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="surrDumpinPrem">
+				SURR_DUMPIN_PREM = #surrDumpinPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonCommPrem">
+				NON_COMM_PREM = #nonCommPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewRegPremium">
+				RENEW_REG_PREMIUM = #renewRegPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewDumpinPrem">
+				RENEW_DUMPIN_PREM = #renewDumpinPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat1Prem">
+				RENEW_CAT_1_PREM = #renewCat1Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat2Prem">
+				RENEW_CAT_2_PREM = #renewCat2Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewCat3Prem">
+				RENEW_CAT_3_PREM = #renewCat3Prem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renewSurrRegPr">
+				RENEW_SURR_REG_PR = #renewSurrRegPr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renSurrDumpPrm">
+				REN_SURR_DUMP_PRM = #renSurrDumpPrm#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="renNonCommPrem">
+				REN_NON_COMM_PREM = #renNonCommPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coiBasis">
+				COI_BASIS = #coiBasis#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="currYrAdvBal">
+				CURR_YR_ADV_BAL = #currYrAdvBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxAdvBastoDte">
+				MAX_ADV_BASTO_DTE = #maxAdvBastoDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea1">
+				USER_AREA_1 = #userArea1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea2">
+				USER_AREA_2 = #userArea2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="maxSeqNum">
+				MAX_SEQ_NUM = #maxSeqNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="businessCode">
+				BUSINESS_CODE = #businessCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="restrictEffDate">
+				RESTRICT_EFF_DATE = #restrictEffDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lobCode">
+				LOB_CODE = #lobCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serviceAgyCode">
+				SERVICE_AGY_CODE = #serviceAgyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="servicingAgent">
+				SERVICING_AGENT = #servicingAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="serviceAgtPro">
+				SERVICE_AGT_PRO = #serviceAgtPro#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="appSignedDte">
+				APP_SIGNED_DTE = #appSignedDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcEffectiveDte">
+				ABC_EFFECTIVE_DTE = #abcEffectiveDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommissionInd">
+				NET_COMMISSION_IND = #netCommissionInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="netCommEligDte">
+				NET_COMM_ELIG_DTE = #netCommEligDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="retainCommBal">
+				RETAIN_COMM_BAL = #retainCommBal#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="marketGroupCode">
+				MARKET_GROUP_CODE = #marketGroupCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="billingIndicator">
+				BILLING_INDICATOR = #billingIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionMethod">
+				COMMISSION_METHOD = #commissionMethod#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="fileCode">
+				FILE_CODE = #fileCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="earliRecoupDte">
+				EARLI_RECOUP_DTE = #earliRecoupDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="policyAnnDte">
+				POLICY_ANN_DTE = #policyAnnDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="historyCntlDte">
+				HISTORY_CNTL_DTE = #historyCntlDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumClassCode">
+				PREMIUM_CLASS_CODE = #premiumClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredSex">
+				INSURED_SEX = #insuredSex#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="targetIndicator">
+				TARGET_INDICATOR = #targetIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="coverageCounter">
+				COVERAGE_COUNTER = #coverageCounter#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="jointInd">
+				JOINT_IND = #jointInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="faceAmount">
+				FACE_AMOUNT = #faceAmount#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pensionCode">
+				PENSION_CODE = #pensionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="participationCode">
+				PARTICIPATION_CODE = #participationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="qualificationCode">
+				QUALIFICATION_CODE = #qualificationCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="groupIndCode">
+				GROUP_IND_CODE = #groupIndCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialCaseInd">
+				SPECIAL_CASE_IND = #specialCaseInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="premiumIndicator">
+				PREMIUM_INDICATOR = #premiumIndicator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specialClassCode">
+				SPECIAL_CLASS_CODE = #specialClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="replacementType">
+				REPLACEMENT_TYPE = #replacementType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commissionEndDte">
+				COMMISSION_END_DTE = #commissionEndDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardInd">
+				NON_STANDARD_IND = #nonStandardInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nonStandardPrem">
+				NON_STANDARD_PREM = #nonStandardPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specClassComCde">
+				SPEC_CLASS_COM_CDE = #specClassComCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="specClassPrem">
+				SPEC_CLASS_PREM = #specClassPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFacComCde">
+				RATING_FAC_COM_CDE = #ratingFacComCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ratingFacPremium">
+				RATING_FAC_PREMIUM = #ratingFacPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtComCodes">
+				FLAT_EXT_COM_CODES = #flatExtComCodes#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="flatExtraPremium">
+				FLAT_EXTRA_PREMIUM = #flatExtraPremium#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="paidToDate">
+				PAID_TO_DATE = #paidToDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="underwritStatCde">
+				UNDERWRIT_STAT_CDE = #underwritStatCde#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="abcValuationMthd">
+				ABC_VALUATION_MTHD = #abcValuationMthd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastAbcValDte">
+				LAST_ABC_VAL_DTE = #lastAbcValDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextAbcValDte">
+				NEXT_ABC_VAL_DTE = #nextAbcValDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="residentState">
+				RESIDENT_STATE = #residentState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="issueCounty">
+				ISSUE_COUNTY = #issueCounty#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="archiveDate">
+				ARCHIVE_DATE = #archiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="grpFirstPolNum">
+				GRP_FIRST_POL_NUM = #grpFirstPolNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="nextProdGrpCtr">
+				NEXT_PROD_GRP_CTR = #nextProdGrpCtr#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="tradePtnrIdNum">
+				TRADE_PTNR_ID_NUM = #tradePtnrIdNum#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="clrngHouseName">
+				CLRNG_HOUSE_NAME = #clrngHouseName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planEffDate">
+				PLAN_EFF_DATE = #planEffDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="underAcceptDate">
+				UNDER_ACCEPT_DATE = #underAcceptDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planName">
+				PLAN_NAME = #planName#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="commOptionCode">
+				COMM_OPTION_CODE = #commOptionCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="admnClassCode">
+				ADMN_CLASS_CODE = #admnClassCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="insuredDob">
+				INSURED_DOB = #insuredDob#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planId">
+				PLAN_ID = #planId#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="highWaterMark">
+				HIGH_WATER_MARK = #highWaterMark#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="origSignAgent">
+				ORIG_SIGN_AGENT = #origSignAgent#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="highWaterPAmt">
+				HIGH_WATER_P_AMT = #highWaterPAmt#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="annualAccumPrem">
+				ANNUAL_ACCUM_PREM = #annualAccumPrem#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="concurrencyCode">
+				CONCURRENCY_CODE = #concurrencyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productType">
+				PRODUCT_TYPE = #productType#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="numberOfLives">
+				NUMBER_OF_LIVES = #numberOfLives#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pcrHoRecvdDate">
+				PCR_HO_RECVD_DATE = #pcrHoRecvdDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pcrApplnState">
+				PCR_APPLN_STATE = #pcrApplnState#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="pcrDeliveryState">
+				PCR_DELIVERY_STATE = #pcrDeliveryState#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<!-- Navigation hierarchy for producer context -->
+	<bean id="producerNavigationHierarchy" class="com.csc.fsg.life.webapp.navigation.NavigationHierarchy" singleton="false">
+		<property name="navigationItems">
+			<list>
+				<ref bean="producerTab" />
+				<ref bean="financialsTab" />
+				<ref bean="performanceTab" />
+				<ref bean="authorizationTab"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="producerTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="producer_tab" />
+		<property name="label" value="Producer" />
+		<property name="active" value="true" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerSummary" />
+				<ref bean="navProducerInqChgDel" />
+				<ref bean="navProducerDemographics" />
+				<ref bean="navContractsMaintenance" />
+				<ref bean="navAgreementInquiryMaintenance" />
+				<ref bean="navProducerAchievements" />
+				<ref bean="navProducerAssignments" />
+				<ref bean="navProducerNotepad" />
+				<ref bean="navProducerMaintenanceTradingPartner" />
+				<ref bean="navHierarchyManagement" />
+			</list>
+		</property>
+	</bean>
+	<bean id="navHierarchyManagement" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="HierarchyManagement_ID" />
+		<property name="label" value="Hierarchy Management" />
+		<property name="url" value="/HierarchyManagement.jsf" />
+		<property name="functionalIdentifier" value="producer.performance.hierarchymanagement" />
+		<property name="businessEventType" value="INQUIRY" />
+		<property name="eventConditionHandler">
+			<bean class="com.csc.fsg.life.webapp.pplus.hierarchy.HierarchyManagementEventConditionHandler" />
+		</property>
+	</bean>
+	<bean id="financialsTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="financials_tab" />
+		<property name="label" value="Financials" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerFinancialDeduction" />
+				<ref bean="navProdAdjustments" />
+				<ref bean="navFinancialAdvances" />
+				<ref bean="navPendingPay" />
+				<ref bean="navProducerAccounts" />
+				<ref bean="navProducerDistributionTableIndex" />
+			</list>
+		</property>
+	</bean>
+	<bean id="performanceTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="performance_tab" />
+		<property name="label" value="Performance" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerAccountList" />
+				<ref bean="navProducerEarnings" />
+				<ref bean="navProducerHistory" />
+			</list>
+		</property>
+	</bean>
+	<bean id="authorizationTab" class="com.csc.fsg.life.webapp.navigation.NavigationItem" singleton="false">
+		<property name="id" value="authorization_tab" />
+		<property name="label" value="Authorization" />
+		<property name="children">
+			<list>
+				<ref bean="navProducerAuthorizationLicense" />
+				<ref bean="navAuthorizationAppointment"/>
+				<ref bean="navProducerAuthorizationCounty"/>
+				<ref bean="navProducerAuthorizationFinra"/>
+				<ref bean="navProducerAuthorizationContEducation" />
+			</list>
+		</property>
+	</bean>
+</beans>

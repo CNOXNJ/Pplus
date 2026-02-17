@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="PRHI">
+	
+	<typeAlias alias="PRHI" type="com.csc.fsg.life.pplus.arch.bo.PrhiModelImpl" />
+	
+	<resultMap id="PRHIResult" class="PRHI">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="productOrGroup" column="PRODUCT_OR_GROUP" />
+		<result property="planCode" column="PLAN_CODE" />
+		<result property="lastChgOperator" column="LAST_CHG_OPERATOR" />
+		<result property="lastChangeDte" column="LAST_CHANGE_DTE" />
+		<result property="prodOrGrpDsc" column="PROD_OR_GRP_DSC" />
+		<result property="detailGroupInd" column="DETAIL_GROUP_IND" />
+		<result property="timeStamp" column="TIME_STAMP" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromPRHI" resultMap="PRHIResult" parameterClass="PRHI">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(PROD_OR_GRP_DSC) as PROD_OR_GRP_DSC,	
+			DETAIL_GROUP_IND,	
+			TIME_STAMP	
+		FROM ${schema}.PRHI WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCT_OR_GROUP = #productOrGroup# AND			
+			PLAN_CODE = #planCode#
+	</select>
+	
+	<select id="selectListFromPRHI" resultMap="PRHIResult" parameterClass="PRHI">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(PRODUCT_OR_GROUP) as PRODUCT_OR_GROUP,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			RTRIM(LAST_CHG_OPERATOR) as LAST_CHG_OPERATOR,	
+			LAST_CHANGE_DTE,	
+			RTRIM(PROD_OR_GRP_DSC) as PROD_OR_GRP_DSC,	
+			DETAIL_GROUP_IND,	
+			TIME_STAMP	
+		FROM ${schema}.PRHI
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="productOrGroup">
+				PRODUCT_OR_GROUP = #productOrGroup#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planCode">
+				PLAN_CODE = #planCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChgOperator">
+				LAST_CHG_OPERATOR = #lastChgOperator#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="lastChangeDte">
+				LAST_CHANGE_DTE = #lastChangeDte#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="prodOrGrpDsc">
+				PROD_OR_GRP_DSC = #prodOrGrpDsc#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="detailGroupInd">
+				DETAIL_GROUP_IND = #detailGroupInd#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="timeStamp">
+				TIME_STAMP = #timeStamp#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+	
+	<update id="updatePRHI" parameterClass="PRHI">
+		UPDATE ${schema}.PRHI SET 						
+			LAST_CHG_OPERATOR = #lastChgOperator#,
+			LAST_CHANGE_DTE = #lastChangeDte#,	
+			PROD_OR_GRP_DSC = #prodOrGrpDsc#,	
+			DETAIL_GROUP_IND= #detailGroupInd#	
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCT_OR_GROUP = #productOrGroup# AND			
+			PLAN_CODE = #planCode#
+	</update>
+	
+	<insert id="insertPRHI" parameterClass="PRHI">
+		INSERT into ${schema}.PRHI(
+			COMPANY_CODE,	
+			PRODUCT_OR_GROUP,	
+			PLAN_CODE,	
+			LAST_CHG_OPERATOR,
+			LAST_CHANGE_DTE,	
+			PROD_OR_GRP_DSC,	
+			DETAIL_GROUP_IND				
+			) VALUES (
+			 #companyCode# ,			
+			 #productOrGroup#, 			
+			 #planCode#,
+			 #lastChgOperator#,	
+			 #lastChangeDte#,
+			 #prodOrGrpDsc# ,	
+			 #detailGroupInd#
+			)
+	</insert>
+	<delete id="deletePRHI" parameterClass="PRHI">
+		DELETE FROM ${schema}.PRHI
+		WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			PRODUCT_OR_GROUP = #productOrGroup# AND			
+			PLAN_CODE = #planCode#
+	</delete>
+</sqlMap>

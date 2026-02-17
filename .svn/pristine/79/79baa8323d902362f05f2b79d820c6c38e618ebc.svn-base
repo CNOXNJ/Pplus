@@ -1,0 +1,21 @@
+# Page Title
+pageTitle=$pageTitle
+
+# Group/Field labels
+#foreach($group in $groupList)
+#if ($group.label)
+#set($groupId = $generator.getFieldNameAsId($group.label))
+${groupId}Group=${group.label}
+#end
+#set($fields = $group.getAllFieldsInLayoutOrder(false, false))
+#foreach($field in $fields)
+#if (!$generator.isPresentationGroupSpec($field))
+#if($field.name)
+#set($fieldName = $generator.getQualifiedFieldName($field))
+#set($id = $generator.getFieldNameAsId($fieldName))
+#set($label = $generator.getFieldLabel($field))
+$id=$label
+#end
+#end
+#end
+#end

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="pwCommon.path">
+	<property environment="env" />
+	<property name="software.home" value="${env.SOFTWARE_HOME}" />
+	<import file="${software.home}/antLibraries.xml" />
+
+	<dirname property="pwCommon.root" file="${ant.file.pwCommon.path}" />
+
+	<!-- Java build path related -->
+	<path id="pwCommon.src">
+		<dirset dir="${pwCommon.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="pwCommon.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="pwCommon.res">
+		<fileset dir="${pwCommon.root}/src">
+			<patternset refid="pwCommon.res.excludes" />
+		</fileset>
+	</path>
+	<property name="pwCommon.output.dir" value="bin" />
+	<property name="pwCommon.output" location="${pwCommon.root}/${pwCommon.output.dir}" />
+</project>

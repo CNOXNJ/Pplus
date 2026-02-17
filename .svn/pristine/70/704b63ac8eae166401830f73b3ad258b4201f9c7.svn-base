@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+
+<project name="Generator Biz Spec DTD Copier" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../pplusBizSpec/build-path.xml" optional="true" />
+
+	<property name="genbizspecdtdcopier.completed.file" location="${pplusTools.root}/build/genbizspecdtdcopierCompleted.txt" />
+
+	<target name="build" description="Copy biz spec DTDs" depends="ant.init" unless="genbizspecdtdcopier.completed">
+		<echo message="${Generator Biz Spec DTD Copier.indent}Copying biz spec DTDs..." />
+		<!-- Remove any files in target dir that are not in src dir -->
+		<delete includeEmptyDirs="true">
+			<fileset dir="${pplusTools.root}/src-gen-bizspec-dtd">
+				<present present="srconly" targetdir="${pplusBizSpec.root}" />
+			</fileset>
+		</delete>
+		<!-- Copy new or updated files -->
+		<copy todir="${pplusTools.root}/src-gen-bizspec-dtd" preservelastmodified="true">
+			<fileset dir="${pplusBizSpec.root}">
+				<patternset>
+					<include name="*.dtd" />
+					<include name="common/*.xml" />
+				</patternset>
+			</fileset>
+		</copy>
+		<!-- echo message="Completed" file="${genbizspecdtdcopier.completed.file}" / -->
+		<antcall target="refresh.workspace" />
+ 	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Generator Biz Spec DTD Copier.indent}Cleaning biz spec DTDs..." />
+		<delete includeemptydirs="true" failonerror="false">
+			<fileset dir="${pplusTools.root}/src-gen-bizspec-dtd" includes="**/*" excludes="*.cvsignore" />
+			<fileset file="${genbizspecdtdcopier.completed.file}" />
+		</delete>
+		<antcall target="refresh.workspace" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Generator Biz Spec DTD Copier.indent}Refreshing biz spec DTDs..." />
+		<antcall target="refresh.workspace" />
+	</target>
+
+	<target name="refresh.workspace" description="Refreshes eclipse resource" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="pplusTools/src-gen-bizspec-dtd" depth="infinite" />
+		<eclipse.refreshLocal resource="pplusTools/build" />
+	</target>
+
+	<target name="ant.init">
+		<available property="genbizspecdtdcopier.completed" file="${genbizspecdtdcopier.completed.file}" />
+		<condition property="parent.indent" value="[pplusTools]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Generator Biz Spec DTD Copier.indent" value="${parent.indent}  " />
+	</target>
+</project>

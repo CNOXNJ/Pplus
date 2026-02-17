@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ppluswsService" default="build" basedir=".">
+	<import file="build-path.xml" />
+	<import file="../lifeCommon/build-path.xml" />
+	<import file="../xgCommon/build-path.xml" />
+	<import file="../wsCommon/build-path.xml" />
+	<import file="../pplusService/build-path.xml" />
+	<import file="../lifewsWeb/build-path.xml" optional="true"/>
+
+	<property name="javac.debuglevel" value="source,lines,vars" />
+	<property name="javac.target" value="1.6" />
+	<property name="javac.source" value="1.6" />
+
+	<path id="ppluswsService.classpath">
+		<pathelement location="${ppluswsService.output}" />
+		<pathelement location="${lifeCommon.output}" />
+		<pathelement location="${wsCommon.output}" />
+		<pathelement location="${xgCommon.output}" />
+		<pathelement location="${pplusService.output}" />
+		<path refid="Commons Logging 1.1.1" />
+		<path refid="Axis 1.4" />
+	</path>
+
+	<target name="build" depends="ant.init">
+		<echo message="${ppluswsService.indent}Building ${ant.project.name}..." />
+		<antcall target="Java Builder" />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" />
+	</target>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${ppluswsService.indent}Cleaning ${ant.project.name}..." />
+		<echo message="${ppluswsService.indent}  Cleaning compiler output..." />
+		<delete dir="${ppluswsService.output}" />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" target="clean"/>
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${ppluswsService.indent}Refreshing ${ant.project.name}..." />
+		<echo message="${ppluswsService.indent}  Refreshing compiler output..." />
+		<externalToolBuilder file="lifewsWeb Web Library Builder.xml" target="refresh"/>
+	    <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+
+	<target name="expapp" />
+
+	<target name="expproj" depends="ant.init">
+		<echo message="${ppluswsService.indent}Exporting project ppluswsService..." />
+		<property name="export.project.dir" location="${export.target.dir}/ppluswsService" />
+		<delete dir="${export.project.dir}" failonerror="false" />
+		<mkdir dir="${export.project.dir}" />
+		<defaultexcludes remove="**/.cvsignore" />
+		<copy todir="${export.project.dir}" preservelastmodified="true">
+			<fileset dir="${ppluswsService.root}">
+				<patternset>
+					<exclude name="${ppluswsService.output.dir}/" />
+				</patternset>
+			</fileset>
+		</copy>
+		<defaultexcludes default="true" />
+	</target>
+
+	<target name="publish" />
+
+	<target name="Java Builder" depends="ant.init">
+		<echo message="${ppluswsService.indent}  Compiling..." />
+		<mkdir dir="${ppluswsService.output}" />
+		<property name="resource.only" value="true" />
+		<copy includeemptydirs="false" todir="${ppluswsService.output}">
+			<path refid="ppluswsService.res" />
+		</copy>
+		<javac debug="true" debuglevel="${javac.debuglevel}" destdir="${ppluswsService.output}" source="${javac.source}" target="${javac.target}">
+			<compilerarg compiler="modern" line="-nowarn"/>
+			<compilerarg compiler="org.eclipse.jdt.core.JDTCompilerAdapter" line="-nowarn:+unused -Xemacs" />
+			<src refid="ppluswsService.src" />
+			<classpath refid="ppluswsService.classpath" />
+			<bootclasspath refid="J2SE JDK 1.6.0" />
+		</javac>
+        <antcall target="eclipse.refresh.output.dir"/>
+	</target>
+	<target name="eclipse.refresh.output.dir" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${ppluswsService.output}" property="output.resource.path" />
+		<eclipse.refreshLocal resource="${output.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="externalToolBuilder">
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="${ppluswsService.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${ppluswsService.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="ppluswsService.indent" value="${parent.indent}  " />
+	</target>
+</project>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="pplusAgentAdvances" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="103" />
+		<property name="serviceRule" value="UniqueService" />
+		<property name="requestMap" value="103AgtAdvancesPPlusBase" />
+		<property name="serviceBean" ref="agentAdvancesObject" />
+	</bean>
+	<bean id="pplusCancellation" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="505" />
+		<property name="serviceRule" value="UniqueService" />
+		<property name="requestMap" value="505PPlusCancellationMap" />
+		<property name="serviceBean" ref="agentCancellationObject" />
+	</bean>
+	<bean id="pplusAgentNameAddress" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="22800" />
+		<property name="serviceRule" value="UniqueService" />
+		<property name="requestMap" value="22800AgentNameAddressRequest" />
+		<property name="responseMap" value="22800AgentNameAddressResponse" />
+		<property name="serviceBean" ref="agentNameAddressObject" />
+	</bean>
+	<bean id="pplusAgentPortalNameAddress" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="228" />
+		<property name="serviceRule" value="AgentNameAddressService" />
+		<property name="requestMap" value="228AgtPortalAddressReq" />
+		<property name="responseMap" value="228AgtPortalAddressResp" />
+		<property name="serviceBean" ref="agentNameAddressObject" />
+	</bean>
+	<bean id="pplusAgentValidation" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="22812" />
+		<property name="serviceRule" value="UniqueService" />
+		<property name="requestMap" value="AgentValidationRequest" />
+		<property name="serviceBean" ref="agentValidationObject" />
+	</bean>
+	<bean id="pplusAgentProfile" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="228" />
+		<property name="serviceRule" value="AgentProfileService" />
+		<property name="requestMap" value="228AgentProfileRequest" />
+		<property name="responseMap" value="228AgentProfileResponse" />
+		<property name="serviceBean" ref="agentProfileInquiryObject" />
+	</bean>
+	<bean id="pplusTaxIdSearch" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="228" />
+		<property name="serviceRule" value="ProducerListService" />
+		<property name="requestMap" value="228ProducerListRequest" />
+		<property name="responseMap" value="228ProducerListResponse" />
+		<property name="serviceBean" ref="taxIdSearchObject" />
+	</bean>
+	<bean id="pplusProducerSummary" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="206" />
+		<property name="serviceRule" value="ProducerSummService" />
+		<property name="requestMap" value="206ProducerSummaryRequest" />
+		<property name="responseMap" value="206ProducerSummaryRespons" />
+		<property name="serviceBean" ref="ProducerSummaryObject" />
+	</bean>
+	<bean id="pplusPendingPay" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="206" />
+		<property name="serviceRule" value="PendingPayService" />
+		<property name="requestMap" value="206PendPayRequest" />
+		<property name="responseMap" value="206PendPayResponse" />
+		<property name="serviceBean" ref="PendingPayObject" />
+	</bean> 
+	<bean id="pplusProducerAddresses" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="228" />
+		<property name="serviceRule" value="ProducerAddressesInq" />
+		<property name="requestMap" value="228AgtPortalAddressReq" />
+		<property name="responseMap" value="228AgtPortalAddressResp" />
+		<property name="serviceBean" ref="ProducerAddressesObject" />
+	</bean>
+	<bean id="pplusProducerAddressesAdd" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="ProducerAddressesAdd" />
+		<property name="requestMap" value="186AgtPortalAddressUpdate" />
+		<property name="serviceBean" ref="ProducerAddressesAddObject" />
+	</bean>
+	<bean id="pplusProducerAddressesUpdate" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="ProducerAddressesUpdate" />
+		<property name="requestMap" value="186AgtPortalAddressUpdate" />
+		<property name="serviceBean" ref="ProducerAddressesUpdateObject" />
+	</bean>
+	<bean id="pplusProducerAddressesDelete" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="ProducerAddressesDelete" />
+		<property name="requestMap" value="186AgtPortalAddressUpdate" />
+		<property name="serviceBean" ref="ProducerAddressesDeleteObject" />
+	</bean>
+	<bean id="pplusCommNumbers" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="228" />
+		<property name="serviceRule" value="CommNumInquiry" />
+		<property name="requestMap" value="228AgtPortalCommNosReques" />
+		<property name="responseMap" value="228AgtPortalCommNosResp" />
+		<property name="serviceBean" ref="CommInquiryObject" />
+	</bean> 
+	<bean id="pplusCommNumbersUpdate" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="NumCommUpdate" />
+		<property name="requestMap" value="186AgtPortalCommNosUpdate" />
+		<property name="serviceBean" ref="CommChangeObject" />
+	</bean> 
+	<bean id="pplusCommNumbersAdd" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="NumCommAdd" />
+		<property name="requestMap" value="186AgtPortalCommNosUpdate"/>
+		<property name="serviceBean" ref="CommUpdateObject" />
+	</bean> 
+	<bean id="pplusCommNumbersDelete" class="com.csc.fsg.life.xg.ws.ServiceConfigBean">
+		<property name="eventID" value="186" />
+		<property name="serviceRule" value="NumCommDelete" />
+		<property name="requestMap" value="186AgtPortalCommNosUpdate" />
+		<property name="serviceBean" ref="CommDeleteObject" />
+	</bean> 
+</beans>

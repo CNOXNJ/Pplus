@@ -1,0 +1,333 @@
+// Copyright 2004 Harish Krishnaswamy
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+options
+{
+	STATIC = false;
+	IGNORE_CASE = true;
+	DEBUG_PARSER = false;
+	DEBUG_TOKEN_MANAGER = false;
+}
+
+PARSER_BEGIN(PlsParser)
+
+// Copyright 2004 Harish Krishnaswamy
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package com.csc.fsg.life.pw.client.layout.gen;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class PlsParser
+{
+	public static final String SEPARATOR_TYPE = "-";
+	public static final String LABEL_TYPE = "L";
+	public static final String CONTROL_TYPE = "@";
+
+	public static final String ID_KEY = "id";
+	public static final String TYPE_KEY = "type";
+	public static final String COL_KEY = "col";
+	public static final String ROW_KEY = "row";
+	public static final String CSPAN_KEY = "cspan";
+	public static final String RSPAN_KEY = "rspan";
+	public static final String HALIGN_KEY = "halign";
+	public static final String VALIGN_KEY = "valign";
+	public static final String DATA_TYPE_KEY = "dType";
+	public static final String DATA_SIZE_KEY = "dSize";
+	public static final String DATA_CASE_KEY = "dCase";
+
+	private boolean _blankRow = true;
+
+	private String _colDef = "";
+	private String _rowDef = "";
+	
+	private int _colNum;
+	private int _rowNum;
+	
+	private List _layout = new ArrayList();
+
+	private String buildDefString(Token align, Token size, Token resize)
+	{
+		String def = "";
+		
+		if (align != null)
+			def = align.image + ":";
+			
+		def += size.image;
+		
+		if (resize != null)
+			def += ":" + resize.image;
+			
+		return def;
+	}
+
+	private void addCellToLayout(String id, String type, Map cell)
+	{
+		cell.put(ID_KEY, id);
+		cell.put(TYPE_KEY, type);
+		cell.put(COL_KEY, new Integer(_colNum));
+		cell.put(ROW_KEY, new Integer(_rowNum));
+
+		_layout.add(cell);
+
+		int cSpan = new Integer((String) cell.get(CSPAN_KEY)).intValue();
+
+		_colNum += cSpan - 1;
+	}
+	
+	public List parse() throws Exception
+	{
+		Start();
+		
+		if (_rowDef.length() > 1)
+			_rowDef = _rowDef.substring(0, _rowDef.length() - 2);
+		
+		return _layout;
+	}
+
+	public String getColLayoutSpec()
+	{
+		return _colDef;
+	}
+
+	public String getRowLayoutSpec()
+	{
+		return _rowDef;
+	}
+}
+
+PARSER_END(PlsParser)
+
+SKIP :
+{
+	" " | "\t" | "#" : COMMENT
+}
+
+<*> TOKEN :
+{
+	< EOC : "|" > : DEFAULT
+|
+	< EOL : "\n" | "\r" | "\r\n" > : DEFAULT
+}
+
+<COMMENT> SKIP :
+{
+	< ~[] >
+}
+
+TOKEN :
+{
+	< COMMON_ALIGN : "fill" | "f" | "center" | "c" >
+|
+	< HORIZ_ALIGN : "left" | "right" | "l" | "r" >
+|
+	< VERT_ALIGN : "top" | "bottom" | "t" | "b" >
+|
+	< SIZE : <CONST_SIZE> | <COMP_SIZE> | ( "min(" | "max(" ) <CONST_SIZE> ";" <COMP_SIZE> ")" >
+|
+	< RESIZE : "none" | ("grow" | "g") ( "(" ( <NUM> | <DOUBLE> ) ")" )? >
+|
+	< #CONST_SIZE : <NUM> <NUM_UNIT> | <DOUBLE> <DOUBLE_UNIT> >
+|
+	< #COMP_SIZE : "min" | "pref" | "m" | "p" | <DEF> >
+|
+	< DOUBLE : <NUM> "." <NUM> | <NUM> "." | "." <NUM> >
+|
+	< DOUBLE_UNIT : "in" | "mm" | "cm" >
+|
+	< NUM : ( ["0"-"9"] )+ >
+|
+	< NUM_UNIT : "px" | "pt" | "dlu" >
+|
+	< DEF : "default" | "d" >
+|
+	< DATA_TYPE : "dec" | "decimal" | "num" | "numeric" | "alp" | "alpha" | "ans" | "alphaNS" | "uid" | "userId" | "cid" | "colId" >
+|
+	< CASE : "uc" | "upper" | "lc" | "lower" >
+|
+	< SEPARATOR : "-" ( <IDENTIFIER> | <QUOTED> ) >
+|
+	< CONTROL : "@" ( <IDENTIFIER> | <QUOTED> ) >
+|
+	< #IDENTIFIER : ( ~[" ", "\t", "|", "\n", "\r"] )+ >
+|
+	< QUOTED : "\"" ( ~["\""] )* "\"" >
+}
+
+// Productions - specifies what sequence of the tokens is acceptable
+
+void Start() : {}
+{
+	BlankLines()
+	ColDefCells() NewLine()
+	BlankLines()
+	( 
+		RowDef() DataCells() NewLine()
+		BlankLines()
+	)*
+	<EOF>
+}
+
+void ColDefCells() : { String colDef; } // local variables used in this production
+{
+	_colDef=ColDef() ( NewCell() colDef=ColDef() { _colDef += ", " + colDef; } )*
+}
+
+String ColDef() : { Token align = null, size, resize = null; }
+{
+	( ( align=<HORIZ_ALIGN> | align=<COMMON_ALIGN> ) ":" )? size=<SIZE> ( ":" resize=<RESIZE> )?
+	{
+		_blankRow = false;
+		return buildDefString(align, size, resize);
+	}
+}
+
+void RowDef() : { Token align = null, size, resize = null; }
+{
+	( ( align=<VERT_ALIGN> | align=<COMMON_ALIGN> ) ":" )? size=<SIZE> ( ":" resize=<RESIZE> )?
+	{
+		_blankRow = false;
+		_rowDef += buildDefString(align, size, resize) + ", ";
+	}
+}
+
+void DataCells() : {}
+{
+	( NewCell() ( Separator() | Label() | Component() )? )*
+}
+
+void Separator() : { Token id; Map map; }
+{
+	id=<SEPARATOR> map=CellConstraints()
+	{
+		addCellToLayout(id.image.substring(1), SEPARATOR_TYPE, map);
+	}
+}
+
+void Label() : { Token id; Map map; }
+{
+	id=<QUOTED> map=CellConstraints()
+	{
+		addCellToLayout(id.image, LABEL_TYPE, map);
+	}
+}
+
+void Component() : { Token id; Map map; }
+{
+	id=<CONTROL> map=CellConstraints()
+	{
+		addCellToLayout(id.image.substring(1), CONTROL_TYPE, map);
+	}
+}
+
+Map CellConstraints() : { Token cSpan = null, rSpan = null, hAlign = null, 
+	vAlign = null, dType = null, dSize = null, dCase = null; }
+{
+	( cSpan=ColSpan() )? ( rSpan=RowSpan() )? ( hAlign=HorizAlign() )? ( vAlign=VertAlign() )? 
+	( dType=DataType() dSize=DataSize() ( dCase=DataCase() )? )?
+	{
+		Map map = new HashMap();
+
+		map.put(CSPAN_KEY, (cSpan == null ? "1" : cSpan.image));
+		map.put(RSPAN_KEY, (rSpan == null ? "1" : rSpan.image));
+		map.put(HALIGN_KEY, (hAlign == null ? "d" : hAlign.image));
+		map.put(VALIGN_KEY, (vAlign == null ? "d" : vAlign.image));
+
+		if (dType != null)
+			map.put(DATA_TYPE_KEY, dType.image);
+		
+		if (dSize != null)
+			map.put(DATA_SIZE_KEY, dSize.image);
+		
+		if (dCase != null)
+			map.put(DATA_CASE_KEY, dCase.image);
+		
+		return map;
+	}
+}
+
+Token ColSpan() : { Token t; }
+{
+	"c=" t=<NUM>
+	{ return t; }
+}
+
+Token RowSpan() : { Token t; }
+{
+	"r=" t=<NUM>
+	{ return t; }
+}
+
+Token HorizAlign() : { Token t; }
+{
+	"h=" (t=<HORIZ_ALIGN> | t=<COMMON_ALIGN> | t=<DEF>)
+	{ return t; }
+}
+
+Token VertAlign() : { Token t; }
+{
+	"v=" (t=<VERT_ALIGN> | t=<COMMON_ALIGN> | t=<DEF>)
+	{ return t; }
+}
+
+Token DataType() : { Token t; }
+{
+	"dt=" (t=<DATA_TYPE>)
+	{ return t; }
+}
+
+Token DataSize() : { Token t; }
+{
+	"ds=" (t=<NUM>)
+	{ return t; }
+}
+
+Token DataCase() : { Token t; }
+{
+	"dc=" (t=<CASE>)
+	{ return t; }
+}
+
+void BlankLines() : {}
+{
+	( <EOC> | <EOL> )*
+}
+
+void NewLine() : {}
+{
+	<EOL>
+	{ _rowNum++; _colNum = 0; _blankRow = true; }
+}
+
+void NewCell() : {}
+{
+	<EOC>
+	{
+		if (!_blankRow)
+			_colNum++;
+	}
+}

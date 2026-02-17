@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Nancy (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Goals/Achievements" name="Producer Add - Achievements" trx="N/A"
+	functional.area="producer" business.function="maintenance" business.event="achievements">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" generateBO="N" axPackage="producer" deleteeventtype="N" id="ProducerAchievements" inquiryeventtype="N" updateeventtype="N" custom.init.code="initCustom()" generateService="N" event.condition.handler="ProducerAchievementsEventConditionHandler">
+		<custom.include name="ProducerAchievements.js" type="javascript"/>
+		<business.object package="producer" name="AgentPersonalAchievementArea"/>
+		<business.object package="np" name="AchievementArea"/>
+		<business.object package="producer" name="ProducerGoalRecord"/>
+		<business.object package="producer" name="ProducerGoalIndex" />
+		<business.object package="producer" name="ProducerGoalIndexGoalAchievementOccurs" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>Add Achievement(s) to a New Producer ID  </BOLD>
+			<P>It is necessary at times to be aware of a producer's industry and company recognized achievements.  For instance, a financial services provider might need to send certain communication to producers who have earned a certain industry award.  When a user is adding producer to PerformancePlus they can record this type of awards designations on the Producer Achievements page. </P>
+			<BOLD> Scenario 1 Add Producer Achievements</BOLD>
+			<OL>
+				<LI>The User click on the "Achievement Tab".</LI>
+				<LI>The User clicks "Add Achievement".</LI>
+				<LI>The User then selects the appropriate Achievement from the Drop-down box.</LI>
+				<LI>The User then enters the appropriate Effective Date for the Achievement.</LI>
+				<LI>The User then enters the appropriate Number of Years Earned for the Achievement.</LI>
+				<LI>The User then clicks "Refresh Achievements".<UL>
+						<LI>The Entry is displayed in the list box and the entry fields are reset to blank.</LI>
+						<LI>The user can add multiple achievements (up to a maximum of 15 on the database for a Producer ID.</LI>
+					</UL>
+				</LI>
+				<LI>The User has Refreshed all the Achievements to the List Box, then click on "Process".</LI>
+			</OL>
+			<BOLD>Post-Condition Scenario 1</BOLD>
+			<OL>
+				<LI>The database is updated with the Producer Achievement information.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Achievement Page is re-displayed with the correct Achievements.</LI>
+			</OL>
+			<BOLD>Scenario 2 Removing an Achievement that was entered in  Error</BOLD>
+			<OL>
+				<LI>The User selects the Errored Achievement</LI>
+				<LI>The detailed information is displayed in the entry fields below the list box.</LI>
+				<LI>The User clicks "Remove Achievement".<UL>
+						<LI>The Entry is removed from the list box</LI>
+					</UL>
+				</LI>
+				<LI>The User clicks "Process".</LI>
+			</OL>
+			<BOLD>Post Conditions Scenario 2 </BOLD>
+			<OL>
+				<LI>The List Box is re-displayed with the errored Achievement removed. </LI>
+			</OL>
+			<BOLD>Scenario 3  Incorrect information entered.</BOLD>
+			<OL>
+				<LI>The User selects the Errored Achievement</LI>
+				<LI>The detailed information is displayed in the entry fields below the list box.</LI>
+				<LI>The User corrects the incorrect data and then  clicks "Refresh Achievement".<UL>
+						<LI>The Entry re-displays with the corrected data in the List Box.</LI>
+					</UL>
+				</LI>
+				<LI>The User clicks "Process".</LI>
+			</OL>
+			<BOLD>Post Conditions Scenario 3 </BOLD>
+			<OL>
+				<LI>The List Box is re-displayed with the corrected data.</LI>
+			</OL>
+			<BOLD>Scenario 4 Clear data from Page</BOLD>
+			<OL>
+				<LI>The User clicks "Reset".</LI>
+			</OL>
+			<BOLD>Post Conditions Scenario 4 </BOLD>
+			<OL>
+				<LI>All the data that the User entered is removed from the fields on the page.</LI>
+				<LI>The page is re-displayed and all fields are blank.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors>
+				<error.codes>
+					<code id="CXXX" type="JBO">Maximum number of achievements entered.</code>
+				</error.codes>
+			</page.errors>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>The month range should be 01 to 12 and the year range should be 1945 to 2040.</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="operationGoal" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="warning" picsize="80" properties="conditional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field name="confirm" readonly="no" properties="optional" picsize="10" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="agentAchievement" occurrence="99">
+			<dev.details.g/>
+			<field controltype="text" datatype="text" label="Achievement" name="AchievementArea.achievementCode" picsize="17" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="AchievementCode"/>
+			</field>
+			<field controltype="text" datatype="text" label="Date of Designation" name="AchievementArea.achievementDate" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="AchievementArea.achievementMm" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" name="AchievementArea.achievementYyyy" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="number" label="Number of Years Earned" name="AchievementArea.achievementYears" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Number of Years Earned" name="AchievementArea.achievementYyyyR" picsize="4" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Number of Years Earned" name="AchievementArea.achievementMmR" picsize="2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="achievementsDetailGroup">
+			<field controltype="dropdown" datatype="text" label="Achievement" name="achievementCode" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="JBO">Please enter a valid value for this field.</code>
+				</error.codes>
+				<allowable.values ref="AchievementCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="number" label="Number of Years Achievement Earned" name="AgentPersonalAchievementArea.achievementYears" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="JBO">Please enter a valid value for this field.</code>
+				</error.codes>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="dateDetailGroup">
+			<field controltype="dropdown" datatype="number" label="Date of Designation" name="achievementMmR" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="JBO">Please enter a valid value for this field.</code>
+				</error.codes>
+				<allowable.values ref="DodMonth"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="number" name="achievementYyyyR" picsize="4" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="JBO">Please enter a valid value for this field.</code>
+				</error.codes>
+				<allowable.values ref="DodYear"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		
+		<group name="agentGoalIndex" occurrence="99">
+			<field controltype="text" datatype="text" label="Goal Type" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.goalType" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values ref="GoalType"/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer ID" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.agentId" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer Profile" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.agentProfile" picsize="3" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="currency" label="Goal Amount" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.goalAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="currency" label="Actual Amount" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.actualAmount" picsize="11.2" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Begin Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.beginDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Target Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.targetDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Status Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.statusDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="date" datatype="date" label="Achievement Date" name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.achievementDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f dateDefault="ALL_NINES"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="agentGoalDetail1">
+			<field controltype="dropdown" datatype="text" label="Goal Level" name="ProducerGoalRecord.goalLevel" picsize="2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes>
+					<code id="C293" type="JBO">Please enter a valid value for this field.</code>
+				</error.codes>
+				<allowable.values ref="GoalLevel"/>
+				<conditions>
+					<custom.cond function="goalLevel_changed()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentGoalDetail2">
+			<field controltype="text" datatype="text" label="Producer ID" name="ProducerGoalRecord.agentId" picsize="10" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Producer Profile" name="ProducerGoalRecord.agentProfile" picsize="3" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Goal Type" name="ProducerGoalRecord.goalType" picsize="10" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="GoalType"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Goal Amount" name="ProducerGoalRecord.goalAmount" picsize="11.2" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Begin Date" name="ProducerGoalRecord.beginDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Target Date" name="ProducerGoalRecord.targetDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentGoalDetail3">
+			<field controltype="text" datatype="currency" label="Actual Amount" name="ProducerGoalRecord.actualAmount" picsize="11.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Status Date" name="ProducerGoalRecord.statusDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Achievement Date" name="ProducerGoalRecord.achievementDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="agentGoalDetail4">
+			<field controltype="text" datatype="text" label="Last Changed By" name="ProducerGoalRecord.lastChangeOperator" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="date" label="Last Changed Date" name="ProducerGoalRecord.lastChangeDate" picsize="8" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page delete="Y" dynamic.title="N" reset="Y" submit="Y" title="Producer Maintenance - Achievements" topOfPage="Y">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()" onclick="onCancel()"/>
+					<delete action="processDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="mainGroup" vspace.before="1">
+						<pfield hide="Y" name="operation"/>
+						<pfield hide="Y" name="operationGoal"/>
+						<pfield hide="Y" name="confirm"/>
+						<pfield hide="Y" name="warning"/>
+				</pgroup>
+				<pgroup height="100%" layout="panel.bar" width="100%" onclick="leavePanelBarItem()">	
+				 <pgroup heading="Y" label="Achievements" layout="1col" onenter="achievementPanelBarItem()" >
+				<pgroup height="108" layout="table" name="agentAchievement" width="580" table.pageable="Y" table.rows="10">
+					<pfield name="AchievementArea.achievementCode" width="220"/>
+					<pfield name="AchievementArea.achievementDate" width="210"/>					
+					<pfield name="AchievementArea.achievementYears" width="150"/>					 
+					<pfield hide="Y" name="AchievementArea.achievementMm"/>
+					<pfield hide="Y" name="AchievementArea.achievementYyyy"/> 
+					<pfield hide="Y" name="AchievementArea.achievementYyyyR"/> 
+					<pfield hide="Y" name="AchievementArea.achievementMmR"/> 
+					<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="1col" align="center">
+					<button label="Add Achievement" name="add" type="other" action="processAdd()">
+						<description/>
+					</button>
+				</pgroup>
+				<pgroup align="center" layout="1col" name="achievementsDetailGroup" vspace.before="1">
+					<next.field/>
+					<pgroup align="center" layout="2col" name="dateDetailGroup">
+						<label>Month</label>
+						<label>Year</label>
+					</pgroup>
+				</pgroup>
+			   </pgroup>
+			   
+			  <!-- Goals -->		
+				<pgroup heading="Y" label="Goals" layout="1col" onenter="goalsPanelBarItem()" width="100%">
+			      <pgroup height="108" layout="table" name="agentGoalIndex" width="90%" table.pageable="Y" table.rows="10">
+			      <pfield name="ProducerGoalIndex.ProducerGoalIndexGoalAchievementOccurs.goalType" width="10%"/>
+			      <dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="N" use.selection.event="Y"/>
+				</pgroup>
+			      
+			      <pgroup layout="1col" width="">
+				 	<button label="Add Goal" name="cmdAdd" type="other" action="processAddGoal()">
+						<description/>
+					</button>
+				  </pgroup>
+				  <pgroup align="center" layout="1col" name="agentGoalDetail1" vspace.before="1"/>
+				  <pgroup align="center" layout="2col" name="agentGoalDetail2" vspace.before="1"/>
+				  <pgroup align="center" layout="3col" name="agentGoalDetail3" vspace.before="1"/>
+				  <pgroup align="center" layout="2col" name="agentGoalDetail4" vspace.before="1"/>
+				</pgroup>	
+				
+			</pgroup> 
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

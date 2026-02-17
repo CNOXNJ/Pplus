@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Linked Resource Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifewsWeb/build-path.xml" optional="true" />
+
+	<target name="build" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Copying linked resources..." />
+		<mkdir dir="${lifewsEAR.linked.res}" />
+		<copy.linked.resources todir="${lifewsEAR.root}" />
+		<copy.linked.resources todir="${lifewsEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<macrodef name="copy.linked.resources">
+		<attribute name="todir" />
+		<sequential>
+			<copy todir="@{todir}/EarContent">
+				<fileset dir="${lifewsWeb.root}/datasources" includes="jboss-ds.xml" />
+			</copy>
+		</sequential>
+	</macrodef>
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Cleaning linked resources..." />
+		<mkdir dir="${lifewsEAR.linked.res}" />
+		<delete includeEmptyDirs="true">
+			<fileset dir="${lifewsEAR.root}">
+				<present present="both" targetdir="${lifewsEAR.linked.res}" />
+			</fileset>
+		</delete>
+		<delete dir="${lifewsEAR.linked.res}" />
+		<mkdir dir="${lifewsEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Linked Resource Builder.indent}Refreshing linked resources..." />
+		<mkdir dir="${lifewsEAR.linked.res}" />
+		<antcall target="eclipse.refresh" />
+	</target>
+	<target name="eclipse.refresh" depends="ant.init" if="eclipse.running">
+		<eclipse.refreshLocal resource="lifewsEAR/EarContent" depth="infinite" />
+		<eclipse.refreshLocal resource="lifewsEAR/build" depth="infinite" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[lifewsEAR]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Linked Resource Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

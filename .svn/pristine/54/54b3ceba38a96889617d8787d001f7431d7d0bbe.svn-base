@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- DATASOURCE FOR PPFA EXTERNAL TRANSLATION ADAPTER -->
+	<bean id="PPFADataSource" class="org.springframework.jndi.JndiObjectFactoryBean" lazy-init="true">
+		<property name="jndiName" value="java:comp/env/jdbc/PPFADataSource" />
+	</bean>
+
+	<!-- DATASOURCE FOR JETS EXTERNAL TRANSLATION ADAPTER -->
+	<bean id="JETSDataSource" class="org.springframework.jndi.JndiObjectFactoryBean" lazy-init="true">
+		<property name="jndiName" value="java:comp/env/jdbc/JETSDataSource" />
+	</bean>
+</beans>

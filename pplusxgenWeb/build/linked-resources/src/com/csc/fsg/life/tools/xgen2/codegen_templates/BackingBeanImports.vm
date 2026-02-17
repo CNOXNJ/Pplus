@@ -1,0 +1,14 @@
+import ${xgenprops.ptPackageBase}.common.*;
+
+// business objects
+#foreach($bo in $useCaseSpec.BusinessObjects)
+#if($bo.pkg != "np")
+import ${useCaseSpec.BizPackageBase}.${bo.pkg}.bo.${bo.name};
+#else
+import ${useCaseSpec.BizPackageBase}.arch.bo.${bo.name};
+#end
+#end
+
+#if($useCaseSpec.ProductPkg != "arch")
+import ${useCaseSpec.BizPackage}.*;
+#end

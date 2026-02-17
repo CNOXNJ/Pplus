@@ -1,0 +1,118 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/AgreementInquiryMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/validation_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.validation" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{AgreementInquiryMaintenanceBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="AgreementInquiryMaintenanceBackingBean" value="#{AgreementInquiryMaintenanceBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.operation}" />
+		<t:inputHidden id="supAgtInd" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.supAgtInd}" />
+		<t:inputHidden id="overrideC763" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.overrideC763}" />
+		<t:inputHidden id="moreIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.moreIndicator}" />
+		<t:inputHidden id="previousIndicator" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.previousIndicator}" />
+		<t:inputHidden id="statusMessage" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.statusMessage}" />
+		<t:inputHidden id="idChangeDisplay" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.idChangeDisplay}" />
+		<t:inputHidden id="rateOverrideDisplayMode" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.rateOverrideDisplayMode}" />
+		<t:inputHidden id="isRulesLookupInputDialogVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupInputDialogVisible}" />
+		<t:inputHidden id="isRulesLookupPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isRulesLookupPageVisible}" />
+		<t:inputHidden id="isDisplayHierarchyPageVisible" forceId="true" value="#{AgreementInquiryMaintenanceBackingBean.isDisplayHierarchyPageVisible}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="processEvent" forceId="true" styleClass="button"  action="#{AgreementInquiryMaintenanceBackingBean.processEvent}" value="#{msg.processEvent}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.submit}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{AgreementInquiryMaintenanceBackingBean.delete}" 
+           rendered="#{AgreementInquiryMaintenanceBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

@@ -1,0 +1,362 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/IdChange.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/producer/IdChange_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.producer.IdChange" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{IdChangeBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="IdChangeBackingBean" value="#{IdChangeBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{IdChangeBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{IdChangeBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{IdChangeBackingBean.operation}" />
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="changeTypeLabel" forceId="true" value="#{msg.changeType}"/><t:htmlTag id="changeTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td align="center">
+					<t:outputText id="changeType" forceId="true" value="#{IdChangeBackingBean.changeType}" styleClass="text"/>
+
+					<t:message for="changeType" id="changeTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="4">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="5">
+					
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="10">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.producerIDTaxIDChangeGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td colspan="10" >
+
+        <t:div style="margin-top:7px;">
+
+		<a name="newProducerChangeGroup"/>
+		<table  id="newProducerChangeGroup"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="65%" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="taxIdAgentIdLabel" forceId="true" value="#{msg.taxIdAgentId}"/><t:htmlTag id="taxIdAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="taxIdAgentId" forceId="true" value="#{IdChangeBackingBean.taxIdAgentId}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true);"
+						>
+						<f:selectItems value="#{IdChangeBackingBean.taxIdAgentIdOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="taxIdAgentId" id="taxIdAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldAgentIdLabel" forceId="true" value="#{msg.idChangeOldAgentId}"/><t:htmlTag id="idChangeOldAgentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldAgentId" forceId="true" value="#{IdChangeBackingBean.idChange.oldAgentId}" styleClass="text"/>
+
+					<t:message for="idChangeOldAgentId" id="idChangeOldAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewAgentIdLabel" forceId="true" value="#{msg.idChangeNewAgentId}"/><t:htmlTag id="idChangeNewAgentIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewAgentId" forceId="true" styleClass="textInput"  value="#{IdChangeBackingBean.idChange.newAgentId}" required="true" maxlength="10" size="13"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="idChangeNewAgentId" id="idChangeNewAgentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldTaxIdNumber19Label" forceId="true" value="#{msg.idChangeOldTaxIdNumber19}"/><t:htmlTag id="idChangeOldTaxIdNumber19Req" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldTaxIdNumber19" value="#{IdChangeBackingBean.idChange.oldTaxIdNumber19}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="idChangeOldTaxIdNumber19" id="idChangeOldTaxIdNumber19Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldTaxIdSuffixLabel" forceId="true" value="#{msg.idChangeOldTaxIdSuffix}"/><t:htmlTag id="idChangeOldTaxIdSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldTaxIdSuffix" value="#{IdChangeBackingBean.idChange.oldTaxIdSuffix}" styleClass="text">
+					   <f:converter converterId="NumberConverter"/>
+					</t:outputText>
+
+					<t:message for="idChangeOldTaxIdSuffix" id="idChangeOldTaxIdSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewTaxIdNumber19Label" forceId="true" value="#{msg.idChangeNewTaxIdNumber19}"/><t:htmlTag id="idChangeNewTaxIdNumber19Req" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewTaxIdNumber19" forceId="true" styleClass="textInput"  value="#{IdChangeBackingBean.idChange.newTaxIdNumber19}" required="true" maxlength="9" size="13"  onblur=";blurUnitControl(this,9,-1);" 
+ onchange="setFieldChange(true);enableButton();">
+					   <f:converter converterId="NumberConverter"/>
+					</t:inputText>
+
+					<t:message for="idChangeNewTaxIdNumber19" id="idChangeNewTaxIdNumber19Msg" showDetail="true" showSummary="false"/>
+				</td>
+				<td align="right">
+					<t:inputText id="idChangeNewTaxIdSuffix" forceId="true" styleClass="textInput"  value="#{IdChangeBackingBean.idChange.newTaxIdSuffix}" required="false" maxlength="1" size="2"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="idChangeNewTaxIdSuffix" id="idChangeNewTaxIdSuffixMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabelLeft">
+					<t:outputText id="idChangeNewTaxIdSuffixLabel" forceId="true" value="#{msg.idChangeNewTaxIdSuffix}"/><t:htmlTag id="idChangeNewTaxIdSuffixReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+        <t:htmlTag value="tbody">
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.profileChangeGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldAgentProfileLabel" forceId="true" value="#{msg.idChangeOldAgentProfile}"/><t:htmlTag id="idChangeOldAgentProfileReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldAgentProfile" forceId="true" value="#{IdChangeBackingBean.idChange.oldAgentProfile}" styleClass="text"/>
+
+					<t:message for="idChangeOldAgentProfile" id="idChangeOldAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewAgentProfileLabel" forceId="true" value="#{msg.idChangeNewAgentProfile}"/><t:htmlTag id="idChangeNewAgentProfileReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewAgentProfile" forceId="true" styleClass="textInput"  value="#{IdChangeBackingBean.idChange.newAgentProfile}" required="true" maxlength="3" size="4"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="idChangeNewAgentProfile" id="idChangeNewAgentProfileMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+        <t:htmlTag value="tbody">
+        	<tr>
+        		<td colspan="2">
+        			<div class="rulediv"><hr class="rule"/></div>
+					<div class="compositeGroupTitle"> #{msg.officeChangeGroup} </div>
+				</td>
+			</tr>			
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeOldAgencyNumberLabel" forceId="true" value="#{msg.idChangeOldAgencyNumber}"/><t:htmlTag id="idChangeOldAgencyNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="idChangeOldAgencyNumber" forceId="true" value="#{IdChangeBackingBean.idChange.oldAgencyNumber}" styleClass="text"/>
+
+					<t:message for="idChangeOldAgencyNumber" id="idChangeOldAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="idChangeNewAgencyNumberLabel" forceId="true" value="#{msg.idChangeNewAgencyNumber}"/><t:htmlTag id="idChangeNewAgencyNumberReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="idChangeNewAgencyNumber" forceId="true" styleClass="textInput"  value="#{IdChangeBackingBean.idChange.newAgencyNumber}" required="true" maxlength="6" size="8"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="idChangeNewAgencyNumber" id="idChangeNewAgencyNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+        </t:htmlTag>
+	
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{IdChangeBackingBean.processSubmit}" 
+           rendered="#{IdChangeBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{IdChangeBackingBean.processCancel}" 
+           rendered="#{IdChangeBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{IdChangeBackingBean.processDelete}" 
+           rendered="#{IdChangeBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

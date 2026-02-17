@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="AVVAL">
+
+  <typeAlias alias="AVVAL" type="com.csc.fsg.life.avm.arch.bo.AvvalModelImpl" />
+
+  <resultMap id="AVVALResult" class="AVVAL">
+    <result property="fieldKey" column="FIELD_KEY" />
+    <result property="allvalKey" column="ALLVAL_KEY" />
+    <result property="coreValueEncoded" column="CORE_VALUE" />
+    <result property="displayValueEncoded" column="DISPLAY_VALUE" />
+    <result property="allvalProject" column="ALLVAL_PROJECT" />
+    <result property="allvalStatus" column="ALLVAL_STATUS" />
+    <result property="lstChangedBy" column="LST_CHANGED_BY" />
+    <result property="lstChangeDate" column="LST_CHANGE_DATE" />
+    <result property="timeStamp" column="TIME_STAMP" />
+    <result property="cacheind" column="CACHEIND" />
+  </resultMap>
+
+  <select id="selectListFromAVVAL" 
+          resultMap="AVVALResult" 
+          parameterClass="AVVAL">
+      SELECT RTRIM(FIELD_KEY) as FIELD_KEY, 
+             RTRIM(ALLVAL_KEY) as ALLVAL_KEY, 
+             RTRIM(CORE_VALUE) as CORE_VALUE, 
+             RTRIM(DISPLAY_VALUE) as DISPLAY_VALUE, 
+             RTRIM(ALLVAL_PROJECT) as ALLVAL_PROJECT, 
+             ALLVAL_STATUS, 
+             RTRIM(LST_CHANGED_BY) as LST_CHANGED_BY, 
+             LST_CHANGE_DATE,
+             TIME_STAMP, 
+             CACHEIND 
+        FROM ${schema}.AVVAL
+         <dynamic prepend="where">
+           <isNotEmpty prepend="AND" property="fieldKey">
+             FIELD_KEY = #fieldKey#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="allvalKey">
+             ALLVAL_KEY = #allvalKey#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="coreValueEncoded">
+             CORE_VALUE = #coreValueEncoded#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="displayValueEncoded">
+             DISPLAY_VALUE = #displayValueEncoded#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="allvalProject">
+             ALLVAL_PROJECT = #allvalProject#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="allvalStatus">
+             ALLVAL_STATUS = #allvalStatus#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangedBy">
+             LST_CHANGED_BY = #lstChangedBy#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="lstChangeDate">
+             LST_CHANGE_DATE = #lstChangeDate#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="timeStamp">
+             TIME_STAMP = #timeStamp#
+           </isNotEmpty>
+           <isNotEmpty prepend="AND" property="cacheind">
+             CACHEIND = #cacheind#
+           </isNotEmpty>
+         </dynamic>
+       ORDER BY CORE_VALUE
+  </select>
+
+  <insert id="insertAVVAL" parameterClass="AVVAL">
+      INSERT 
+        INTO ${schema}.AVVAL ( 
+                  FIELD_KEY, 
+                  ALLVAL_KEY, 
+                  CORE_VALUE, 
+                  DISPLAY_VALUE, 
+                  ALLVAL_PROJECT, 
+                  ALLVAL_STATUS, 
+                  LST_CHANGED_BY )
+      VALUES ( #fieldKey#, 
+               #allvalKey#, 
+               #coreValueEncoded#, 
+               #displayValueEncoded#, 
+               #allvalProject#, 
+               #allvalStatus#, 
+               #lstChangedBy# )
+  </insert>
+
+  <update id="updateAVVAL" parameterClass="AVVAL">
+      UPDATE ${schema}.AVVAL 
+         SET FIELD_KEY = #fieldKey#, 
+             CORE_VALUE = #coreValueEncoded#, 
+             DISPLAY_VALUE = #displayValueEncoded#, 
+             ALLVAL_PROJECT = #allvalProject#, 
+             ALLVAL_STATUS = #allvalStatus#, 
+             LST_CHANGED_BY = #lstChangedBy#, 
+             LST_CHANGE_DATE = DEFAULT, 
+             TIME_STAMP = DEFAULT,
+             CACHEIND = #cacheind#
+       WHERE ALLVAL_KEY = #allvalKey#
+  </update>
+
+  <delete id="deleteAVVAL" parameterClass="AVVAL">
+      DELETE 
+        FROM ${schema}.AVVAL 
+       WHERE 1 = 1
+           <isNotEmpty property="fieldKey" prepend="AND">
+             FIELD_KEY = #fieldKey#
+           </isNotEmpty>
+           <isNotEmpty property="allvalKey" prepend="AND">
+             ALLVAL_KEY = #allvalKey#
+           </isNotEmpty>
+  </delete>
+  
+</sqlMap>

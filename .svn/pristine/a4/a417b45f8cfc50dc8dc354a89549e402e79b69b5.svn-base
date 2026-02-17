@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+
+<project name="Applet Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+	<import file="${basedir}/../pwClient/build-path.xml" optional="true" />
+	<import file="${basedir}/../pwCommon/build-path.xml" optional="true" />
+	<import file="${basedir}/../lifeCommon/build-path.xml" optional="true" />
+
+	<target name="clean" depends="ant.init">
+		<echo message="${Applet Library Builder.indent}Cleaning applet libraries..." />
+		<delete dir="${pwWeb.applet.library}" failonerror="false">
+			<patternset refid="pwWeb.applet.library.files" />
+		</delete>
+		<antcall target="eclipse.refresh"/>
+	</target>
+
+	<target name="refresh" depends="ant.init">
+		<echo message="${Applet Library Builder.indent}Refreshing applet libraries..." />
+		<antcall target="eclipse.refresh"/>
+	</target>
+
+	<target name="build" depends="ant.init">
+		<echo message="${Applet Library Builder.indent}Building applet libraries..." />
+		<property name="library.dir" value="${pwWeb.applet.library}" />
+		<externalToolBuilder project.root="${lifeCommon.root}" file="Library Builder.xml" />
+		<externalToolBuilder project.root="${pwCommon.root}" file="Library Builder.xml" />
+		<externalToolBuilder project.root="${pwClient.root}" file="Library Builder.xml" />
+		<echo message="${Applet Library Builder.indent}  Copying libraries..." />
+		<copy todir="${pwWeb.applet.library}">
+			<path refid="pwWeb.applet.libraries" />
+		</copy>
+		<antcall target="eclipse.refresh"/>
+	</target>
+	<target name="eclipse.refresh" depends="ant.init" if="eclipse.running">
+		<eclipse.convertPath filesystempath="${pwWeb.applet.library}" property="library.dir.resource.path" />
+		<eclipse.refreshLocal resource="${library.dir.resource.path}" depth="infinite" />
+	</target>
+
+	<macrodef name="externalToolBuilder">
+		<attribute name="project.root" default="${pwWeb.root}" />
+		<attribute name="file" />
+		<attribute name="target" default="build" />
+		<sequential>
+			<ant antfile="@{project.root}/.externalToolBuilders/@{file}" target="@{target}" inheritrefs="true">
+				<property name="parent.indent" value="${Applet Library Builder.indent}" />
+			</ant>
+		</sequential>
+	</macrodef>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[pwWeb]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="Applet Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

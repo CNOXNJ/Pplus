@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ENTITY copy "&#169;">
+<!ENTITY reg "&#174;">
+<!ENTITY % comp.names "(trad_special|name|ea_name|corpname|ea_corpname|corpname.address|address|ea_address|name.address|trad.withholding.overrides.short|trad.withholding.overrides.long|ul.withholding.overrides|ul.withholding.overrides.penalty|common.withholding.overrides|percent.amount|Coverages.Table|trad_ea_account_info | trad_ea_alt_address | trad_ea_beneficiary_info | trad_ea_billing | trad_ea_dividend_payee | trad_ea_insured_info | trad_ea_non_standard_info | ul_non_standard_info | trad_ea_owner | trad_ea_payor | trad.producer | trad_ea_replacement_info | trad_ea_selection | trad_ea_term_prefix | trad_ea_express_riders | trad_ea_page2_rider | trad_ea_joint_life_common | trad_ea_joint_life1 | trad_ea_joint_life2 | trad_ea_additional_insured|OldMutualPolicyCoverage|ridercheckboxes|ul_producer|trad_producer|ea.ul.account|ea.ul.fund|ea.ul.producer|ea.ul.insured|ea.ul.owner|ea.ul.payor|ea.ul.beneficiary|ea.ul.altaddress1|ea.ul.altaddress2|ea.ul.jointins1|ea.ul.compliance|ea.ul.billing|ea.ul.replacement|ea_ul_express_riders|ea_ul_ins_ridercheckboxes|ea_ul_adi_ridercheckboxes|ea_ul_jnt_ridercheckboxes|ridercheckboxes_adi|ridercheckboxes_jnt|trad_gs_additional_insured|trad_gs_joint_life1|ea.ul.nonstandard|ea.ul.additional.insured|trad_gs_prim_ridercheckboxes|trad_gs_adi_ridercheckboxes|trad_gs_jnt_ridercheckboxes|HCCAdd|trad_gs_insdisplay|trad_gs_basic_cov|trad_gs_pwrating|trad_gs_other_ovrs|coverage.add.bene.quest|coverage.add.prod.quest|coverage.add.nsreua.quest|trad_gs_date_ovrs|trad_gs_pwratingAPPY|trad_gs_pwratingPW|trad_gs_reus|percent.amount2point3|common.withholding.overrides2point3|percent.amount3point1|common.withholding.overrides3point1|ea.ul.beneuser|ul.withholding.overrides3point1|ul.coverage.add.policy.page|ul.coverage.add.reinsurance.page|coverage.add.ua.quest|trad.coverage.add.policy.page|trad.coverage.add.reinsurance.page|merged.address|ann_ea_owner|ann_ea_payor|ann_ea_successor|ann_ea_irr_bene|ann_ea_coann|ann_ea_coown|ann_ea_alt_address1|ann_ea_alt_address2|ann_ea_annuitant|ann_ea_producer|ann_ea_account|ann_ea_billing|ann_ea_fund|ann_ea_hcc|bill_ann_ea_account|bill_ann_ea_annuitant|bill_ann_ea_benseg|bill_ann_ea_coann|bill_ann_ea_fund|bill_ann_ea_irr_bene|bill_ann_ea_nonannuity|bill_ann_ea_producer|bill_ann_ea_tax|bill_increase_ea_account|bill_increase_info)">
+<!ENTITY % description.element "(#PCDATA|P|UL|OL|TABLE|IMG|LINK|BOLD|ITALICS)*">
+<!ENTITY % top.level.menu.item "(not.on.menus|General|General.Company | General.Suspense| General.UnitValues | General.PDF | Account | Account.Rider | Account.Information | Account.Benefits | Policy | Policy.info | Policy.Nonforfeiture | Policy.values | Policy.Reproposal | BillingCollection | Billing | Billing.payments | Billing.reinstatement | Distributions | Distributions.annuitization | Distributions.claims| Distributions.loan | Distributions.MRD | Distributions.surrender | Distributions.SurrenderWithdrawal | Distributions.withdrawal| Financials | Financials.dca| Financials.rebalancing | Financials.value | Mass | Asset | Asset.fees | Asset.groupadd | Asset.grouptransactions | Asset.inquirychange | Asset.participantadd | Asset.participanttransactions|InsuredsCoverages|Dividends|Client)">
+<!ENTITY % actions "(disable|enable|set-value|display|hide)">
+<!ENTITY % group.actions "(disable|enable|display|hide)">
+<!ENTITY % field.actions "(disable|enable|display|hide|onblur|onchange|onclick|onfileupload|onuploadcomplete|none)">
+<!ENTITY % policy.fields "(status|disability.claim|bill.option.code|joint.indicator|premium.waiver.type|product.code|tefra.Indicator|next.risk.purchase.date|total.coverage.units|abr.indicator|plan.rider.type.code|policy.type|rebalance.seg|pdf.Indicator|eoi.Indicator|ul.rebalance.Indicator)">
+<!ENTITY % client.fields "(pdf.Indicator|type)">
+<!-- Common Specification section -->
+<!ELEMENT current.mainframe.processing %description.element;>
+<!ELEMENT ota.processing %description.element;>
+<!ELEMENT table.lookup.fields %description.element;>
+<!ELEMENT page.errors (description?, error.codes?)>
+<!ELEMENT related.documents %description.element;>
+<!ELEMENT special.considerations (special.user.considerations, special.technical.considerations, customer.responsibilities, issues)>
+<!ELEMENT special.user.considerations %description.element;>
+<!ELEMENT special.technical.considerations %description.element;>
+<!ELEMENT customer.responsibilities %description.element;>
+<!ELEMENT issues %description.element;>
+<!ELEMENT revision.history (revision?, mod.comment?)*>
+<!ELEMENT revision (#PCDATA)>
+<!ATTLIST revision
+	ready.type (internal | focus.group | client.sign.off | final) #REQUIRED
+	date CDATA #REQUIRED
+	author CDATA #REQUIRED
+>
+<!ELEMENT mod.comment %description.element;>
+<!ATTLIST mod.comment
+	source %mod.types; #REQUIRED
+	reference CDATA #REQUIRED
+	type (add | modified | removed) #REQUIRED
+	author CDATA #REQUIRED
+	change.date CDATA #REQUIRED
+	comment CDATA #REQUIRED
+>
+<!-- Common Data section (Field stuff) -->
+<!ELEMENT data (event.disabling.conditions?, (group | component.ref)+)>
+<!ELEMENT event.disabling.conditions (event.policy.cond*, event.client.cond*, event.table.cond*)>
+<!ELEMENT event.policy.cond (mod.comment*)>
+<!ATTLIST event.policy.cond
+	policy.field %policy.fields; #REQUIRED
+	policy.field.value CDATA #REQUIRED
+	type (fatal | warning) #REQUIRED
+	message CDATA #REQUIRED
+>
+<!ELEMENT event.client.cond (mod.comment*)>
+<!ATTLIST event.client.cond
+	client.field %client.fields; #REQUIRED
+	client.field.value CDATA #REQUIRED
+	type (fatal | warning) #REQUIRED
+	message CDATA #REQUIRED
+>
+<!ELEMENT event.table.cond %all.tables;>
+<!ATTLIST event.table.cond
+	table.field.value CDATA #REQUIRED
+	type (fatal | warning) #REQUIRED
+	message CDATA #REQUIRED
+>
+<!ELEMENT group (dev.details.g?, group.conditions?, field*, mod.comment*)>
+<!ATTLIST group
+	name ID #REQUIRED
+	occurrence CDATA #IMPLIED
+	isStillCollection (Y | N) #IMPLIED
+>
+<!ELEMENT group.conditions (group.policy.cond*, group.table.cond*, custom.cond*)>
+<!ELEMENT group.policy.cond (mod.comment*)>
+<!ATTLIST group.policy.cond
+	policy.field %policy.fields; #REQUIRED
+	policy.field.value CDATA #REQUIRED
+	action %group.actions; #REQUIRED
+>
+<!ELEMENT group.table.cond %all.tables;>
+<!ATTLIST group.table.cond
+	table.field.value CDATA #REQUIRED
+	action %group.actions; #REQUIRED
+>
+<!ELEMENT component.ref (dev.details.c?, group.conditions?)>
+<!ATTLIST component.ref
+	name ID #REQUIRED
+	ref %comp.names; #REQUIRED
+	occurrence CDATA #IMPLIED
+>
+<!ELEMENT field (default.value?, dev.details.f, description?, error.codes?, allowable.values?, conditions?, tech.notes?, mod.comment*)>
+<!ATTLIST field
+	name ID #REQUIRED
+	picsize CDATA #REQUIRED
+	datatype (effective.date | date | date-all-nines | date-mmdd | number | text | percent | currency | percent.currency | percent.currency.unit | unit | real.number | timestamp | boolean | file) #REQUIRED
+	readonly (yes | no | conditional) #REQUIRED
+	properties (conditional | optional | required) #REQUIRED
+	controltype (date | text | dropdown | radio | listbox |	shuttle.listbox | checkbox | textarea | file.upload) #REQUIRED
+	label CDATA #IMPLIED
+	controller IDREF #IMPLIED
+	displayZeroes (yes | no) #IMPLIED
+>
+<!ELEMENT default.value (fixed.default.value | table.default.value | policy.default.value)>
+<!ELEMENT table.default.value %all.tables;>
+<!ELEMENT fixed.default.value EMPTY>
+<!ATTLIST fixed.default.value
+	value CDATA #REQUIRED
+>
+<!ELEMENT policy.default.value EMPTY>
+<!ATTLIST policy.default.value
+	policy.field %policy.fields; #REQUIRED
+>
+<!ELEMENT description %description.element;>
+<!ATTLIST description
+	is-new (new-field | old-field) #IMPLIED
+	content (correct | incorrect) #IMPLIED
+>
+<!ELEMENT error.codes (code*)>
+<!ELEMENT allowable.values (core.table?, display.table?, code*)>
+<!ATTLIST allowable.values
+	ref CDATA #IMPLIED
+>
+<!ELEMENT core.table %all.tables;>
+<!ELEMENT display.table %all.tables;>
+<!ELEMENT code (#PCDATA)>
+<!ATTLIST code
+	id CDATA #REQUIRED
+	type (JBO | Regular | IE) #IMPLIED
+>
+<!ELEMENT suggestion.box EMPTY>
+<!ATTLIST suggestion.box
+	list.of.suggestions IDREF #REQUIRED
+	fetch.value IDREF #REQUIRED
+	rerender CDATA #IMPLIED
+	first CDATA #IMPLIED
+	minChars CDATA #IMPLIED
+	requestDelay CDATA #IMPLIED
+	width CDATA #IMPLIED
+	height CDATA #IMPLIED
+>
+<!ELEMENT conditions (policy.cond*, table.cond*, cond*, custom.cond*)>
+<!ELEMENT cond (mod.comment*)>
+<!ATTLIST cond
+	value CDATA #REQUIRED
+	action %actions; #REQUIRED
+	field IDREF #REQUIRED
+	target.value CDATA #IMPLIED
+	recurse (Y | N) #IMPLIED
+>
+<!ELEMENT policy.cond (mod.comment*)>
+<!ATTLIST policy.cond
+	policy.field %policy.fields; #REQUIRED
+	policy.field.value CDATA #REQUIRED
+	action %actions; #REQUIRED
+	target.value CDATA #IMPLIED
+	allowable.values CDATA #IMPLIED
+>
+<!ELEMENT table.cond %all.tables;>
+<!ATTLIST table.cond
+	table.field.value CDATA #REQUIRED
+	action %actions; #REQUIRED
+	allowable.values CDATA #IMPLIED
+	target.value CDATA #IMPLIED
+>
+<!ELEMENT custom.cond (rerender?, mod.comment*)>
+<!ATTLIST custom.cond
+	function CDATA #REQUIRED
+	type (java | javascript) #REQUIRED
+	action %field.actions; #REQUIRED
+>
+<!ELEMENT rerender (rerender.mainform?, rerender.messages?, rerender.element*)>
+<!ATTLIST rerender
+	on.rerender.complete CDATA #IMPLIED
+>
+<!ELEMENT tech.notes %description.element;>
+<!-- Common Presentation section -->
+<!ELEMENT pgroup (dev.details.pgroup | pfield | next.field | blank | pgroup | pcomponent | label | button | bookmark | total | inhibit.confirm)*>
+<!ATTLIST pgroup
+	name IDREF #IMPLIED
+	label CDATA #IMPLIED
+	modal.dialog (Y | N) #IMPLIED
+	layout (1col | 2col | 3col | 4col | 5col | 6col | 7col | 8col | 9col | 10col | table | tab | multi.tab | composite.group | panel.bar) #REQUIRED
+	width CDATA #IMPLIED
+	height CDATA #IMPLIED
+	heading (Y | N) #IMPLIED
+	border (Y | Y.Internal | Y.InclLabel | N) #IMPLIED
+	align (left | right | center) #IMPLIED
+	valign (top | middle | bottom) #IMPLIED
+	table.pageable (Y | N) #IMPLIED
+	table.rows CDATA #IMPLIED
+	flip (Y | N) #IMPLIED
+	collapsible (Y | N) #IMPLIED
+	link IDREF #IMPLIED
+	vspace.before CDATA #IMPLIED
+	vspace.after CDATA #IMPLIED
+	onenter CDATA #IMPLIED
+	onclick CDATA #IMPLIED
+	rendered CDATA #IMPLIED
+>
+<!ELEMENT next.field EMPTY>
+<!ELEMENT pcomponent EMPTY>
+<!ATTLIST pcomponent
+	name IDREF #REQUIRED
+	layout (nest | merge) #IMPLIED
+	row.col CDATA #IMPLIED
+>
+<!ELEMENT pfield (suggestion.box?)>
+<!ATTLIST pfield
+	name IDREF #REQUIRED
+	colspan CDATA #IMPLIED
+	hide (Y | N) #IMPLIED
+	align (left | right | center) #IMPLIED
+	row.col CDATA #IMPLIED
+	width CDATA #IMPLIED
+	flip (Y | N) #IMPLIED
+	vertical (Y | N) #IMPLIED
+	radios.in.cell (1 | All) #IMPLIED
+	visible.picsize CDATA #IMPLIED
+	total (count | sum | none) #IMPLIED
+	dynamic.label (Y | N)  #IMPLIED
+>
+<!ELEMENT total (description?, tech.notes?, mod.comment*)>
+<!ATTLIST total
+	name IDREF #REQUIRED
+	label CDATA #REQUIRED
+	type (count | sum) #REQUIRED
+	colspan CDATA #IMPLIED
+	align (left | right | center) #IMPLIED
+	row.col CDATA #IMPLIED
+	flip (Y | N) #IMPLIED
+>
+<!ELEMENT blank EMPTY>
+<!ATTLIST blank
+	row.col CDATA #IMPLIED
+	colspan CDATA #IMPLIED
+>
+<!-- could combine label w/ blank?? -->
+<!ELEMENT label (#PCDATA | mod.comment)*>
+<!ATTLIST label
+	colspan CDATA #IMPLIED
+	row.col CDATA #IMPLIED
+	align (left | right | center) #IMPLIED
+	flip (Y | N) #IMPLIED
+	header (Y | N) #IMPLIED
+	dynamic (Y | N) #IMPLIED
+>
+<!ELEMENT button (description, tech.notes?, custom.cond?, mod.comment*)>
+<!ATTLIST button
+	name ID #REQUIRED
+	type (submit | cancel | continue | cancel.and.navigate | other) #REQUIRED
+	onclick CDATA #IMPLIED
+	action CDATA #IMPLIED
+	label CDATA #IMPLIED
+	colspan CDATA #IMPLIED
+	align (left | right | center) #IMPLIED
+	row.col CDATA #IMPLIED
+	flip (Y | N) #IMPLIED
+>
+<!ELEMENT bookmark (description?, tech.notes?, custom.cond?, mod.comment*)>
+<!ATTLIST bookmark
+	name ID #REQUIRED
+	label CDATA #REQUIRED
+	target IDREF #REQUIRED
+	colspan CDATA #IMPLIED
+	align (left | right | center) #IMPLIED
+	row.col CDATA #IMPLIED
+	flip (Y | N) #IMPLIED
+>
+<!ELEMENT inhibit.confirm EMPTY>
+<!ATTLIST inhibit.confirm
+	row.col CDATA #IMPLIED
+>
+<!-- Truly common elements. -->
+<!ELEMENT UL (LI+)>
+<!ELEMENT OL (LI+)>
+<!ELEMENT LI (#PCDATA | P | UL | OL)*>
+<!ELEMENT P (#PCDATA | BOLD | ITALICS)*>
+<!ELEMENT TABLE (TR+)>
+<!ATTLIST TABLE
+	border (1 | 0) #IMPLIED
+>
+<!ELEMENT TR (TD+)>
+<!ELEMENT TD (#PCDATA | BOLD | ITALICS)*>
+<!ELEMENT IMG EMPTY>
+<!ATTLIST IMG
+	src CDATA #REQUIRED
+>
+<!ELEMENT LINK (#PCDATA)>
+<!ATTLIST LINK
+	src CDATA #REQUIRED
+	name CDATA #REQUIRED
+>
+<!ELEMENT BOLD (#PCDATA | ITALICS)*>
+<!ELEMENT ITALICS (#PCDATA | BOLD)*>
+<!ELEMENT rerender.mainform EMPTY>
+<!ELEMENT rerender.messages EMPTY>
+<!ELEMENT rerender.element EMPTY>
+<!ATTLIST rerender.element
+	name IDREF #REQUIRED
+>

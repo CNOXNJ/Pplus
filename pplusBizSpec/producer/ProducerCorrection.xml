@@ -1,0 +1,1108 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer" menuitem="Producer Correction" name="Producer Correction" trx=""
+	functional.area="producer" business.function="correction" business.event="producercorrection">
+	<revision.history>
+		<mod.comment reference="PPLUSBASE-7547" author="PZ" type="add" source="SPR" change.date="10/20/2008" comment="Added support for direct navigation back to Pending/Error events."/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="producer" generateBO="N" id="ProducerCorrection" generateService="Y" custom.init.code="initCustom()" event.condition.handler="ProducerCorrectionEventConditionHandler">
+		<custom.include name="ProducerCorrection.js" type="javascript"/>
+		<business.object name="PolicyAddTrx" package="producer"/>
+		<business.object name="CoverageAddTrx" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" return.navigation="Y"/>
+			<error.events applicable="N" return.navigation="Y"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="text" readonly="yes" label="" name="eventPE" properties="optional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Error Code" name="errorCode" properties="optional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Error Description" name="errorDesc" properties="optional" datatype="text" picsize="50">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Policy" name="PolicyAddTrx.policyNumber" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Insured Last Name" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.insuredLastName" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Statutory Company" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.statutoryCompanyCode" properties="optional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Resident State" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.residentState" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Event" name="PolicyAddTrx.trxCode" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Issue State" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.issueState" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Issue County" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.issueCounty" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="date" readonly="yes" label="Effective Date" name="PolicyAddTrx.effectiveDate" properties="optional" datatype="effective.date" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Coverage Type" name="CoverageAddTrx.CoverageAddTrxTransactionInformation.coverageType" properties="optional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Originator" name="PolicyAddTrx.originatorCode" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="yes" label="Coverage Plan Code" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.coveragePlanCode" properties="optional" datatype="text" picsize="5">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+				<tech.notes/>
+			</field>
+			<field controltype="date" readonly="no" label="Application Signed Date" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.applicationSignedDate" properties="required" datatype="date" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" readonly="yes" label="Coverage Qualifier" name="coverageQualifier" properties="optional" datatype="text" picsize="40">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<!-- SHK -->
+			<field controltype="text" readonly="no" label="Servicing Producer-Profile" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.servicingAgentProfile" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="no" label="Servicing Office" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.servicingAgencyCode" properties="optional" datatype="text" picsize="10">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="no" label="Producer Group" name="CoverageAddTrx.CoverageAddTrxTransactionInformation.producerGroupCode" properties="optional" datatype="text" picsize="2">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="no" label="Signing Producer" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.signingAgent" properties="optional" datatype="text" picsize="15">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<field controltype="text" readonly="no" label="Plan ID" name="PolicyAddTrx.PolicyAddTrxTransactionInformation.planId" properties="optional" datatype="text" picsize="8">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<field controltype="checkbox" readonly="no" label="Replace Hierarchy" name="hierarchy" properties="optional" datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+				<tech.notes/>
+			</field>
+			<!-- SHK -->
+			<field controltype="checkbox" readonly="no" label="CV Batch Code" name="cvBatchCode" properties="optional" datatype="boolean" picsize="1">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<!-- SHK -->
+		</group>
+		<group name="producerChangeGroup">
+			<field name="prodRecAgentId1" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile1" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st1" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen1" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st1" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen1" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId2" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile2" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st2" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen2" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st2" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen2" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId3" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile3" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st3" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="prodRecCommSplitRen3" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st3" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen3" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId4" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile4" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st4" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen4" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st4" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen4" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId5" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile5" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st5" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen5" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st5" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen5" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId6" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile6" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st6" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen6" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st6" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen6" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId7" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile7" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st7" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen7" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st7" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen7" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId8" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile8" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st8" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen8" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st8" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen8" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId9" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile9" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st9" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen9" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st9" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen9" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentId10" label="" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecAgentProfile10" label="" picsize="3" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st10" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplitRen10" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplit1st10" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecProdSplitRen10" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="checkField()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field name="prodRecCommSplit1st_Total" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="prodRecCommSplitRen_Total" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="prodRecProdSplit1st_Total" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field name="prodRecProdSplitRen_Total" label="" picsize="3.2" readonly="no" properties="optional" datatype="percent" controltype="text">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer Correction">
+				<standard.buttons>
+					<submit available="Y" action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete available="Y" action="processDelete()"/>
+				</standard.buttons>
+				<pgroup name="mainGroup" layout="2col" width="75%">
+					<pfield name="eventPE" hide="Y"/>
+					<blank row.col="5.1"/>
+					<!-- SHK -->
+					<!-- blank row.col="8.2"/ -->
+					<!-- SHK -->
+					<blank row.col="9.2"/>
+					<blank row.col="10.2"/>
+					<blank row.col="11.2"/>
+					<blank row.col="12.2"/>
+					<blank row.col="13.2"/>
+				</pgroup>
+				<pgroup layout="6col" name="producerChangeGroup" border="N" width="75%">
+					<blank row.col="1.1"/>
+					<blank row.col="1.2"/>
+					<label row.col="1.3">Commission</label>
+					<label row.col="1.4">Split</label>
+					<label row.col="1.5">Production</label>
+					<label row.col="1.6">Split</label>
+					<label row.col="2.1">Producer</label>
+					<label row.col="2.2">Profile</label>
+					<label row.col="2.3">1st Year</label>
+					<label row.col="2.4">Renewals</label>
+					<label row.col="2.5">1st Year</label>
+					<label row.col="2.6">Renewals</label>
+					<blank row.col="13.1"/>
+					<label row.col="13.2">Splits Totals:</label>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+					<next.field/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

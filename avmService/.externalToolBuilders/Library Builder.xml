@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="avmService Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="avmService.library.filename" value="${library.dir}/avmService.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${avmService.output}"/>
+		<uptodate property="avmService.library.uptodate" targetfile="${avmService.library.filename}">
+			<srcfiles dir="${avmService.output}" />
+		</uptodate>
+		<antcall target="build.avmService.library" />
+	</target>
+
+	<target name="build.avmService.library" unless="avmService.library.uptodate" depends="uptodateMessage">
+		<echo message="${avmService Library Builder.indent}Building avmService library..." />
+		<mkdir dir="${avmService.output}" />
+		<jar jarfile="${avmService.library.filename}" manifest="${avmService.output}/META-INF/MANIFEST.MF">
+			<fileset dir="${avmService.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="avmService.library.uptodate">
+		<echo message="${avmService Library Builder.indent}avmService library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[avmService]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="avmService Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

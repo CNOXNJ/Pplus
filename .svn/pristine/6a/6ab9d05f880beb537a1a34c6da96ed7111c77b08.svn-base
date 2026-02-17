@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+<sqlMap namespace="TOB8O">
+	
+	<typeAlias alias="TOB8O" type="com.csc.fsg.life.pplus.arch.bo.Tob8oModelImpl" />
+	
+	<resultMap id="TOB8OResult" class="TOB8O">
+		<result property="companyCode" column="COMPANY_CODE" />
+		<result property="stateCode" column="STATE_CODE" />
+		<result property="variationCode1" column="VARIATION_CODE_1" />
+		<result property="variationCode2" column="VARIATION_CODE_2" />
+		<result property="planCode" column="PLAN_CODE" />
+		<result property="effectiveDate" column="EFFECTIVE_DATE" />
+		<result property="userArea" column="USER_AREA" />
+		<result property="licenseLloa1Code" column="LICENSE_LLOA1_CODE" />
+		<result property="licenseLloa2Code" column="LICENSE_LLOA2_CODE" />
+		<result property="licenseLloa3Code" column="LICENSE_LLOA3_CODE" />
+		<result property="licenseLloa4Code" column="LICENSE_LLOA4_CODE" />
+		<result property="licenseLloa5Code" column="LICENSE_LLOA5_CODE" />
+		<result property="businessCode" column="BUSINESS_CODE" />
+	</resultMap>
+
+
+	<select id="selectByPrimaryKeyFromTOB8O" resultMap="TOB8OResult" parameterClass="TOB8O">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			VARIATION_CODE_1,	
+			VARIATION_CODE_2,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			RTRIM(LICENSE_LLOA1_CODE) as LICENSE_LLOA1_CODE,	
+			RTRIM(LICENSE_LLOA2_CODE) as LICENSE_LLOA2_CODE,	
+			RTRIM(LICENSE_LLOA3_CODE) as LICENSE_LLOA3_CODE,	
+			RTRIM(LICENSE_LLOA4_CODE) as LICENSE_LLOA4_CODE,	
+			RTRIM(LICENSE_LLOA5_CODE) as LICENSE_LLOA5_CODE,	
+			BUSINESS_CODE	
+		FROM ${schema}.TOB8O WHERE 
+			COMPANY_CODE = #companyCode# AND			
+			STATE_CODE = #stateCode# AND			
+			VARIATION_CODE_1 = #variationCode1# AND			
+			VARIATION_CODE_2 = #variationCode2# AND			
+			PLAN_CODE = #planCode# AND			
+			EFFECTIVE_DATE = #effectiveDate# AND			
+			USER_AREA = #userArea# AND			
+			LICENSE_LLOA1_CODE = #licenseLloa1Code# AND			
+			LICENSE_LLOA2_CODE = #licenseLloa2Code# AND			
+			LICENSE_LLOA3_CODE = #licenseLloa3Code# AND			
+			LICENSE_LLOA4_CODE = #licenseLloa4Code# AND			
+			LICENSE_LLOA5_CODE = #licenseLloa5Code# AND			
+			BUSINESS_CODE = #businessCode#
+	</select>
+	
+	<select id="selectListFromTOB8O" resultMap="TOB8OResult" parameterClass="TOB8O">
+		SELECT 
+			RTRIM(COMPANY_CODE) as COMPANY_CODE,	
+			RTRIM(STATE_CODE) as STATE_CODE,	
+			VARIATION_CODE_1,	
+			VARIATION_CODE_2,	
+			RTRIM(PLAN_CODE) as PLAN_CODE,	
+			EFFECTIVE_DATE,	
+			RTRIM(USER_AREA) as USER_AREA,	
+			RTRIM(LICENSE_LLOA1_CODE) as LICENSE_LLOA1_CODE,	
+			RTRIM(LICENSE_LLOA2_CODE) as LICENSE_LLOA2_CODE,	
+			RTRIM(LICENSE_LLOA3_CODE) as LICENSE_LLOA3_CODE,	
+			RTRIM(LICENSE_LLOA4_CODE) as LICENSE_LLOA4_CODE,	
+			RTRIM(LICENSE_LLOA5_CODE) as LICENSE_LLOA5_CODE,	
+			BUSINESS_CODE	
+		FROM ${schema}.TOB8O
+		<dynamic prepend="where">
+			<isNotEmpty prepend="AND" property="companyCode">
+				COMPANY_CODE = #companyCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="stateCode">
+				STATE_CODE = #stateCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="variationCode1">
+				VARIATION_CODE_1 = #variationCode1#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="variationCode2">
+				VARIATION_CODE_2 = #variationCode2#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="planCode">
+				PLAN_CODE = #planCode#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="effectiveDate">
+				EFFECTIVE_DATE = #effectiveDate#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="userArea">
+				USER_AREA = #userArea#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLloa1Code">
+				LICENSE_LLOA1_CODE = #licenseLloa1Code#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLloa2Code">
+				LICENSE_LLOA2_CODE = #licenseLloa2Code#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLloa3Code">
+				LICENSE_LLOA3_CODE = #licenseLloa3Code#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLloa4Code">
+				LICENSE_LLOA4_CODE = #licenseLloa4Code#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="licenseLloa5Code">
+				LICENSE_LLOA5_CODE = #licenseLloa5Code#
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="businessCode">
+				BUSINESS_CODE = #businessCode#
+			</isNotEmpty>
+		</dynamic>
+	</select>
+</sqlMap>

@@ -1,0 +1,31 @@
+## Modifications: ENH855
+##
+#set($customCond = $field.CustomOnChangeJavaCondition)
+#set($isConditionalSubmit = $field.hasCustomConditionsWithConditionalSubmit())
+#set($customDisableCond = $field.CustomDisableJavaCondition)
+#set($customHideCond = $field.CustomHideJavaCondition)
+#if($field.DynamicLabel) 
+#set($labelValue="#{${backingBean}.${id}Label}")
+#else 
+#set($labelValue="#{msg.$id}")
+#end
+#if($field.InTable)
+				<h:column #if($field.ConditionallyHidden)rendered="#{${backingBean}.${id}Rendered}"#end>
+					<f:facet name="header">
+#if($group.TableSort)
+					    <t:commandSortHeader id="${id}Header"#if($group.isTableSelectable()) onclick="clearSelection('$group.tableName');"#end columnName="$fieldLeaf" arrow="true">
+					       <h:outputText id="${id}HeaderText" value="$labelValue" />
+					    </t:commandSortHeader>
+#else
+			            <h:outputText id="${id}HeaderText" value="$labelValue" />
+#end
+					</f:facet>
+#if($field.ReadOnly)
+					<h:outputText id="$id" value="#{row.$fieldLeaf}"/>
+#else
+					<t:selectBooleanCheckbox id="$id" forceId="true" value="#{row.$fieldLeaf}"#if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}" #end onclick="setFieldChange(true);#if($field.hasAbstractFieldConditions())${field.getScopedId()}_changed(this);#end$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end"#if($customDisableCond) disabled="#{row.${customDisableCond.function}}"#end#if($customHideCond) rendered="#{row.${customHideCond.function}}"#end#if(!$group.rowTabbing) tabindex="#{(rowCount * $fieldIndex) + rowIndex}"#end/>
+#end
+				</h:column>
+#else
+					<t:selectBooleanCheckbox id="$id" forceId="true" value="#{${backingBean}.$value}" #if($customCond) immediate="true" valueChangeListener="#{$backingBean.${customCond.function}}" #end onclick="setFieldChange(true);$generator.renderAbstractFieldConditionCall($field);$generator.renderCustomConditionCall($field);#if($isConditionalSubmit)if($field.getFirstConditionalSubmitExpression()){#end#if($customCond)this.form.onsubmit();this.form.submit();#if($isConditionalSubmit)}#end#end" #if($customDisableCond) disabled="#{${backingBean}.${customDisableCond.function}}"#end#if($customHideCond) rendered="#{${backingBean}.${customHideCond.function}}"#end#if($field.hasFunctionalIdentifier() || $field.hasProductCode()) rendered="#{${backingBean}.${id}Allowed}"#end #if($field.binding) binding="#{${backingBean}.$field.FieldUIComponentName}"#end/>
+#end

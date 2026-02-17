@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jdbc-data-source xmlns="http://www.bea.com/ns/weblogic/jdbc-data-source"
+	xmlns:sec="http://www.bea.com/ns/weblogic/90/security" xmlns:wls="http://www.bea.com/ns/weblogic/90/security/wls"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.bea.com/ns/weblogic/jdbc-data-source http://www.bea.com/ns/weblogic/jdbc-data-source/1.0/jdbc-data-source.xsd">
+	<name>avmDataSource</name>
+	<jdbc-driver-params>
+		<url>jdbc:db2://cscdbbehc004:50001/AVMPRDA</url>
+		<driver-name>com.ibm.db2.jcc.DB2Driver</driver-name>
+		<properties>
+			<property>
+				<name>user</name>
+				<value>db2admin</value>
+			</property>
+			<property>
+				<name>password</name>
+				<value>DB2@min5</value>
+			</property>
+		</properties>
+	</jdbc-driver-params>
+	<jdbc-connection-pool-params>
+		<test-connections-on-reserve>true</test-connections-on-reserve>
+		<test-table-name>SQL SELECT COUNT(*) FROM SYSIBM.SYSTABLES</test-table-name>
+	</jdbc-connection-pool-params>
+	<jdbc-data-source-params>
+		<jndi-name>jdbc/avmDataSource</jndi-name>
+		<scope>Application</scope>
+	</jdbc-data-source-params>
+</jdbc-data-source>

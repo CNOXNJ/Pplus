@@ -1,0 +1,26 @@
+   CREATE TABLESPACE TAVAPPL
+         MANAGED BY SYSTEM
+         USING ('D:\DATABASE\AVM\AVAPPL')
+  ;
+   CREATE TABLE AVM.AVAPPL
+       (
+         APPL_KEY                 CHAR(25)  NOT NULL WITH DEFAULT,
+         APPL_ID                  CHAR(15)  NOT NULL WITH DEFAULT,
+         APPL_DESC                CHAR(60)  NOT NULL WITH DEFAULT,
+         LST_CHANGED_BY           CHAR(10)  NOT NULL WITH DEFAULT,
+         LST_CHANGE_DATE          DATE      NOT NULL WITH DEFAULT,
+         TIME_STAMP               TIMESTAMP NOT NULL WITH DEFAULT,
+         PRIMARY KEY (APPL_KEY)
+       ) 
+       IN TAVAPPL
+  ;
+   CREATE UNIQUE INDEX AVM.IAVAPPL2
+         ON AVM.AVAPPL
+          (APPL_ID            ASC)
+  ;
+   CREATE UNIQUE INDEX AVM.IAVAPPL3
+         ON AVM.AVAPPL
+          (APPL_DESC          ASC)
+  ;
+   COMMIT
+  ;

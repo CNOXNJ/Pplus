@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd" >
+<pplususecase business.event.type="INQUIRY" trx=" " name="Producer Notes" menu="producer" menuitem="Notes" 
+	functional.area="producer" business.function="maintenance" business.event="notepad">
+	<revision.history/>
+	<dev.details.uc axPackage="producer" id="ProducerNotepad" custom.init.code="initCustom()" generateBO="N" generateService="N" event.condition.handler="ProducerNotepadEventConditionHandler">
+		<custom.include name="ProducerNotepad.js" type="javascript"/>
+		<business.object name="Notepad" package="producer"/>
+		<business.object name="NotepadMain" package="producer"/>
+		<business.object name="NotepadMainNotepadArea" package="producer"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>	
+		<group name="HiddenGroup">
+			<field controltype="text" readonly="yes" name="operation" properties="conditional" datatype="text" picsize="7">
+			<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="tableGroup" occurrence="99">
+ 			<field controltype="text" datatype="text" label="Note Type" name="NotepadMain.NotepadMainNotepadArea.noteType" picsize="25" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="Notetype"/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Changed By" name="NotepadMain.NotepadMainNotepadArea.changedOperid" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="date" datatype="date" label="Last Changed Date" name="NotepadMain.NotepadMainNotepadArea.changedDate" picsize="19" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>		
+		<group name="typeGroup">
+ 			<field controltype="dropdown" datatype="text" label="Note Type" name="Notepad.noteType"  picsize="25" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="Notetype"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+ 			<field controltype="textarea" datatype="text" label="Notes" name="notepadData" picsize="16.78" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+	</group>		
+	</data>
+	<presentation>		
+		<pages>
+			<page title="Producer Notes">
+				<standard.buttons>
+					<submit action="processSubmit()" onclick="onSubmit()"/>
+					<cancel action="processCancel()"/>
+					<delete action="processDelete()" onclick="onDelete()"/>
+				</standard.buttons>
+				<pgroup layout="1col" name="HiddenGroup">
+					<pfield name="operation" hide="Y"/>
+				</pgroup>
+				<pgroup name="tableGroup" layout="table" width="75%" heading="N" border="N" height="108" valign="top">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" width="80%">
+						<button align="right" name="addNoteB" label="Add Note" type="other" action="processAdd()">
+							<description>Add new Note</description>
+						</button>
+					</pgroup>
+					<pgroup width="100%" layout="1col" name="typeGroup" align="left" border="N"/>
+				</pgroup>			
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

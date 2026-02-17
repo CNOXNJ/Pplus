@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<project name="xgCommon Library Builder" default="build" basedir="..">
+	<import file="${basedir}/build-path.xml" optional="true" />
+
+	<property name="xgCommon.library.filename" value="${library.dir}/xgCommon.jar" />
+
+	<target name="build" depends="ant.init">
+		<mkdir dir="${xgCommon.output}"/>
+		<uptodate property="xgCommon.library.uptodate" targetfile="${xgCommon.library.filename}">
+			<srcfiles dir="${xgCommon.output}" />
+		</uptodate>
+		<antcall target="build.xgCommon.library" />
+	</target>
+
+	<target name="build.xgCommon.library" unless="xgCommon.library.uptodate" depends="uptodateMessage">
+		<echo message="${xgCommon Library Builder.indent}Building xgCommon library..." />
+		<mkdir dir="${xgCommon.output}" />
+		<jar jarfile="${xgCommon.library.filename}" manifest="${xgCommon.output}/META-INF/MANIFEST.MF">
+			<fileset dir="${xgCommon.output}" />
+		</jar>
+	</target>
+	<target name="uptodateMessage" if="xgCommon.library.uptodate">
+		<echo message="${xgCommon Library Builder.indent}xgCommon library update not required" />
+	</target>
+
+	<target name="ant.init">
+		<condition property="parent.indent" value="[xgCommon]">
+			<not>
+				<isset property="parent.indent" />
+			</not>
+		</condition>
+		<property name="xgCommon Library Builder.indent" value="${parent.indent}  " />
+	</target>
+</project>

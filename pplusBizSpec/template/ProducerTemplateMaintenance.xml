@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Saddy (CSC Financial Services Group) --><!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="producer.template" menuitem="Producer" name="Producer Template Inquiry/ Maintenance - Producer" trx=" "
+	functional.area="producer" business.function="template" business.event="producertemplate">
+	<revision.history>
+	</revision.history>
+	<dev.details.uc custom.init.code="initCustom()" axPackage="template" id="ProducerTemplateMaintenance" generateBO="N" generateService="N">
+		<custom.include name="ProducerTemplateMaintenance.js" type="javascript"/>
+		<business.object package="producer" name="AgentTemplate"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview>
+			<BOLD>MaintainTemplate Producer Information</BOLD>
+			<P>Individual Producers/Financial Advisors, Brokers or Firms enter into relationships with Financial Service providers in order to offer various products to their clients. The Producer or entity applies for a particular type of contract or other legal documents that are signed by the appropriate individuals. Once all necessary paperwork is completed, a Customer Service Representative has all the information they need to assign the Producer an ID number and add the Producer to PerformancePlus. </P>
+			<P>In some situations the Producer may be a part of an organization that requires a large number of Producers, with similar characteristics, to be added. In these situations a 'Template' of the common data may first be built and may be referred to in the Producer Add process. The Template could include one Producer template and one or more Contract and Agreement templates. </P>
+			<P>When building the Templates only certain information may be 'standardized'. For this reason many of the edits associated with normal processing must be softened or eliminated.</P>
+			<P>Over time, the template information may change. This page allows the Template to be updated with current information.</P>
+			<BOLD>Scenario 1 - Maintain a Producer Template</BOLD>
+			<OL>
+				<LI>After successfully completing the Producer Template Maintenance-Initial page, the  Template Producer Maintenance page is displayed.</LI>
+				<LI>The user enters the appropriate data associated to this group of producer.</LI>
+				<LI>The user clicks 'Process'.</LI>
+			</OL>
+			<BOLD>Scenario 1 - Post Conditions</BOLD>
+			<OL>
+				<LI>All data entered on the Producer page is edited</LI>
+				<LI>The producer template is updated on the database.</LI>
+				<LI>A confirmation message is displayed.</LI>
+				<LI>The Template Producer Maintenance page is redisplayed.</LI>
+				<LI>The Template Producer Maintenance function is completed.</LI>
+			</OL>
+			<BOLD>Scenario 2 -  The user wishes to clear the fields of all information.  </BOLD>
+			<OL>
+				<LI>The user selects "Reset".</LI>
+			</OL>
+			<BOLD>Scenario 2 Post-Condition</BOLD>
+			<OL>
+				<LI>All date entered by the user is reset for all the fields on the Producer Template page.</LI>
+			</OL>
+		</business.process.overview>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="N" updateable="N"/>
+			<history reversable="N" type="None"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents>
+			<OL>
+				<LI>100A-Producer Template Maintenance - Initial</LI>
+				<LI>015F - Producer Maintenance - Payment Information</LI>
+			</OL>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations>
+				<OL>
+					<LI>An edit is needed when  the user enters an “Office” that does not exist – (C309) – Please enter a valid Office ID.</LI>
+					<LI>An edit is needed when  the user selects Yes for “Eligible for Net commissions?” but does not enter a “Net Commission Eligibility Date” – (C479) – An Effective Date is needed if the Producer is eligible for Net commissions.</LI>
+					<LI>An edit is needed when  the user enters a “Net Commission Eligibility Date” that is less than the Effective Date of the Producer. – (C499) – The Effective Date of Net Commission Eligibility must be on or after the Effective Date of the Producer.</LI>
+					<LI>If the Pay Information button is clicked, the Producer Maintenance - Pay Information pop-up window should be displayed.  Refer to Use Case 015F - Producer Maintenance - Pay Information  for a description of the processing required for this window.  </LI>
+					<LI>The banner area should include the Company Code, the Template ID and the Template Name.</LI>
+				</OL>
+			</special.technical.considerations>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="templateGroup">
+			<field controltype="text" datatype="text" name="operation" picsize="80" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+		<group name="generalGroup">
+			<field controltype="date" datatype="date" label="Effective Date" name="AgentTemplate.effectiveDate" picsize="8" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Producer Type" name="AgentTemplate.agentType" picsize="1" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="AgentType"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Broker/Dealer ID" name="AgentTemplate.overCtrNumber" picsize="10" properties="optional" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Office" name="AgentTemplate.agencyNumber" picsize="6" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Region" name="AgentTemplate.regionCode" picsize="19" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=" "/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<allowable.values ref="RegionCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="payInformationDetailGroup">
+			<field controltype="dropdown" datatype="text" label="Payment Method" name="paymentMethod" picsize="16" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="PaymentMethod"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Statement Method" name="statementMethod" picsize="15" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="StatementMethod"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Payment Frequency" name="frequencyCode" picsize="18" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values ref="FrequencyCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<group name="miscellaneousGroup">
+			<field controltype="text" datatype="currency" label="Maximum Advance Balance" name="AgentTemplate.maximumAdvanceBalance" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Advance Interest Rate" name="AgentTemplate.advanceInterestRateCode" picsize="27" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="InterestRateCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Eligible for Net Commissions" name="netCommissionInd" picsize="23" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="NetCommissionInd"/>
+				<conditions>
+					<cond action="disable" value="N" field="AgentTemplate.netCommEligibilityDate"></cond>
+					<cond action="set-value" value="N" field="AgentTemplate.netCommEligibilityDate" target.value=""></cond>
+					<cond action="enable" value="Y" field="AgentTemplate.netCommEligibilityDate"></cond>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Net Commission Eligibility Date" name="AgentTemplate.netCommEligibilityDate" picsize="8" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Protected Commission Limit" name="AgentTemplate.protectedCommissionLimit" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="currency" label="Minimum Check Override" name="AgentTemplate.minCheckOverride" picsize="9.2" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Reason for Holding Compensation" name="AgentTemplate.holdCode" picsize="22" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f />
+				<description/>
+				<error.codes/>
+				<allowable.values ref="HoldCode"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="checkbox" datatype="boolean" label="Employee" name="employeeInd" picsize="24" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="EmployeeInd"/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="User Area 1" name="AgentTemplate.userArea1" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="User Area 2" name="AgentTemplate.userArea2" picsize="60" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond function="enableButton()" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		
+		<pages>
+			<page title="Producer Template Inquiry/Maintenance">
+					<standard.buttons>
+						<submit available="Y" action="processSubmit()"/>
+						<cancel action="processCancel()"/>
+						<delete available="Y" action="processDelete()"/>
+					</standard.buttons>
+					<pgroup layout="1col" name="templateGroup" vspace.before="1" width="75%">
+						<pfield hide="Y" name="operation"/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="General Information" layout="1col" name="generalGroup" vspace.before="1" width="75%">
+						<next.field/>
+						<next.field/>
+						<pgroup align="left" layout="2col" width="100%"/>
+					</pgroup>
+					<pgroup layout="1col" width="75%">
+						<pgroup layout="3col" width="100%">
+							<blank/>
+							<blank/>
+							<blank/>
+							<bookmark label="General Information" name="gotoGenInfo1" target="generalGroup"/>
+							<bookmark label="Pay Information" name="gotoPayInfo1" target="payInformationDetailGroup"/>
+							<bookmark label="Miscellaneous Information" name="gotoMiscInfo1" target="miscellaneousGroup"/>
+						</pgroup>
+						<blank/>
+					</pgroup>
+					<pgroup layout="2col" name="payInformationDetailGroup" label="Pay Information" heading="Y" border="Y"  vspace.before="1" width = "75%">
+						<blank row.col="2.2"/>
+					</pgroup>
+					<pgroup layout="1col" width="75%">
+						<pgroup layout="3col" width="100%">
+							<blank/>
+							<blank/>
+							<blank/>
+							<bookmark label="General Information" name="gotoGenInfo2" target="generalGroup"/>
+							<bookmark label="Pay Information" name="gotoPayInfo2" target="payInformationDetailGroup"/>
+							<bookmark label="Miscellaneous Information" name="gotoMiscInfo2" target="miscellaneousGroup"/>
+						</pgroup>
+						<blank/>
+					</pgroup>
+					<pgroup border="Y" heading="Y" label="Miscellaneous Information" layout="1col" name="miscellaneousGroup" width="75%">
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<next.field/>
+						<next.field/>
+						<blank/>
+						<pfield flip="N" name="netCommissionInd"/>
+						<pfield flip="N" name="employeeInd"/>
+						<pfield name="AgentTemplate.userArea1" visible.picsize="25"/>
+						<pfield name="AgentTemplate.userArea2" visible.picsize="25"/>
+					</pgroup>
+					<pgroup layout="3col" width="75%">
+						<bookmark label="General Information" name="gotoGenInfo4" target="generalGroup"/>
+						<bookmark label="Pay Information" name="gotoPayInfo4" target="payInformationDetailGroup"/>
+						<bookmark label="Miscellaneous Information" name="gotoMiscInfo4" target="miscellaneousGroup"/>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

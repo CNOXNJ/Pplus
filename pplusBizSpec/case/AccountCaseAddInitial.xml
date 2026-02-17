@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- edited with XML Spy v4.1 U (http://www.xmlspy.com) by Katherine Huit (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" menu="account" menuitem="Case" name="Case Add Init" trx="N/A"
+	functional.area="case" business.function="add" business.event="caseadd">
+	<revision.history />
+	<dev.details.uc axPackage="policy" generateBO="N" generateService="N" id="CaseAddInit" event.condition.handler="CaseAddInitEventConditionHandler">
+		<custom.include name="CaseAddInit.js" type="javascript" />
+		<business.object name="PlanInfo" package="policy"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview></business.process.overview>
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" updateable="N" />
+			<error.events applicable="N" updateable="N" />
+			<history reversable="N" type="None" />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations></special.technical.considerations>
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="dropdown" datatype="text" label="Company" name="PlanInfo.companyCode" picsize="25" properties="required" readonly="no">
+				<dev.details.f />
+				<description />
+				<allowable.values ref="CompanyCode" />
+				<conditions>
+					<custom.cond action="onchange" function="enableButtons()" type="javascript" />
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Case ID" name="PlanInfo.planId" picsize="15" properties="required" readonly="no">
+				<dev.details.f />
+				<description />
+				<allowable.values />
+				<conditions>
+					<custom.cond action="onchange" function="enableButtons()" type="javascript" />
+				</conditions>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Case Add Init" >
+				<standard.buttons>
+					<submit/>
+					<cancel action="processCancel()"/>
+					<delete/>
+				</standard.buttons>
+				<pgroup layout="composite.group">
+					<pgroup layout="1col" name="mainGroup">
+						<pfield name="PlanInfo.planId" visible.picsize="15"/>
+					</pgroup>
+					<pgroup layout="1col" align="center" width="75%">
+						 <button name="enter" type="other" label="Enter" action="processEnter()">
+						 	<description>Submit the Page to Move to Case Add</description>
+						 </button>						
+					</pgroup>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

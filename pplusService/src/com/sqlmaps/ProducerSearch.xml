@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="ProducerSearch">
+
+  <typeAlias alias="Producer" type="com.csc.fsg.life.pplus.bo.ProducerImpl" />
+  <typeAlias alias="ProducerRequest" type="com.csc.fsg.life.pplus.bo.SearchRequestImpl" />
+  
+  <resultMap id="result" class="Producer">
+    <result property="companyCode" column="COMPANY_CODE" />
+    <result property="producerId" column="AGENT_ID" />
+    <result property="lastName" column="LAST_NAME" />
+    <result property="firstName" column="FIRST_NAME" />
+    <result property="suffix" column="NAME_SUFFIX" />
+    <result property="prefix" column="NAME_PREFIX" />
+    <result property="corporateName" column="CORPORATE_NAME" />
+    <result property="sexCode" column="SEX_CODE" />
+  </resultMap>
+    
+  <select id="getProducerById" resultMap="result" parameterClass="ProducerRequest">
+	select
+		COMPANY_CODE, 
+		AGENT_ID,
+		LAST_NAME, 
+		FIRST_NAME,
+		NAME_PREFIX,
+		NAME_SUFFIX,
+		CORPORATE_NAME,
+		SEX_CODE
+	from ${schema}.APR
+	<dynamic prepend="where">
+		<isNotEmpty property="companyCode" prepend="AND">
+			COMPANY_CODE = #companyCode#
+		</isNotEmpty>
+		<!-- value of #producerId# must be right-justified -->
+		<isNotEmpty property="producerId" prepend="AND">
+			AGENT_ID = #directoryId#
+		</isNotEmpty>
+	</dynamic>
+  </select>
+
+
+</sqlMap>

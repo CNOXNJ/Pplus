@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by CSC (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Selection Application Environment" top.level.menu.item="other.tab">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="security" custom.init.code="initCustom();" deleteeventtype="N" id="SecurityPolicyMaintanance" inquiryeventtype="Y" jboSuperClass="BaseSecurityPolicyMaintananceBO" jboType="DB2BO" updateeventtype="N">
+		<custom.include name="SecurityPolicyMaintanance_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SelectionCriteria">
+			<field controltype="dropdown" datatype="text" label="Application" name="ApplicationKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="ApplicationOnChange();" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Environment" name="EnvironmentKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions>
+					<custom.cond action="onchange" function="EnvironmentOnChange();" type="javascript"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Company" name="CompanyKey" picsize="25" properties="required" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+		<group name="SecurityRoles" occurrence="10">
+			<field controltype="text" datatype="text" label="RoleId" name="RoleId" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+			<field controltype="text" datatype="text" label="RoleLabel" name="RoleLabel" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<conditions/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Security Policy Maintanance">
+				<pgroup border="Y" heading="Y" label="Selection Criteria" layout="1col" name="SelectionCriteria" vspace.after="1">
+						<next.field/>
+						<next.field/>
+						<next.field/>
+						<button label="Get Roles" name="getRoles" type="other">
+							<description>Continue to Roles Page for selected Application</description>
+						</button>
+					</pgroup><pgroup heading="Y" layout="table" name="SecurityRoles">
+						<dev.details.pgroup selection="single"/>
+					</pgroup><pgroup layout="1col">
+						<button label="GoToPermissions" name="goToPermissions" type="other">
+							<description>Brings user to application environment page index</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

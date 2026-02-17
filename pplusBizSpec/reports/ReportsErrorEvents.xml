@@ -1,0 +1,351 @@
+<?xml version="1.0"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Romano (CSC Financial Services Group) -->
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Reports - Error Events" menuitem="Error Events" menu="producer"
+	functional.area="reports" business.function="error" business.event="errorevents">
+	<revision.history />
+	<dev.details.uc axPackage="producer" deleteeventtype="N" generateBO="N" id="ErrorEvents" custom.init.code="initCustom()" event.condition.handler="ErrorEventsEventConditionHandler">
+		<custom.include name="ErrorEvents.js" type="javascript" />
+		<business.object package="np" name="ErrorEvent" />
+		<business.object package="np" name="ErrorEventReverrIndexLine" />
+	</dev.details.uc>
+	<specification>
+		<business.process.overview />
+		<pplus.specific.processing>
+			<navigation />
+			<pending.events applicable="N" />
+			<error.events applicable="N" />
+			<history />
+			<page.errors />
+		</pplus.specific.processing>
+		<related.documents />
+		<special.considerations>
+			<special.user.considerations />
+			<special.technical.considerations />
+			<customer.responsibilities />
+			<issues />
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="hiddenGroup">
+			<field name="fieldChangeVal" picsize="1" datatype="boolean" readonly="yes" properties="conditional" controltype="text">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+		</group>
+		<group name="first">
+			<field name="searchType" label="" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="PendingEventsSearchOption" />
+				<conditions>
+					<custom.cond function="PendingEventsSearchOptionChanged" type="java" action="onclick"></custom.cond>
+					<custom.cond function="searchType_changed()" type="javascript" action="onclick"></custom.cond>
+				</conditions>
+			</field>
+			<field name="typeOfDate" label="" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="radio">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="ErrorSearchDateType" />
+				<conditions>
+					<custom.cond function="typeOfDate_changed()" type="javascript" action="onclick"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="second">
+			<field name="errorCd" label="Error Code" picsize="4" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="accountId" label="Policy" picsize="15" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="numberOfDays" label="Number of Days" picsize="4" readonly="no" properties="optional" datatype="number" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="originatorCode" label="Originator" picsize="8" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="startDate" label="Start Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="producerId" label="Producer" picsize="10" readonly="no" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="endDate" label="End Date" picsize="8" readonly="no" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+			<field name="eventType" label="Event" picsize="8" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values ref="ErrorEventCode" />
+				<conditions>
+					<custom.cond function="enableButton(this)" type="javascript" action="onchange" />
+				</conditions>
+			</field>
+		</group>
+		<group name="third">
+			<field name="chkBox" label="Display Primary Errors Only" picsize="8" readonly="no" properties="optional" datatype="boolean" controltype="checkbox">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y" />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions>
+					<custom.cond function="dispPrimaryErrorChanged" type="java" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+		</group>
+		<group name="IndexGroup" occurrence="99">
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.deletedRevisedInd" label="R/D" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.policyNumber" label="Policy" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.coverageSeqNum" label="Cov/Seq" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.trxCode" label="Event" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.reversalCode" label="Rev" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.errorCode" label="ErrorCode" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.agentId" label="Producer Id" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.effDate" label="Effective Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.processDate" label="Process Date" picsize="8" readonly="yes" properties="optional" datatype="date" controltype="date">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK -->
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.lastName" label="Coverage Qualifier" picsize="8" readonly="yes" properties="optional" datatype="text" controltype="text">
+			<!-- SHK -->
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f />
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<!-- SHK -->
+			<field name="trxAmount" label="Premium" picsize="8" readonly="yes" properties="optional" datatype="currency" controltype="text">
+				<default.value>
+					<fixed.default.value value="" />
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description />
+				<error.codes />
+				<allowable.values />
+				<conditions />
+			</field>
+			<field name="ErrorEvent.ErrorEventReverrIndexLine.deleteFlag" label="Delete" picsize="20" readonly="no" properties="optional" datatype="text" controltype="dropdown">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<error.codes/>
+				<allowable.values ref="DeleteFlag"/>
+				<conditions>
+					<custom.cond function="onErrorEventReverrIndexLineRowSelection" type="java" action="onchange"></custom.cond>
+				</conditions>
+			</field>
+			<!-- SHK -->
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Error Events">
+				<standard.buttons>
+					<cancel action="processCancel()" onclick="onClick()" />
+					<delete action="processDelete()" onclick="onDelete()" />
+				</standard.buttons>
+				<pgroup layout="1col" name="hiddenGroup">
+					<pfield name="fieldChangeVal" hide="Y"/>
+				</pgroup>
+				<pgroup layout="2col" name="first" width="100%">
+					<pfield name="searchType" vertical="Y" />
+					<pfield name="typeOfDate" vertical="Y" />
+				</pgroup>
+				<pgroup layout="2col" name="second" width="100%">
+					<next.field />
+					<blank />
+					<next.field />
+					<next.field />
+					<next.field />
+					<next.field />
+					<next.field />
+					<next.field />
+					<next.field />
+					<blank />
+				</pgroup>
+				<pgroup layout="4col" width="100%" name="third">
+					<pfield name="chkBox" flip="Y" row.col="1.1" />
+					<button type="other" name="searchBtn" label="Search" action="processSearch()" row.col="1.2">
+						<description>Used for performing search</description>
+					</button>
+				</pgroup>
+				<pgroup layout="table" name="IndexGroup" heading="N" label="" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup selection="single" />
+				</pgroup>
+				<pgroup layout="1col">
+					<button type="other" name="detailBtn" label="View Detail" align="center" action="viewDetail()">
+						<description>Used for Viewing the Detail</description>
+					</button>
+<!-- SHK 07/18/2014 136543 Start -->
+					<button type="other" name="deleteAllBtn" label="Delete All" align="center" action="markAllForDelete()">
+						<description>Used for Mark All Records for Delete</description>
+					</button>
+<!-- SHK 07/18/2014 136543 End -->
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v5 rel. 4 U (http://www.xmlspy.com) by David Martinez (private) --><!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Shiva Ramamurthy (CSC Financial Services Group) --><!DOCTYPE avmusecase SYSTEM "..\avmusecase.dtd">
+<avmusecase menuitem="" name="Security Index" top.level.menu.item="other.tab">
+	<revision.history>
+		<revision author="Karrine Vanasse" date="08/12/2004" ready.type="internal"/>
+	</revision.history>
+	<dev.details.uc addeventtype="N" axPackage="security" custom.init.code="initCustom();" deleteeventtype="N" id="SecurityIndex" inquiryeventtype="Y" jboSuperClass="SecurityIndexBOCustom" jboType="DB2BO" updateeventtype="Y">
+		<custom.include name="SecurityIndex_Custom.js" type="javascript"/>
+	</dev.details.uc>
+	<specification>
+		<related.documents>
+			<P/>
+		</related.documents>
+		<special.considerations>
+			<special.user.considerations>None</special.user.considerations>
+			<special.technical.considerations>None</special.technical.considerations>
+			<customer.responsibilities>None</customer.responsibilities>
+			<issues>None</issues>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="SecurityIndexSelectedCriteria" occurrence=" ">
+			<field controltype="text" datatype="text" label="" name="_Avsecr_User_Id" picsize="10" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f presentation.only="Y"/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Search Option" name="searchOption" picsize="10" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Previous Rows" name="prevRowsInd" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Next Rows" name="nextRowsInd" picsize="1" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="number" label="Last Row Number" name="lastRowNumber" picsize="4" properties="conditional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Search Text" name="SearchText" picsize="30" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+				<tech.notes/>
+			</field>
+			<field controltype="radio" datatype="text" label="Search By:" name="SecuritySearchOption" picsize="1" properties="optional" readonly="no">
+				<default.value>
+					<fixed.default.value value="I"/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values>
+					<code id="I">User Id</code>
+					<code id="N">Last Name</code>
+				</allowable.values>
+			</field>
+		</group>
+		<group name="SecurityIndexTable" occurrence="100">
+			<field controltype="text" datatype="text" label="User Id" name="AVSECR.SECR_USER_ID" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Last Name" name="AVSECR.SECR_LAST_NAME" picsize="25" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="First Name" name="AVSECR.SECR_FIRST_NAME" picsize="20" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Role Name" name="AVSECR.ROLE_NAME" picsize="15" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+			<field controltype="text" datatype="text" label="Application Id" name="AVSECR.APPL_ID" picsize="10" properties="required" readonly="yes">
+				<default.value>
+					<fixed.default.value value=""/>
+				</default.value>
+				<dev.details.f/>
+				<description/>
+				<allowable.values/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page dynamic.title="N" override="Y" pend="N" realtime="Y" repeat="Y" reset="Y" submit="Y" title="Security Index">
+				<pgroup border="N" heading="Y" label="Security Search Criteria" layout="3col" name="SecurityIndexSelectedCriteria">
+						<pfield hide="Y" name="_Avsecr_User_Id"/>
+						<pfield hide="Y" name="searchOption"/>
+						<pfield hide="Y" name="prevRowsInd"/>
+						<pfield hide="Y" name="nextRowsInd"/>
+						<pfield hide="Y" name="lastRowNumber"/>
+						<button align="left" label="View Results" name="viewResults" row.col="3.1" type="other">
+							<description>Fetch all Fields the meet the search criteria</description>
+						</button>
+						<button align="right" label="Previous" name="previous" row.col="3.2" type="other">
+							<description>When this button is clicked, the previous group of items in the tablewill be returned.</description>
+						</button>
+						<button align="left" label="Next" name="next" row.col="3.3" type="other">
+							<description>When this button is clicked, the next group of items in the table will be returned.</description>
+						</button>
+						<blank row.col="1.3"/>
+					</pgroup><pgroup heading="Y" height="224" label="Available Users" layout="table" name="SecurityIndexTable">
+						<dev.details.pgroup postSelectionCallback="loadComponents" selection="single" sort="Y" table.dblclick="Y"/>
+						<pfield name="AVSECR.SECR_USER_ID" width="90"/>
+						<pfield name="AVSECR.SECR_LAST_NAME" width="225"/>
+						<pfield name="AVSECR.SECR_FIRST_NAME" width="150"/>
+						<pfield name="AVSECR.ROLE_NAME" width="90"/>
+						<pfield name="AVSECR.APPL_ID" width="90"/>
+					</pgroup><pgroup layout="2col">
+						<button label="Add" name="add" type="other">
+							<description>Redirects user to the Project Maintenance Page in Add Mode</description>
+						</button>
+						<button label="Maintain" name="maintain" type="other">
+							<description>Redirects user to the Project Maintenance Page for the row selected</description>
+						</button>
+					</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</avmusecase>

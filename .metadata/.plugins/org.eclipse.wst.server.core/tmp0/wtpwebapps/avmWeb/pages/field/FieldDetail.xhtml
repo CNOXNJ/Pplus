@@ -1,0 +1,510 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+   
+  <ui:define name="buttonbar">
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/FieldMaintenance.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          init();
+			
+          defaultClicked(this);
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+          window.open("#{facesContext.externalContext.requestContextPath}/pages/field/FieldDetail_Help.html#" + fieldId, "help", "location=no, menubar=no, resizable=yes, scrollbars=yes, status=no, toolbar=no, top=10, left=10, width=400, height=500");
+      }
+      
+	 -->
+	 </script>
+  </ui:define>
+  		
+  <ui:define name="bundle">
+    <f:loadBundle basename="com.csc.fsg.life.webapp.avm.field.FieldDetail" var="msg"/>
+  </ui:define>
+      
+  <ui:define name="init">
+    <a:InitBean bean="#{FieldMaintenanceBackingBean}"/>
+  </ui:define>
+   
+  <ui:define name="body">
+   	 <t:saveState id="FieldMaintenanceBackingBean" value="#{FieldMaintenanceBackingBean}"/>
+
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+     	<a:shortcutBar rendered="#{FieldMaintenanceBackingBean.shortcutBarRendered}" shortcuts="#{FieldMaintenanceBackingBean.shortcutBarItems}" />
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{FieldMaintenanceBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{FieldMaintenanceBackingBean.scrollOffset}" />
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="FieldMaintenanceKeyInformation"/>
+		<table  id="fieldMaintenanceKeyInformation"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelApplidLabel" forceId="true" value="#{msg.avFieldIndexModelApplid}"/><t:htmlTag id="avFieldIndexModelApplidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avFieldIndexModelApplid" forceId="true" value="#{FieldMaintenanceBackingBean.avFieldIndexModel.applid}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelApplid" id="avFieldIndexModelApplidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelEnvrnmntidLabel" forceId="true" value="#{msg.avFieldIndexModelEnvrnmntid}"/><t:htmlTag id="avFieldIndexModelEnvrnmntidReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="avFieldIndexModelEnvrnmntid" forceId="true" value="#{FieldMaintenanceBackingBean.avFieldIndexModel.envrnmntid}" styleClass="text"/>
+
+					<t:message for="avFieldIndexModelEnvrnmntid" id="avFieldIndexModelEnvrnmntidMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelProjectIdLabel" forceId="true" value="#{msg.avFieldIndexModelProjectId}"/><t:htmlTag id="avFieldIndexModelProjectIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText value="#{FieldMaintenanceBackingBean.avFieldIndexModel.projectId}" styleClass="text">
+						<f:converter converterId="DisplayConverter" />
+					</h:outputText>
+
+					<t:message for="avFieldIndexModelProjectId" id="avFieldIndexModelProjectIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelCompanyKeyLabel" forceId="true" value="#{msg.avFieldIndexModelCompanyKey}"/><t:htmlTag id="avFieldIndexModelCompanyKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avFieldIndexModelCompanyKey" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.avFieldIndexModel.companyKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{FieldMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avFieldIndexModelCompanyKeySelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelCompanyKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avFieldIndexModelCompanyKey" id="avFieldIndexModelCompanyKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelProductKeyLabel" forceId="true" value="#{msg.avFieldIndexModelProductKey}"/><t:htmlTag id="avFieldIndexModelProductKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avFieldIndexModelProductKey" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.avFieldIndexModel.productKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{FieldMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avFieldIndexModelProductKeySelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelProductKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avFieldIndexModelProductKey" id="avFieldIndexModelProductKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelTrxCodeKeyLabel" forceId="true" value="#{msg.avFieldIndexModelTrxCodeKey}"/><t:htmlTag id="avFieldIndexModelTrxCodeKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avFieldIndexModelTrxCodeKey" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.avFieldIndexModel.trxCodeKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{FieldMaintenanceBackingBean.updateMode}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avFieldIndexModelTrxCodeKeySelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelTrxCodeKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avFieldIndexModelTrxCodeKey" id="avFieldIndexModelTrxCodeKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldTypeLabel" forceId="true" value="#{msg.avFieldIndexModelFieldType}"/><t:htmlTag id="avFieldIndexModelFieldTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="avFieldIndexModelFieldType" forceId="true" value="#{FieldMaintenanceBackingBean.avFieldIndexModel.fieldType}" styleClass="radioLabel"
+						onchange="setFieldChange(true);"
+						immediate="true" valueChangeListener="#{FieldMaintenanceBackingBean.fieldTypeChanged}"						onclick=";this.form.onsubmit();this.form.submit();"
+ 						displayValueOnly="#{FieldMaintenanceBackingBean.updateMode}"
+ 						displayValueOnlyStyleClass="text"
+						>
+						<f:selectItems value="#{FieldMaintenanceBackingBean.avFieldIndexModelFieldTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="avFieldIndexModelFieldType" id="avFieldIndexModelFieldTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelPageKeyLabel" forceId="true" value="#{msg.avFieldIndexModelPageKey}"/><t:htmlTag id="avFieldIndexModelPageKeyReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avFieldIndexModelPageKey" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.avFieldIndexModel.pageKey}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{FieldMaintenanceBackingBean.baseChangeAllowed}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avFieldIndexModelPageKeySelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelPageKeyOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avFieldIndexModelPageKey" id="avFieldIndexModelPageKeyMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="avFieldIndexModelFieldStatusLabel" forceId="true" value="#{msg.avFieldIndexModelFieldStatus}"/><t:htmlTag id="avFieldIndexModelFieldStatusReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="avFieldIndexModelFieldStatus" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.avFieldIndexModel.fieldStatus}" 
+ onchange="setFieldChange(true);;;" displayValueOnly="#{FieldMaintenanceBackingBean.baseChangeAllowed}" displayValueOnlyStyleClass="text">
+						<f:selectItems id="avFieldIndexModelFieldStatusSelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelFieldStatusOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="avFieldIndexModelFieldStatus" id="avFieldIndexModelFieldStatusMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldNameLabel" forceId="true" value="#{msg.avFieldIndexModelFieldName}"/><t:htmlTag id="avFieldIndexModelFieldNameReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avFieldIndexModelFieldName" forceId="true" styleClass="textInput"  value="#{FieldMaintenanceBackingBean.avFieldIndexModel.fieldName}" required="true" maxlength="80" size="39"  displayValueOnly="#{FieldMaintenanceBackingBean.updateMode}"
+ displayValueOnlyStyleClass="text"
+ onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avFieldIndexModelFieldName" id="avFieldIndexModelFieldNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelFieldDescLabel" forceId="true" value="#{msg.avFieldIndexModelFieldDesc}"/><t:htmlTag id="avFieldIndexModelFieldDescReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td colspan="3">
+					<t:inputText id="avFieldIndexModelFieldDesc" forceId="true" styleClass="textInput"  value="#{FieldMaintenanceBackingBean.avFieldIndexModel.fieldDesc}" required="true" maxlength="60" size="53"  displayValueOnly="#{FieldMaintenanceBackingBean.baseChangeAllowed}"
+ displayValueOnlyStyleClass="text"
+ onblur=";" 
+ onchange="setFieldChange(true);;">
+					</t:inputText>
+
+					<t:message for="avFieldIndexModelFieldDesc" id="avFieldIndexModelFieldDescMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AllowableValuesDiv">
+		<a name="FieldMaintenanceTable"/>
+        <t:dataTable id="AllowableValues" 
+           align="center"
+           rendered="#{FieldMaintenanceBackingBean.allowableValuesRendered}"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{FieldMaintenanceBackingBean.allowableValuesTableModel}"
+		   var="row"
+		   rows="150"
+		   binding="#{FieldMaintenanceBackingBean.allowableValuesData}"
+		   sortColumn="#{FieldMaintenanceBackingBean.allowableValuesSorter.sort}"
+		   sortAscending="#{FieldMaintenanceBackingBean.allowableValuesSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.allowableValuesGroup}
+                      		</td>
+					  		<td align="right">
+					  			<t:selectOneMenu id="addAllowableValuesCount" forceId="true" styleClass="textInput" style="margin: 2" value="#{FieldMaintenanceBackingBean.addAllowableValuesCount}">
+									<f:selectItems value="#{FieldMaintenanceBackingBean.addAllowableValuesOptions}"/>
+								</t:selectOneMenu>
+		                        <t:commandButton title="Add Rows" action="#{FieldMaintenanceBackingBean.addAllowableValues}"
+		                           forceId="true" id="AddAllowableValuesRowsButton" value="Add" immediate="false" styleClass="buttonTiny"/>
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableValuesAllvalStatusHeader" columnName="allvalStatus" arrow="true">
+					       <h:outputText id="avFieldIndexModelAllowableValuesAllvalStatusHeaderText" value="#{msg.avFieldIndexModelAllowableValuesAllvalStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:selectOneMenu id="avFieldIndexModelAllowableValuesAllvalStatus" forceId="true" value="#{row.allvalStatus}" styleClass="textInput" onchange="setFieldChange(true);;">
+						<f:selectItems id="avFieldIndexModelAllowableValuesAllvalStatusSelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelAllowableValuesAllvalStatusOptions}"/>
+					</t:selectOneMenu>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableValuesCoreValueHeader" columnName="coreValue" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableValuesCoreValueHeaderText" value="#{msg.avFieldIndexModelAllowableValuesCoreValue}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="avFieldIndexModelAllowableValuesCoreValue" forceId="true" styleClass="textInput" value="#{row.coreValue}" size="19" onchange="setFieldChange(true);"
+					             maxlength="15">
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableValuesDefaultIndHeader" columnName="defaultInd" arrow="true">
+					       <h:outputText id="avFieldIndexModelAllowableValuesDefaultIndHeaderText" value="#{msg.avFieldIndexModelAllowableValuesDefaultInd}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:selectBooleanCheckbox id="avFieldIndexModelAllowableValuesDefaultInd" forceId="true" value="#{row.defaultInd}" onclick="setFieldChange(true);defaultClicked(this);"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableValuesDisplayValueHeader" columnName="displayValue" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableValuesDisplayValueHeaderText" value="#{msg.avFieldIndexModelAllowableValuesDisplayValue}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="avFieldIndexModelAllowableValuesDisplayValue" forceId="true" styleClass="textInput" value="#{row.displayValue}" size="62" onchange="setFieldChange(true);"
+					             maxlength="128">
+					</t:inputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableValuesAllvalProjectHeader" columnName="allvalProject" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableValuesAllvalProjectHeaderText" value="#{msg.avFieldIndexModelAllowableValuesAllvalProject}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avFieldIndexModelAllowableValuesAllvalProject" forceId="true" forceIdIndex="true" value="#{row.allvalProject}"/>
+				</h:column>
+
+		</t:dataTable>
+		<div align="center">
+			<t:dataScroller id="AllowableValuesScroll"
+							for="AllowableValues"
+							binding="#{FieldMaintenanceBackingBean.allowableValuesDataScroller}"
+							fastStep="150"
+							pageCountVar="AllowableValuesPageCount"
+							pageIndexVar="AllowableValuesPageIndex"
+							styleClass="scroller"
+							paginator="true"
+							paginatorMaxPages="9"
+							paginatorTableClass="paginator"
+							paginatorActiveColumnStyle="font-weight:bold;"
+							renderFacetsIfSinglePage="false">
+				<f:facet name="first" >
+					<t:graphicImage url="/images/common/arrow-first.gif" id="AllowableValuesScrollFirst"/>
+				</f:facet>
+				<f:facet name="last">
+					<t:graphicImage url="/images/common/arrow-last.gif" id="AllowableValuesScrollLast"/>
+				</f:facet>
+				<f:facet name="previous">
+					<t:graphicImage url="/images/common/arrow-previous.gif" id="AllowableValuesScrollPrevious"/>
+				</f:facet>
+				<f:facet name="next">
+					<t:graphicImage url="/images/common/arrow-next.gif" id="AllowableValuesScrollNext"/>
+				</f:facet>
+				<f:facet name="fastforward">
+					<t:graphicImage url="/images/common/arrow-ff.gif" id="AllowableValuesScrollFastForward"/>
+				</f:facet>
+				<f:facet name="fastrewind">
+					<t:graphicImage url="/images/common/arrow-fr.gif" id="AllowableValuesScrollFastRewind"/>
+				</f:facet>
+			</t:dataScroller>
+		</div>
+		</div>
+
+
+        <t:div style="margin-top:7px;" rendered="#{FieldMaintenanceBackingBean.allowableRangesRendered}" >
+
+		<table  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td colspan="2" >
+
+        <t:div style="margin-top:7px;" rendered="#{FieldMaintenanceBackingBean.allowableRangesRendered}" >
+
+		<a name="FieldMaintenanceRange"/>
+		<table  id="fieldMaintenanceRange"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="avFieldIndexModelRangeDefaultLabel" forceId="true" value="#{msg.avFieldIndexModelRangeDefault}"/><t:htmlTag id="avFieldIndexModelRangeDefaultReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="avFieldIndexModelRangeDefault" forceId="true" styleClass="textInput numberText" value="#{FieldMaintenanceBackingBean.avFieldIndexModel.rangeDefault}" required="false" maxlength="23" 						
+ 						         displayValueOnly="#{FieldMaintenanceBackingBean.baseChangeAllowed}" displayValueOnlyStyleClass="text"
+						         onchange="blurUnitControl(this,11,10);setFieldChange(true);;;">
+						<a:unitConverter scale="10"/>
+					</t:inputText>
+
+					<t:message for="avFieldIndexModelRangeDefault" id="avFieldIndexModelRangeDefaultMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" >
+		<div style="margin-top:7px;" id="AllowableRangesDiv">
+		<a name="FieldMaintenanceRangeTable"/>
+        <t:dataTable id="AllowableRanges" 
+           align="center"
+           rendered="#{FieldMaintenanceBackingBean.allowableRangesRendered}"
+           columnClasses="list-column-left, list-column-right, list-column-right, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{FieldMaintenanceBackingBean.allowableRangesTableModel}"
+		   var="row"
+		   sortColumn="#{FieldMaintenanceBackingBean.allowableRangesSorter.sort}"
+		   sortAscending="#{FieldMaintenanceBackingBean.allowableRangesSorter.ascending}"
+		   preserveSort="true">
+				<f:facet name="header">
+					<t:div>
+					  <table width="100%" cellspacing="0" cellpadding="0" class="textTitleBar">
+					  	<tr>
+					  		<td>
+					    #{msg.allowableRangesGroup}
+                      		</td>
+					  		<td align="right">
+					  			<t:selectOneMenu id="addAllowableRangesCount" forceId="true" styleClass="textInput" style="margin: 2" value="#{FieldMaintenanceBackingBean.addAllowableRangesCount}">
+									<f:selectItems value="#{FieldMaintenanceBackingBean.addAllowableRangesOptions}"/>
+								</t:selectOneMenu>
+		                        <t:commandButton title="Add Rows" action="#{FieldMaintenanceBackingBean.addAllowableRanges}"
+		                           forceId="true" id="AddAllowableRangesRowsButton" value="Add" immediate="false" styleClass="buttonTiny"/>
+		            		</td>
+		            	</tr>
+		              </table>
+                    </t:div>
+				</f:facet>
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableRangesAllrngStatusHeader" columnName="allrngStatus" arrow="true">
+					       <h:outputText id="avFieldIndexModelAllowableRangesAllrngStatusHeaderText" value="#{msg.avFieldIndexModelAllowableRangesAllrngStatus}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:selectOneMenu id="avFieldIndexModelAllowableRangesAllrngStatus" forceId="true" value="#{row.allrngStatus}" styleClass="textInput" onchange="setFieldChange(true);;">
+						<f:selectItems id="avFieldIndexModelAllowableRangesAllrngStatusSelectItems" value="#{FieldMaintenanceBackingBean.avFieldIndexModelAllowableRangesAllrngStatusOptions}"/>
+					</t:selectOneMenu>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableRangesMinValueHeader"  columnName="minValue" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableRangesMinValueHeaderText" value="#{msg.avFieldIndexModelAllowableRangesMinValue}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="avFieldIndexModelAllowableRangesMinValue" forceId="true" styleClass="textInput numberText" value="#{row.minValue}" maxlength="23"						onchange="blurUnitControl(this,11,10); setFieldChange(true);  ; ">
+						<a:unitConverter scale="10"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableRangesMaxValueHeader"  columnName="maxValue" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableRangesMaxValueHeaderText" value="#{msg.avFieldIndexModelAllowableRangesMaxValue}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="avFieldIndexModelAllowableRangesMaxValue" forceId="true" styleClass="textInput numberText" value="#{row.maxValue}" maxlength="23"						onchange="blurUnitControl(this,11,10); setFieldChange(true);  ; ">
+						<a:unitConverter scale="10"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="avFieldIndexModelAllowableRangesAllrngProjectHeader" columnName="allrngProject" arrow="true" immediate="false">
+					       <h:outputText id="avFieldIndexModelAllowableRangesAllrngProjectHeaderText" value="#{msg.avFieldIndexModelAllowableRangesAllrngProject}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="avFieldIndexModelAllowableRangesAllrngProject" forceId="true" forceIdIndex="true" value="#{row.allrngProject}"/>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="FieldMaintenanceProject"/>
+		<table  id="fieldMaintenanceProject"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" >
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="projectIdLabel" forceId="true" value="#{msg.projectId}"/><t:htmlTag id="projectIdReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="projectId" forceId="true" styleClass="textInput"   value="#{FieldMaintenanceBackingBean.projectId}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="projectIdSelectItems" value="#{FieldMaintenanceBackingBean.projectIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="projectId" id="projectIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="process" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.process}" value="#{msg.process}" immediate="false"  onclick="return processClicked()" disabled="#{FieldMaintenanceBackingBean.baseChangeAllowed}"/>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="cancel" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.cancel}" value="#{msg.cancel}" immediate="true" />
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<t:commandButton id="viewpages" forceId="true" styleClass="button"  action="#{FieldMaintenanceBackingBean.viewPages}" value="#{msg.viewpages}" immediate="false" />
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{FieldMaintenanceBackingBean.submit}" 
+           rendered="#{FieldMaintenanceBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="CANCEL" 
+           rendered="#{FieldMaintenanceBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+
+	  </div>
+     </h:form>
+
+  </ui:define>
+ 
+</ui:composition>

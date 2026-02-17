@@ -1,0 +1,1132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:a="http://www.csc-fsg.com/accelerator"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">  
+  	  
+  <head>
+  
+  <ui:define name="buttonbar">
+	<ui:include src="/buttons.xhtml"/>
+  </ui:define>
+
+  <ui:define name="includes">
+    <!-- Custom -->
+    <script language="javascript" src="#{facesContext.externalContext.requestContextPath}/scripts/PolicyAdvances.js"> </script>
+
+    <script type="text/javascript">
+    <!-- 
+    
+      /**
+       *  This function is called automatically after the page body
+       *  has completed loading.
+       */
+      function onLoadMain()
+      {
+
+          initCustom();
+			
+          searchRadio_changed(getCheckedRadio(document.getElementsByName("searchRadio")));
+          dateSearchType_changed(getCheckedRadio(document.getElementsByName("dateSearchType")));
+          trxDebitCredit_changed(getCheckedRadio(document.getElementsByName("trxDebitCredit")));
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+          adjustAdvanceEvent_changed();
+          enableButton();
+          enableButton();
+          enableButton();
+          enableButton();
+	  if(document.getElementById("AdvancesRecord_SelectedRows")!=null)	
+          onLoadSelect("AdvancesRecord");
+
+
+      }
+	   
+      /**
+       *  Show the online help dialog.
+       */
+      function showHelp(fieldId)
+      {
+        window.open("#{facesContext.externalContext.requestContextPath}/pages/policy/PolicyAdvances_Help.html#" + fieldId, "help", "location=no, fullscreen=no,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no,top=10,left=10,width=400,height=500");
+      }
+      
+    
+    function searchRadio_changed(obj)
+    {
+        if (getById("searchRadio") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "A")
+        {
+            var obj = getById("coverageSequenceNo");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("coverageSequenceNo");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("producerGrp");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("producerGrp");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("dateSearchType");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("dateSearchType");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("roleCode");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("roleCode");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("pplusDcWritingAgent");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("pplusDcWritingAgent");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            var obj = getById("agentId");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("agentId");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "B")
+        {
+            var obj = getById("startDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("startDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("startDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("startDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "B")
+        {
+            var obj = getById("endDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("endDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        }
+		else {
+			var obj = getById("endDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("endDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        } 
+
+        if (fieldValue == "A")
+        {
+            if (getById("search") != null) {
+               getById("search").disabled = true;
+               // Save the original class name.
+               if (getById("search").enabledClassName == undefined)
+               	   getById("search").enabledClassName = getById("search").className;
+            }
+        }
+		else {
+			var obj = getById("search");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+    
+    function dateSearchType_changed(obj)
+    {
+        if (getById("dateSearchType") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "A" || 
+             fieldValue == "E")
+        {
+			var obj = getById("startDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("startDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("startDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("startDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+        if (fieldValue == "A" || 
+             fieldValue == "E")
+        {
+			var obj = getById("endDate");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+                var calendarButton = getById("endDateCalendarButton");
+                if (calendarButton != null)
+                    calendarButton.style.visibility = "visible";
+            }
+        }
+		else {
+            var obj = getById("endDate");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+               var calendarButton = getById("endDateCalendarButton");
+               if (calendarButton != null)
+               	   calendarButton.style.visibility = "hidden";
+            }
+        } 
+
+    }
+
+    
+    function trxDebitCredit_changed(obj)
+    {
+        if (getById("trxDebitCredit") == null)
+            return;
+		if (obj == null)
+		    return;
+		    
+        var fieldValue = obj.value;
+        if (fieldValue == "N")
+        {
+            var obj = getById("advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmount");
+            if (obj != null) {
+               obj.disabled = true;
+               // Save the original class name.
+               if (obj.enabledClassName == undefined)
+               	   obj.enabledClassName = obj.className;
+               obj.className = 'textInputDisabled';
+            }
+        }
+		else {
+			var obj = getById("advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmount");
+            if (obj != null) {
+                obj.disabled = false;
+                if (obj.enabledClassName != undefined)
+                    obj.className = obj.enabledClassName;
+            }
+        } 
+
+    }
+
+	 -->
+	 </script>
+  </ui:define>
+ 
+ </head>
+ <body>
+ 		
+   <ui:define name="bundle">
+     <f:loadBundle basename="com.csc.fsg.life.webapp.pplus.policy.PolicyAdvances" var="msg"/>
+   </ui:define>
+ 	
+   <ui:define name="title">#{msg.pageTitle}</ui:define>
+     
+   <ui:define name="init">
+     <a:InitBean bean="#{PolicyAdvancesBackingBean}"/>
+   </ui:define>
+   
+   <ui:define name="body">
+   	 <t:saveState id="PolicyAdvancesBackingBean" value="#{PolicyAdvancesBackingBean}"/>
+   	 <t:saveState id="PendingEventsBackingBean" value="#{PendingEventsBackingBean}"/>
+   	 <t:saveState id="ErrorEventsBackingBean" value="#{ErrorEventsBackingBean}"/>
+     <p>
+     	<t:messages id="errorMessages" forceId="true" layout="table" showDetail="true" showSummary="false" styleClass="globalError"/>
+     </p>
+     <h:form id="mainform" onsubmit="wait()">
+        <t:inputHidden id="isAllInputDiscarded" forceId="true" value="false" />                               
+		<t:inputHidden id="fieldChangeInd" forceId="true" value="#{PolicyAdvancesBackingBean.fieldChangeInd}" />
+	    <t:inputHidden id="scrollOffset" forceId="true" value="#{PolicyAdvancesBackingBean.scrollOffset}" />
+
+		<t:inputHidden id="operation" forceId="true" value="#{PolicyAdvancesBackingBean.operation}" />
+		<t:inputHidden id="requestedFromHistory" forceId="true" value="#{PolicyAdvancesBackingBean.requestedFromHistory}" />
+
+        <t:div style="margin-top:7px;">
+
+		<a name="SearchOptions"/>
+		<table  id="searchOptions"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="6"> #{msg.advanceIndexGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="searchRadioLabel" forceId="true" value="#{msg.searchRadio}"/><t:htmlTag id="searchRadioReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="searchRadio" forceId="true" value="#{PolicyAdvancesBackingBean.searchRadio}" styleClass="radioLabel"
+                        layout="pageDirection" 
+						immediate="true" valueChangeListener="#{PolicyAdvancesBackingBean.AdvancesSearchOptChanged}"						onclick="setFieldChange(true); searchRadio_changed(this);enableButton();this.form.onsubmit();this.form.submit(); "
+						>
+						<f:selectItems value="#{PolicyAdvancesBackingBean.searchRadioOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="searchRadio" id="searchRadioMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td align="right">
+					<t:commandButton id="search" forceId="true" styleClass="button"  action="#{PolicyAdvancesBackingBean.processSearch}" value="#{msg.search}" immediate="false"  onclick="return onSearch()"/>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="coverageSequenceNoLabel" forceId="true" value="#{msg.coverageSequenceNo}"/><t:htmlTag id="coverageSequenceNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="coverageSequenceNo" forceId="true" styleClass="textInput"   value="#{PolicyAdvancesBackingBean.coverageSequenceNo}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="coverageSequenceNoSelectItems" value="#{PolicyAdvancesBackingBean.coverageSequenceNoOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="coverageSequenceNo" id="coverageSequenceNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="producerGrpLabel" forceId="true" value="#{msg.producerGrp}"/><t:htmlTag id="producerGrpReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="producerGrp" forceId="true" styleClass="textInput"   value="#{PolicyAdvancesBackingBean.producerGrp}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="producerGrpSelectItems" value="#{PolicyAdvancesBackingBean.producerGrpOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="producerGrp" id="producerGrpMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="dateSearchTypeLabel" forceId="true" value="#{msg.dateSearchType}"/><t:htmlTag id="dateSearchTypeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="dateSearchType" forceId="true" value="#{PolicyAdvancesBackingBean.dateSearchType}" styleClass="radioLabel"
+                        layout="pageDirection" 
+												onclick="setFieldChange(true); dateSearchType_changed(this);enableButton(); "
+						>
+						<f:selectItems value="#{PolicyAdvancesBackingBean.dateSearchTypeOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="dateSearchType" id="dateSearchTypeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="roleCodeLabel" forceId="true" value="#{msg.roleCode}"/><t:htmlTag id="roleCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="roleCode" forceId="true" styleClass="textInput"   value="#{PolicyAdvancesBackingBean.roleCode}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="roleCodeSelectItems" value="#{PolicyAdvancesBackingBean.roleCodeOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="roleCode" id="roleCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="pplusDcWritingAgentLabel" forceId="true" value="#{msg.pplusDcWritingAgent}"/><t:htmlTag id="pplusDcWritingAgentReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="pplusDcWritingAgent" forceId="true" styleClass="textInput"   value="#{PolicyAdvancesBackingBean.pplusDcWritingAgent}" 
+ onchange="setFieldChange(true);;;">
+						<f:selectItems id="pplusDcWritingAgentSelectItems" value="#{PolicyAdvancesBackingBean.pplusDcWritingAgentOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="pplusDcWritingAgent" id="pplusDcWritingAgentMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="startDateLabel" forceId="true" value="#{msg.startDate}"/><t:htmlTag id="startDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="startDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyAdvancesBackingBean.startDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="startDate" id="startDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentIdLabel" forceId="true" value="#{msg.agentId}"/><t:htmlTag id="agentIdReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectOneMenu id="agentId" forceId="true" styleClass="textInput"   value="#{PolicyAdvancesBackingBean.agentId}" 
+ onchange="setFieldChange(true);;enableButton();">
+						<f:selectItems id="agentIdSelectItems" value="#{PolicyAdvancesBackingBean.agentIdOptions}"/>
+					</t:selectOneMenu>
+
+					<t:message for="agentId" id="agentIdMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+					<t:outputText id="endDateLabel" forceId="true" value="#{msg.endDate}"/><t:htmlTag id="endDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="endDate" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyAdvancesBackingBean.endDate}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="false" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="endDate" id="endDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+		<div style="margin-top:7px;" id="AdvancesRecordDiv" width="75%">
+		<a name="AdvanceIndex"/>
+        <div style="visibility: hidden">
+           <t:inputText forceId="true" id="AdvancesRecord_SelectedRows" 
+                        value="#{PolicyAdvancesBackingBean.advancesRecordSelectedRows}" 
+                        onchange="this.form.onsubmit();this.form.submit();" 
+                        immediate="true" 
+                        valueChangeListener="#{PolicyAdvancesBackingBean.advancesRecordSelectedRowChanged}" />
+        </div>
+        <t:dataTable id="AdvancesRecord" 
+           align="center"
+           width="75%"
+           columnClasses="list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-left, list-column-right, list-column-left, list-column-left"
+           footerClass="list-footer"
+           headerClass="header"
+           rowClasses="rowOdd, rowEven"
+		   styleClass="complexTable"
+           rowIndexVar="rowIndex"
+           rowCountVar="rowCount"
+		   value="#{PolicyAdvancesBackingBean.advancesRecordTableModel}"
+		   var="row"
+		   rowOnClick="selectRow(this, 'AdvancesRecord', false, event);"
+		   sortColumn="#{PolicyAdvancesBackingBean.advancesRecordSorter.sort}"
+		   sortAscending="#{PolicyAdvancesBackingBean.advancesRecordSorter.ascending}"
+		   preserveSort="true">
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordAgentNumberHeader" onclick="clearSelection('AdvancesRecord');" columnName="agentNumber" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordAgentNumberHeaderText" value="#{msg.advancesRecordAgentNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordAgentNumber" forceId="true" forceIdIndex="true" value="#{row.agentNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordLevel1AgentNumberHeader" onclick="clearSelection('AdvancesRecord');" columnName="level1AgentNumber" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordLevel1AgentNumberHeaderText" value="#{msg.advancesRecordLevel1AgentNumber}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordLevel1AgentNumber" forceId="true" forceIdIndex="true" value="#{row.level1AgentNumber}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordHierarchyLevelHeader" onclick="clearSelection('AdvancesRecord');" columnName="hierarchyLevel" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordHierarchyLevelHeaderText" value="#{msg.advancesRecordHierarchyLevel}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordHierarchyLevel" forceId="true" forceIdIndex="true" value="#{row.hierarchyLevel}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordLevel1AgentRoleCodeHeader" onclick="clearSelection('AdvancesRecord');" columnName="level1AgentRoleCode" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordLevel1AgentRoleCodeHeaderText" value="#{msg.advancesRecordLevel1AgentRoleCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordLevel1AgentRoleCode" forceId="true" forceIdIndex="true" value="#{row.level1AgentRoleCode}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordCoverageSequenceNoHeader" onclick="clearSelection('AdvancesRecord');" columnName="coverageSequenceNo" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordCoverageSequenceNoHeaderText" value="#{msg.advancesRecordCoverageSequenceNo}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordCoverageSequenceNo" forceId="true" forceIdIndex="true" value="#{row.coverageSequenceNo}"/>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordProducerGroupCodeHeader" onclick="clearSelection('AdvancesRecord');" columnName="producerGroupCode" arrow="true" immediate="true">
+					       <h:outputText id="advancesRecordProducerGroupCodeHeaderText" value="#{msg.advancesRecordProducerGroupCode}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:outputText id="advancesRecordProducerGroupCode" forceId="true" forceIdIndex="true" value="#{row.producerGroupCode}"/>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordInitialAdvanceAmountHeader"  onclick="clearSelection('AdvancesRecord');" columnName="initialAdvanceAmount" arrow="true" immediate="false">
+					       <h:outputText id="advancesRecordInitialAdvanceAmountHeaderText" value="#{msg.advancesRecordInitialAdvanceAmount}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<t:inputText id="advancesRecordInitialAdvanceAmount" value="#{row.initialAdvanceAmount}" displayValueOnly="true">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordAdvanceToDateHeader" onclick="clearSelection('AdvancesRecord');" columnName="advanceToDate" arrow="true" immediate="false">
+					       <h:outputText id="advancesRecordAdvanceToDateHeaderText" value="#{msg.advancesRecordAdvanceToDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.advanceToDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+				<h:column >
+					<f:facet name="header">
+					    <t:commandSortHeader id="advancesRecordAdvanceEffectiveDateHeader" onclick="clearSelection('AdvancesRecord');" columnName="advanceEffectiveDate" arrow="true" immediate="false">
+					       <h:outputText id="advancesRecordAdvanceEffectiveDateHeaderText" value="#{msg.advancesRecordAdvanceEffectiveDate}" />
+					    </t:commandSortHeader>
+					</f:facet>
+					<h:outputText value="#{row.advanceEffectiveDate}">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+				</h:column>
+
+		</t:dataTable>
+		</div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Bookmark1"/>
+		<table  id="bookmark1"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#SearchOptions" onclick="scrollContent('SearchOptions'); return false;">
+	  					<f:verbatim>Advance Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceDetail" onclick="scrollContent('AdvanceDetail'); return false;">
+	  					<f:verbatim>Advance Detail</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceAdjustments" onclick="scrollContent('AdvanceAdjustments'); return false;">
+	  					<f:verbatim>Advance Adjustments</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AdvanceDetail"/>
+		<table  id="advanceDetail"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="4"> #{msg.advanceDetailGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaCoverageSequenceNoLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaCoverageSequenceNo}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaCoverageSequenceNoReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaCoverageSequenceNo" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.coverageSequenceNo}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaCoverageSequenceNo" id="policyAdvancesInqAdvanceAreaCoverageSequenceNoMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaAdvanceEffectiveDateLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaAdvanceEffectiveDate}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaAdvanceEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyAdvancesInqAdvanceAreaAdvanceEffectiveDate" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.advanceEffectiveDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyAdvancesInqAdvanceAreaAdvanceEffectiveDate" id="policyAdvancesInqAdvanceAreaAdvanceEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaProducerGroupCodeLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaProducerGroupCode}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaProducerGroupCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaProducerGroupCode" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.producerGroupCode}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaProducerGroupCode" id="policyAdvancesInqAdvanceAreaProducerGroupCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaAdvanceToDateLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaAdvanceToDate}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaAdvanceToDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<h:outputText id="policyAdvancesInqAdvanceAreaAdvanceToDate" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.advanceToDate}" styleClass="text">
+						<f:converter converterId="DateConverter" />
+					</h:outputText>
+
+					<t:message for="policyAdvancesInqAdvanceAreaAdvanceToDate" id="policyAdvancesInqAdvanceAreaAdvanceToDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaLevel1AgentRoleCodeLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaLevel1AgentRoleCode}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaLevel1AgentRoleCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaLevel1AgentRoleCode" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.level1AgentRoleCode}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaLevel1AgentRoleCode" id="policyAdvancesInqAdvanceAreaLevel1AgentRoleCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaInitialAdvanceAmountLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaInitialAdvanceAmount}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaInitialAdvanceAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyAdvancesInqAdvanceAreaInitialAdvanceAmount" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.initialAdvanceAmount}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyAdvancesInqAdvanceAreaInitialAdvanceAmount" id="policyAdvancesInqAdvanceAreaInitialAdvanceAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="level1AgentNumberLabel" forceId="true" value="#{msg.level1AgentNumber}"/><t:htmlTag id="level1AgentNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="level1AgentNumber" forceId="true" value="#{PolicyAdvancesBackingBean.level1AgentNumber}" styleClass="text"/>
+
+					<t:message for="level1AgentNumber" id="level1AgentNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaOffsetRecoupTotalLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaOffsetRecoupTotal}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaOffsetRecoupTotalReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="policyAdvancesInqAdvanceAreaOffsetRecoupTotal" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.offsetRecoupTotal}" displayValueOnly="true" styleClass="text">
+                         <a:unitConverter scale="2"/>
+               		</t:inputText>
+
+					<t:message for="policyAdvancesInqAdvanceAreaOffsetRecoupTotal" id="policyAdvancesInqAdvanceAreaOffsetRecoupTotalMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaWritingAgentNameLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaWritingAgentName}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaWritingAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaWritingAgentName" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.writingAgentName}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaWritingAgentName" id="policyAdvancesInqAdvanceAreaWritingAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="agentNumberLabel" forceId="true" value="#{msg.agentNumber}"/><t:htmlTag id="agentNumberReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="agentNumber" forceId="true" value="#{PolicyAdvancesBackingBean.agentNumber}" styleClass="text"/>
+
+					<t:message for="agentNumber" id="agentNumberMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaHierarchyLevelRLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaHierarchyLevelR}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaHierarchyLevelRReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaHierarchyLevelR" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.hierarchyLevelR}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaHierarchyLevelR" id="policyAdvancesInqAdvanceAreaHierarchyLevelRMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="policyAdvancesInqAdvanceAreaAgentNameLabel" forceId="true" value="#{msg.policyAdvancesInqAdvanceAreaAgentName}"/><t:htmlTag id="policyAdvancesInqAdvanceAreaAgentNameReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="policyAdvancesInqAdvanceAreaAgentName" forceId="true" value="#{PolicyAdvancesBackingBean.policyAdvancesInqAdvanceArea.agentName}" styleClass="text"/>
+
+					<t:message for="policyAdvancesInqAdvanceAreaAgentName" id="policyAdvancesInqAdvanceAreaAgentNameMsg" showDetail="true" showSummary="false"/>
+				</td>
+				<td colspan="2">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Bookmark2"/>
+		<table  id="bookmark2"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#SearchOptions" onclick="scrollContent('SearchOptions'); return false;">
+	  					<f:verbatim>Advance Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceDetail" onclick="scrollContent('AdvanceDetail'); return false;">
+	  					<f:verbatim>Advance Detail</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceAdjustments" onclick="scrollContent('AdvanceAdjustments'); return false;">
+	  					<f:verbatim>Advance Adjustments</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					&nbsp;
+
+				</td>
+				<td colspan="3">
+					
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="AdvanceAdjustments"/>
+		<table  id="advanceAdjustments"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+		  <tr class="textTitleBar">
+				<td colspan="2"> #{msg.advanceAdjustmentsGroup} </td>
+		  </tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="adjustAdvanceEventLabel" forceId="true" value="#{msg.adjustAdvanceEvent}"/><t:htmlTag id="adjustAdvanceEventReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:selectBooleanCheckbox id="adjustAdvanceEvent" forceId="true" value="#{PolicyAdvancesBackingBean.adjustAdvanceEvent}"  onclick="setFieldChange(true);;adjustAdvanceEvent_changed();"  />
+
+					<t:message for="adjustAdvanceEvent" id="adjustAdvanceEventMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText onclick="showHelp(this.id)" styleClass="textLabelHelp" id="trxDebitCreditLabel" forceId="true" value="#{msg.trxDebitCredit}"/><t:htmlTag id="trxDebitCreditReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+  					<t:selectOneRadio id="trxDebitCredit" forceId="true" value="#{PolicyAdvancesBackingBean.trxDebitCredit}" styleClass="radioLabel"
+												onclick="setFieldChange(true); trxDebitCredit_changed(this);enableButton(); "
+						>
+						<f:selectItems value="#{PolicyAdvancesBackingBean.trxDebitCreditOptions}"/>
+					</t:selectOneRadio>
+
+					<t:message for="trxDebitCredit" id="trxDebitCreditMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmountLabel" forceId="true" value="#{msg.advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmount}"/><t:htmlTag id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmountReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmount" forceId="true" styleClass="textInput numberText" value="#{PolicyAdvancesBackingBean.advanceBalanceAdjustmentTrx.advanceBalanceAdjustmentTrxTransactionInformation.trxAdjustmentAmount}" required="false" maxlength="14"								 onblur="blurUnitControl(this,10,2);"
+						         onchange="setFieldChange(true);;enableButton();">
+						<a:unitConverter scale="2"/>
+					</t:inputText>
+
+					<t:message for="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmount" id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdjustmentAmountMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceBalanceAdjustmentTrxOrigEffectiveDateLabel" forceId="true" value="#{msg.advanceBalanceAdjustmentTrxOrigEffectiveDate}"/><t:htmlTag id="advanceBalanceAdjustmentTrxOrigEffectiveDateReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="advanceBalanceAdjustmentTrxOrigEffectiveDate" forceId="true" value="#{PolicyAdvancesBackingBean.advanceBalanceAdjustmentTrx.origEffectiveDate}" styleClass="text"/>
+
+					<t:message for="advanceBalanceAdjustmentTrxOrigEffectiveDate" id="advanceBalanceAdjustmentTrxOrigEffectiveDateMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustmentLabel" forceId="true" value="#{msg.advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustment}"/><t:htmlTag id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustmentReq" value="span" styleClass="textLabelRequired">*</t:htmlTag>
+				</td>
+				<td>
+					<t:inputCalendar id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustment" monthYearRowClass="yearMonthHeader" weekRowClass="weekHeader" renderPopupButtonAsImage="true" popupButtonImageUrl="/images/date.gif" size="10" 					                 
+					                 styleClass="textInput" currentDayCellClass="currentDayCell" value="#{PolicyAdvancesBackingBean.advanceBalanceAdjustmentTrx.advanceBalanceAdjustmentTrxTransactionInformation.trxAdvanceDateAdjustment}" renderAsPopup="true"
+					                 popupTodayString="Today is:" popupWeekString="Wk" popupDateFormat="MM/dd/yyyy" required="true" converter="DateConverter"
+					                 onblur="formatDate(this);" onchange="setFieldChange(true);;enableButton();"/>
+
+					<t:message for="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustment" id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxAdvanceDateAdjustmentMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceBalanceAdjustmentTrxOriginatorCodeLabel" forceId="true" value="#{msg.advanceBalanceAdjustmentTrxOriginatorCode}"/><t:htmlTag id="advanceBalanceAdjustmentTrxOriginatorCodeReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:outputText id="advanceBalanceAdjustmentTrxOriginatorCode" forceId="true" value="#{PolicyAdvancesBackingBean.advanceBalanceAdjustmentTrx.originatorCode}" styleClass="text"/>
+
+					<t:message for="advanceBalanceAdjustmentTrxOriginatorCode" id="advanceBalanceAdjustmentTrxOriginatorCodeMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="textLabel">
+					<t:outputText id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescriptionLabel" forceId="true" value="#{msg.advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescription}"/><t:htmlTag id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescriptionReq" value="span" styleClass="textLabelRequired"> </t:htmlTag>
+				</td>
+				<td>
+					<t:inputText id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescription" forceId="true" styleClass="textInput"  value="#{PolicyAdvancesBackingBean.advanceBalanceAdjustmentTrx.advanceBalanceAdjustmentTrxTransactionInformation.trxDescription}" required="false" maxlength="30" size="53"  onblur=";" 
+ onchange="setFieldChange(true);enableButton();">
+					</t:inputText>
+
+					<t:message for="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescription" id="advanceBalanceAdjustmentTrxAdvanceBalanceAdjustmentTrxTransactionInformationTrxDescriptionMsg" showDetail="true" showSummary="false"/>
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+        <t:div style="margin-top:7px;">
+
+		<a name="Bookmark3"/>
+		<table  id="bookmark3"  style="margin: 5px;" cellpadding="1" cellspacing="0"  align="center" width="75%" >
+			<tr>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#SearchOptions" onclick="scrollContent('SearchOptions'); return false;">
+	  					<f:verbatim>Advance Index</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceDetail" onclick="scrollContent('AdvanceDetail'); return false;">
+	  					<f:verbatim>Advance Detail</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+				<td class="textLabel">
+
+				</td>
+				<td>
+					<h:outputLink value="#AdvanceAdjustments" onclick="scrollContent('AdvanceAdjustments'); return false;">
+	  					<f:verbatim>Advance Adjustments</f:verbatim>
+					</h:outputLink>
+
+
+				</td>
+			</tr>
+
+		</table>
+
+       </t:div>
+
+
+	  <div style="visibility: hidden; position: absolute; top: 0; left: 0;">
+        <t:commandButton action="#{PolicyAdvancesBackingBean.processSubmit}" 
+           rendered="#{PolicyAdvancesBackingBean.submitRendered}"
+           forceId="true" id="Submit" value="Submit"  immediate="false" />
+        <t:commandButton action="#{PolicyAdvancesBackingBean.processCancel}" 
+           rendered="#{PolicyAdvancesBackingBean.cancelRendered}"
+           forceId="true" id="Cancel" value="Cancel"  immediate="true"  />
+        <t:commandButton action="#{PolicyAdvancesBackingBean.processDelete}" 
+           rendered="#{PolicyAdvancesBackingBean.deleteRendered}"
+           forceId="true" id="Delete" value="Delete"  immediate="false" />
+        <t:commandButton id="cmdReturnToPending" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToPendingEventsApplicable}"
+                         action="#{NavigationHistory.returnToPendingEvents}" />
+        <t:commandButton id="cmdReturnToError" forceId="true" immediate="true"
+                         rendered="#{NavigationHistory.returnToErrorEventsApplicable}"
+                         action="#{NavigationHistory.returnToErrorEvents}" />
+	  </div>
+     </h:form>
+
+ </ui:define>
+ 
+ </body>
+ </ui:composition>

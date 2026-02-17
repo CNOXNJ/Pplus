@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!DOCTYPE pplususecase SYSTEM "../pplususecase.dtd">
+<pplususecase business.event.type="INQUIRY" trx=" " name="Account" menuitem="Policy List" menu="producer"
+	functional.area="producer" business.function="performance" business.event="accountlist">
+	<revision.history/>
+	<dev.details.uc id="ProducerAccountList" axPackage="producer" addeventtype="N" deleteeventtype="N" inquiryeventtype="Y" updateeventtype="N" generateService="N" event.condition.handler="ProducerAccountListEventConditionHandler">
+		<business.object package="np" name="PolhierModel"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N" updateable="N"/>
+			<error.events applicable="Y" updateable="Y"/>
+			<history type="None" reversable="N"/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="mainGroup">
+			<field controltype="checkbox" datatype="boolean" label="Producer Active on Policy" name="displayaActivePolicy" picsize="1" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="displayActiveAccountOnly" type="java" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<!-- SHK -->
+		<group name="searchGroup">
+			<field controltype="date" datatype="date" label="Application Signed Start Date" name="applicationSignedStartDate" picsize="8" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Application Signed End Date" name="applicationSignedEndDate" picsize="8" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Start Date" name="effectiveStartDate" picsize="8" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="date" datatype="date" label="Effective End Date" name="effectiveEndDate" picsize="8" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Issue State" name="issueState" picsize="10" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="StateCode"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="text" datatype="text" label="Profile code" name="profileCode" picsize="3" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+			<field controltype="dropdown" datatype="text" label="Policy Status" name="policyStatus" picsize="10" properties="optional" readonly="no">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="PcrStatus"/>
+				<conditions>
+					<custom.cond function="setFieldChange(false)" type="javascript" action="onchange"/>
+				</conditions>
+			</field>
+		</group>
+		<!-- SHK -->
+		<group name="AccountIndexTableGroup" occurrence="99">
+			<dev.details.g existingJbo="PolhierModel"/>
+			<field controltype="text" datatype="text" label="Policy" name="PolhierModel.policyNumber" picsize="15" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer Group" name="PolhierModel.producerGrpCode" picsize="2" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Producer ID" name="PolhierModel.agentId" picsize="10" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="PolhierModel.agentProfile" picsize="3" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Level" name="PolhierModel.hierarchyLevel" picsize="2" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Writing Producer ID" name="PolhierModel.level1AgentId" picsize="10" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Profile" name="PolhierModel.level1AgentPro" picsize="3" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="text" datatype="text" label="Role" name="PolhierModel.lvl1AgentRoleCd" picsize="2" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field controltype="date" datatype="date" label="Effective Date" name="PolhierModel.policyEffectDte" picsize="8" properties="required" readonly="yes">
+				<dev.details.f/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Policy List">
+				<!-- SHK -->
+				<pgroup name="mainGroup" layout="2col" width="75%" vspace.after="1" align="center">
+					<blank row.col="1.2"/>
+				</pgroup>
+				<pgroup name="searchGroup" layout="2col" width="75%" vspace.after="1" align="center">
+					<button action="processSearch()" label="Search" name="search" row.col="4.2" type="other">
+						<description/>
+					</button>
+				</pgroup>
+				<!-- SHK -->
+				<pgroup layout="table" name="AccountIndexTableGroup" border="N" heading="N" width="75%" valign="top" label="Policy List Table" table.pageable="Y" table.rows="10">
+					<dev.details.pgroup selection="single" sort="Y" use.selection.event="Y" sortCol="PolhierModel.policyEffectDte"/>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>

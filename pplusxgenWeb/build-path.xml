@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="pplusxgenWeb.path">
+	<property environment="env" />
+	<property name="sofware.home" value="C:\abhishek\PPLUS-CODE\software" />
+	<import file="${sofware.home}/antLibraries.xml" />
+	
+	<dirname property="pplusxgenWeb.root" file="${ant.file.pplusxgenWeb.path}" />
+
+	<!-- Linked resources path related -->
+	<property name="pplusxgenWeb.linked.res" location="${pplusxgenWeb.root}/build/linked-resources" />
+
+	<!-- Java build path related -->
+	<path id="pplusxgenWeb.src">
+		<dirset dir="${pplusxgenWeb.root}">
+			<include name="src" />
+		</dirset>
+	</path>
+	<patternset id="pplusxgenWeb.res.excludes">
+		<exclude name="**/*.launch" />
+		<exclude name="**/*.java" />
+	</patternset>
+	<path id="pplusxgenWeb.res">
+		<fileset dir="${pplusxgenWeb.root}/src">
+			<patternset refid="pplusxgenWeb.res.excludes" />
+		</fileset>
+	</path>
+	<property name="pplusxgenWeb.output.dir" value="build/classes" />
+	<property name="pplusxgenWeb.output" location="${pplusxgenWeb.root}/${pplusxgenWeb.output.dir}" />
+
+	<!-- Web Content related -->
+	<property name="pplusxgenWeb.web.context.root" value="pplusxgen" />
+	<property name="pplusxgenWeb.web.content.dir" value="WebContent" />
+	<property name="pplusxgenWeb.web.content" location="${pplusxgenWeb.root}/${pplusxgenWeb.web.content.dir}" />
+	<property name="pplusxgenWeb.war" value="${pplusxgenWeb.root}/build/pplusxgenWeb.war" />
+
+	<!-- Web App libraries related -->
+	<path id="pplusxgenWeb.web.app.libraries">
+		<path refid="Spring 2.5.6" />
+		<path refid="Velocity 1.6.1" />
+	</path>
+	<property name="pplusxgenWeb.web.app.library.dir" value="${pplusxgenWeb.web.content.dir}/WEB-INF/lib" />
+	<property name="pplusxgenWeb.web.app.library" location="${pplusxgenWeb.root}/build/lib" />
+</project>

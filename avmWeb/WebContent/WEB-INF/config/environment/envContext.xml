@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+  <bean id="AVM" class="com.csc.fsg.life.common.config.IbatisApplicationEnvironmentBean">
+    <property name="name" value="AVM"/>
+    <property name="displayName" value="AVM"/>
+    <property name="jndiDataSource" ref="avm"/>
+    <property name="dataBaseId" value="AVMDB"/>
+    <property name="envDbInfo">
+      <map>
+        <entry key="dataA" value-ref="AVMdataA" />
+      </map>
+    </property>
+  </bean>
+  
+  <bean id="AVMdataA" class="com.csc.fsg.life.common.config.EnvDbInfoBean">
+    <!--  TableType either data or rule  -->
+    <property name="tableType" value="data"/>
+    <property name="name" value="A"/>
+    <property name="displayName" value="A"/>
+    <property name="schema" value="AVM"/>
+    <property name="defaultDb">
+      <value type="boolean">true</value>
+    </property>
+  </bean>
+</beans>

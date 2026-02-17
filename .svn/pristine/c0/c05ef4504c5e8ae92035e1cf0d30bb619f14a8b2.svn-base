@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pplususecase SYSTEM "..\pplususecase.dtd">
+<pplususecase menuitem="" name="Producer Quick Tab" menu="not.on.menus" trx="N/A">
+	<revision.history/>
+	<dev.details.uc addeventtype="N" axPackage="producer" deleteeventtype="N" id="ProducerQuickTab" inquiryeventtype="Y" updateeventtype="N" quickView="Y" generateService="N">
+		<custom.include name="QuickTab.js" type="javascript"/>
+		<business.object name="AddrMprAprpfModel" package="np"/>
+		<business.object name="AprModel" package="np"/>
+		<business.object name="PcrxrefModel" package="np"/>
+	</dev.details.uc>
+	<specification>
+		<business.process.overview/>
+		<pplus.specific.processing>
+			<navigation/>
+			<pending.events applicable="N"/>
+			<error.events applicable="N"/>
+			<history/>
+			<page.errors/>
+		</pplus.specific.processing>
+		<related.documents/>
+		<special.considerations>
+			<special.user.considerations/>
+			<special.technical.considerations/>
+			<customer.responsibilities/>
+			<issues/>
+		</special.considerations>
+	</specification>
+	<data>
+		<group name="aprSelected">
+			<field name="name" label="Name" controltype="text" datatype="text" picsize="50" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="AddrMprAprpfModel.addressLine1" label="Address" controltype="text" datatype="text" picsize="50" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AddrMprAprpfModel.addressLine2" label="" controltype="text" datatype="text" picsize="50" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AddrMprAprpfModel.addressLine3" label="" controltype="text" datatype="text" picsize="50" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AddrMprAprpfModel.addressLine4" label="" controltype="text" datatype="text" picsize="50" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="city" label="City" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="state" label="State" controltype="dropdown" datatype="text" picsize="2" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			<allowable.values ref="StateCode"/>
+			</field>
+			<field name="AddrMprAprpfModel.zipPostalCode" label="Zip" controltype="text" datatype="text" picsize="9" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AddrMprAprpfModel.birthDte" label="DOB" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="office" label="Office" controltype="text" datatype="text" picsize="1" readonly="yes" properties="optional">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="sexCode" label="Gender" controltype="dropdown" datatype="text" picsize="1" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+				<allowable.values ref="SexCode"/>
+			</field>
+			<field name="taxID" label="Tax ID" controltype="text" datatype="text" picsize="9" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="workPhone" label="Business Phone" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="homePhone" label="Home Phone" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="email" label="Email" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f presentation.only="Y"/>
+			</field>
+			<field name="AddrMprAprpfModel.frequencyCode" label="Pay Freq." controltype="dropdown" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="FrequencyCode"/>
+			</field>
+			<field name="AddrMprAprpfModel.paymentMethod" label="Pay Method" controltype="dropdown" datatype="text" picsize="15" readonly="yes" properties="optional">
+				<dev.details.f/>
+				<allowable.values ref="PaymentMethod"/>
+			</field>
+			<field name="AddrMprAprpfModel.nextPayDate" label="Next Pay Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AddrMprAprpfModel.lastPaymentDate" label="Last Pay Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+		</group>
+		<group name="aprGroup" occurrence="99">
+		<dev.details.g existingJbo="AprModel" />
+			<field name="AprModel.companyCode" label="Company" controltype="text" datatype="text" picsize="3" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AprModel.agentId" label="ID" controltype="text" datatype="text" picsize="10" properties="optional" readonly="yes">
+				<dev.details.f/>
+			</field>
+			<field name="AprModel.effectiveDte" label="Eff. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f/>
+			</field>
+			<field name="AprModel.agentStatus" label="Status" controltype="text" datatype="text" picsize="1" properties="optional" readonly="yes">
+				<dev.details.f />
+				<allowable.values ref="StatusCode" />
+			</field>
+		</group>
+		<group name="accountListGroup" occurrence="99">
+		<dev.details.g existingJbo="PcrxrefModel" />
+			<field name="PcrxrefModel.polNumber" label="Policy" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f />
+			</field>
+			<field name="PcrxrefModel.polEffDate" label="Eff. Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f />
+			</field>
+			<field name="PcrxrefModel.appSignedDate" label="Signed Date" controltype="date" datatype="date" picsize="8" readonly="yes" properties="optional">
+				<dev.details.f />
+			</field>
+			<field name="PcrxrefModel.insuredLastName" label="Last Name" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f />
+			</field>
+			<field name="PcrxrefModel.issueState" label="Issue State" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f />
+				<allowable.values ref="StateCode"/>
+			</field>
+			<field name="PcrxrefModel.residentState" label="Res. State" controltype="text" datatype="text" picsize="15" properties="optional" readonly="yes">
+				<dev.details.f />
+				<allowable.values ref="StateCode"/>
+			</field>
+		</group>
+	</data>
+	<presentation>
+		<pages>
+			<page title="Producer Detail">
+				<pgroup width="100%" layout="2col" name="aprSelected" border="N" heading="Y" label="Producer Demographics">
+					<pfield row.col="1.1" name="name"/>
+					<pfield row.col="2.1" name="AddrMprAprpfModel.addressLine1"/>
+					<pfield row.col="3.1" name="AddrMprAprpfModel.addressLine2"/>
+					<pfield row.col="4.1" name="AddrMprAprpfModel.addressLine3"/>
+					<pfield row.col="5.1" name="AddrMprAprpfModel.addressLine4"/>
+					<pfield row.col="6.1" name="city"/>
+					<pfield row.col="7.1" name="state"/>
+					<pfield row.col="8.1" name="AddrMprAprpfModel.zipPostalCode"/>
+					<pfield row.col="9.1" name="AddrMprAprpfModel.birthDte"/>
+					<pfield row.col="10.1" name="office"/>
+					<pfield row.col="1.2" name="sexCode"/>
+					<pfield row.col="2.2" name="taxID"/>
+					<pfield row.col="3.2" name="workPhone"/>
+					<pfield row.col="4.2" name="homePhone"/>
+					<pfield row.col="5.2" name="email"/>
+					<pfield row.col="6.2" name="AddrMprAprpfModel.frequencyCode"/>
+					<pfield row.col="7.2" name="AddrMprAprpfModel.paymentMethod"/>
+					<pfield row.col="8.2" name="AddrMprAprpfModel.nextPayDate"/>
+					<pfield row.col="9.2" name="AddrMprAprpfModel.lastPaymentDate"/>
+				</pgroup>
+				<pgroup name="aprGroup" width="100%" border="N" heading="Y" label="Producer ID Index" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single" use.selection.event="Y"/>
+				</pgroup>
+				<pgroup name="accountListGroup" width="100%" border="N" heading="Y" label="Policy Index" layout="table" table.pageable="Y" table.rows="5">
+					<dev.details.pgroup sort="Y" selection="single"/>
+				</pgroup>
+				<pgroup layout="2col" width="100%">
+					<button align="left" name="accountListB" label="Policy List" type="other" action="accountListLink()" onclick="AccountListBtnOnClick()">
+						<description>Go To Policy List Screen</description>
+					</button>
+					<button name="viewAccountB" label="View Policy" type="other" action="viewAccountLink()" onclick="ViewAccountBtnOnClick()">
+						<description>View Policy</description>
+						<custom.cond type="java" function="navigationDisabled" action="disable"/>
+					</button>
+				</pgroup>
+			</page>
+		</pages>
+	</presentation>
+</pplususecase>
